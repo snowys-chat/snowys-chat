@@ -60,6 +60,11 @@
     .chname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .chlock { color: var(--muted); display: inline-flex; }
     .chlock svg { width: 12px; height: 12px; }
+    .chrow.dragging { opacity: .4; }
+    .chrow.dropbefore::after, .chrow.dropafter::after { content: ""; position: absolute; left: 6px; right: 6px; height: 2px; background: var(--accent); border-radius: 2px; }
+    .chrow.dropbefore::after { top: -2px; }
+    .chrow.dropafter::after { bottom: -2px; }
+    body.admin .chrow { cursor: grab; }
     .udot { width: 8px; height: 8px; border-radius: 50%; background: var(--text); margin-left: auto; flex: none; }
     .chrow .cfg { display: none; margin-left: auto; width: 24px; height: 24px; }
     .chrow .cfg svg { width: 14px; height: 14px; }
@@ -317,13 +322,14 @@
 <div id="chModal" class="modal">
   <div class="card">
     <h2 id="chmTitle">Create channel</h2>
-    <p class="hint">Only admins can create or change channels.</p>
+    <p class="hint">Only admins can create or change channels. Admins can also drag channels in the sidebar to reorder them for everyone.</p>
     <div class="field"><label for="chmName">Name</label><input id="chmName" type="text" maxlength="24" placeholder="e.g. announcements" autocomplete="off"></div>
     <div class="field"><label for="chmTopic">Topic</label><input id="chmTopic" type="text" maxlength="120" placeholder="Optional short description" autocomplete="off"></div>
     <div class="field"><label for="chmRet">Delete messages after</label><select id="chmRet"></select></div>
     <p class="hint" id="chmRetHint"></p>
     <div class="field"><label for="chmSlow">Slowmode</label><select id="chmSlow"></select></div>
     <div class="field"><label></label><label><input id="chmAdminOnly" type="checkbox"> Only admins can post in this channel</label></div>
+    <div class="field" id="chmOrder"><label>Position</label><span style="display:flex;gap:8px"><button id="chmUp" class="btn ghost" type="button">Move up</button><button id="chmDown" class="btn ghost" type="button">Move down</button></span></div>
     <div class="modal-actions">
       <button id="chmDelete" class="btn danger" type="button">Delete channel</button>
       <span style="margin-left:auto;display:flex;gap:8px"><button id="chmCancel" class="btn ghost" type="button">Cancel</button><button id="chmSave" class="btn" type="button">Create</button></span>
@@ -379,7 +385,7 @@
   /* ------------------------------------------------------------- configuration */
   // Paste your Apps Script web app URL here (it ends in /exec), or leave it as is
   // and the page will ask for it the first time it loads.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzMMLllSadNQSbQmNXV9v9d76mHDd02iV5LZZpPk1B0WZvdB-TRH6x-ZCXb9xIAwZRp/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyc88hh38ahKHXasuwOrEQ4IHnNT3B4nPwg5w2wii4YgNsPA2hn7LPiZT3Ebaiqmvdp/exec';
 
   /* ------------------------------------------------------------ utilities */
   const POLL_MS = 2500, GROUP_MS = 5 * 60000, FOREVER = 4102444800000;
@@ -587,9 +593,47 @@
       g.addEventListener('click', ev => { ev.stopPropagation(); openChannelModal(c); });
       row.append(g);
       row.addEventListener('click', () => { switchChannel(c.id); closeSide(); });
+      if (me.admin) wireDrag(row, c.id);
       box.append(row);
     });
   }
+  /* ---- admin: reorder channels for everyone ---- */
+  let dragId = null;
+  function clearDrop() { document.querySelectorAll('.chrow.dropbefore, .chrow.dropafter').forEach(x => x.classList.remove('dropbefore', 'dropafter')); }
+  function wireDrag(row, id) {
+    row.draggable = true;
+    row.addEventListener('dragstart', e => { dragId = id; row.classList.add('dragging'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); } catch (x) {} });
+    row.addEventListener('dragend', () => { dragId = null; row.classList.remove('dragging'); clearDrop(); });
+    row.addEventListener('dragover', e => {
+      if (!dragId || dragId === id) return; e.preventDefault(); clearDrop();
+      const r = row.getBoundingClientRect(); row.classList.add(e.clientY < r.top + r.height / 2 ? 'dropbefore' : 'dropafter');
+    });
+    row.addEventListener('drop', e => {
+      if (!dragId || dragId === id) return; e.preventDefault();
+      const r = row.getBoundingClientRect(), after = e.clientY >= r.top + r.height / 2;
+      const ids = channels.map(c => c.id).filter(x => x !== dragId);
+      ids.splice(ids.indexOf(id) + (after ? 1 : 0), 0, dragId);
+      clearDrop(); dragId = null; saveOrder(ids);
+    });
+  }
+  function saveOrder(ids) {
+    const before = channels;
+    channels = ids.map(i => before.find(c => c.id === i)).filter(Boolean); chSig = ''; renderChannels();   // show it immediately
+    api('reorderChannels', { token: adminToken, order: ids }).then(r => {
+      if (r.ok) { channels = r.channels; chSig = ''; renderChannels(); }
+      else { channels = before; chSig = ''; renderChannels(); toast(CH_ERR[r.error] || 'Could not reorder.'); }
+    }).catch(() => { channels = before; chSig = ''; renderChannels(); toast('Could not reach the server.'); });
+  }
+  function moveChannel(id, dir) {
+    const ids = channels.map(c => c.id), i = ids.indexOf(id), j = i + dir;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    ids.splice(j, 0, ids.splice(i, 1)[0]); saveOrder(ids); syncMoveButtons();
+  }
+  function syncMoveButtons() {
+    const c = chModalFor, i = c ? channels.findIndex(x => x.id === c.id) : -1;
+    $('#chmUp').disabled = i <= 0; $('#chmDown').disabled = i < 0 || i >= channels.length - 1;
+  }
+
   function switchChannel(id, jumpId) {
     if (id === channel && loaded) { if (jumpId) tryJump(jumpId); return; }
     channel = id; store.set('channel', id);
@@ -619,6 +663,7 @@
     $('#chmAdminOnly').checked = c ? !!c.adminOnly : false;
     $('#chmSave').textContent = c ? 'Save' : 'Create'; $('#chmSave').disabled = false;
     const del = $('#chmDelete'); del.style.display = (c && c.id !== 'general') ? '' : 'none'; del.textContent = 'Delete channel';
+    $('#chmOrder').style.display = c ? '' : 'none'; syncMoveButtons();
     retHint(); $('#chModal').classList.add('open');
     setTimeout(() => (c ? $('#chmTopic') : $('#chmName')).focus(), 50);
   }
@@ -1152,6 +1197,8 @@
   $('#chmSave').addEventListener('click', saveChannelModal);
   $('#chmCancel').addEventListener('click', closeChannelModal);
   $('#chmDelete').addEventListener('click', deleteChannelModal);
+  $('#chmUp').addEventListener('click', () => chModalFor && moveChannel(chModalFor.id, -1));
+  $('#chmDown').addEventListener('click', () => chModalFor && moveChannel(chModalFor.id, 1));
   $('#chModal').addEventListener('mousedown', e => { if (e.target.id === 'chModal') closeChannelModal(); });
   $('#chModal').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'text') saveChannelModal(); });
 
