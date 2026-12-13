@@ -100,11 +100,12 @@
     #msgwrap { position: relative; flex: 1; min-height: 0; }
     #list { position: absolute; inset: 0; overflow-y: auto; padding: 8px 0; }
     #jump {
-      position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: none;
+      position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 8px); opacity: 0; visibility: hidden;
       background: var(--accent); color: #fff; border: 0; border-radius: 99px; padding: 6px 14px;
       cursor: pointer; box-shadow: 0 2px 10px var(--shadow); font-size: 13px; font-weight: 500;
+      transition: opacity .18s ease, transform .18s ease, visibility .18s;
     }
-    #jump.on { display: block; }
+    #jump.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
     .daysep { display: flex; align-items: center; gap: 12px; margin: 18px 20px 6px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
     .daysep::before, .daysep::after { content: ""; flex: 1; height: 1px; background: var(--border); }
@@ -149,10 +150,19 @@
     .reacts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
     .reacts:empty { display: none; }
     .chip { display: inline-flex; gap: 6px; align-items: center; padding: 1px 8px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--border); cursor: pointer; font-size: .88em; }
+    .chip { transition: border-color .12s, background .12s, transform .12s; }
     .chip:hover { border-color: var(--muted); }
+    .chip:active { transform: scale(.94); }
     .chip.mine { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: var(--accent); }
-    .tools { position: absolute; right: 16px; top: -14px; display: none; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 2px 10px var(--shadow); overflow: hidden; z-index: 2; }
-    .msg:hover .tools, .msg.sel .tools { display: flex; }
+    .tools { position: absolute; right: 16px; top: -14px; display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 2px 10px var(--shadow); overflow: hidden; z-index: 2; opacity: 0; visibility: hidden; transform: translateY(3px); transition: opacity .12s ease, transform .12s ease, visibility .12s; }
+    .msg:hover .tools, .msg.sel .tools { opacity: 1; visibility: visible; transform: none; }
+    .msg.pending { opacity: .55; }
+    .msg.pending .tools { display: none; }
+    .msg.enter { animation: msgIn .24s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    #list.fade { animation: listIn .22s ease-out; }
+    @keyframes listIn { from { opacity: 0; } to { opacity: 1; } }
+    .badge.owner { background: #d9a21b; color: #1d1f23; }
     .tools button { width: 32px; height: 30px; border: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
     .tools button:hover { background: var(--hover); color: var(--text); }
     .tools svg { width: 16px; height: 16px; }
@@ -163,8 +173,8 @@
     body.compact .row { gap: 0; }
     body.compact .reply { margin-left: 0; }
 
-    #typing { height: 22px; padding: 0 20px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; visibility: hidden; flex: none; }
-    #typing.on { visibility: visible; }
+    #typing { height: 22px; padding: 0 20px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; opacity: 0; visibility: hidden; flex: none; transition: opacity .18s ease, visibility .18s; }
+    #typing.on { opacity: 1; visibility: visible; }
     .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); display: inline-block; margin-right: 2px; animation: bounce 1.2s infinite; }
     .dots i:nth-child(2) { animation-delay: .15s; }
     .dots i:nth-child(3) { animation-delay: .3s; }
@@ -184,7 +194,8 @@
 
     /* ---- search panel ---- */
     #searchPanel { position: absolute; top: 52px; right: 0; bottom: 0; width: 360px; max-width: 100%; background: var(--bg2); border-left: 1px solid var(--border); z-index: 20; display: none; flex-direction: column; box-shadow: -6px 0 20px var(--shadow); }
-    #searchPanel.on { display: flex; }
+    #searchPanel.on { display: flex; animation: panelIn .2s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes panelIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
     .sphead { padding: 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--border); }
     .sphead .top { display: flex; gap: 6px; align-items: center; }
     #sq { flex: 1; min-width: 0; background: var(--input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: var(--text); font: inherit; outline: 0; }
@@ -199,19 +210,23 @@
     .sr mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
 
     /* ---- popovers, modal, toast ---- */
-    .pop { position: fixed; z-index: 60; display: none; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px var(--shadow); padding: 6px; }
+    .pop { animation: popIn .13s ease-out; position: fixed; z-index: 60; display: none; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px var(--shadow); padding: 6px; }
     .pop.grid { display: none; grid-template-columns: repeat(8, 1fr); gap: 2px; width: 304px; max-width: 92vw; }
     .pop.grid button { border: 0; background: none; font-size: 22px; cursor: pointer; border-radius: 6px; padding: 4px 0; }
     .pop.grid button:hover { background: var(--hover); }
     .pop .mi { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
     .pop .mi:hover { background: var(--accent); color: #fff; }
-    #toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--bg3); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: var(--radius); box-shadow: 0 4px 16px var(--shadow); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 90; max-width: 90vw; }
-    #toast.on { opacity: 1; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(4px) scale(.98); } to { opacity: 1; transform: none; } }
+    #toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 8px); background: var(--bg3); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: var(--radius); box-shadow: 0 4px 16px var(--shadow); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 90; max-width: 90vw; }
+    #toast.on { opacity: 1; transform: translate(-50%, 0); }
     #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; place-items: center; z-index: 100; cursor: zoom-out; }
-    #lightbox.on { display: grid; }
+    #lightbox.on { display: grid; animation: fadeIn .16s ease-out; }
     #lightbox img { max-width: 92vw; max-height: 92vh; border-radius: var(--radius); }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; place-items: center; z-index: 70; }
-    .modal.open { display: grid; }
+    .modal.open { display: grid; animation: fadeIn .16s ease-out; }
+    .modal.open .card { animation: cardIn .2s cubic-bezier(.2, .9, .3, 1.1); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
     .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; width: min(520px, 94vw); max-height: 92vh; overflow: auto; padding: 22px 24px; box-shadow: 0 16px 48px var(--shadow); }
     .card h2 { margin: 0 0 4px; font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
     .card h3 { margin: 24px 0 8px; font-size: 11px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; font-weight: 600; }
@@ -229,6 +244,7 @@
     .sw button.on { border-color: var(--text); }
     .btn { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: 500; transition: filter .12s; }
     .btn:hover { filter: brightness(1.08); }
+    .btn:active, .icon:active { transform: scale(.96); }
     .btn:disabled { opacity: .6; cursor: default; }
     .btn.ghost { background: var(--input); color: var(--text); border: 1px solid var(--border); }
     .btn.danger { background: #c93c3f; }
@@ -238,6 +254,22 @@
     .mute-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; }
     .mute-row span { flex: 1; }
     .modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; gap: 8px; }
+
+    /* @mention picker, image attachments */
+    #composer { position: relative; }
+    #mentionBox { position: absolute; left: 20px; bottom: calc(100% - 6px); width: 300px; max-width: calc(100% - 40px); max-height: 280px; overflow-y: auto; display: none; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px var(--shadow); padding: 6px; z-index: 30; }
+    #mentionBox.on { display: block; animation: popIn .13s ease-out; }
+    .mhead { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 6px; }
+    .mitem { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+    .mitem.on { background: var(--accent); color: #fff; }
+    #attachbar { display: none; align-items: center; gap: 12px; margin-bottom: 8px; padding: 8px 10px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; color: var(--muted); }
+    #attachbar.on { display: flex; animation: popIn .15s ease-out; }
+    #attachbar img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; flex: none; background: var(--bg3); }
+    #attachbar .atxt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #attachbar.error .atxt { color: #e5484d; }
+    #attachbar.ready .atxt { color: #3ba55d; }
+    #composer.dropping .box { border-color: var(--accent); border-style: dashed; }
+    @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
     #scrim { display: none; }
     @media (max-width: 760px) {
@@ -285,10 +317,14 @@
     </div>
     <div id="typing"><span class="dots"><i></i><i></i><i></i></span><span id="typingText"></span></div>
     <div id="composer">
+      <div id="mentionBox"></div>
+      <div id="attachbar"><img id="attImg" alt=""><span class="atxt" id="attText"></span><button id="attX" class="icon" type="button" title="Remove image" style="width:28px;height:28px"><i class="ic" data-i="x"></i></button></div>
       <div id="replybar"><span>Replying to <b id="replyName"></b></span><button id="replyX" class="icon" style="width:24px;height:24px" title="Cancel reply"><i class="ic" data-i="x"></i></button></div>
       <div class="box">
+        <button id="attachBtn" class="icon" title="Upload an image or GIF" type="button"><i class="ic" data-i="image"></i></button>
+        <input id="fileIn" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
         <button id="emojiBtn" class="icon" title="Emoji"><i class="ic" data-i="smile"></i></button>
-        <textarea id="text" rows="1" maxlength="1000" placeholder="Message #general"></textarea>
+        <textarea id="text" rows="1" maxlength="1000" placeholder="Message #general" aria-label="Message"></textarea>
         <button id="sendBtn" class="icon" title="Send"><i class="ic" data-i="send"></i></button>
       </div>
     </div>
@@ -369,8 +405,9 @@
       <div class="field"><label for="sPw">Password</label><input id="sPw" type="password" autocomplete="off"><button id="sLogin" class="btn" type="button">Log in</button></div>
     </div>
     <div id="adminPanel" style="display:none">
-      <p class="hint">You're logged in as an admin. You can create and change channels (the + in the sidebar, and the gear on each channel), delete messages, and mute people.</p>
+      <p class="hint" id="adminHint"></p>
       <div id="muteList"></div>
+      <div id="roleList"></div>
       <button id="sLogout" class="btn ghost" type="button" style="margin-top:8px">Log out</button>
     </div>
 
@@ -410,7 +447,8 @@
     edit: '<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
     search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
     plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
-    lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'
   };
   const $ = s => document.querySelector(s);
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + '</svg>'; }
@@ -433,9 +471,9 @@
   /* ------------------------------------------------------------------ API */
   const API = API_URL.indexOf('http') === 0 ? API_URL : store.get('api', '');
   // A plain-text body keeps this a "simple" cross-site request, so the browser skips the preflight check Apps Script can't answer.
-  function api(action, payload) {
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
-    return fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ action: action }, payload || {})), signal: ctl.signal })
+  function api(action, payload, timeout) {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout || 25000);
+    return fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ action: action, clientId: clientId, token: adminToken }, payload || {})), signal: ctl.signal })
       .then(r => { clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .catch(e => { clearTimeout(t); throw e; });
   }
@@ -447,7 +485,9 @@
   let seen = store.get('seen', {}), unreadSet = new Set(), chSig = '';
   let lastId = 0, lastMsg = null, loaded = false, polling = false, again = false, timer = null, sending = false;
   let editSince = null, editing = null, pendingRender = false, pendingJump = 0, autoStick = true;
-  let me = { uid: '', admin: false, mutedUntil: 0 };
+  let me = { uid: '', admin: false, owner: false, mutedUntil: 0 };
+  let onlineUsers = [], knownNames = [], smoothUntil = 0, staged = null;
+  const sendQueue = [], pendingJobs = [], recentSent = new Map();
   let replyTo = null, lastKey = 0, onlineSig = '', pendingNew = 0, divId = 0, unread = 0, flashTimer = null;
   const baseTitle = 'Chat';
   const embCache = {};
@@ -467,7 +507,7 @@
     $('#themeBtn').innerHTML = svg(S.theme === 'dark' ? 'sun' : 'moon');
     const box = $('#meBox'); box.innerHTML = '';
     box.append(avatarEl({ name: S.name || '?', color: S.color, avatar: S.avatar }, 32));
-    const who = el('div', null, 'who'); who.append(el('b', S.name || 'Set a name'), el('small', me.admin ? 'Admin' : 'Online'));
+    const who = el('div', null, 'who'); who.append(el('b', S.name || 'Set a name'), el('small', me.owner ? 'Owner' : me.admin ? 'Admin' : 'Online'));
     box.append(who);
     const g = el('span', null, 'ic'); g.innerHTML = svg('gear'); box.append(g);
     setFavicon(false);
@@ -526,21 +566,49 @@
     $('#settings').addEventListener('mousedown', e => { if (e.target.id === 'settings') closeSettings(); });
     $('#sLogin').addEventListener('click', doLogin);
     $('#sPw').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-    $('#sLogout').addEventListener('click', () => { adminToken = ''; store.set('token', ''); me.admin = false; document.body.classList.remove('admin'); refreshAdminUI(); applyAll(); chSig = ''; renderChannels(); });
+    $('#sLogout').addEventListener('click', () => { adminToken = ''; store.set('token', ''); me.admin = false; me.owner = false; document.body.classList.remove('admin', 'owner'); refreshAdminUI(); applyAll(); chSig = ''; renderChannels(); });
   }
 
   /* ---------------------------------------------------------------- admin */
   function doLogin() {
     const pw = $('#sPw').value; if (!pw) return;
     api('adminLogin', { password: pw }).then(r => {
-      if (r.ok) { adminToken = r.token; store.set('token', adminToken); $('#sPw').value = ''; me.admin = true; document.body.classList.add('admin'); toast('Logged in as admin'); refreshAdminUI(); applyAll(); onlineSig = ''; chSig = ''; renderChannels(); }
-      else toast({ not_configured: 'No ADMIN_PASSWORD is set in Script Properties yet.', wrong: 'Wrong password.', locked: 'Too many attempts. Try again in 10 minutes.' }[r.error] || 'Login failed.');
+      if (r.ok) {
+        adminToken = r.token; store.set('token', adminToken); $('#sPw').value = ''; me.admin = true; me.owner = !!r.owner;
+        document.body.classList.add('admin'); document.body.classList.toggle('owner', me.owner);
+        toast(me.owner ? 'Logged in as owner' : 'Logged in as admin'); refreshAdminUI(); applyAll(); onlineSig = ''; chSig = ''; renderChannels();
+      }
+      else toast({ not_configured: 'No OWNER_PASSWORD or ADMIN_PASSWORD is set in Script Properties yet.', wrong: 'Wrong password.', locked: 'Too many attempts. Try again in 10 minutes.', suspended: 'Your admin access is suspended by the owner.' }[r.error] || 'Login failed.');
     }).catch(() => toast('Could not reach the server.'));
   }
   function refreshAdminUI() {
     $('#adminLogin').style.display = me.admin ? 'none' : 'block';
     $('#adminPanel').style.display = me.admin ? 'block' : 'none';
+    $('#adminHint').textContent = me.owner
+      ? "You're the owner. You can do everything an admin can, plus give admin to people or take it away: click someone's name in the online list, or the person icon on their message."
+      : "You're logged in as an admin. You can create and change channels, delete messages, and mute people.";
     if (me.admin) loadMutes();
+    if (me.owner) loadRoles(); else $('#roleList').innerHTML = '';
+  }
+  function loadRoles() {
+    const box = $('#roleList');
+    api('listRoles').then(r => {
+      box.innerHTML = '';
+      if (!r.ok) return;
+      const section = (title, arr, kind, btn) => {
+        if (!arr.length) return;
+        box.append(el('h3', title));
+        arr.forEach(x => {
+          const row = el('div', null, 'mute-row');
+          row.append(el('span', (x.name || x.uid) + ' — ' + (x.until >= FOREVER ? 'permanent' : 'until ' + fmtTime(x.until))));
+          const b = el('button', btn, 'btn ghost'); b.type = 'button';
+          b.addEventListener('click', () => api('clearRole', { uid: x.uid, kind: kind }).then(() => { onlineSig = ''; loadRoles(); }));
+          row.append(b); box.append(row);
+        });
+      };
+      section('Admins you added', r.grants, 'grant', 'Remove');
+      section('Suspended or removed admins', r.blocks, 'block', 'Restore');
+    }).catch(() => {});
   }
   function loadMutes() {
     const box = $('#muteList'); box.textContent = 'Loading muted users…';
@@ -556,11 +624,41 @@
       });
     }).catch(() => { box.textContent = 'Could not load the mute list.'; });
   }
-  function muteMenu(anchor, uid, name) {
-    showMenu(anchor, [['Mute 10 minutes', 10], ['Mute 1 hour', 60], ['Mute 24 hours', 1440], ['Mute indefinitely', 0]].map(o => ({
-      label: o[0] + ' — ' + name,
-      fn: () => api('muteUser', { token: adminToken, uid: uid, name: name, minutes: o[1] }).then(r => toast(r.ok ? name + ' muted' : 'Mute failed')).catch(() => toast('Mute failed'))
-    })));
+  function userInfo(uid, m) {
+    const u = onlineUsers.find(x => x.uid === uid);
+    return u ? { admin: !!u.admin, owner: !!u.owner } : { admin: !!(m && m.admin), owner: !!(m && m.owner) };
+  }
+  const ROLE_ERR = { not_owner: 'Only the owner can do that.', protected_user: "You can't change the owner.", not_admin: 'Only admins can do that.' };
+  function roleCall(uid, name, mode, minutes, okMsg) {
+    api('setAdmin', { targetUid: uid, name: name, mode: mode, minutes: minutes }).then(r => {
+      toast(r.ok ? okMsg : (ROLE_ERR[r.error] || "That didn't work."));
+      if (r.ok) { onlineSig = ''; if ($('#settings').classList.contains('open')) loadRoles(); }
+    }).catch(() => toast('Could not reach the server.'));
+  }
+  function userMenu(anchor, uid, name, info) {
+    info = info || {};
+    if (uid === me.uid) { toast("That's you."); return; }
+    if (info.owner) { toast("The owner can't be muted or changed."); return; }
+    const items = [];
+    if (me.owner || !info.admin) {
+      [['Mute 10 minutes', 10], ['Mute 1 hour', 60], ['Mute 24 hours', 1440], ['Mute indefinitely', 0]].forEach(o => items.push({
+        label: o[0] + ' — ' + name,
+        fn: () => api('muteUser', { uid: uid, name: name, minutes: o[1] }).then(r => toast(r.ok ? name + ' muted' : (ROLE_ERR[r.error] || 'Mute failed'))).catch(() => toast('Mute failed'))
+      }));
+    }
+    if (me.owner) {
+      if (info.admin) {
+        items.push({ label: 'Suspend admin for 1 hour', fn: () => roleCall(uid, name, 'revoke', 60, name + "'s admin is suspended for 1 hour") });
+        items.push({ label: 'Suspend admin for 24 hours', fn: () => roleCall(uid, name, 'revoke', 1440, name + "'s admin is suspended for 24 hours") });
+        items.push({ label: 'Remove admin permanently', fn: () => roleCall(uid, name, 'revoke', 0, name + ' is no longer an admin') });
+      } else {
+        items.push({ label: 'Make admin (permanent)', fn: () => roleCall(uid, name, 'grant', 0, name + ' is now an admin') });
+        items.push({ label: 'Make admin for 1 hour', fn: () => roleCall(uid, name, 'grant', 60, name + ' is an admin for 1 hour') });
+        items.push({ label: 'Make admin for 24 hours', fn: () => roleCall(uid, name, 'grant', 1440, name + ' is an admin for 24 hours') });
+      }
+    }
+    if (!items.length) { toast('Only the owner can manage admins.'); return; }
+    showMenu(anchor, items);
   }
 
   /* ------------------------------------------------------------- channels */
@@ -759,7 +857,13 @@
         t = t.replace(/[.,;:!?)]+$/, ''); re.lastIndex = m.index + t.length;
         n = el('a', t); n.href = t; n.target = '_blank'; n.rel = 'noopener noreferrer';
       } else {
-        n = el('span', t, 'mention'); if (S.name && t.toLowerCase() === '@' + S.name.toLowerCase().split(' ')[0]) n.classList.add('me');
+        const rest = s.slice(m.index + 1), low = rest.toLowerCase();
+        for (let k = 0; k < knownNames.length; k++) {                    // names with spaces, e.g. @Snowy Fox
+          const nm = knownNames[k].toLowerCase();
+          if (nm.length > t.length - 1 && low.indexOf(nm) === 0 && (rest.length === nm.length || /[\s.,!?;:)]/.test(rest[nm.length]))) { t = s.substr(m.index, nm.length + 1); re.lastIndex = m.index + t.length; break; }
+        }
+        n = el('span', t, 'mention');
+        if (S.name && (t.toLowerCase() === '@' + S.name.toLowerCase() || t.toLowerCase() === '@' + S.name.toLowerCase().split(' ')[0])) n.classList.add('me');
       }
       parent.append(n); last = re.lastIndex;
     }
@@ -793,6 +897,7 @@
       if (g) return { kind: 'img', src: 'https://media.giphy.com/media/' + g[1] + '/giphy.gif', auto: true };
     }
     if ((h === 'tenor.com' || h === 'www.tenor.com') && /\/view\/.*\d{6,}/.test(p)) return { kind: 'tenor' };
+    if (h === 'lh3.googleusercontent.com' && /^\/d\/[\w-]{10,}\/?$/.test(p)) return { kind: 'img', src: u, auto: true, host: h };   // our own uploads
     if (/\.(png|jpe?g|gif|webp|avif|bmp)$/i.test(p)) return { kind: 'img', src: u, auto: S.anyImg || AUTO_IMG_HOSTS.some(re => re.test(h)), host: h };
     return null;
   }
@@ -803,9 +908,12 @@
     i.addEventListener('click', ev => { ev.stopPropagation(); openLightbox(src); });
     return i;
   }
-  function hideSoloLink(body, m, u) {
-    if (m.text.trim() !== u) return;
-    const a = body.querySelector('a'); if (a) a.style.display = 'none';
+  function hideSoloLink(body, m, u) {        // hide the raw link when it sits alone on its line
+    body.querySelectorAll('a').forEach(a => {
+      if (a.getAttribute('href') !== u) return;
+      const line = a.parentNode;
+      if (line && line.textContent.trim() === u) line.style.display = 'none'; else if (m.text.trim() === u) a.style.display = 'none';
+    });
   }
   function buildEmbeds(m, body) {
     const box = el('div', null, 'embeds'); let any = false;
@@ -847,7 +955,7 @@
   }
   function buildMsg(m, prev) {
     const grouped = !!prev && prev.uid === m.uid && prev.name === m.name && !m.replyTo && m.time - prev.time < GROUP_MS && dayKey(prev.time) === dayKey(m.time) && m.id !== divId;
-    const e = el('div', null, 'msg' + (grouped ? '' : ' first')); e.dataset.id = m.id;
+    const e = el('div', null, 'msg' + (grouped ? '' : ' first') + (m.pending ? ' pending enter' : '')); e.dataset.id = m.id;
     if (m.uid !== me.uid && mentionsMe(m)) e.classList.add('mentionme');
     if (m.replyTo) {
       const o = msgs.get(m.replyTo), r = el('div', null, 'reply');
@@ -860,7 +968,7 @@
     const main = el('div', null, 'mainc');
     if (!grouped) {
       const h = el('div', null, 'head'), n = el('span', m.name, 'name'); n.style.color = m.color; h.append(n);
-      if (m.admin) h.append(el('span', 'ADMIN', 'badge'));
+      if (m.owner) h.append(el('span', 'OWNER', 'badge owner')); else if (m.admin) h.append(el('span', 'ADMIN', 'badge'));
       h.append(el('span', fmtTime(m.time), 'time')); main.append(h);
     }
     const body = el('div', null, 'body'); renderBody(body, m.text);
@@ -877,26 +985,32 @@
     t.append(tool('smile', 'Add reaction', b => showEmojiPicker(b, em => react(m, em))),
       tool('reply', 'Reply', () => setReply(m)), tool('quote', 'Quote', () => quoteMsg(m)));
     if (m.uid === me.uid) t.append(tool('edit', 'Edit message', () => startEdit(m)));
-    t.append(tool('mute', 'Mute user', b => muteMenu(b, m.uid, m.name), 'admin-only'),
+    t.append(tool('mute', 'Manage user', b => userMenu(b, m.uid, m.name, userInfo(m.uid, m)), 'admin-only'),
       tool('trash', 'Delete message', b => showMenu(b, [{ label: 'Delete this message', fn: () => deleteMsg(m) }]), 'admin-only'));
     e.append(t); renderReacts(e, m);
     e.addEventListener('click', () => { const was = e.classList.contains('sel'); document.querySelectorAll('.msg.sel').forEach(x => x.classList.remove('sel')); if (!was) e.classList.add('sel'); });
     return e;
   }
-  function addDom(m, prev) {
+  function addDom(m, prev, animate) {
     if (!prev || dayKey(prev.time) !== dayKey(m.time)) list.append(el('div', dayLabel(m.time), 'daysep'));
     if (m.id === divId) { const d = el('div', null, 'newdiv'); d.append(el('span', 'NEW')); list.append(d); }
-    list.append(buildMsg(m, prev)); lastMsg = m;
+    const node = buildMsg(m, prev); if (animate) node.classList.add('enter');
+    list.append(node); lastMsg = m;
   }
   function renderAll() {
     const st = list.scrollTop;
     list.innerHTML = ''; let prev = null; lastMsg = null; pendingRender = false;
-    if (!msgs.size) list.append(el('div', 'No messages yet. Say hi!', 'daysep'));
-    msgs.forEach(m => { addDom(m, prev); prev = m; });
+    if (!msgs.size && !pendingJobs.length) list.append(el('div', 'No messages yet. Say hi!', 'daysep'));
+    Array.from(msgs.values()).sort((a, b) => a.id - b.id).forEach(m => { addDom(m, prev); prev = m; });
+    pendingJobs.forEach(j => { if (j.channel === channel && j.node) list.append(j.node); });
     list.scrollTop = st;
   }
   function nearBottom() { return list.scrollHeight - list.scrollTop - list.clientHeight < 90; }
-  function scrollBottom() { list.scrollTop = list.scrollHeight; pendingNew = 0; $('#jump').classList.remove('on'); }
+  function scrollBottom(smooth) {
+    if (smooth) { smoothUntil = Date.now() + 450; list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' }); }
+    else list.scrollTop = list.scrollHeight;
+    pendingNew = 0; $('#jump').classList.remove('on');
+  }
   function jumpTo(id) {
     const e = list.querySelector('.msg[data-id="' + id + '"]'); if (!e) return false;
     e.scrollIntoView({ block: 'center', behavior: 'smooth' }); e.classList.remove('hl'); void e.offsetWidth; e.classList.add('hl'); return true;
@@ -904,13 +1018,15 @@
   function tryJump(id) { if (!jumpTo(id)) toast("That message is too far back to jump to."); }
 
   function renderOnline(users) {
-    const sig = JSON.stringify(users) + me.admin + me.uid; if (sig === onlineSig) return; onlineSig = sig;
+    onlineUsers = users;
+    knownNames = users.map(u => u.name).concat(S.name ? [S.name] : []).filter((n, i, a) => n && a.indexOf(n) === i).sort((a, b) => b.length - a.length);
+    const sig = JSON.stringify(users) + me.admin + me.owner + me.uid; if (sig === onlineSig) return; onlineSig = sig;
     $('#onlineCount').textContent = users.length; $('#sideCount').textContent = users.length;
     const box = $('#members'); box.innerHTML = '';
     users.forEach(u => {
       const row = el('div', null, 'member'); row.append(avatarEl(u, 28), el('span', u.name + (u.uid === me.uid ? ' (you)' : ''), 'mname'));
-      if (u.admin) row.append(el('span', 'ADMIN', 'badge'));
-      if (me.admin && u.uid !== me.uid) { row.classList.add('clickable'); row.title = 'Admin actions'; row.addEventListener('click', () => muteMenu(row, u.uid, u.name)); }
+      if (u.owner) row.append(el('span', 'OWNER', 'badge owner')); else if (u.admin) row.append(el('span', 'ADMIN', 'badge'));
+      if (me.admin && u.uid !== me.uid) { row.classList.add('clickable'); row.title = 'Manage this person'; row.addEventListener('click', () => userMenu(row, u.uid, u.name, u)); }
       box.append(row);
     });
   }
@@ -945,28 +1061,144 @@
     api('deleteMessage', { token: adminToken, id: m.id }).then(r => { if (r.ok) { msgs.delete(m.id); renderAll(); } else toast('Delete failed.'); }).catch(() => toast('Delete failed.'));
   }
   const SEND_ERR = { slow: 'Slow down a little.', empty: "Message can't be empty.", admins_only: 'Only admins can post in this channel.' };
+  let pendN = 0;
   function send() {
     const text = input.value.trim();
-    if (!text || sending || isMuted() || isLocked()) return;
+    if (isMuted() || isLocked()) return;
     if (!S.name) { openSettings(true); return; }
-    sending = true;
-    api('sendMessage', { clientId: clientId, name: S.name, text: text, channel: channel, replyTo: replyTo ? replyTo.id : 0, color: S.color, avatar: S.avatar, token: adminToken })
-      .then(r => {
-        sending = false;
-        if (r.ok) { input.value = ''; autosize(); clearReply(); autoStick = true; pollNow(); }
-        else if (r.error === 'muted') { me.mutedUntil = r.until; updateComposer(); toast("You're muted."); }
-        else if (r.error === 'slowmode') toast('Slowmode is on. Wait ' + r.wait + ' more second' + (r.wait === 1 ? '' : 's') + '.');
-        else toast(SEND_ERR[r.error] || 'Message failed to send.');
-      }).catch(() => { sending = false; toast('Message failed to send.'); });
+    let att = '';
+    if (staged) {
+      if (staged.state === 'uploading') { toast('Still uploading your image…'); return; }
+      if (staged.state === 'error') { toast('The image failed to upload. Remove it and try again.'); return; }
+      att = staged.remote;
+    }
+    if (!text && !att) return;
+    const full = [text, att].filter(Boolean).join('\n');
+    if (full.length > 1000) { toast('That message is too long.'); return; }
+    const job = { id: 'p' + (++pendN), text: full, channel: channel, replyTo: replyTo ? replyTo.id : 0, node: null };
+    input.value = ''; autosize(); clearReply(); clearStaged(); closeMention(); autoStick = true;
+
+    // Show it right away (dimmed) and let the server confirm in the background.
+    const pm = { id: job.id, time: Date.now(), name: S.name, text: full, replyTo: job.replyTo, reactions: {}, color: S.color, avatar: S.avatar, admin: me.admin, owner: me.owner, uid: me.uid, channel: channel, edited: 0, pending: true };
+    if (!lastMsg && !list.querySelector('.msg')) list.innerHTML = '';
+    job.node = buildMsg(pm, lastMsg); list.append(job.node); scrollBottom(true);
+    pendingJobs.push(job); sendQueue.push(job); pump();
+  }
+  function pump() {
+    if (sending || !sendQueue.length) return;
+    const job = sendQueue.shift(); sending = true;
+    api('sendMessage', { name: S.name, text: job.text, channel: job.channel, replyTo: job.replyTo, color: S.color, avatar: S.avatar })
+      .then(r => { sending = false; if (r && r.ok) settle(job, r.msg || null); else fail(job, r || {}); pump(); })
+      .catch(() => { sending = false; fail(job, null); pump(); });
+  }
+  function dropJob(job) { const i = pendingJobs.indexOf(job); if (i >= 0) pendingJobs.splice(i, 1); if (job.node) job.node.remove(); }
+  function settle(job, m) {
+    dropJob(job);
+    if (!m) { pollNow(); return; }
+    recentSent.set(m.id, Date.now());
+    if (job.channel !== channel || msgs.has(m.id)) return;           // another channel, or a poll already showed it
+    msgs.set(m.id, m);
+    if (lastMsg && m.id < lastMsg.id) renderAll(); else addDom(m, lastMsg, false);
+    if (autoStick) scrollBottom();
+  }
+  function fail(job, r) {
+    dropJob(job);
+    if (r && r.error === 'muted') { me.mutedUntil = r.until; updateComposer(); toast("You're muted."); }
+    else if (r && r.error === 'slowmode') toast('Slowmode is on. Wait ' + r.wait + ' more second' + (r.wait === 1 ? '' : 's') + '.');
+    else toast((r && SEND_ERR[r.error]) || 'Message failed to send. It was put back in the box.');
+    if (job.channel === channel && !input.value) { input.value = job.text; autosize(); }
   }
   function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; }
   function updateComposer() {
     const muted = isMuted(), locked = isLocked();
-    input.disabled = muted || locked; $('#sendBtn').disabled = muted || locked; $('#emojiBtn').disabled = muted || locked;
+    input.disabled = muted || locked; $('#sendBtn').disabled = muted || locked; $('#emojiBtn').disabled = muted || locked; $('#attachBtn').disabled = muted || locked;
     $('#composer').classList.toggle('muted', muted || locked);
     input.placeholder = muted ? "You're muted " + (me.mutedUntil >= FOREVER ? 'indefinitely' : 'until ' + fmtTime(me.mutedUntil))
       : locked ? 'Only admins can post in #' + channelName(channel)
       : 'Message #' + channelName(channel);
+  }
+
+  /* ------------------------------------------------------------ @mentions */
+  let mIdx = 0, mList = [], mOpen = false, mRange = null;
+  function mentionQuery() {
+    const pos = input.selectionStart, m = input.value.slice(0, pos).match(/(^|\s)@([^\s@]{0,24})$/);
+    return m ? { start: pos - m[2].length - 1, query: m[2] } : null;
+  }
+  function updateMention() {
+    const q = input.disabled ? null : mentionQuery();
+    if (!q) { closeMention(); return; }
+    const ql = q.query.toLowerCase();
+    mList = onlineUsers.filter(u => u.uid !== me.uid && u.name.toLowerCase().indexOf(ql) >= 0)
+      .sort((a, b) => (b.name.toLowerCase().indexOf(ql) === 0) - (a.name.toLowerCase().indexOf(ql) === 0)).slice(0, 8);
+    if (!mList.length) { closeMention(); return; }
+    mRange = q; mIdx = Math.min(mIdx, mList.length - 1); renderMention();
+  }
+  function renderMention() {
+    const box = $('#mentionBox'); box.innerHTML = ''; box.append(el('div', 'People online', 'mhead'));
+    mList.forEach((u, i) => {
+      const row = el('div', null, 'mitem' + (i === mIdx ? ' on' : '')); row.append(avatarEl(u, 22), el('span', u.name, 'mname'));
+      if (u.owner) row.append(el('span', 'OWNER', 'badge owner')); else if (u.admin) row.append(el('span', 'ADMIN', 'badge'));
+      row.addEventListener('mousedown', ev => { ev.preventDefault(); pickMention(u); });
+      row.addEventListener('mousemove', () => { if (mIdx !== i) { mIdx = i; box.querySelectorAll('.mitem').forEach((x, j) => x.classList.toggle('on', j === i)); } });
+      box.append(row);
+    });
+    box.classList.add('on'); mOpen = true;
+    const on = box.querySelector('.mitem.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' });
+  }
+  function closeMention() { $('#mentionBox').classList.remove('on'); mOpen = false; mIdx = 0; }
+  function pickMention(u) {
+    const q = mentionQuery() || mRange; if (!u || !q) { closeMention(); return; }
+    const ins = '@' + u.name + ' ', end = q.start + 1 + q.query.length;
+    input.value = input.value.slice(0, q.start) + ins + input.value.slice(end);
+    const p = q.start + ins.length; input.setSelectionRange(p, p);
+    closeMention(); autosize(); input.focus();
+  }
+
+  /* ------------------------------------------------------- image uploads */
+  const UP_ERR = { muted: "You're muted.", slow: 'Wait a few seconds between uploads.', too_big: 'That image is too big (5 MB max).', bad_type: "That file type isn't supported.", sharing: "Google blocked public sharing on your Drive, so others couldn't see uploads.", failed: "Upload failed. The owner may still need to approve the Google Drive permission (run authorizeUploads in Apps Script)." };
+  const MAX_UP = 5 * 1024 * 1024;
+  function renderStaged() {
+    const bar = $('#attachbar');
+    if (!staged) { bar.className = ''; return; }
+    bar.className = 'on ' + staged.state; $('#attImg').src = staged.preview;
+    $('#attText').textContent = staged.name + ' — ' + (staged.state === 'ready' ? 'ready to send' : staged.msg);
+  }
+  function clearStaged() { if (staged) { try { URL.revokeObjectURL(staged.preview); } catch (e) {} } staged = null; renderStaged(); }
+  function toBase64(blob) {
+    return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = rej; fr.readAsDataURL(blob); });
+  }
+  function prepareImage(file) {            // shrink big photos so they upload fast; GIFs and WebP are sent as they are
+    if (file.type === 'image/gif' || file.type === 'image/webp' || !window.createImageBitmap) return Promise.resolve(file);
+    return createImageBitmap(file).then(bmp => {
+      const big = Math.max(bmp.width, bmp.height) > 1600;
+      if (!big && file.size <= 1.5 * 1024 * 1024) return file;
+      const k = big ? 1600 / Math.max(bmp.width, bmp.height) : 1, c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const enc = (type, q) => new Promise(res => c.toBlob(b => res(b), type, q));
+      return (file.type === 'image/png' ? enc('image/png') : enc('image/jpeg', 0.85)).then(b => {
+        if (b && b.size > 3 * 1024 * 1024 && file.type === 'image/png') return enc('image/jpeg', 0.85);
+        return b;
+      }).then(b => (b && b.size < file.size ? b : file));
+    }).catch(() => file);
+  }
+  function stageFile(file) {
+    if (!file || isMuted() || isLocked()) return;
+    if (['image/png', 'image/jpeg', 'image/gif', 'image/webp'].indexOf(file.type) < 0) { toast('Only PNG, JPG, GIF and WebP images can be uploaded.'); return; }
+    clearStaged();
+    const st = { name: file.name || 'image', preview: URL.createObjectURL(file), state: 'uploading', remote: '', msg: 'uploading…' };
+    staged = st; renderStaged();
+    prepareImage(file).then(f => {
+      if (staged !== st) return null;
+      if (f.size > MAX_UP) throw new Error('big');
+      return toBase64(f).then(data => api('uploadImage', { name: S.name, data: data }, 90000));
+    }).then(r => {
+      if (!r || staged !== st) return;
+      if (r.ok) { st.state = 'ready'; st.remote = r.url; } else { st.state = 'error'; st.msg = UP_ERR[r.error] || 'upload failed.'; toast(st.msg); }
+      renderStaged();
+    }).catch(e => {
+      if (staged !== st) return;
+      st.state = 'error'; st.msg = e && e.message === 'big' ? 'too big (5 MB max)' : 'upload failed. Check your connection.'; renderStaged(); toast(st.msg);
+    });
   }
 
   /* ----------------------------------------------------------- editing */
@@ -1094,10 +1326,10 @@
       .catch(() => { polling = false; setConn(false); schedule(4000); });
   }
   function onPoll(r) {
-    const wasAdmin = me.admin; me = r.me;
-    if (adminToken && !me.admin) { adminToken = ''; store.set('token', ''); toast('Admin session expired. Log in again from Settings.'); }
-    document.body.classList.toggle('admin', me.admin);
-    if (wasAdmin !== me.admin) { applyAll(); onlineSig = ''; chSig = ''; if ($('#settings').classList.contains('open')) refreshAdminUI(); }
+    const wasAdmin = me.admin, wasOwner = me.owner; me = r.me;
+    if (adminToken && !me.admin) { adminToken = ''; store.set('token', ''); toast('Your admin access ended. Log in again from Settings if you still have it.'); }
+    document.body.classList.toggle('admin', me.admin); document.body.classList.toggle('owner', !!me.owner);
+    if (wasAdmin !== me.admin || wasOwner !== me.owner) { applyAll(); onlineSig = ''; chSig = ''; if ($('#settings').classList.contains('open')) refreshAdminUI(); }
     channels = r.channels; renderOnline(r.online);
     if (!channels.some(c => c.id === channel)) { switchChannel(r.channel); return; }   // our channel was deleted
     if (r.channel !== channel) { renderChannels(); return; }                            // reply to a channel we've since left
@@ -1120,7 +1352,7 @@
     }
     // deletions (expired or removed by an admin)
     let removed = false;
-    msgs.forEach((m, id) => { if (!(id in r.state)) { msgs.delete(id); removed = true; } });
+    msgs.forEach((m, id) => { if (!(id in r.state) && !(recentSent.get(id) > Date.now() - 8000)) { msgs.delete(id); removed = true; } });
     // reaction sync
     msgs.forEach((m, id) => {
       if (incomingIds.has(id)) return;
@@ -1151,17 +1383,20 @@
     if (ding && S.sound) ping();
     if (ding) updateTitle();
 
+    const ooo = incoming.some(m => lastMsg && m.id < lastMsg.id);           // arrived out of order, so redraw in order
     const stick = first || autoStick || incoming.some(m => m.uid === me.uid);
-    const full = first || removed || edited;
+    const full = first || removed || edited || ooo;
+    if (first) { list.classList.remove('fade'); void list.offsetWidth; list.classList.add('fade'); }
     if (full && (editing === null || first)) renderAll();
     else {
       if (full) pendingRender = true;
       if (incoming.length) {
         if (!lastMsg && list.querySelector('.daysep')) list.innerHTML = '';
-        incoming.forEach(m => addDom(m, lastMsg));
+        incoming.forEach(m => addDom(m, lastMsg, !first));
       }
     }
-    if (first || (stick && incoming.length) || (full && stick && editing === null)) scrollBottom();
+    if (first) scrollBottom();
+    else if ((stick && incoming.length) || (full && stick && editing === null)) scrollBottom(true);
     else if (incoming.length && others) { pendingNew += others; const j = $('#jump'); j.textContent = pendingNew + ' new message' + (pendingNew > 1 ? 's' : '') + ' ↓'; j.classList.add('on'); }
     if (first && pendingJump) { const id = pendingJump; pendingJump = 0; setTimeout(() => tryJump(id), 80); }
 
@@ -1170,8 +1405,16 @@
   }
 
   /* --------------------------------------------------------------- wiring */
-  input.addEventListener('input', () => { lastKey = Date.now(); autosize(); });
+  input.addEventListener('input', () => { lastKey = Date.now(); autosize(); mIdx = 0; updateMention(); });
+  input.addEventListener('keyup', e => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) >= 0) updateMention(); });
+  input.addEventListener('click', updateMention);
+  input.addEventListener('blur', () => setTimeout(closeMention, 120));
   input.addEventListener('keydown', e => {
+    if (mOpen) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mIdx = (mIdx + (e.key === 'ArrowDown' ? 1 : -1) + mList.length) % mList.length; renderMention(); return; }
+      if ((e.key === 'Enter' || e.key === 'Tab') && !e.shiftKey && !e.isComposing) { e.preventDefault(); pickMention(mList[mIdx]); return; }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMention(); return; }
+    }
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
     else if (e.key === 'ArrowUp' && !input.value) {      // quick-edit your last message
       const mine = Array.from(msgs.values()).filter(m => m.uid === me.uid);
@@ -1181,11 +1424,23 @@
   $('#sendBtn').addEventListener('click', send);
   $('#emojiBtn').addEventListener('click', e => showEmojiPicker(e.currentTarget, em => { input.value += em; input.focus(); autosize(); }));
   $('#replyX').addEventListener('click', clearReply);
+  $('#attachBtn').addEventListener('click', () => $('#fileIn').click());
+  $('#fileIn').addEventListener('change', e => { stageFile(e.target.files[0]); e.target.value = ''; });
+  $('#attX').addEventListener('click', clearStaged);
+  input.addEventListener('paste', e => {
+    const items = (e.clipboardData && e.clipboardData.items) || [];
+    for (let i = 0; i < items.length; i++) if (items[i].kind === 'file' && items[i].type.indexOf('image/') === 0) { e.preventDefault(); stageFile(items[i].getAsFile()); return; }
+  });
+  const dropZone = document.querySelector('main');
+  const hasFiles = e => e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0;
+  dropZone.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); $('#composer').classList.add('dropping'); } });
+  dropZone.addEventListener('dragleave', e => { if (!dropZone.contains(e.relatedTarget)) $('#composer').classList.remove('dropping'); });
+  dropZone.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); $('#composer').classList.remove('dropping'); stageFile(e.dataTransfer.files[0]); });
   $('#themeBtn').addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; saveS(); applyAll(); });
   $('#setBtn').addEventListener('click', () => openSettings(false));
   $('#meBox').addEventListener('click', () => openSettings(false));
   $('#jump').addEventListener('click', () => { autoStick = true; scrollBottom(); });
-  list.addEventListener('scroll', () => { autoStick = nearBottom(); if (autoStick) { pendingNew = 0; $('#jump').classList.remove('on'); } });
+  list.addEventListener('scroll', () => { if (Date.now() < smoothUntil) return; autoStick = nearBottom(); if (autoStick) { pendingNew = 0; $('#jump').classList.remove('on'); } });
   const side = $('#side'), scrim = $('#scrim');
   function closeSide() { side.classList.remove('open'); scrim.classList.remove('on'); }
   $('#menuBtn').addEventListener('click', () => { side.classList.add('open'); scrim.classList.add('on'); });
