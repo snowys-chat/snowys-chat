@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
+  <meta name="build" content="2026-12-14-b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -267,6 +268,20 @@
     .seg button.on { background: var(--accent); color: #fff; }
     .mute-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; }
     .mute-row span { flex: 1; }
+    /* update log */
+    #updBtn { margin-left: auto; position: relative; }
+    #updBtn.has-new::after { content: ''; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: #ed4245; box-shadow: 0 0 0 2px var(--bg2); }
+    #updModal .card { width: min(560px, calc(100vw - 24px)); max-height: min(80vh, 720px); display: flex; flex-direction: column; }
+    #updList { overflow-y: auto; margin: 4px -8px 0 0; padding-right: 8px; }
+    .upd { padding: 14px 0; border-top: 1px solid var(--border); }
+    .upd:first-child { border-top: 0; padding-top: 4px; }
+    #updModal .upd h3 { margin: 0; padding: 0; border: 0; font-size: 15px; font-weight: 650; letter-spacing: -.005em; text-transform: none; color: var(--text); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .upd .when { color: var(--muted); font-size: 12px; margin: 3px 0 8px; }
+    .upd ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
+    .upd .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff; }
+    .upd.fresh { background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 10px; padding: 12px 14px; margin-bottom: 4px; border-top: 0; }
+    #newVer { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 90; display: none; align-items: center; gap: 12px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px 10px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.35); font-size: 13.5px; max-width: calc(100vw - 24px); }
+    #newVer.on { display: flex; }
     .modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; gap: 8px; }
 
     /* @mention picker, image attachments */
@@ -524,6 +539,7 @@
     <div class="brand">
       <div class="logo"><i class="ic" data-i="quote"></i></div>
       <div><b>Chat</b></div>
+      <button id="updBtn" class="icon" type="button" title="Update log"><i class="ic" data-i="info"></i></button>
     </div>
     <div class="sec"><span>Channels</span><button id="addCh" class="icon adminbtn" title="New channel (admins only)"><i class="ic" data-i="plus"></i></button></div>
     <div id="channels"></div>
@@ -591,6 +607,16 @@
     <div style="text-align:right;margin-top:12px"><button id="apiSave" class="btn" type="button">Connect</button></div>
   </div>
 </div>
+
+<div id="updModal" class="modal">
+  <div class="card">
+    <h2>Update log</h2>
+    <p class="hint" id="updHint">Everything that has changed, newest first. Times are shown in your time zone.</p>
+    <div id="updList"></div>
+    <div class="modal-actions"><span></span><button id="updClose" class="btn" type="button">Close</button></div>
+  </div>
+</div>
+<div id="newVer"><span>A new update is available.</span><button id="newVerBtn" class="btn" type="button">Reload</button></div>
 
 <div id="pollModal" class="modal">
   <div class="card">
@@ -747,6 +773,7 @@
     lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
     bellOff: '<path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>',
+    info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
     image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'
   };
   const $ = s => document.querySelector(s);
@@ -795,7 +822,13 @@
   const sendQueue = [], pendingJobs = [], recentSent = new Map();
   let replyTo = null, lastKey = 0, onlineSig = '', pendingNew = 0, divId = 0, unread = 0, flashTimer = null;
   const baseTitle = 'Chat';
-  const POLL_MARK = '\u0001P';
+  /* Polls and games are messages whose text starts with a printable marker (older ones used an invisible \u0001). */
+  function markBody(text, kind) {
+    text = String(text || '');
+    if (text.charAt(0) === '\u0001' && text.charAt(1) === kind) return text.slice(2);
+    if (text.slice(0, 3) === '\u27e6' + kind + '\u27e7') return text.slice(3);
+    return null;
+  }
   const embCache = {};
 
   function currentChannel() { return channels.find(x => x.id === channel) || null; }
@@ -1329,7 +1362,7 @@
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     hidePop(); $('#lightbox').classList.remove('on');
-    if ($('#acctModal').classList.contains('open')) closeAcct(); else if ($('#pollModal').classList.contains('open')) closePollModal(); else if ($('#chModal').classList.contains('open')) closeChannelModal(); else if (replyTo) clearReply();
+    if ($('#updModal').classList.contains('open')) closeUpdates(); else if ($('#acctModal').classList.contains('open')) closeAcct(); else if ($('#pollModal').classList.contains('open')) closePollModal(); else if ($('#chModal').classList.contains('open')) closeChannelModal(); else if (replyTo) clearReply();
   });
   let toastT; function toast(t) { const n = $('#toast'); n.textContent = t; n.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => n.classList.remove('on'), 3200); }
   function openLightbox(src) { const lb = $('#lightbox'); lb.querySelector('img').src = src; lb.classList.add('on'); }
@@ -1452,8 +1485,8 @@
     b.addEventListener('click', ev => { ev.stopPropagation(); fn(b); }); return b;
   }
   function pollOf(m) {
-    if (!m || m.text.slice(0, 2) !== POLL_MARK) return null;
-    try { const p = JSON.parse(m.text.slice(2)); return p && Array.isArray(p.o) ? p : null; } catch (e) { return null; }
+    const pb = m ? markBody(m.text, 'P') : null; if (pb === null) return null;
+    try { const p = JSON.parse(pb); return p && Array.isArray(p.o) ? p : null; } catch (e) { return null; }
   }
   function plainText(m) { const p = pollOf(m); if (p) return '📊 ' + p.q; const gm = gameOf(m); if (gm) return '🎮 ' + (gm.title || GAME_NAME[gm.t] || 'Game'); return m.text; }
   function pollClosed(p) { return !!p.x || (p.c > 0 && p.c <= Date.now()); }
@@ -1839,7 +1872,6 @@ var POOL = (function () {
 /*POOLSIM_END*/
 /*GAMESJS_BEGIN*/
   /* ============================================================== games */
-  const GMARK = '\u0001G';
   const GAME_NAME = { ttt: 'Tic-Tac-Toe', c4: 'Connect Four', rps: 'Rock-Paper-Scissors', hang: 'Hangman', pool: '8-Ball Pool', bj: 'Blackjack', guess: 'Number Guess', trivia: 'Trivia' };
   const GAME_ICON = { ttt: '❌', c4: '🔴', rps: '✊', hang: '🔤', pool: '🎱', bj: '🃏', guess: '🔢', trivia: '❓' };
   const INVITE_MS = 120000;
@@ -1848,8 +1880,8 @@ var POOL = (function () {
     not_playing: 'This game is over.', already_answered: 'Already answered.' };
   const GAME_CMD_ERR = { slow: 'Slow down a little.', no_target: "I couldn't find that person. Pick a name from the list.", no_game: 'Pick a game: tictactoe, connect4, rps, hangman or pool.', self: "You can't challenge yourself.", not_owner: 'Only the owner can do that.', confirm_needed: 'Please confirm to reset.', unknown: 'Unknown command. Type / to see them.', muted: "You're muted." };
   function gameOf(m) {
-    if (!m || m.text.slice(0, 2) !== GMARK) return null;
-    try { return JSON.parse(m.text.slice(2)); } catch (e) { return null; }
+    const gb = m ? markBody(m.text, 'G') : null; if (gb === null) return null;
+    try { return JSON.parse(gb); } catch (e) { return null; }
   }
   function myIdx(g) { return g.p ? g.p.findIndex(p => p.u === me.uid) : -1; }
   function isSolo(g) { return !g.p || g.p.length === 1 || (g.p[1] && g.p[1].u === 'dealer'); }
@@ -2776,9 +2808,79 @@ var POOL = (function () {
   }));
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
 
+  /* ------------------------------------------------------------ update log */
+  /*CHANGELOG_BEGIN*/
+  /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
+     Use `when` instead of `ts` for older entries whose exact time was never recorded. */
+  const BUILD = '2026-12-14-b';
+  const CHANGELOG = [
+    { id: '2026-12-14-b', ts: '2026-12-14T17:00:00-05:00', title: 'Game card fix and update log', items: [
+      'Game and poll cards no longer show up as raw code for other people. They now use a marker that Google Sheets cannot mangle.',
+      'Added this update log. It opens by itself the first time you load a new update.',
+      'The page now checks for new updates and shows a Reload button, so old cached copies fix themselves.' ] },
+    { id: '2026-12-14-a', ts: '2026-12-14T16:39:00-05:00', title: 'Games and the Dealer', items: [
+      'New #games channel with slash commands that autofill, like @mentions do.',
+      'Challenge anyone online to tic-tac-toe, Connect Four, rock-paper-scissors, hangman or 8-ball pool, or play @Dealer.',
+      'Solo games: blackjack, guess, trivia, roll, coinflip and 8ball. Results are private unless you add "public".',
+      'Wins leaderboard for ranked games between two real players, and /stats for your own record.' ] },
+    { id: '2026-12-13-b', ts: '2026-12-13T19:50:00-05:00', title: 'Accounts, bans and phone layout', items: [
+      'Sign up with a username, password and invite code (no email). Display names and usernames can be changed on a cooldown.',
+      'The owner can ban people for a set time or for good, and reset passwords.',
+      'New phone layout with a slide-out channel list, plus an overall polish pass.' ] },
+    { id: 'earlier-3', when: 'Earlier · exact time not recorded', title: 'Polls, unread counts and channel mutes', items: [
+      'Missed-message counts per channel, and personal mute options for each channel.',
+      'Admins can post polls from the + button next to the emoji button.' ] },
+    { id: 'earlier-2', when: 'Earlier · exact time not recorded', title: 'Owner role, @mentions and uploads', items: [
+      'Owner role that can make or remove admins. @mention picker, image and GIF uploads, faster sending, smoother animations.' ] },
+    { id: 'earlier-1', when: 'Earlier · exact time not recorded', title: 'Channels, search and editing', items: [
+      'Admin-only channels with their own settings, drag-to-reorder, message search, editing your own messages, and GIF links.',
+      'Moved the page to GitHub Pages so notifications work properly.' ] },
+    { id: 'earlier-0', when: 'Earlier · exact time not recorded', title: 'First version', items: [
+      'Live chat with reactions, replies, typing indicator, online list, notifications, auto-delete and dark mode.' ] }
+  ];
+  /*CHANGELOG_END*/
+  function fmtWhen(u) {
+    if (!u.ts) return u.when || '';
+    try { return new Date(u.ts).toLocaleString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return u.ts; }
+  }
+  function renderUpdates(fresh) {
+    const box = $('#updList'); box.innerHTML = '';
+    CHANGELOG.forEach((u, i) => {
+      const d = el('div', null, 'upd' + (i === 0 && fresh ? ' fresh' : ''));
+      const h = el('h3', u.title); if (i === 0) h.append(el('span', fresh ? 'New' : 'Latest', 'tag'));
+      d.append(h, el('div', fmtWhen(u), 'when'));
+      const ul = el('ul'); u.items.forEach(t => ul.append(el('li', t))); d.append(ul); box.append(d);
+    });
+  }
+  function openUpdates(fresh) { try { store.set('seenBuild', BUILD); } catch (e) {} renderUpdates(!!fresh); $('#updModal').classList.add('open'); $('#updList').scrollTop = 0; $('#updBtn').classList.remove('has-new'); }
+  function closeUpdates() { $('#updModal').classList.remove('open'); try { store.set('seenBuild', BUILD); } catch (e) {} }
+  function checkSeenBuild() {
+    let seen = ''; try { seen = store.get('seenBuild', ''); } catch (e) {}
+    if (seen === BUILD) return;
+    if (!seen) { try { store.set('seenBuild', BUILD); } catch (e) {} return; }        // brand-new visitor: nothing to announce
+    $('#updBtn').classList.add('has-new'); setTimeout(() => openUpdates(true), 900);
+  }
+  /* Look for a newer copy of this page now and then, so stale cached pages tell people to reload. */
+  let verShown = false;
+  async function checkForNewVersion() {
+    if (verShown || location.protocol === 'file:') return;
+    try {
+      const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
+      const t = await r.text(), m = t.match(/<meta name="build" content="([^"]+)"/);
+      if (m && m[1] !== BUILD) { verShown = true; $('#newVer').classList.add('on'); }
+    } catch (e) {}
+  }
+  $('#updBtn').addEventListener('click', ev => { ev.stopPropagation(); openUpdates(false); });
+  $('#updClose').addEventListener('click', closeUpdates);
+  $('#updModal').addEventListener('mousedown', e => { if (e.target.id === 'updModal') closeUpdates(); });
+  $('#newVerBtn').addEventListener('click', () => location.reload());
+  setInterval(checkForNewVersion, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForNewVersion(); });
+  setTimeout(checkForNewVersion, 4000);
+
   /* ---------------------------------------------------------------- start */
   function startApp(firstTime) {
-    applyAll(); poll();
+    applyAll(); poll(); checkSeenBuild();
     if (firstTime) setTimeout(() => openSettings(true), 450);
   }
   applyAll(); bindSettings(); bindAuth(); renderChannels();
