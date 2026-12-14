@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1d1f23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <title>Chat</title>
   <style>
     :root { --accent: #5865f2; --font: 15px; --radius: 8px; }
@@ -78,7 +82,7 @@
     .chrow .cfg.adm { display: none; }
     body.admin .chrow:hover .cfg.adm { display: grid; }
     .chrow:hover .ubadge { display: none; }
-    @media (hover: none) { .chrow .cfg { display: grid; } body.admin .chrow .cfg.adm { display: grid; } .chrow .ubadge { display: none; } }
+    @media (hover: none) { .chrow .cfg { display: grid; } body.admin .chrow .cfg.adm { display: grid; } .chrow:hover .ubadge { display: grid; } }
     #members { flex: 1; overflow-y: auto; padding: 0 8px; min-height: 60px; }
     .member { display: flex; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 6px; }
     .member.clickable { cursor: pointer; }
@@ -219,7 +223,7 @@
     .sr mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
 
     /* ---- popovers, modal, toast ---- */
-    .pop { animation: popIn .13s ease-out; position: fixed; z-index: 60; display: none; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px var(--shadow); padding: 6px; }
+    .pop { animation: popIn .13s ease-out; position: fixed; z-index: 75; display: none; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 28px var(--shadow); padding: 6px; }
     .pop.grid { display: none; grid-template-columns: repeat(8, 1fr); gap: 2px; width: 304px; max-width: 92vw; }
     .pop.grid button { border: 0; background: none; font-size: 22px; cursor: pointer; border-radius: 6px; padding: 4px 0; }
     .pop.grid button:hover { background: var(--hover); }
@@ -306,14 +310,83 @@
     #plusBtn { display: none; }
 
     #scrim { display: none; }
-    @media (max-width: 760px) {
-      #side { position: fixed; inset: 0 auto 0 0; z-index: 40; transform: translateX(-100%); transition: transform .2s; width: 280px; }
-      #side.open { transform: none; box-shadow: 0 0 40px var(--shadow); }
-      #scrim.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 35; }
-      #menuBtn { display: grid; }
-      .pill, #chTopic { display: none; }
-      #top { padding-left: 8px; }
-      .msg, #composer { padding-left: 12px; padding-right: 12px; }
+    /* ---- accounts / auth ---- */
+    .modal.auth { background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 22%, var(--bg3)), var(--bg3)); z-index: 80; }
+    .authcard { width: min(400px, 94vw); padding: 28px 28px 22px; }
+    .authhead { text-align: center; margin-bottom: 18px; }
+    .authhead .logo { width: 48px; height: 48px; border-radius: 14px; margin: 0 auto 12px; }
+    .authhead .logo svg { width: 26px; height: 26px; }
+    .authhead h2 { font-size: 22px; letter-spacing: -.02em; }
+    .authcard .seg { margin-bottom: 14px; }
+    .authcard .seg button { flex: 1; padding: 7px 14px; }
+    .field.col { flex-direction: column; align-items: stretch; gap: 6px; margin: 10px 0; }
+    .field.col > label:first-child { flex: none; }
+    .btn.wide { width: 100%; padding: 10px 14px; margin-top: 6px; }
+    .autherr { color: #e5484d; font-size: 13px; min-height: 18px; margin: 6px 0 0; }
+    .hint.small { font-size: 12px; text-align: center; margin-top: 12px; }
+    .static { flex: 1; font-weight: 600; }
+    .bannedbox { text-align: center; }
+    .bannedbox .big { font-size: 40px; margin-bottom: 4px; }
+    .welcome { padding: 28px 20px 10px; }
+    .welcome .wicon { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; margin-bottom: 14px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+    .welcome .wicon svg { width: 28px; height: 28px; }
+    .welcome h2 { margin: 0 0 4px; font-size: 22px; font-weight: 650; letter-spacing: -.02em; }
+    .welcome p { margin: 0; color: var(--muted); }
+    .pop { max-height: 70vh; overflow-y: auto; }
+
+    /* ---- polish ---- */
+    body { font-feature-settings: "cv11", "ss01"; text-rendering: optimizeLegibility; }
+    .time, .gutter.t, .pnum { font-variant-numeric: tabular-nums; }
+    .logo { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #000)); box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent); }
+    .btn { box-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+    .btn.ghost { box-shadow: none; }
+    #composer .box { box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+    .card h3 { padding-top: 16px; border-top: 1px solid var(--border); margin-top: 20px; }
+    .card h2 + .hint + h3, .card h2 + h3 { border-top: 0; margin-top: 12px; padding-top: 0; }
+    .tag { background: transparent; }
+    .msg:hover { background: color-mix(in srgb, var(--hover) 70%, transparent); }
+    .chrow.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+    /* ---- phone layout (Auto switches it on for narrow screens; Settings can force it) ---- */
+    html.mobile body { overscroll-behavior: none; }
+    html.mobile #side { position: fixed; inset: 0 auto 0 0; z-index: 40; transform: translateX(-100%); transition: transform .26s cubic-bezier(.2, .8, .2, 1); width: min(300px, 86vw); padding-bottom: env(safe-area-inset-bottom); }
+    html.mobile #side.open { transform: none; box-shadow: 0 0 40px var(--shadow); }
+    html.mobile #scrim.on { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 35; animation: fadeIn .2s ease-out; }
+    html.mobile #menuBtn { display: grid; }
+    html.mobile .pill, html.mobile #chTopic, html.mobile #chMeta { display: none; }
+    html.mobile #top { padding: env(safe-area-inset-top) 6px 0 4px; height: calc(52px + env(safe-area-inset-top)); gap: 2px; }
+    html.mobile #chTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    html.mobile .icon { width: 40px; height: 40px; }
+    html.mobile .chrow { padding: 10px 12px; }
+    html.mobile .member { padding: 8px 10px; }
+    html.mobile .msg, html.mobile #composer { padding-left: 12px; padding-right: 12px; }
+    html.mobile .row { gap: 10px; }
+    html.mobile .reply { margin-left: 46px; }
+    html.mobile #composer { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    html.mobile #typing { padding: 0 12px; }
+    html.mobile .daysep { margin-left: 12px; margin-right: 12px; }
+    html.mobile input, html.mobile select, html.mobile textarea, html.mobile #text { font-size: 16px; }
+    html.mobile .tools { right: 8px; top: -20px; }
+    html.mobile .tools button { width: 40px; height: 36px; }
+    html.mobile .card { width: 100vw; max-width: 100vw; max-height: 94dvh; border-radius: 16px 16px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); border-bottom: 0; }
+    html.mobile .authcard { width: min(400px, 100vw); border-radius: 16px; padding: 24px 20px; border-bottom: 1px solid var(--border); }
+    html.mobile .modal.open { place-items: end center; }
+    html.mobile .modal.auth.open { place-items: center; }
+    html.mobile .modal.open .card { animation: sheetIn .26s cubic-bezier(.2, .8, .2, 1); }
+    html.mobile .field { flex-wrap: wrap; }
+    html.mobile .field > label:first-child { flex: 1 0 100%; }
+    html.mobile .field > label:first-child:empty { display: none; }
+    html.mobile .porow { margin-left: 0; }
+    html.mobile #searchPanel { width: 100%; top: calc(52px + env(safe-area-inset-top)); }
+    html.mobile #mentionBox { left: 12px; right: 12px; width: auto; max-width: none; }
+    html.mobile .poll { max-width: 100%; }
+    html.mobile .embeds img.emb { max-width: 100%; max-height: 260px; }
+    html.mobile #toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+    html.mobile .welcome { padding: 20px 12px 8px; }
+    @keyframes sheetIn { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (min-width: 761px) {
+      html.mobile body { background: var(--bg3); }
+      html.mobile #app { max-width: 480px; margin: 0 auto; transform: translateZ(0); box-shadow: 0 0 60px var(--shadow); background: var(--bg); }
     }
   </style>
 </head>
@@ -404,6 +477,43 @@
   </div>
 </div>
 
+<div id="authModal" class="modal auth">
+  <div class="card authcard">
+    <div id="authForm">
+      <div class="authhead">
+        <div class="logo"><i class="ic" data-i="quote"></i></div>
+        <h2>Welcome</h2>
+        <p class="hint" id="authSub">Log in or make an account to join the chat.</p>
+      </div>
+      <div class="seg" id="authTabs"><button type="button" data-v="login" class="on">Log in</button><button type="button" data-v="signup">Sign up</button></div>
+      <div class="field col"><label for="aUser">Username</label><input id="aUser" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+      <div class="field col signup"><label for="aDisplay">Display name</label><input id="aDisplay" type="text" maxlength="24" autocomplete="nickname" placeholder="What people will see"></div>
+      <div class="field col"><label for="aPass">Password</label><input id="aPass" type="password" maxlength="64" autocomplete="current-password"></div>
+      <div class="field col signup"><label for="aPass2">Confirm password</label><input id="aPass2" type="password" maxlength="64" autocomplete="new-password"></div>
+      <div class="field col signup"><label for="aInvite">Invite code</label><input id="aInvite" type="text" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <p class="autherr" id="authErr"></p>
+      <button id="authGo" class="btn wide" type="button">Log in</button>
+      <p class="hint small" id="authNote">Forgot your password? Ask the owner to reset it.</p>
+    </div>
+    <div id="authBanned" class="bannedbox" style="display:none">
+      <div class="big">⛔</div>
+      <h2>You're banned</h2>
+      <p class="hint" id="banText"></p>
+      <button id="banOut" class="btn ghost wide" type="button">Log out</button>
+    </div>
+  </div>
+</div>
+
+<div id="acctModal" class="modal">
+  <div class="card">
+    <h2 id="acTitle"></h2>
+    <p class="hint" id="acHint"></p>
+    <div id="acFields"></div>
+    <p class="autherr" id="acErr"></p>
+    <div class="modal-actions"><span></span><span style="display:flex;gap:8px"><button id="acCancel" class="btn ghost" type="button">Cancel</button><button id="acSave" class="btn" type="button">Save</button></span></div>
+  </div>
+</div>
+
 <div id="chModal" class="modal">
   <div class="card">
     <h2 id="chmTitle">Create channel</h2>
@@ -425,15 +535,23 @@
 <div id="settings" class="modal">
   <div class="card">
     <h2>Settings</h2>
-    <p class="hint" id="welcome" style="display:none">Pick a name to get started.</p>
+    <p class="hint" id="welcome" style="display:none">Welcome! Pick an avatar and a look. You can change all of this later.</p>
+
+    <h3>Account</h3>
+    <div class="field"><label>Username</label><span class="static" id="sUser"></span><button id="sUserBtn" class="btn ghost" type="button">Change</button></div>
+    <p class="hint" id="sUserHint"></p>
+    <div class="field"><label for="sName">Display name</label><input id="sName" type="text" maxlength="24"><button id="sNameBtn" class="btn" type="button">Save</button></div>
+    <p class="hint" id="sNameHint"></p>
+    <div class="field"><label>Password</label><button id="sPassBtn" class="btn ghost" type="button">Change password</button><button id="sLogoutAcct" class="btn ghost" type="button">Log out</button></div>
 
     <h3>Profile</h3>
-    <div class="field"><label for="sName">Display name</label><input id="sName" type="text" maxlength="24"></div>
     <div class="field"><label for="sAvatar">Avatar emoji</label><input id="sAvatar" type="text" maxlength="4" placeholder="optional, e.g. 🦊"></div>
     <div class="field"><label>Avatar color</label><div class="sw" id="sColors"></div></div>
 
     <h3>Appearance</h3>
     <div class="field"><label>Theme</label><div class="seg" id="sTheme"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
+    <div class="field"><label>Layout</label><div class="seg" id="sLayout"><button data-v="auto">Auto</button><button data-v="mobile">Phone</button><button data-v="desktop">Computer</button></div></div>
+    <p class="hint">Auto fits your screen. Pick Phone or Computer if the layout looks wrong on your device.</p>
     <div class="field"><label>Accent color</label><div class="sw" id="sAccents"></div><input id="sAccentPick" type="color"></div>
     <div class="field"><label for="sFont">Text size</label><input id="sFont" type="range" min="13" max="19" step="1"></div>
     <div class="field"><label></label><label><input id="sCompact" type="checkbox"> Compact mode (no avatars)</label></div>
@@ -449,7 +567,7 @@
     <div class="field"><label></label><label><input id="sAnyImg" type="checkbox"> Load images from any website automatically</label></div>
     <p class="hint">Off by default. Tenor, Giphy, Imgur and a few other big sites always load. Images from other sites show a "Show image" button, because loading an image tells that site your IP address.</p>
 
-    <h3>Admin</h3>
+    <h3>Admin and owner</h3>
     <div id="adminLogin">
       <div class="field"><label for="sPw">Password</label><input id="sPw" type="password" autocomplete="off"><button id="sLogin" class="btn" type="button">Log in</button></div>
     </div>
@@ -457,7 +575,8 @@
       <p class="hint" id="adminHint"></p>
       <div id="muteList"></div>
       <div id="roleList"></div>
-      <button id="sLogout" class="btn ghost" type="button" style="margin-top:8px">Log out</button>
+      <div id="acctList"></div>
+      <button id="sLogout" class="btn ghost" type="button" style="margin-top:8px">Leave admin mode</button>
     </div>
 
     <div style="text-align:right;margin-top:22px"><button id="sDone" class="btn" type="button">Done</button></div>
@@ -512,11 +631,10 @@
     set(k, v) { mem[k] = v; try { localStorage.setItem('chat.' + k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  const defaults = { name: '', avatar: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)], accent: '#5865f2', theme: 'dark', font: 15, compact: false, h24: false, sound: true, volume: 0.5, desktop: false, mentionsOnly: false, anyImg: false };
+  const defaults = { name: '', avatar: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)], accent: '#5865f2', theme: 'dark', font: 15, compact: false, h24: false, sound: true, volume: 0.5, desktop: false, mentionsOnly: false, anyImg: false, layout: 'auto' };
   const S = Object.assign({}, defaults, store.get('settings', {}));
   function saveS() { store.set('settings', S); }
-  let clientId = store.get('cid', '');
-  if (!clientId) { clientId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); store.set('cid', clientId); }
+  let session = store.get('session', ''), acct = store.get('acct', null), authDead = false;
   let adminToken = store.get('token', '');
 
   /* ------------------------------------------------------------------ API */
@@ -524,8 +642,15 @@
   // A plain-text body keeps this a "simple" cross-site request, so the browser skips the preflight check Apps Script can't answer.
   function api(action, payload, timeout) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout || 25000);
-    return fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ action: action, clientId: clientId, token: adminToken }, payload || {})), signal: ctl.signal })
+    return fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ action: action, session: session, token: adminToken }, payload || {})), signal: ctl.signal })
       .then(r => { clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(j => {
+        if (j && j.ok === false && !authDead) {
+          if (j.error === 'auth' && action !== 'login' && action !== 'register') onAuthLost();
+          else if (j.error === 'banned') showBanned(j);
+        }
+        return j;
+      })
       .catch(e => { clearTimeout(t); throw e; });
   }
 
@@ -551,7 +676,17 @@
   function isLocked() { const c = currentChannel(); return !!(c && c.adminOnly && !me.admin); }
 
   /* ------------------------------------------------------------- settings */
+  /* ---- phone / computer layout ---- */
+  const narrow = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+  function applyLayout() {
+    const mobile = S.layout === 'mobile' || (S.layout !== 'desktop' && !!(narrow && narrow.matches));
+    document.documentElement.classList.toggle('mobile', mobile);
+    if (!mobile) closeSide();
+  }
+  if (narrow && narrow.addEventListener) narrow.addEventListener('change', applyLayout);
+
   function applyAll() {
+    applyLayout();
     document.documentElement.dataset.theme = S.theme;
     document.documentElement.style.setProperty('--accent', S.accent);
     document.documentElement.style.setProperty('--font', S.font + 'px');
@@ -575,25 +710,31 @@
   }
   function openSettings(first) {
     $('#welcome').style.display = first ? 'block' : 'none';
-    $('#sName').value = S.name; $('#sAvatar').value = S.avatar;
+    $('#sAvatar').value = S.avatar;
     swatches($('#sColors'), S.color, c => { S.color = c; saveS(); applyAll(); });
     swatches($('#sAccents'), S.accent, c => { S.accent = c; $('#sAccentPick').value = c; saveS(); applyAll(); });
     $('#sAccentPick').value = S.accent;
     document.querySelectorAll('#sTheme button').forEach(b => b.classList.toggle('on', b.dataset.v === S.theme));
+    document.querySelectorAll('#sLayout button').forEach(b => b.classList.toggle('on', b.dataset.v === S.layout));
     $('#sFont').value = S.font; $('#sCompact').checked = S.compact; $('#s24h').checked = S.h24;
     $('#sSound').checked = S.sound; $('#sVol').value = S.volume; $('#sDesktop').checked = S.desktop; $('#sMentions').checked = S.mentionsOnly;
     $('#sAnyImg').checked = S.anyImg;
     refreshAdminUI();
     $('#settings').classList.add('open');
-    if (first) setTimeout(() => $('#sName').focus(), 50);
+    refreshProfileUI();
+    if (first) setTimeout(() => $('#sAvatar').focus(), 50);
   }
   function closeSettings() {
-    if (!S.name) { S.name = 'Guest' + Math.floor(1000 + Math.random() * 9000); }
     saveS(); applyAll(); $('#settings').classList.remove('open');
   }
   function bindSettings() {
-    $('#sName').addEventListener('input', e => { S.name = e.target.value.replace(/[<>]/g, '').slice(0, 24); saveS(); applyAll(); });
     $('#sAvatar').addEventListener('input', e => { S.avatar = Array.from(e.target.value.trim()).slice(0, 2).join(''); saveS(); applyAll(); });
+    document.querySelectorAll('#sLayout button').forEach(b => b.addEventListener('click', () => { S.layout = b.dataset.v; saveS(); applyLayout(); document.querySelectorAll('#sLayout button').forEach(x => x.classList.toggle('on', x === b)); }));
+    $('#sNameBtn').addEventListener('click', saveDisplay);
+    $('#sName').addEventListener('keydown', e => { if (e.key === 'Enter') saveDisplay(); });
+    $('#sUserBtn').addEventListener('click', () => openAcct('username'));
+    $('#sPassBtn').addEventListener('click', () => openAcct('password'));
+    $('#sLogoutAcct').addEventListener('click', logoutAccount);
     document.querySelectorAll('#sTheme button').forEach(b => b.addEventListener('click', () => { S.theme = b.dataset.v; saveS(); applyAll(); document.querySelectorAll('#sTheme button').forEach(x => x.classList.toggle('on', x === b)); }));
     $('#sAccentPick').addEventListener('input', e => { S.accent = e.target.value; saveS(); applyAll(); swatches($('#sAccents'), S.accent, c => { S.accent = c; $('#sAccentPick').value = c; saveS(); applyAll(); }); });
     $('#sFont').addEventListener('input', e => { S.font = +e.target.value; saveS(); applyAll(); });
@@ -621,6 +762,127 @@
     $('#sLogout').addEventListener('click', () => { adminToken = ''; store.set('token', ''); me.admin = false; me.owner = false; document.body.classList.remove('admin', 'owner'); refreshAdminUI(); applyAll(); chSig = ''; renderChannels(); });
   }
 
+  /* -------------------------------------------------------- account / login */
+  function fmtDate(t) { return new Date(t).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function refreshProfileUI() {
+    const a = acct || {}, now = Date.now();
+    $('#sUser').textContent = a.username ? '@' + a.username : '';
+    $('#sName').value = S.name;
+    const uc = a.userChangeAt > now, dc = a.displayChangeAt > now;
+    $('#sUserHint').textContent = uc ? 'You can change your username again on ' + fmtDate(a.userChangeAt) + '.' : 'You log in with this. You can change it once every 30 days.';
+    $('#sNameHint').textContent = dc ? 'You can change your display name again on ' + fmtDate(a.displayChangeAt) + '.' : 'This is the name people see. You can change it once a week.';
+    $('#sUserBtn').disabled = uc; $('#sNameBtn').disabled = dc; $('#sName').disabled = dc;
+  }
+  const ACCT_ERR = { bad_display: 'Display names are 2 to 24 characters.', display_taken: 'Someone already has that display name.', bad_username: 'Usernames are 3 to 20 letters, numbers or underscores.', username_taken: 'That username is taken.', bad_password: 'Passwords need 8 to 64 characters.', wrong: 'Wrong password.', locked: 'Too many tries. Wait 10 minutes.', closed: 'Signups are closed right now.', bad_invite: 'That invite code is not right.' };
+  function setAccount(a) { acct = a; store.set('acct', a); if (a.display) { S.name = a.display; saveS(); } applyAll(); refreshProfileUI(); }
+  function saveDisplay() {
+    const v = $('#sName').value.replace(/[<>]/g, '').trim();
+    if (v === S.name) return;
+    api('changeDisplay', { display: v }).then(r => {
+      if (r.ok) { setAccount(r.account); toast('Display name changed'); onlineSig = ''; }
+      else if (r.error === 'cooldown') { acct = Object.assign({}, acct, { displayChangeAt: r.until }); refreshProfileUI(); toast('You can change it again on ' + fmtDate(r.until) + '.'); }
+      else if (r.error !== 'auth') toast(ACCT_ERR[r.error] || 'Could not change your display name.');
+    }).catch(() => toast('Could not reach the server.'));
+  }
+  function logoutAccount() { session = ''; adminToken = ''; store.set('session', ''); store.set('token', ''); store.set('acct', null); location.reload(); }
+  function onAuthLost() {
+    authDead = true; clearTimeout(timer);
+    session = ''; adminToken = ''; store.set('session', ''); store.set('token', '');
+    store.set('authmsg', 'Your session ended. Please log in again.'); location.reload();
+  }
+  function showBanned(j) {
+    authDead = true; clearTimeout(timer);
+    $('#authForm').style.display = 'none'; $('#authBanned').style.display = '';
+    $('#banText').textContent = (j.until >= FOREVER ? 'You have been banned permanently.' : 'You are banned until ' + new Date(j.until).toLocaleString() + '.') + (j.reason ? ' Reason: ' + j.reason : '');
+    $('#settings').classList.remove('open'); $('#authModal').classList.add('open');
+  }
+
+  let authTab = 'login', authBusy = false;
+  function setAuthTab(t) {
+    authTab = t;
+    document.querySelectorAll('#authTabs button').forEach(b => b.classList.toggle('on', b.dataset.v === t));
+    document.querySelectorAll('#authModal .signup').forEach(x => { x.style.display = t === 'signup' ? '' : 'none'; });
+    $('#authGo').textContent = t === 'signup' ? 'Create account' : 'Log in';
+    $('#aPass').autocomplete = t === 'signup' ? 'new-password' : 'current-password';
+    $('#authNote').textContent = t === 'signup' ? 'You need an invite code from the owner. There is no email, so if you forget your password the owner has to reset it.' : 'Forgot your password? Ask the owner to reset it.';
+    $('#authErr').textContent = '';
+  }
+  function showAuth(msg) { $('#authForm').style.display = ''; $('#authBanned').style.display = 'none'; setAuthTab('login'); $('#authErr').textContent = msg || ''; $('#authModal').classList.add('open'); setTimeout(() => $('#aUser').focus(), 80); }
+  function submitAuth() {
+    if (authBusy) return;
+    const user = $('#aUser').value.trim().toLowerCase(), pw = $('#aPass').value, err = m => { $('#authErr').textContent = m; };
+    if (!/^[a-z0-9_]{3,20}$/.test(user)) { err('Usernames are 3 to 20 letters, numbers or underscores.'); return; }
+    if (!pw) { err('Enter your password.'); return; }
+    let call;
+    if (authTab === 'signup') {
+      const disp = $('#aDisplay').value.replace(/[<>]/g, '').trim(), inv = $('#aInvite').value.trim();
+      if (Array.from(disp).length < 2 || Array.from(disp).length > 24) { err('Display names are 2 to 24 characters.'); return; }
+      if (pw.length < 8) { err('Passwords need at least 8 characters.'); return; }
+      if (pw !== $('#aPass2').value) { err("Those passwords don't match."); return; }
+      if (!inv) { err('Enter the invite code.'); return; }
+      call = api('register', { username: user, displayName: disp, password: pw, invite: inv });
+    } else call = api('login', { username: user, password: pw });
+    const signup = authTab === 'signup';
+    authBusy = true; $('#authGo').disabled = true; $('#authGo').textContent = 'Please wait…'; err('');
+    call.then(r => {
+      authBusy = false; $('#authGo').disabled = false; $('#authGo').textContent = signup ? 'Create account' : 'Log in';
+      if (r.ok) {
+        session = r.session; store.set('session', session); $('#aPass').value = ''; $('#aPass2').value = '';
+        setAccount(r.account); $('#authModal').classList.remove('open'); startApp(signup);
+      } else if (r.error !== 'banned') err(ACCT_ERR[r.error] || 'Something went wrong. Try again.');
+    }).catch(() => { authBusy = false; $('#authGo').disabled = false; $('#authGo').textContent = signup ? 'Create account' : 'Log in'; err('Could not reach the server.'); });
+  }
+  function bindAuth() {
+    document.querySelectorAll('#authTabs button').forEach(b => b.addEventListener('click', () => setAuthTab(b.dataset.v)));
+    $('#authGo').addEventListener('click', submitAuth);
+    $('#authModal').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') submitAuth(); });
+    $('#banOut').addEventListener('click', logoutAccount);
+    $('#acCancel').addEventListener('click', closeAcct);
+    $('#acSave').addEventListener('click', saveAcct);
+    $('#acctModal').addEventListener('mousedown', e => { if (e.target.id === 'acctModal') closeAcct(); });
+    $('#acctModal').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') saveAcct(); });
+  }
+
+  /* change username / password dialog */
+  let acMode = '';
+  function openAcct(mode) {
+    acMode = mode; const box = $('#acFields'); box.innerHTML = ''; $('#acErr').textContent = '';
+    const fields = mode === 'username'
+      ? [['New username', 'text', 'off'], ['Your password', 'password', 'current-password']]
+      : [['Current password', 'password', 'current-password'], ['New password', 'password', 'new-password'], ['New password again', 'password', 'new-password']];
+    $('#acTitle').textContent = mode === 'username' ? 'Change username' : 'Change password';
+    $('#acHint').textContent = mode === 'username' ? 'You can only do this once every 30 days.' : 'This logs you out on your other devices.';
+    fields.forEach((f, i) => {
+      const d = el('div', null, 'field col'), l = el('label', f[0]), inp = document.createElement('input');
+      inp.type = f[1]; inp.id = 'acF' + i; inp.autocomplete = f[2]; inp.maxLength = 64; inp.autocapitalize = 'none'; inp.spellcheck = false; l.htmlFor = inp.id; d.append(l, inp); box.append(d);
+    });
+    $('#acSave').disabled = false; $('#acctModal').classList.add('open'); setTimeout(() => $('#acF0').focus(), 60);
+  }
+  function closeAcct() { $('#acctModal').classList.remove('open'); }
+  function saveAcct() {
+    const v = i => ($('#acF' + i) || {}).value || '', err = m => { $('#acErr').textContent = m; };
+    let call;
+    if (acMode === 'username') {
+      const u = v(0).trim().toLowerCase();
+      if (!/^[a-z0-9_]{3,20}$/.test(u)) { err(ACCT_ERR.bad_username); return; }
+      call = api('changeUsername', { username: u, password: v(1) });
+    } else {
+      if (v(1).length < 8) { err('The new password needs at least 8 characters.'); return; }
+      if (v(1) !== v(2)) { err("The new passwords don't match."); return; }
+      call = api('changePassword', { password: v(0), newPassword: v(1) });
+    }
+    $('#acSave').disabled = true; err('');
+    call.then(r => {
+      $('#acSave').disabled = false;
+      if (r.ok) {
+        if (r.session) { session = r.session; store.set('session', session); }
+        if (r.account) setAccount(r.account);
+        closeAcct(); toast(acMode === 'username' ? 'Username changed' : 'Password changed');
+      } else if (r.error === 'cooldown') err('You can change it again on ' + fmtDate(r.until) + '.');
+      else if (r.error !== 'auth') err(ACCT_ERR[r.error] || 'That did not work.');
+    }).catch(() => { $('#acSave').disabled = false; err('Could not reach the server.'); });
+  }
+
   /* ---------------------------------------------------------------- admin */
   function doLogin() {
     const pw = $('#sPw').value; if (!pw) return;
@@ -640,7 +902,22 @@
       ? "You're the owner. You can do everything an admin can, plus give admin to people or take it away: click someone's name in the online list, or the person icon on their message."
       : "You're logged in as an admin. You can create and change channels, delete messages, and mute people.";
     if (me.admin) loadMutes();
-    if (me.owner) loadRoles(); else $('#roleList').innerHTML = '';
+    if (me.owner) { loadRoles(); loadAccounts(); } else { $('#roleList').innerHTML = ''; $('#acctList').innerHTML = ''; }
+  }
+  function loadAccounts() {
+    const box = $('#acctList');
+    api('listAccounts').then(r => {
+      box.innerHTML = '';
+      if (!r.ok) return;
+      box.append(el('h3', 'Accounts (' + r.accounts.length + ')'));
+      r.accounts.sort((a, b) => a.display.localeCompare(b.display)).forEach(a => {
+        const row = el('div', null, 'mute-row');
+        row.append(el('span', a.display + ' (@' + a.username + ')' + (a.owner ? ' · owner' : a.admin ? ' · admin' : '') + (a.banned ? ' · banned ' + (a.banned >= FOREVER ? 'permanently' : 'until ' + fmtTime(a.banned)) : '')));
+        if (a.banned) { const u = el('button', 'Unban', 'btn ghost'); u.type = 'button'; u.addEventListener('click', () => api('unbanUser', { uid: a.uid }).then(() => { toast(a.display + ' unbanned'); loadAccounts(); })); row.append(u); }
+        const m = el('button', 'Manage', 'btn ghost'); m.type = 'button'; m.addEventListener('click', () => userMenu(m, a.uid, a.display, { admin: a.admin, owner: a.owner })); row.append(m);
+        box.append(row);
+      });
+    }).catch(() => {});
   }
   function loadRoles() {
     const box = $('#roleList');
@@ -680,11 +957,20 @@
     const u = onlineUsers.find(x => x.uid === uid);
     return u ? { admin: !!u.admin, owner: !!u.owner } : { admin: !!(m && m.admin), owner: !!(m && m.owner) };
   }
-  const ROLE_ERR = { not_owner: 'Only the owner can do that.', protected_user: "You can't change the owner.", not_admin: 'Only admins can do that.' };
+  const ROLE_ERR = { not_owner: 'Only the owner can do that.', protected_user: "You can't do that to the owner.", not_admin: 'Only admins can do that.', missing: 'That account was not found.' };
   function roleCall(uid, name, mode, minutes, okMsg) {
     api('setAdmin', { targetUid: uid, name: name, mode: mode, minutes: minutes }).then(r => {
       toast(r.ok ? okMsg : (ROLE_ERR[r.error] || "That didn't work."));
       if (r.ok) { onlineSig = ''; if ($('#settings').classList.contains('open')) loadRoles(); }
+    }).catch(() => toast('Could not reach the server.'));
+  }
+  function banCall(uid, name, minutes, label) {
+    if (minutes === 0 && !window.confirm('Ban ' + name + ' permanently? You can unban them later from Settings.')) return;
+    const reason = window.prompt('Reason for the ban (they will see it). You can leave this blank.', '');
+    if (reason === null) return;
+    api('banUser', { uid: uid, minutes: minutes, reason: reason }).then(r => {
+      toast(r.ok ? name + ' is banned' : (ROLE_ERR[r.error] || 'Could not ban them.'));
+      if (r.ok) { onlineSig = ''; if ($('#settings').classList.contains('open') && me.owner) loadAccounts(); }
     }).catch(() => toast('Could not reach the server.'));
   }
   function userMenu(anchor, uid, name, info) {
@@ -708,6 +994,12 @@
         items.push({ label: 'Make admin for 1 hour', fn: () => roleCall(uid, name, 'grant', 60, name + ' is an admin for 1 hour') });
         items.push({ label: 'Make admin for 24 hours', fn: () => roleCall(uid, name, 'grant', 1440, name + ' is an admin for 24 hours') });
       }
+      [['Ban for 1 hour', 60], ['Ban for 24 hours', 1440], ['Ban for 7 days', 10080], ['Ban permanently', 0]].forEach(o => items.push({ label: o[0] + ' — ' + name, fn: () => banCall(uid, name, o[1], o[0]) }));
+      items.push({ label: 'Reset password…', fn: () => {
+        const pw = window.prompt('New temporary password for ' + name + ' (8 to 64 characters). Tell them to change it after logging in.', '');
+        if (pw === null) return;
+        api('resetPassword', { uid: uid, password: pw }).then(r => toast(r.ok ? name + "'s password was reset and they were logged out" : (r.error === 'bad_password' ? 'Passwords need 8 to 64 characters.' : 'Could not reset the password.'))).catch(() => toast('Could not reach the server.'));
+      } });
     }
     if (!items.length) { toast('Only the owner can manage admins.'); return; }
     showMenu(anchor, items);
@@ -908,7 +1200,7 @@
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     hidePop(); $('#lightbox').classList.remove('on');
-    if ($('#pollModal').classList.contains('open')) closePollModal(); else if ($('#chModal').classList.contains('open')) closeChannelModal(); else if (replyTo) clearReply();
+    if ($('#acctModal').classList.contains('open')) closeAcct(); else if ($('#pollModal').classList.contains('open')) closePollModal(); else if ($('#chModal').classList.contains('open')) closeChannelModal(); else if (replyTo) clearReply();
   });
   let toastT; function toast(t) { const n = $('#toast'); n.textContent = t; n.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => n.classList.remove('on'), 3200); }
   function openLightbox(src) { const lb = $('#lightbox'); lb.querySelector('img').src = src; lb.classList.add('on'); }
@@ -1070,7 +1362,7 @@
     else { if (!p.m) Object.keys(r).forEach(k => { const j = r[k].indexOf(me.uid); if (j >= 0) r[k].splice(j, 1); }); arr.push(me.uid); }
     Object.keys(r).forEach(k => { if (!r[k].length) delete r[k]; });
     refreshReacts(m);
-    api('votePoll', { name: S.name, id: m.id, option: i }).then(res => {
+    api('votePoll', { id: m.id, option: i }).then(res => {
       if (!res.ok) { m._lt = 0; toast({ closed: 'This poll is closed.', muted: "You're muted.", gone: 'That poll was deleted.' }[res.error] || 'Your vote did not go through.'); pollNow(); }
     }).catch(() => { m._lt = 0; toast('Your vote did not go through.'); pollNow(); });
   }
@@ -1141,9 +1433,16 @@
     const node = buildMsg(m, prev); if (animate) node.classList.add('enter');
     list.append(node); lastMsg = m;
   }
+  function welcomeEl() {
+    const c = currentChannel(), w = el('div', null, 'welcome'), ic = el('div', null, 'wicon'); ic.innerHTML = svg('hash');
+    w.append(ic, el('h2', 'Welcome to #' + channelName(channel)));
+    if (c && c.topic) w.append(el('p', c.topic));
+    return w;
+  }
   function renderAll() {
     const st = list.scrollTop;
     list.innerHTML = ''; let prev = null; lastMsg = null; pendingRender = false;
+    if (msgs.size < 300) list.append(welcomeEl());
     if (!msgs.size && !pendingJobs.length) list.append(el('div', 'No messages yet. Say hi!', 'daysep'));
     Array.from(msgs.values()).sort((a, b) => a.id - b.id).forEach(m => { addDom(m, prev); prev = m; });
     pendingJobs.forEach(j => { if (j.channel === channel && j.node) list.append(j.node); });
@@ -1200,7 +1499,7 @@
     if (i >= 0) arr.splice(i, 1); else arr.push(me.uid);
     if (!arr.length) delete m.reactions[emoji];
     refreshReacts(m);
-    api('reactMessage', { clientId: clientId, name: S.name, id: m.id, emoji: emoji }).catch(() => toast('Reaction failed.'));
+    api('reactMessage', { id: m.id, emoji: emoji }).catch(() => toast('Reaction failed.'));
   }
   function deleteMsg(m) {
     api('deleteMessage', { token: adminToken, id: m.id }).then(r => { if (r.ok) { msgs.delete(m.id); renderAll(); } else toast('Delete failed.'); }).catch(() => toast('Delete failed.'));
@@ -1225,7 +1524,7 @@
 
     // Show it right away (dimmed) and let the server confirm in the background.
     const pm = { id: job.id, time: Date.now(), name: S.name, text: full, replyTo: job.replyTo, reactions: {}, color: S.color, avatar: S.avatar, admin: me.admin, owner: me.owner, uid: me.uid, channel: channel, edited: 0, pending: true };
-    if (!lastMsg && !list.querySelector('.msg')) list.innerHTML = '';
+    if (!lastMsg) list.querySelectorAll('.daysep').forEach(x => x.remove());
     job.node = buildMsg(pm, lastMsg); list.append(job.node); scrollBottom(true);
     pendingJobs.push(job); sendQueue.push(job); pump();
   }
@@ -1409,7 +1708,7 @@
     text = text.trim();
     if (!text) { toast(EDIT_ERR.empty); return; }
     if (text === m.text) { endEdit(); return; }
-    api('editMessage', { clientId: clientId, name: S.name, id: m.id, text: text }).then(r => {
+    api('editMessage', { id: m.id, text: text }).then(r => {
       if (r.ok) { m.text = text; m.edited = r.edited; editSince = Math.max(editSince || 0, r.edited); editing = null; renderAll(); }
       else toast(EDIT_ERR[r.error] || 'Edit failed.');
     }).catch(() => toast('Edit failed.'));
@@ -1510,14 +1809,16 @@
   ['keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
   function pollNow() { if (polling) { again = true; return; } clearTimeout(timer); poll(); }
   function poll() {
-    if (polling || !API) return; polling = true;
-    const req = { clientId: clientId, name: S.name, color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
+    if (polling || !API || authDead || !session) return; polling = true;
+    const req = { color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
     api('poll', req)
       .then(r => { polling = false; if (!r || !r.ok) throw new Error('bad response'); setConn(true); try { onPoll(r); } catch (e) { console.error(e); } if (again) { again = false; poll(); } else schedule(); })
       .catch(() => { polling = false; setConn(false); schedule(4000); });
   }
   function onPoll(r) {
     const wasAdmin = me.admin, wasOwner = me.owner; me = r.me;
+    if (r.renew) { session = r.renew; store.set('session', session); }
+    if (me.display && me.display !== S.name) { S.name = me.display; saveS(); applyAll(); if (acct) { acct.display = me.display; store.set('acct', acct); } }
     if (adminToken && !me.admin) { adminToken = ''; store.set('token', ''); toast('Your admin access ended. Log in again from Settings if you still have it.'); }
     document.body.classList.toggle('admin', me.admin); document.body.classList.toggle('owner', !!me.owner);
     if (wasAdmin !== me.admin || wasOwner !== me.owner) { applyAll(); onlineSig = ''; chSig = ''; if ($('#settings').classList.contains('open')) refreshAdminUI(); }
@@ -1590,7 +1891,7 @@
     else {
       if (full) pendingRender = true;
       if (incoming.length) {
-        if (!lastMsg && list.querySelector('.daysep')) list.innerHTML = '';
+        if (!lastMsg) list.querySelectorAll('.daysep').forEach(x => x.remove());
         incoming.forEach(m => addDom(m, lastMsg, !first));
       }
     }
@@ -1676,7 +1977,11 @@
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
 
   /* ---------------------------------------------------------------- start */
-  applyAll(); bindSettings(); renderChannels();
+  function startApp(firstTime) {
+    applyAll(); poll();
+    if (firstTime) setTimeout(() => openSettings(true), 450);
+  }
+  applyAll(); bindSettings(); bindAuth(); renderChannels();
   if (!API) {
     $('#setup').classList.add('open');
     $('#apiSave').addEventListener('click', () => {
@@ -1684,9 +1989,11 @@
       if (v.indexOf('https://script.google.com/') !== 0) { toast('That should start with https://script.google.com/'); return; }
       store.set('api', v); location.reload();
     });
+  } else if (!session) {
+    const m = store.get('authmsg', ''); store.set('authmsg', ''); showAuth(m);
   } else {
-    if (!S.name) openSettings(true);
-    poll();
+    if (acct && acct.display) S.name = acct.display;
+    startApp(false);
   }
 })();
 </script>
