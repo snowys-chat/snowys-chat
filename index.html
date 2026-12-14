@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-14-b">
+  <meta name="build" content="2026-12-14-c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -518,6 +518,8 @@
     .pctl { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
     .pctl label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex: 1; min-width: 160px; }
     .pctl input[type=range] { flex: 1; accent-color: var(--accent); min-width: 80px; }
+    .pfine { display: inline-flex; gap: 4px; }
+    .pfine .gbtn { min-width: 30px; padding: 6px 8px; font-size: 16px; line-height: 1; }
     .phint { font-size: 12px; color: var(--muted); margin-top: 6px; }
     /* command suggestions */
     .mitem.cmd { gap: 8px; }
@@ -798,7 +800,7 @@
   // A plain-text body keeps this a "simple" cross-site request, so the browser skips the preflight check Apps Script can't answer.
   function api(action, payload, timeout) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout || 25000);
-    return fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ action: action, session: session, token: adminToken }, payload || {})), signal: ctl.signal })
+    return fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ action: action, session: session, token: adminToken, cv: BUILD }, payload || {})), signal: ctl.signal })
       .then(r => { clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(j => {
         if (j && j.ok === false && !authDead) {
@@ -2205,6 +2207,7 @@ var POOL = (function () {
     }
     function draw() {
       if (v.dead) return;
+      cv.dataset.aim = v.aim[0].toFixed(4) + ',' + v.aim[1].toFixed(4);
       ctx.setTransform(cv.width / CW, 0, 0, cv.height / CH, 0, 0); ctx.clearRect(0, 0, CW, CH);
       const rg = ctx.createLinearGradient(0, 0, 0, CH); rg.addColorStop(0, '#7a4e26'); rg.addColorStop(1, '#4e3016');
       ctx.fillStyle = rg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, CW, CH, 14) : ctx.rect(0, 0, CW, CH); ctx.fill();
@@ -2269,8 +2272,12 @@ var POOL = (function () {
       if (v.canShoot()) {
         const lab = gh('label', null, 'Power'), rng = gh('input'); rng.type = 'range'; rng.min = 5; rng.max = 100; rng.value = Math.round(v.power * 100);
         const pct = gh('b', null, Math.round(v.power * 100) + '%'); rng.addEventListener('input', () => { v.power = rng.value / 100; pct.textContent = rng.value + '%'; draw(); });
-        lab.append(rng, pct); ctl.append(lab, gbtn('Shoot', 'pri', shoot));
-        hint.textContent = g.bih ? (g.brk ? 'Break! Drag the cue ball to place it behind the line, tap the table to aim, then shoot.' : 'Ball in hand: drag the cue ball anywhere, tap to aim, then shoot.') : 'Tap or move over the table to aim, set the power, then shoot.';
+        lab.append(rng, pct);
+        const fine = gh('span', 'pfine'); fine.title = 'Fine-tune the aim';
+        [['«', -5], ['‹', -1], ['›', 1], ['»', 5]].forEach(a => fine.append(gbtn(a[0], 'ghost', () => v.nudge(a[1]))));
+        ctl.append(lab, fine, gbtn('Shoot', 'pri', shoot));
+        const how = 'Click or drag on the table to aim. The aim stays put until you click again. Use the arrows (or ← →) to fine-tune.';
+        hint.textContent = g.bih ? (g.brk ? 'Break! Drag the cue ball to place it behind the line first. ' : 'Ball in hand: drag the cue ball anywhere first. ') + how : how;
       } else if (g.st === 'play') hint.textContent = pi < 0 ? 'You are watching this match.' : 'Waiting for ' + g.p[g.turn].n + '…';
     }
 
@@ -2314,15 +2321,25 @@ var POOL = (function () {
       const c = cuePos(); if (!c) return; const dx = p[0] - c[0], dy = p[1] - c[1], l = Math.hypot(dx, dy); if (l < 6) return;
       v.aim = [dx / l, dy / l]; v.aimSet = true; draw();
     }
+    /* Rotate the aim by a number of degrees (fine-tuning). */
+    v.nudge = function (deg) {
+      if (!v.canShoot()) return; const a = Math.atan2(v.aim[1], v.aim[0]) + deg * Math.PI / 180;
+      v.aim = [Math.cos(a), Math.sin(a)]; v.aimSet = true; draw();
+    };
+    cv.tabIndex = 0; cv.style.outline = 'none';
+    cv.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); v.nudge(ev.shiftKey ? -0.25 : -1); }
+      else if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); v.nudge(ev.shiftKey ? 0.25 : 1); }
+    });
     cv.addEventListener('pointerdown', ev => {
       if (!v.canShoot()) return; ev.preventDefault(); const p = toTable(ev), c = cuePos();
-      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      try { cv.setPointerCapture(ev.pointerId); cv.focus({ preventScroll: true }); } catch (e) {}
       if (placing() && c && Math.hypot(p[0] - c[0], p[1] - c[1]) < R * 3) { v.drag = true; cv.classList.add('drag'); } else { v.touchAim = true; setAim(p); }
     });
     cv.addEventListener('pointermove', ev => {
       if (!v.canShoot()) return; const p = toTable(ev);
       if (v.drag) { if (free(p[0], p[1])) { v.cue = [p[0], p[1]]; if (!v.aimSet) v.aim = defaultAim(); draw(); } }
-      else if (v.touchAim || ev.pointerType === 'mouse') setAim(p);
+      else if (v.touchAim) setAim(p);
     });
     const up = () => { v.drag = false; v.touchAim = false; cv.classList.remove('drag'); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
@@ -2812,8 +2829,12 @@ var POOL = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-14-b';
+  const BUILD = '2026-12-14-c';
   const CHANGELOG = [
+    { id: '2026-12-14-c', ts: '2026-12-14T17:30:00-05:00', title: 'Pool aiming and older pages', items: [
+      'Pool: the cue no longer follows your mouse. Click or drag on the table to aim, and it stays locked until you click again.',
+      'Pool: new arrow buttons (and the arrow keys) nudge the aim by small steps for precise shots.',
+      'People still on an out-of-date copy of the page now see a "refresh the page" note on game cards instead of raw code.' ] },
     { id: '2026-12-14-b', ts: '2026-12-14T17:00:00-05:00', title: 'Game card fix and update log', items: [
       'Game and poll cards no longer show up as raw code for other people. They now use a marker that Google Sheets cannot mangle.',
       'Added this update log. It opens by itself the first time you load a new update.',
