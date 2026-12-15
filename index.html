@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <!-- GAMES_PATCHED -->
+<!-- SOCIAL_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-14-c">
+  <meta name="build" content="2026-12-15-a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -532,7 +533,133 @@
     html.mobile .rpsb { min-width: 72px; }
     html.mobile .kb button { width: 34px; height: 38px; }
     html.mobile #mentionBox.wide { width: auto; }
+    /* ---- battleship ---- */
+    .bs { display: flex; flex-direction: column; gap: 10px; }
+    .bshint { font-size: 13px; color: var(--muted); }
+    .bschips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bschip { border: 1px solid var(--border); background: var(--input); color: var(--text); border-radius: 99px; padding: 3px 10px; font-size: 12px; cursor: pointer; transition: background .12s, border-color .12s; }
+    .bschip.done { opacity: .75; } .bschip.done::after { content: ' ✓'; color: #3ba55d; }
+    .bschip.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--input)); opacity: 1; }
+    .bsboards { display: flex; flex-wrap: wrap; gap: 14px; }
+    .bsbox { flex: 1 1 200px; min-width: 190px; max-width: 250px; }
+    .bsbox.solo { max-width: 280px; }
+    .bstitle { font-size: 12px; font-weight: 650; margin-bottom: 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bssunk { font-size: 11.5px; color: var(--muted); margin-top: 4px; min-height: 15px; }
+    .bsmsg { font-size: 12.5px; color: var(--muted); }
+    .bsg { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1px; background: color-mix(in srgb, var(--border) 80%, transparent); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; width: 100%; }
+    .bsc { aspect-ratio: 1; border: 0; padding: 0; margin: 0; background: #1f4e79; position: relative; cursor: default; min-width: 0; }
+    html[data-theme="light"] .bsc { background: #9cc7ea; }
+    .bsc.ship { background: #8b95a1; }
+    html[data-theme="light"] .bsc.ship { background: #5b6672; }
+    .bsc.pick { background: var(--accent); }
+    .bsc.miss::after { content: ''; position: absolute; inset: 36%; border-radius: 50%; background: rgba(255,255,255,.75); }
+    .bsc.hit { background: #ed4245; }
+    .bsc.hit::after { content: '✕'; position: absolute; inset: 0; color: #fff; font-size: 11px; line-height: 1; display: grid; place-items: center; font-weight: 700; }
+    .bsc.sunk { background: #7a1f21; }
+    .bsc.sunk::after { content: '✕'; position: absolute; inset: 0; color: #f3b0b1; font-size: 11px; line-height: 1; display: grid; place-items: center; font-weight: 700; }
+    .bsc.last { box-shadow: inset 0 0 0 2px #f6c933; }
+    .bsc:not(:disabled) { cursor: pointer; }
+    .bsg.live .bsc:not(:disabled):hover { filter: brightness(1.4); }
+    .bsrow { margin-top: 2px; }
+    /* ---- watching ---- */
+    .gchip.gwatch { background: color-mix(in srgb, var(--accent) 18%, var(--input)); color: var(--text); text-transform: none; letter-spacing: 0; font-weight: 600; }
+    .gx2 { margin-top: 10px; }
+    .gchat { border: 1px solid var(--border); border-radius: 8px; background: var(--input); overflow: hidden; }
+    .gchatlog { max-height: 96px; overflow-y: auto; padding: 6px 9px; font-size: 12.5px; line-height: 1.45; }
+    .gchatl b { font-weight: 600; } .gchatempty { color: var(--muted); }
+    .gchatrow { display: flex; gap: 6px; padding: 5px; border-top: 1px solid var(--border); }
+    .gchatrow input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); padding: 3px 6px; font: inherit; font-size: 13px; }
+    html.mobile .bsbox { max-width: 320px; }
+    html.mobile .gchatrow input { font-size: 16px; }
 /*GAMESCSS_END*/
+/*SOCIALCSS_BEGIN*/
+    /* ---- social: backgrounds, profiles, panels ---- */
+    html[data-bg="midnight"][data-theme="dark"] { --bg: #232a3b; --bg2: #1c2231; --bg3: #151a26; --hover: #2b3347; --input: #2d364b; --border: #131824; }
+    html[data-bg="midnight"][data-theme="light"] { --bg: #f7f9ff; --bg2: #eef2fb; --bg3: #dde4f3; --hover: #e9eefa; --input: #e6ebf7; --border: #d6def0; }
+    html[data-bg="forest"][data-theme="dark"] { --bg: #27322d; --bg2: #202a25; --bg3: #18211c; --hover: #2f3b35; --input: #34413a; --border: #161e19; }
+    html[data-bg="forest"][data-theme="light"] { --bg: #f8fbf8; --bg2: #eef5ef; --bg3: #dce9de; --hover: #e8f1ea; --input: #e5eee7; --border: #d5e4d8; }
+    html[data-bg="plum"][data-theme="dark"] { --bg: #33293a; --bg2: #2a2231; --bg3: #201a26; --hover: #3b3044; --input: #41354b; --border: #1b1621; }
+    html[data-bg="plum"][data-theme="light"] { --bg: #fbf8fd; --bg2: #f3edf8; --bg3: #e5d9ee; --hover: #efe6f5; --input: #ece3f3; --border: #e1d4ec; }
+    html[data-bg="slate"][data-theme="dark"] { --bg: #2c3239; --bg2: #252a31; --bg3: #1b1f25; --hover: #343b44; --input: #39414b; --border: #171b20; }
+    html[data-bg="slate"][data-theme="light"] { --bg: #fafbfc; --bg2: #eef0f3; --bg3: #dde1e7; --hover: #e9ecf0; --input: #e6e9ee; --border: #d8dce3; }
+    html[data-bg="ocean"][data-theme="dark"] { --bg: #213741; --bg2: #1b2e37; --bg3: #14242b; --hover: #29434f; --input: #2e4b58; --border: #111e24; }
+    html[data-bg="ocean"][data-theme="light"] { --bg: #f5fbfd; --bg2: #e9f5f9; --bg3: #d3e9f1; --hover: #e1f0f6; --input: #dfeff5; --border: #cce4ee; }
+    html[data-bg="ember"][data-theme="dark"] { --bg: #3a2c28; --bg2: #312420; --bg3: #271c19; --hover: #443530; --input: #4b3b36; --border: #201714; }
+    html[data-bg="ember"][data-theme="light"] { --bg: #fdf8f5; --bg2: #f8eee8; --bg3: #efdcd1; --hover: #f5e7df; --input: #f3e4dc; --border: #ead5c9; }
+    html[data-bg="mocha"][data-theme="dark"] { --bg: #332d29; --bg2: #2a2522; --bg3: #201c19; --hover: #3b3531; --input: #413a35; --border: #1b1815; }
+    html[data-bg="mocha"][data-theme="light"] { --bg: #faf7f4; --bg2: #f2ece6; --bg3: #e6dccf; --hover: #eee6dd; --input: #ebe2d8; --border: #e0d4c6; }
+    body, #side, #composer .box, .card, #searchPanel { transition: background-color .25s ease, border-color .25s ease; }
+    #sBgs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bgsw { width: 76px; height: 40px; border-radius: 8px; border: 2px solid var(--border); cursor: pointer; padding: 0; position: relative; overflow: hidden; }
+    .bgsw span { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 10px; padding: 1px 0; text-align: center; }
+    .bgsw.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+    .field.col { flex-direction: column; align-items: stretch; gap: 6px; }
+    .field.col label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .field.col textarea, .field.col input[type=text] { width: 100%; background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: inherit; resize: vertical; }
+    .cprow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .cprow input[type=color] { width: 34px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; }
+    .btn.sm { padding: 4px 10px; font-size: 12px; }
+    .card.narrow { width: min(420px, 94vw); } .card.wide { width: min(640px, 96vw); }
+    .chk { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; cursor: pointer; }
+    .radios { margin: 8px 0; }
+    .linkbox { background: var(--input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 10px 0 4px; font-weight: 600; word-break: break-all; }
+    /* status dots */
+    .sdot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--bg2); flex: none; background: #80848e; }
+    .sdot.online { background: #3ba55d; } .sdot.idle { background: #f0b232; }
+    .member .sdot { margin-left: auto; }
+    .member.idle .mname { opacity: .65; }
+    .pavwrap .sdot { position: absolute; right: -2px; bottom: 2px; width: 18px; height: 18px; border: 4px solid var(--bg); }
+    /* profile card */
+    .pcard { position: fixed; z-index: 80; width: 320px; max-width: calc(100vw - 16px); background: color-mix(in srgb, var(--pc, #5865f2) 14%, var(--bg)); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 40px var(--shadow); overflow: hidden; animation: cardIn .18s ease-out; }
+    .pcard.prev { position: relative; width: 100%; max-width: none; margin: 10px 0 14px; z-index: 0; animation: none; }
+    .pcard.sheet { left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; max-width: none; max-height: 80vh; overflow-y: auto; }
+    .pbanner { height: 62px; }
+    .pavwrap { position: relative; margin: -36px 0 0 16px; width: 72px; height: 72px; }
+    .pav { border: 5px solid var(--bg); box-sizing: content-box; margin: -5px; }
+    .pbody { padding: 8px 16px 14px; }
+    .pname { display: flex; align-items: center; gap: 8px; font-size: 18px; flex-wrap: wrap; }
+    .psub { color: var(--muted); font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; margin-top: 1px; }
+    .pstat { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pplay { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; background: color-mix(in srgb, var(--pc, #5865f2) 22%, var(--bg)); border-radius: 8px; font-size: 13px; }
+    .pplay .btn { margin-left: auto; padding: 3px 10px; font-size: 12px; }
+    .psec { font-size: 11px; font-weight: 700; letter-spacing: .05em; color: var(--muted); margin: 14px 0 3px; }
+    .pbio { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.45; }
+    .pjoin { font-size: 14px; } .pact { display: flex; gap: 8px; margin-top: 14px; } .pload { padding: 22px 16px; color: var(--muted); font-size: 13px; }
+    .msg .name, .msg .av.gutter, .member { cursor: pointer; } .name:hover { text-decoration: underline; }
+    /* right panel (pins, threads) */
+    #rpanel { position: absolute; top: 52px; right: 0; bottom: 0; width: 380px; max-width: 100%; background: var(--bg2); border-left: 1px solid var(--border); z-index: 21; display: none; flex-direction: column; box-shadow: -6px 0 20px var(--shadow); }
+    #rpanel.on { display: flex; animation: panelIn .2s cubic-bezier(.2, .8, .2, 1); }
+    #rpHead { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 650; }
+    #rpHead span { flex: 1; }
+    #rpBody { flex: 1; overflow-y: auto; padding: 10px; }
+    #rpFoot { display: none; gap: 6px; padding: 10px; border-top: 1px solid var(--border); align-items: flex-end; }
+    #rpFoot textarea { flex: 1; background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: inherit; resize: none; max-height: 120px; }
+    .mini { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+    .mini .mtop { display: flex; align-items: center; gap: 8px; } .mini .mtop .av { cursor: pointer; } .thname { cursor: pointer; } .thname:hover { text-decoration: underline; }
+    .mini .time { color: var(--muted); font-size: 11px; } .mini .body { margin-top: 4px; font-size: .95em; overflow-wrap: anywhere; }
+    .mini.troot { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+    .pinact { display: flex; gap: 6px; margin-top: 8px; } .thcount { font-size: 12px; color: var(--muted); margin: 10px 2px 8px; font-weight: 600; }
+    #pinBtn, #modBtn { position: relative; }
+    #pinBtn.has::after, #modBtn.has::after { content: attr(data-n); position: absolute; top: 1px; right: 0; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+    #modBtn.has::after { background: #ed4245; }
+    .thchip { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 2px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg2); color: var(--accent); cursor: pointer; font-size: 12.5px; }
+    .thchip svg { width: 15px; height: 15px; } .thchip span { color: var(--muted); } .thchip:hover { background: var(--hover); }
+    /* moderation */
+    .modbody { max-height: 56vh; overflow-y: auto; margin: 12px 0 6px; }
+    .rep { border: 1px solid var(--border); background: var(--bg2); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; } .rep.done { opacity: .6; }
+    .rtop { display: flex; justify-content: space-between; align-items: center; } .rtag { background: #ed4245; color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+    .rwho { font-size: 13px; margin: 6px 0; color: var(--muted); } .rwho b { color: var(--text); }
+    .rsnip { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 13px; overflow-wrap: anywhere; }
+    .rnote { font-size: 12px; color: var(--muted); margin-top: 6px; } .ract { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .logrow { display: flex; gap: 12px; padding: 7px 4px; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .logrow .time { flex: none; width: 118px; color: var(--muted); font-size: 12px; } .ldet { color: var(--muted); font-size: 12px; margin-top: 1px; }
+    /* search filters */
+    .sfilters { display: flex; gap: 6px; flex-wrap: wrap; } .sfilters input { flex: 1; min-width: 90px; background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 12.5px; }
+    html.mobile #rpanel { width: 100%; top: calc(52px + env(safe-area-inset-top)); }
+    @keyframes panelFade { from { opacity: 0; } to { opacity: 1; } }
+    html.mobile #rpanel.on { animation: panelFade .18s ease-out; }
+    html.mobile .pcard { width: auto; }
+/*SOCIALCSS_END*/
   </style>
 </head>
 <body>
@@ -559,6 +686,8 @@
       <span id="chMeta"></span>
       <span class="grow"></span>
       <span class="pill"><span class="dot"></span><span id="onlineCount">0</span> online</span>
+      <button id="modBtn" class="icon" title="Reports and moderation log" style="display:none"><i class="ic" data-i="shield"></i></button>
+      <button id="pinBtn" class="icon" title="Pinned messages"><i class="ic" data-i="pin"></i></button>
       <button id="chBell" class="icon" title="Mute this channel"></button>
       <button id="searchBtn" class="icon" title="Search messages (Ctrl+K)"><i class="ic" data-i="search"></i></button>
       <button id="themeBtn" class="icon" title="Toggle dark mode"></button>
@@ -591,9 +720,11 @@
           <button id="sqClose" class="icon" title="Close search"><i class="ic" data-i="x"></i></button>
         </div>
         <div class="seg" id="sScope"><button data-v="channel" class="on">This channel</button><button data-v="all">All channels</button></div>
+        <div class="sfilters"><input id="sFrom" type="text" placeholder="From person…" autocomplete="off"><input id="sAfter" type="date" title="From date"><input id="sBefore" type="date" title="To date"></div>
       </div>
-      <div id="sres"><div class="sphint">Type at least 2 letters. Search covers messages that haven't been deleted yet.</div></div>
+      <div id="sres"><div class="sphint">Type at least 2 letters, or pick a person or a date range. Search covers messages that haven't been deleted yet.</div></div>
     </aside>
+    <aside id="rpanel"><div id="rpHead"><span id="rpTitle"></span><button id="rpClose" class="icon" title="Close"><i class="ic" data-i="x"></i></button></div><div id="rpBody"></div><div id="rpFoot"></div></aside>
   </main>
 </div>
 
@@ -681,6 +812,8 @@
     <div class="field"><label for="chmSlow">Slowmode</label><select id="chmSlow"></select></div>
     <div class="field"><label></label><label><input id="chmAdminOnly" type="checkbox"> Only admins can post in this channel</label></div>
     <div class="field"><label></label><label><input id="chmGames" type="checkbox"> Games channel (game commands only work here)</label></div>
+    <div class="field"><label></label><label><input id="chmPins" type="checkbox"> Allow pinned messages (admins pin)</label></div>
+    <div class="field"><label></label><label><input id="chmThreads" type="checkbox"> Allow threads</label></div>
     <div class="field" id="chmOrder"><label>Position</label><span style="display:flex;gap:8px"><button id="chmUp" class="btn ghost" type="button">Move up</button><button id="chmDown" class="btn ghost" type="button">Move down</button></span></div>
     <div class="modal-actions">
       <button id="chmDelete" class="btn danger" type="button">Delete channel</button>
@@ -704,11 +837,13 @@
     <h3>Profile</h3>
     <div class="field"><label for="sAvatar">Avatar emoji</label><input id="sAvatar" type="text" maxlength="4" placeholder="optional, e.g. 🦊"></div>
     <div class="field"><label>Avatar color</label><div class="sw" id="sColors"></div></div>
+    <div class="field"><label>Profile card</label><button id="sEditProf" class="btn ghost" type="button">Edit bio, pronouns and colors</button></div>
 
     <h3>Appearance</h3>
     <div class="field"><label>Theme</label><div class="seg" id="sTheme"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
     <div class="field"><label>Layout</label><div class="seg" id="sLayout"><button data-v="auto">Auto</button><button data-v="mobile">Phone</button><button data-v="desktop">Computer</button></div></div>
     <p class="hint">Auto fits your screen. Pick Phone or Computer if the layout looks wrong on your device.</p>
+    <div class="field col"><label>Background</label><div id="sBgs"></div></div>
     <div class="field"><label>Accent color</label><div class="sw" id="sAccents"></div><input id="sAccentPick" type="color"></div>
     <div class="field"><label for="sFont">Text size</label><input id="sFont" type="range" min="13" max="19" step="1"></div>
     <div class="field"><label></label><label><input id="sCompact" type="checkbox"> Compact mode (no avatars)</label></div>
@@ -776,6 +911,11 @@
     bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
     bellOff: '<path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>',
     info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    pin: '<path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3v2H7v-2l3-3z"/>',
+    thread: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/>',
+    flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
     image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'
   };
   const $ = s => document.querySelector(s);
@@ -791,7 +931,7 @@
 
   const defaults = { name: '', avatar: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)], accent: '#5865f2', theme: 'dark', font: 15, compact: false, h24: false, sound: true, volume: 0.5, desktop: false, mentionsOnly: false, anyImg: false, layout: 'auto' };
   const S = Object.assign({}, defaults, store.get('settings', {}));
-  function saveS() { store.set('settings', S); }
+  function saveS() { store.set('settings', S); queueSync(); }
   let session = store.get('session', ''), acct = store.get('acct', null), authDead = false;
   let adminToken = store.get('token', '');
 
@@ -852,7 +992,8 @@
   function applyAll() {
     applyLayout();
     document.documentElement.dataset.theme = S.theme;
-    document.documentElement.style.setProperty('--accent', S.accent);
+    document.documentElement.dataset.bg = S.bg || 'default';
+    document.documentElement.style.setProperty('--accent', fixAccent(S.accent, S.theme));
     document.documentElement.style.setProperty('--font', S.font + 'px');
     document.body.classList.toggle('compact', !!S.compact);
     $('#themeBtn').innerHTML = svg(S.theme === 'dark' ? 'sun' : 'moon');
@@ -1301,7 +1442,7 @@
     $('#chmTopic').value = c ? c.topic : '';
     $('#chmRet').value = String(c ? c.retentionHours : 48);
     $('#chmSlow').value = String(c ? c.slowmode : 0);
-    $('#chmAdminOnly').checked = c ? !!c.adminOnly : false; $('#chmGames').checked = c ? !!c.games : false;
+    $('#chmAdminOnly').checked = c ? !!c.adminOnly : false; $('#chmGames').checked = c ? !!c.games : false; $('#chmPins').checked = c ? c.pins !== false : true; $('#chmThreads').checked = c ? c.threads !== false : true;
     $('#chmSave').textContent = c ? 'Save' : 'Create'; $('#chmSave').disabled = false;
     const del = $('#chmDelete'); del.style.display = (c && c.id !== 'general') ? '' : 'none'; del.textContent = 'Delete channel';
     $('#chmOrder').style.display = c ? '' : 'none'; syncMoveButtons();
@@ -1311,7 +1452,7 @@
   function closeChannelModal() { $('#chModal').classList.remove('open'); clearTimeout(delArmed); }
   function saveChannelModal() {
     if (chBusy) return;
-    const body = { token: adminToken, topic: $('#chmTopic').value.trim(), retentionHours: +$('#chmRet').value, adminOnly: $('#chmAdminOnly').checked, slowmode: +$('#chmSlow').value, games: $('#chmGames').checked };
+    const body = { token: adminToken, topic: $('#chmTopic').value.trim(), retentionHours: +$('#chmRet').value, adminOnly: $('#chmAdminOnly').checked, slowmode: +$('#chmSlow').value, games: $('#chmGames').checked, pins: $('#chmPins').checked, threads: $('#chmThreads').checked };
     let call;
     if (chModalFor) { body.id = chModalFor.id; call = api('updateChannel', body); }
     else {
@@ -1374,7 +1515,7 @@
   function avatarEl(u, size) {
     const a = el('div', u.avatar || Array.from(u.name || '?')[0].toUpperCase(), 'av');
     a.style.width = a.style.height = size + 'px'; a.style.fontSize = Math.round(size * (u.avatar ? 0.5 : 0.45)) + 'px';
-    a.style.background = u.color || '#5865f2'; return a;
+    a.style.background = u.color || '#5865f2'; a.style.color = ink(u.color || '#5865f2'); return a;
   }
   function fmtTime(t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: !S.h24 }); }
   function dayKey(t) { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
@@ -1387,7 +1528,7 @@
   function mentionsMe(m) { return !!S.name && m.text.toLowerCase().indexOf('@' + S.name.toLowerCase()) >= 0; }
 
   function inline(parent, s) {
-    const re = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(\*[^*\n]+\*)|(~~[^~\n]+~~)|(https?:\/\/[^\s<>"]+)|(@[^\s@]{1,24})/g;
+    const re = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(\*[^*\n]+\*)|(~~[^~\n]+~~)|((?:https?:\/\/|www\.)[^\s<>"]+)|(@[^\s@]{1,24})/g;
     let last = 0, m;
     while ((m = re.exec(s))) {
       if (m.index > last) parent.append(s.slice(last, m.index));
@@ -1398,7 +1539,7 @@
       else if (m[4]) n = el('s', t.slice(2, -2));
       else if (m[5]) {
         t = t.replace(/[.,;:!?)]+$/, ''); re.lastIndex = m.index + t.length;
-        n = el('a', t); n.href = t; n.target = '_blank'; n.rel = 'noopener noreferrer';
+        n = el('a', t); n.href = /^www\./i.test(t) ? 'https://' + t : t; n.target = '_blank'; n.rel = 'noopener noreferrer';
       } else {
         const rest = s.slice(m.index + 1), low = rest.toLowerCase();
         for (let k = 0; k < knownNames.length; k++) {                    // names with spaces, e.g. @Snowy Fox
@@ -1563,10 +1704,11 @@
       e.append(r);
     }
     const row = el('div', null, 'row');
-    row.append(grouped ? el('div', fmtTime(m.time), 'gutter t') : Object.assign(avatarEl(m, 40), { className: 'av gutter' }));
+    const gav = grouped ? null : Object.assign(avatarEl(m, 40), { className: 'av gutter' }); if (gav) gav.addEventListener('click', () => openProfile(m.uid, gav));
+    row.append(grouped ? el('div', fmtTime(m.time), 'gutter t') : gav);
     const main = el('div', null, 'mainc');
     if (!grouped) {
-      const h = el('div', null, 'head'), n = el('span', m.name, 'name'); n.style.color = m.color; h.append(n);
+      const h = el('div', null, 'head'), n = el('span', m.name, 'name'); n.style.color = m.color; n.addEventListener('click', () => openProfile(m.uid, n)); h.append(n);
       if (m.owner) h.append(el('span', 'OWNER', 'badge owner')); else if (m.admin) h.append(el('span', 'ADMIN', 'badge')); else if (m.bot) h.append(el('span', 'BOT', 'badge bot'));
       h.append(el('span', fmtTime(m.time), 'time')); main.append(h);
     }
@@ -1579,6 +1721,7 @@
     }
     main.append(body);
     const emb = (isPoll || isGame) ? null : buildEmbeds(m, body); if (emb) main.append(emb);
+    if (!m.thread) { const tc = threadChip(m); if (tc) main.append(tc); }
     main.append(el('div', null, 'reacts'));
     row.append(main); e.append(row);
     const t = el('div', null, 'tools');
@@ -1586,6 +1729,9 @@
     if (!isGame) t.append(tool('reply', 'Reply', () => setReply(m)));
     if (!isPoll && !isGame) t.append(tool('quote', 'Quote', () => quoteMsg(m)));
     if (m.uid === me.uid && !isPoll && !isGame) t.append(tool('edit', 'Edit message', () => startEdit(m)));
+    if (!isGame && !m.pending && chFlag('threads')) t.append(tool('thread', replyCount(m.id)[0] ? 'Open thread' : 'Start a thread', () => openThread(m.id)));
+    if (!isGame && !m.pending && chFlag('pins') && !(currentChannel() || {}).games) t.append(tool('pin', (SR.pinIds || []).indexOf(m.id) >= 0 ? 'Unpin message' : 'Pin message', () => pinMsg(m, (SR.pinIds || []).indexOf(m.id) >= 0), 'admin-only'));
+    if (!isGame && !m.bot && !m.pending && m.uid !== me.uid) t.append(tool('flag', 'Report message', () => openReport(m)));
     if (!m.bot) t.append(tool('mute', 'Manage user', b => userMenu(b, m.uid, m.name, userInfo(m.uid, m)), 'admin-only'));
     t.append(tool('trash', 'Delete message', b => showMenu(b, [{ label: 'Delete this message', fn: () => deleteMsg(m) }]), 'admin-only'));
     e.append(t); renderReacts(e, m);
@@ -1593,6 +1739,7 @@
     return e;
   }
   function addDom(m, prev, animate) {
+    if (m.thread) { socialOnMsg(m); return; }
     if (!prev || dayKey(prev.time) !== dayKey(m.time)) list.append(el('div', dayLabel(m.time), 'daysep'));
     if (m.id === divId) { const d = el('div', null, 'newdiv'); d.append(el('span', 'NEW')); list.append(d); }
     const node = buildMsg(m, prev); if (animate) node.classList.add('enter');
@@ -1610,7 +1757,7 @@
     list.innerHTML = ''; let prev = null; lastMsg = null; pendingRender = false;
     if (msgs.size < 300) list.append(welcomeEl());
     if (!msgs.size && !pendingJobs.length) list.append(el('div', 'No messages yet. Say hi!', 'daysep'));
-    Array.from(msgs.values()).sort((a, b) => a.id - b.id).forEach(m => { addDom(m, prev); prev = m; });
+    Array.from(msgs.values()).filter(m => !m.thread).sort((a, b) => a.id - b.id).forEach(m => { addDom(m, prev); prev = m; });
     pendingJobs.forEach(j => { if (j.channel === channel && j.node) list.append(j.node); });
     list.scrollTop = st;
   }
@@ -1635,7 +1782,7 @@
     users.forEach(u => {
       const row = el('div', null, 'member'); row.append(avatarEl(u, 28), el('span', u.name + (u.uid === me.uid ? ' (you)' : ''), 'mname'));
       if (u.owner) row.append(el('span', 'OWNER', 'badge owner')); else if (u.admin) row.append(el('span', 'ADMIN', 'badge'));
-      if (me.admin && u.uid !== me.uid) { row.classList.add('clickable'); row.title = 'Manage this person'; row.addEventListener('click', () => userMenu(row, u.uid, u.name, u)); }
+      row.classList.add('clickable'); if (u.idle) row.classList.add('idle'); row.append(statusDot(u.idle ? 'idle' : 'online')); row.addEventListener('click', () => openProfile(u.uid, row));
       box.append(row);
     });
   }
@@ -1874,13 +2021,13 @@ var POOL = (function () {
 /*POOLSIM_END*/
 /*GAMESJS_BEGIN*/
   /* ============================================================== games */
-  const GAME_NAME = { ttt: 'Tic-Tac-Toe', c4: 'Connect Four', rps: 'Rock-Paper-Scissors', hang: 'Hangman', pool: '8-Ball Pool', bj: 'Blackjack', guess: 'Number Guess', trivia: 'Trivia' };
-  const GAME_ICON = { ttt: '❌', c4: '🔴', rps: '✊', hang: '🔤', pool: '🎱', bj: '🃏', guess: '🔢', trivia: '❓' };
+  const GAME_NAME = { ttt: 'Tic-Tac-Toe', c4: 'Connect Four', rps: 'Rock-Paper-Scissors', hang: 'Hangman', pool: '8-Ball Pool', bj: 'Blackjack', guess: 'Number Guess', trivia: 'Trivia', bs: 'Battleship' };
+  const GAME_ICON = { ttt: '❌', c4: '🔴', rps: '✊', hang: '🔤', pool: '🎱', bj: '🃏', guess: '🔢', trivia: '❓', bs: '🚢' };
   const INVITE_MS = 120000;
   const GAME_ERR = { not_your_turn: "It's not your turn.", bad_move: "That move isn't allowed.", column_full: 'That column is full.', already_picked: "You've already picked.", bad_word: 'Use 3 to 16 letters, A to Z only.',
     not_yours: "That isn't yours to play.", spectator: "You're watching this one. Challenge someone to play.", muted: "You're muted.", gone: 'That game was removed.', place_cue: 'Place the cue ball first.', bad_cue: "The cue ball can't go there.",
-    not_playing: 'This game is over.', already_answered: 'Already answered.' };
-  const GAME_CMD_ERR = { slow: 'Slow down a little.', no_target: "I couldn't find that person. Pick a name from the list.", no_game: 'Pick a game: tictactoe, connect4, rps, hangman or pool.', self: "You can't challenge yourself.", not_owner: 'Only the owner can do that.', confirm_needed: 'Please confirm to reset.', unknown: 'Unknown command. Type / to see them.', muted: "You're muted." };
+    not_playing: 'This game is over.', already_answered: 'Already answered.', bad_layout: "That fleet layout isn't valid.", already: "You're already ready.", not_ready: 'Both players need to be ready first.' };
+  const GAME_CMD_ERR = { slow: 'Slow down a little.', no_target: "I couldn't find that person. Pick a name from the list.", no_game: 'Pick a game: tictactoe, connect4, rps, hangman, pool or battleship.', self: "You can't challenge yourself.", not_owner: 'Only the owner can do that.', confirm_needed: 'Please confirm to reset.', unknown: 'Unknown command. Type / to see them.', muted: "You're muted." };
   function gameOf(m) {
     const gb = m ? markBody(m.text, 'G') : null; if (gb === null) return null;
     try { return JSON.parse(gb); } catch (e) { return null; }
@@ -1939,7 +2086,7 @@ var POOL = (function () {
   function makeCard(m) {
     const c = { id: m.id, m: m, g: null, el: gh('div', 'gcard'), busy: false, sig: '', kind: '', pool: null, resign: 0 };
     c.head = gh('div', 'ghead'); c.gb = gh('div', 'gb'); c.gf = gh('div', 'gfoot');
-    c.el.append(c.head, c.gb, c.gf);
+    c.cx = gh('div', 'gx2'); c.el.append(c.head, c.gb, c.cx, c.gf);
     c.update = function (nm) {
       c.m = nm; const g = gameOf(nm); if (!g) { c.gb.textContent = 'This game could not be shown.'; return; }
       c.g = g;
@@ -1957,7 +2104,7 @@ var POOL = (function () {
         if (view !== 'game') c.buildInvite(g, view);
         else if (RENDER[g.t]) RENDER[g.t](c.gb, g, c);
       }
-      c.buildFoot(g, view);
+      c.buildFoot(g, view); spectateUpdate(c, g, view);
     };
     c.buildHead = function (g, view) {
       c.head.innerHTML = '';
@@ -2362,8 +2509,8 @@ var POOL = (function () {
     { n: 'games', d: 'List every game command' },
     { n: 'clear', d: 'Remove your private game cards' }
   ];
-  const CH_GAMES = [{ k: 'tictactoe', n: 'Tic-Tac-Toe' }, { k: 'connect4', n: 'Connect Four' }, { k: 'rps', n: 'Rock-Paper-Scissors' }, { k: 'hangman', n: 'Hangman (word duel)' }, { k: 'pool', n: '8-Ball Pool' }];
-  const GAME_KEYS = { tictactoe: 1, ttt: 1, 'tic-tac-toe': 1, connect4: 1, c4: 1, connectfour: 1, rps: 1, rockpaperscissors: 1, hangman: 1, hang: 1, pool: 1, '8ball': 1, '8ballpool': 1 };
+  const CH_GAMES = [{ k: 'tictactoe', n: 'Tic-Tac-Toe' }, { k: 'connect4', n: 'Connect Four' }, { k: 'rps', n: 'Rock-Paper-Scissors' }, { k: 'hangman', n: 'Hangman (word duel)' }, { k: 'pool', n: '8-Ball Pool' }, { k: 'battleship', n: 'Battleship' }];
+  const GAME_KEYS = { tictactoe: 1, ttt: 1, 'tic-tac-toe': 1, connect4: 1, c4: 1, connectfour: 1, rps: 1, rockpaperscissors: 1, hangman: 1, hang: 1, pool: 1, '8ball': 1, '8ballpool': 1, battleship: 1, battleships: 1, bs: 1 };
   const DICE = ['1d6', '2d6', '1d20', '2d20', '3d6', '1d100'];
 
   /** What should the pop-up above the message box offer for what's typed so far? */
@@ -2437,7 +2584,540 @@ var POOL = (function () {
       else toast((r && GAME_CMD_ERR[r.error]) || 'That command did not work.');
     }).catch(e => { console.error('command failed', e); input.value = text; autosize(); toast('Could not reach the server.'); });
   }
+  /* ============================================================== battleship + spectating */
+  const BSF = [['Carrier', 5], ['Battleship', 4], ['Cruiser', 3], ['Submarine', 3], ['Destroyer', 2]];
+  let watchWanted = 0;
+  function bsCells(sh) { const o = []; for (let i = 0; i < sh.len; i++) o.push(sh.d ? [sh.r + i, sh.c] : [sh.r, sh.c + i]); return o; }
+  function bsFree(sh, layout, skip) {
+    const used = {}; layout.forEach((x, i) => { if (x && i !== skip) bsCells(x).forEach(q => { used[q[0] * 10 + q[1]] = 1; }); });
+    return bsCells(sh).every(q => q[0] <= 9 && q[1] <= 9 && !used[q[0] * 10 + q[1]]);
+  }
+  function bsRandom() {
+    for (let t = 0; t < 300; t++) {
+      const out = [];
+      for (let i = 0; i < BSF.length; i++) {
+        const len = BSF[i][1], d = Math.random() < .5 ? 1 : 0;
+        const sh = { len: len, d: d, r: Math.floor(Math.random() * (d ? 11 - len : 10)), c: Math.floor(Math.random() * (d ? 10 : 11 - len)) };
+        if (!bsFree(sh, out, -1)) break; out.push(sh);
+      }
+      if (out.length === BSF.length) return out;
+    }
+    return BSF.map((f, i) => ({ len: f[1], d: 0, r: i * 2, c: 0 }));
+  }
+  /** One 10x10 board. opts: ships (layout to draw), shots (100-char string), last [r,c], pick (index to highlight), onCell(r,c), live (shots you may fire at) */
+  function bsBoard(o) {
+    const grid = gh('div', 'bsg' + (o.live ? ' live' : '')), occ = {};
+    (o.ships || []).forEach((s, si) => { if (s) bsCells(s).forEach(q => { occ[q[0] * 10 + q[1]] = si; }); });
+    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
+      const i = r * 10 + c, ch = o.shots ? o.shots.charAt(i) : '.', has = occ[i] !== undefined;
+      let cls = 'bsc' + (has ? ' ship' : '') + (has && o.pick === occ[i] ? ' pick' : '') + (ch === 'm' ? ' miss' : ch === 'h' ? ' hit' : ch === 's' ? ' sunk' : '') + (o.last && o.last[0] === r && o.last[1] === c ? ' last' : '');
+      const b = gh('button', cls); b.type = 'button'; b.setAttribute('aria-label', String.fromCharCode(65 + c) + (r + 1));
+      const can = o.onCell && (!o.live || ch === '.'); b.disabled = !can;
+      if (can) b.addEventListener('click', ev => { ev.stopPropagation(); o.onCell(r, c); });
+      grid.append(b);
+    }
+    return grid;
+  }
+  function bsRefresh(c) { c.sig = ''; c.update(c.m); }
+
+  RENDER.bs = function (gb, g, c) {
+    const pi = myIdx(g), st = c.bs || (c.bs = { draft: [null, null, null, null, null], sel: 0, dir: 0, mine: null, tried: false });
+    const wrap = gh('div', 'bs'); gb.append(playersBar(g), wrap);
+    if (pi >= 0 && !st.mine && !st.tried && (g.rd[pi] || g.ph === 'fire')) {                  // came back to the page: ask the server for my own layout
+      st.tried = true;
+      api('gameView', { id: c.id }).then(r => { if (r && r.ok && r.view && r.view.l) { st.mine = r.view.l; bsRefresh(c); } }).catch(() => {});
+    }
+    const sunkLine = t => { const n = (g.sk && g.sk[t] || []).length; return gh('div', 'bssunk', n ? 'Sunk: ' + g.sk[t].join(', ') + ' (' + (5 - n) + ' left)' : '5 ships afloat'); };
+    const board = (title, o, t) => { const box = gh('div', 'bsbox'); box.append(gh('div', 'bstitle', title), bsBoard(o), t === undefined ? gh('div') : sunkLine(t)); return box; };
+
+    if (g.ph === 'place') {
+      if (pi >= 0 && !g.rd[pi]) {                                                          // my placement screen
+        wrap.append(gh('div', 'bshint', 'Place your fleet. Pick a ship, then click a square. Click a placed ship to move it.'));
+        const chips = gh('div', 'bschips');
+        BSF.forEach((f, i) => { const b = gh('button', 'bschip' + (st.sel === i ? ' sel' : '') + (st.draft[i] ? ' done' : ''), f[0] + ' · ' + f[1]); b.type = 'button'; b.addEventListener('click', ev => { ev.stopPropagation(); st.sel = i; if (st.draft[i]) st.dir = st.draft[i].d; bsRefresh(c); }); chips.append(b); });
+        const lay = st.draft.map((s, i) => s ? { len: BSF[i][1], d: s.d, r: s.r, c: s.c } : null);
+        const put = (i, r, cc, d) => {
+          const len = BSF[i][1], sh = { len: len, d: d, r: d ? Math.min(r, 10 - len) : r, c: d ? cc : Math.min(cc, 10 - len) };
+          if (!bsFree(sh, lay, i)) { toast("Ships can't overlap."); return false; }
+          st.draft[i] = { r: sh.r, c: sh.c, d: d }; return true;
+        };
+        const grid = bsBoard({ ships: lay, pick: st.sel, onCell: (r, cc) => {
+          const hit = lay.findIndex((s, i) => s && bsCells(s).some(q => q[0] === r && q[1] === cc));
+          if (hit >= 0 && hit !== st.sel) { st.sel = hit; st.dir = lay[hit].d; bsRefresh(c); return; }
+          if (put(st.sel, r, cc, st.dir)) { const nx = st.draft.findIndex(s => !s); if (nx >= 0) st.sel = nx; bsRefresh(c); }
+        } });
+        const row = gh('div', 'gline bsrow');
+        row.append(
+          gbtn('Rotate', 'sm', () => { const cur = st.draft[st.sel]; st.dir = st.dir ? 0 : 1; if (cur) { if (!put(st.sel, cur.r, cur.c, st.dir)) st.dir = cur.d; } bsRefresh(c); }),
+          gbtn('Randomize', 'sm', () => { st.draft = bsRandom().map(s => ({ r: s.r, c: s.c, d: s.d })); st.sel = 0; bsRefresh(c); }),
+          gbtn('Clear', 'sm', () => { st.draft = [null, null, null, null, null]; st.sel = 0; bsRefresh(c); }));
+        const ready = gbtn('Ready', 'pri', () => {
+          const ships = st.draft.map(s => ({ r: s.r, c: s.c, d: s.d }));
+          gameAct(c, 'place', { ships: ships }).then(r => { if (r && r.ok) { st.mine = st.draft.map((s, i) => ({ n: BSF[i][0], len: BSF[i][1], r: s.r, c: s.c, d: s.d })); bsRefresh(c); } });
+        });
+        ready.disabled = st.draft.some(s => !s); row.append(ready);
+        const pbox = gh('div', 'bsbox solo'); pbox.append(grid); wrap.append(chips, pbox, row);
+      } else if (pi >= 0) {                                                                // ready, waiting for the other captain
+        wrap.append(board('Your fleet', { ships: st.mine || [], shots: g.b[pi] }), gh('div', 'gstatus', g.msg || 'Waiting for the other player…'));
+      } else {
+        wrap.append(gh('div', 'bshint', 'Both captains are placing their fleets.'), gh('div', 'gstatus', g.p.map((p, i) => p.n + (g.rd[i] ? ' is ready' : ' is placing…')).join(' · ')));
+      }
+      return;
+    }
+    const last = g.ls ? [g.ls[0], g.ls[1]] : null, shooter = g.ls ? g.ls[2] : -1, boards = gh('div', 'bsboards');
+    if (pi >= 0) {
+      const t = 1 - pi, myTurn = g.st === 'play' && g.turn === pi;
+      boards.append(
+        board('Your fleet', { ships: st.mine || [], shots: g.b[pi], last: shooter === t ? last : null }, pi),
+        board(g.p[t].n + "'s waters", { shots: g.b[t], last: shooter === pi ? last : null, live: myTurn, onCell: myTurn ? ((r, cc) => gameAct(c, 'fire', { r: r, c: cc })) : null }, t));
+    } else {
+      [0, 1].forEach(t => boards.append(board(g.p[t].n + "'s waters", { shots: g.b[t], last: shooter === 1 - t ? last : null }, t)));
+    }
+    const s = statusText(g, pi);
+    wrap.append(boards, gh('div', 'gstatus ' + s.k, s.t), g.msg && g.st === 'play' ? gh('div', 'bsmsg', g.msg) : gh('div'));
+  };
+
+  /* ----- watching: viewer count, Watch button, small chat on public two-player cards ----- */
+  function quietAct(c, act, args) {
+    return api('gameAction', { id: c.id, act: act, args: args || {} }).then(r => {
+      if (r && r.ok) { const m = c.m; m.text = r.text; m.edited = r.edited; editSince = Math.max(editSince || 0, r.edited || 0); c.update(m); }
+      return r;
+    }).catch(() => null);
+  }
+  function watchable(c, g, view) { return view === 'game' && g.t !== 'note' && !c.m.to && g.p && g.p.length === 2 && g.p[1].u !== 'dealer' && (g.st === 'play' || g.st === 'done'); }
+  function spectateUpdate(c, g, view) {
+    const ok = watchable(c, g, view), pi = myIdx(g);
+    c.head.querySelectorAll('.gwatch').forEach(n => n.remove());
+    if (!ok) { c.cx.innerHTML = ''; c.chatBox = null; c.watching = false; return; }
+    if (watchWanted === c.id && pi < 0 && g.st === 'play') { watchWanted = 0; c.watching = true; setTimeout(() => quietAct(c, 'watch'), 0); }
+    const n = Object.keys(g.sp || {}).length + (pi < 0 && c.watching && !(g.sp && g.sp[me.uid]) ? 1 : 0);
+    if (n > 0) { const w = gh('span', 'gchip gwatch', '👁 ' + n + ' watching'); const sp = c.head.querySelector('.gsp'); c.head.insertBefore(w, sp); }
+    if (pi < 0 && g.st === 'play') {
+      const b = gbtn(c.watching ? 'Stop watching' : 'Watch', c.watching ? 'sm' : 'sm pri', () => { c.watching = !c.watching; if (c.watching) quietAct(c, 'watch'); c.sig = ''; c.update(c.m); });
+      c.gf.append(b);
+    }
+    const showChat = pi >= 0 || c.watching;
+    if (!showChat) { c.cx.style.display = 'none'; return; }
+    c.cx.style.display = '';
+    if (!c.chatBox) {
+      const box = gh('div', 'gchat'), log = gh('div', 'gchatlog'), row = gh('form', 'gchatrow'), inp = gh('input'); inp.maxLength = 120; inp.placeholder = pi >= 0 ? 'Say something to the table…' : 'Chat with the table…'; inp.autocomplete = 'off';
+      const send = gh('button', 'gbtn sm', 'Send'); send.type = 'submit';
+      row.append(inp, send);
+      row.addEventListener('submit', ev => { ev.preventDefault(); ev.stopPropagation(); const t = inp.value.trim(); if (!t) return; inp.value = ''; quietAct(c, 'chat', { t: t }).then(r => { if (!r || !r.ok) { inp.value = t; toast(GAME_ERR[r && r.error] || 'Could not send that.'); } }); });
+      ['keydown', 'keyup', 'keypress'].forEach(k => inp.addEventListener(k, ev => ev.stopPropagation()));
+      box.append(log, row); c.cx.innerHTML = ''; c.cx.append(box); c.chatBox = { log: log, sig: '' };
+    }
+    const lines = g.ch || [], sig = lines.length + ':' + (lines.length ? lines[lines.length - 1].ts : 0);
+    if (sig !== c.chatBox.sig) {
+      c.chatBox.sig = sig; const log = c.chatBox.log, stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 12; log.textContent = '';
+      if (!lines.length) log.append(gh('div', 'gchatempty', 'No chat yet.'));
+      lines.forEach(l => { const d = gh('div', 'gchatl'); d.append(gh('b', null, l.n + ': '), document.createTextNode(l.t)); log.append(d); });
+      if (stick || !lines.length) log.scrollTop = log.scrollHeight;
+    }
+  }
+  setInterval(() => {
+    if (document.hidden) return;
+    gameCards.forEach(c => { if (c.watching && c.g && c.g.st === 'play' && c.el.isConnected && myIdx(c.g) < 0) quietAct(c, 'watch'); });
+  }, 15000);
 /*GAMESJS_END*/
+/*SOCIALJS_BEGIN*/
+  /* ========================================================================== social */
+  const SR = {};                                   // small shared state for the social features
+  const MIN_IDLE = 15 * 60 * 1000;
+  let lastAct = Date.now();
+  ['mousemove', 'keydown', 'pointerdown', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true }));
+  function isIdle() { return Date.now() - lastAct > MIN_IDLE; }
+
+  /* ---- colour helpers: keep custom colours readable ---- */
+  function hexRgb(h) { h = String(h || '').replace('#', ''); if (h.length !== 6) return [88, 101, 242]; return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
+  function rgbHex(c) { return '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
+  function lum(h) { const c = hexRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function ink(h) { return lum(h) > 0.42 ? '#15171a' : '#ffffff'; }                       // text colour that reads on a solid colour
+  function mixHex(a, b, t) { const x = hexRgb(a), y = hexRgb(b); return rgbHex([0, 1, 2].map(i => x[i] + (y[i] - x[i]) * t)); }
+  function fixAccent(h, theme) {
+    h = /^#[0-9a-f]{6}$/i.test(h) ? h : '#5865f2';
+    let n = 0;
+    if (theme === 'dark') { while (lum(h) < 0.10 && n++ < 20) h = mixHex(h, '#ffffff', 0.12); while (lum(h) > 0.55 && n++ < 40) h = mixHex(h, '#000000', 0.08); }
+    else { while (lum(h) > 0.40 && n++ < 20) h = mixHex(h, '#000000', 0.1); while (lum(h) < 0.015 && n++ < 40) h = mixHex(h, '#ffffff', 0.1); }
+    return h;
+  }
+  const BGS = [
+    ['default', 'Classic', '#2e3036', '#f6f7f9'], ['midnight', 'Midnight', '#232a3b', '#eef2fb'], ['forest', 'Forest', '#27322d', '#eef5ef'],
+    ['plum', 'Plum', '#33293a', '#f3edf8'], ['slate', 'Slate', '#2c3239', '#eef0f3'], ['ocean', 'Ocean', '#213741', '#e9f5f9'],
+    ['ember', 'Ember', '#3a2c28', '#f8eee8'], ['mocha', 'Mocha', '#332d29', '#f2ece6']
+  ];
+  function renderBgs() {
+    const box = $('#sBgs'); if (!box) return; box.innerHTML = '';
+    BGS.forEach(b => {
+      const x = el('button', null, 'bgsw' + ((S.bg || 'default') === b[0] ? ' on' : '')); x.type = 'button'; x.title = b[1];
+      x.style.background = 'linear-gradient(135deg,' + b[2] + ' 50%,' + b[3] + ' 50%)'; x.append(el('span', b[1]));
+      x.addEventListener('click', () => { S.bg = b[0]; saveS(); applyAll(); renderBgs(); });
+      box.append(x);
+    });
+  }
+
+  /* ---- your look follows your account ---- */
+  let syncT = 0, lastSync = '';
+  function prefsPayload() { return { avatarColor: S.color, prefs: { bg: S.bg || 'default', accent: S.accent, mode: S.theme } }; }
+  function queueSync() {
+    if (!acct || !session) return; clearTimeout(syncT);
+    syncT = setTimeout(() => { const p = prefsPayload(), j = JSON.stringify(p); if (j === lastSync) return; api('saveProfile', p).then(r => { if (r && r.ok) lastSync = j; }).catch(() => {}); }, 1200);
+  }
+  function loadMyProfile() {
+    api('myProfile', {}).then(r => {
+      if (!r || !r.ok) return; const p = r.profile; SR.mine = p;
+      if (/^#[0-9a-f]{6}$/i.test(p.avatarColor)) S.color = p.avatarColor;
+      const pf = p.prefs || {};
+      if (pf.bg) S.bg = pf.bg; if (pf.accent) S.accent = pf.accent; if (pf.mode) S.theme = pf.mode;
+      saveSLocal(); lastSync = JSON.stringify(prefsPayload()); applyAll();
+      if (!p.avatarColor || !pf.bg) queueSyncForce();
+    }).catch(() => {});
+  }
+  function saveSLocal() { store.set('settings', S); }
+  function queueSyncForce() { lastSync = ''; queueSync(); }
+
+  /* ---- status dots ---- */
+  function statusDot(st) { const d = el('span', null, 'sdot ' + (st || 'offline')); d.title = st === 'idle' ? 'Idle' : st === 'online' ? 'Online' : 'Offline'; return d; }
+  function avatarOf(uid) {
+    if (uid === me.uid) return S.avatar || '';
+    const o = onlineUsers.find(x => x.uid === uid); if (o && o.avatar) return o.avatar;
+    let a = ''; msgs.forEach(m => { if (m.uid === uid && m.avatar) a = m.avatar; }); return a;
+  }
+  function colorOf(uid, fallback) { const o = onlineUsers.find(x => x.uid === uid); if (o && o.color) return o.color; let c = ''; msgs.forEach(m => { if (m.uid === uid && m.color) c = m.color; }); return c || fallback || '#5865f2'; }
+
+  /* ---- floating profile card ---- */
+  let pcEl = null, pcFor = '';
+  function closeProfile() { if (pcEl) { pcEl.remove(); pcEl = null; pcFor = ''; } }
+  function fmtJoined(t) { return t ? new Date(t).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) : 'Unknown'; }
+  function goToGame(ch, id) { closeProfile(); watchWanted = id; if (ch !== channel) { pendingJump = id; switchChannel(ch, id); } else tryJump(id); }
+  function openProfile(uid, anchor) {
+    if (!uid) return;
+    if (pcEl && pcFor === uid) { closeProfile(); return; }
+    closeProfile(); pcFor = uid;
+    const card = el('div', null, 'pcard'); pcEl = card; card.append(el('div', 'Loading…', 'pload')); document.body.append(card);
+    placeCard(card, anchor);
+    api('getProfile', { uid: uid }).then(r => {
+      if (pcEl !== card) return;
+      if (!r || !r.ok) { card.innerHTML = ''; card.append(el('div', r && r.error === 'not_found' ? 'This person has no profile (their account may predate profiles).' : 'Could not load this profile.', 'pload')); return; }
+      const p = r.profile; card.innerHTML = '';
+      const base = p.profileColor || p.avatarColor || colorOf(uid, '#5865f2');
+      card.style.setProperty('--pc', base);
+      const banner = el('div', null, 'pbanner'); banner.style.background = base;
+      const av = avatarEl({ name: p.display, color: p.avatarColor || colorOf(uid), avatar: avatarOf(uid) }, 72); av.classList.add('pav');
+      const wrap = el('div', null, 'pavwrap'); wrap.append(av, statusDot(p.status));
+      const body = el('div', null, 'pbody');
+      const nm = el('div', null, 'pname'); nm.append(el('b', p.display));
+      if (p.role === 'owner') nm.append(el('span', 'OWNER', 'badge owner')); else if (p.role === 'admin') nm.append(el('span', 'ADMIN', 'badge')); else if (p.role === 'bot') nm.append(el('span', 'BOT', 'badge bot'));
+      const sub = el('div', null, 'psub'); sub.append(el('span', '@' + p.username));
+      if (p.pronouns) sub.append(el('span', '·'), el('span', p.pronouns));
+      body.append(nm, sub);
+      const st = el('div', p.status === 'online' ? 'Online' : p.status === 'idle' ? 'Idle' : 'Offline', 'pstat'); body.append(st);
+      if (p.playing) {
+        const g = el('div', null, 'pplay'); g.append(el('span', '🎮'), el('span', 'Playing ' + p.playing.game + (p.playing.vs ? ' vs ' + p.playing.vs : '')));
+        if (p.playing.id) { const w = el('button', 'Watch', 'btn'); w.type = 'button'; w.addEventListener('click', () => goToGame(p.playing.channel, p.playing.id)); g.append(w); }
+        body.append(g);
+      }
+      if (p.bio) { body.append(el('div', 'ABOUT ME', 'psec'), el('div', p.bio, 'pbio')); }
+      body.append(el('div', 'MEMBER SINCE', 'psec'), el('div', fmtJoined(p.joined), 'pjoin'));
+      const act = el('div', null, 'pact');
+      if (uid === me.uid) { const b = el('button', 'Edit profile', 'btn'); b.type = 'button'; b.addEventListener('click', () => { closeProfile(); openProfEdit(); }); act.append(b); }
+      else if (me.admin && p.role !== 'bot') { const b = el('button', 'Manage…', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => userMenu(b, uid, p.display, userInfo(uid, null))); act.append(b); }
+      if (act.children.length) body.append(act);
+      card.append(banner, wrap, body); placeCard(card, anchor);
+    }).catch(() => { if (pcEl === card) { card.innerHTML = ''; card.append(el('div', 'Could not load this profile.', 'pload')); } });
+  }
+  function placeCard(card, anchor) {
+    if (innerWidth <= 760 || !anchor) { card.classList.add('sheet'); card.style.left = card.style.top = ''; return; }
+    card.classList.remove('sheet');
+    const r = anchor.getBoundingClientRect(), w = 320, h = card.offsetHeight || 300;
+    let x = r.right + 10, y = r.top - 20;
+    if (x + w > innerWidth - 8) x = Math.max(8, r.left - w - 10);
+    if (y + h > innerHeight - 8) y = Math.max(8, innerHeight - h - 8);
+    card.style.left = x + 'px'; card.style.top = Math.max(8, y) + 'px';
+  }
+  document.addEventListener('mousedown', e => { if (pcEl && !pcEl.contains(e.target) && !e.target.closest('.name,.av,.member,.thname')) closeProfile(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProfile(); });
+
+  /* ---- profile editor ---- */
+  let peEl = null;
+  function colorPicker(label, getV, setV, allowNone) {
+    const f = el('div', null, 'field col'); f.append(el('label', label));
+    const row = el('div', null, 'cprow'), sw = el('div', null, 'sw'), pick = document.createElement('input'); pick.type = 'color';
+    const draw = () => { sw.innerHTML = ''; PALETTE.forEach(c => { const b = el('button'); b.type = 'button'; b.style.background = c; if (c.toLowerCase() === String(getV()).toLowerCase()) b.className = 'on'; b.addEventListener('click', () => { setV(c); pick.value = c; draw(); }); sw.append(b); }); pick.value = /^#[0-9a-f]{6}$/i.test(getV()) ? getV() : '#5865f2'; };
+    pick.addEventListener('input', () => { setV(pick.value); draw(); });
+    row.append(sw, pick); f.append(row);
+    if (allowNone) { const n = el('button', 'Match my avatar color', 'btn ghost sm'); n.type = 'button'; n.addEventListener('click', () => { setV(''); draw(); }); f.append(n); }
+    draw(); return f;
+  }
+  function openProfEdit() {
+    if (!acct) { toast('Log in first.'); return; }
+    if (peEl) peEl.remove();
+    const cur = SR.mine || { bio: '', pronouns: '', avatarColor: S.color, profileColor: '' };
+    const st = { bio: cur.bio || '', pr: cur.pronouns || '', ac: cur.avatarColor || S.color, pc: cur.profileColor || '' };
+    const m = el('div', null, 'modal open'); peEl = m; m.id = 'profEdit';
+    const c = el('div', null, 'card'); m.append(c); c.append(el('h2', 'Edit profile'));
+    const pre = el('div', null, 'pcard prev');
+    const bioF = el('div', null, 'field col'); bioF.append(el('label', 'About me'));
+    const bio = document.createElement('textarea'); bio.maxLength = 190; bio.rows = 3; bio.value = st.bio; bio.placeholder = 'Tell people a little about you';
+    const cnt = el('small', st.bio.length + '/190', 'hint'); bioF.append(bio, cnt);
+    const prF = el('div', null, 'field col'); prF.append(el('label', 'Pronouns (optional)'));
+    const pr = document.createElement('input'); pr.type = 'text'; pr.maxLength = 20; pr.value = st.pr; pr.placeholder = 'e.g. she/her'; prF.append(pr);
+    const redraw = () => {
+      pre.innerHTML = ''; const base = st.pc || st.ac; pre.style.setProperty('--pc', base);
+      const b = el('div', null, 'pbanner'); b.style.background = base;
+      const av = avatarEl({ name: S.name, color: st.ac, avatar: S.avatar }, 72); av.classList.add('pav'); const w = el('div', null, 'pavwrap'); w.append(av);
+      const body = el('div', null, 'pbody'), nm = el('div', null, 'pname'); nm.append(el('b', S.name || 'You'));
+      const sub = el('div', null, 'psub'); sub.append(el('span', '@' + (acct.username || 'you'))); if (st.pr) sub.append(el('span', '·'), el('span', st.pr));
+      body.append(nm, sub); if (st.bio) body.append(el('div', 'ABOUT ME', 'psec'), el('div', st.bio, 'pbio'));
+      pre.append(b, w, body);
+    };
+    bio.addEventListener('input', () => { st.bio = bio.value; cnt.textContent = bio.value.length + '/190'; redraw(); });
+    pr.addEventListener('input', () => { st.pr = pr.value; redraw(); });
+    c.append(pre, bioF, prF, colorPicker('Avatar color', () => st.ac, v => { st.ac = v || S.color; redraw(); }), colorPicker('Profile color (banner and card)', () => st.pc, v => { st.pc = v; redraw(); }, true));
+    const act = el('div', null, 'modal-actions'), cancel = el('button', 'Cancel', 'btn ghost'), save = el('button', 'Save', 'btn');
+    cancel.type = save.type = 'button'; act.append(cancel, save); c.append(act);
+    cancel.addEventListener('click', () => { m.remove(); peEl = null; });
+    m.addEventListener('mousedown', e => { if (e.target === m) { m.remove(); peEl = null; } });
+    save.addEventListener('click', () => {
+      save.disabled = true;
+      api('saveProfile', { bio: st.bio, pronouns: st.pr, avatarColor: st.ac, profileColor: st.pc }).then(r => {
+        save.disabled = false;
+        if (!r || !r.ok) { toast('Could not save your profile.'); return; }
+        SR.mine = Object.assign({}, SR.mine || {}, r.profile); S.color = st.ac; saveSLocal(); applyAll(); m.remove(); peEl = null; toast('Profile saved.');
+      }).catch(() => { save.disabled = false; toast('Could not save your profile.'); });
+    });
+    document.body.append(m); redraw();
+  }
+
+  /* ---- links ---- */
+  const SAFE_HOSTS = ['tenor.com', 'giphy.com', 'imgur.com', 'youtube.com', 'youtu.be', 'github.com', 'wikipedia.org', 'google.com', 'twitch.tv'];
+  function trustedHosts() { try { return store.get('trustedHosts', []) || []; } catch (e) { return []; } }
+  function hostOk(h) { h = h.toLowerCase().replace(/^www\./, ''); return h === location.hostname || SAFE_HOSTS.some(x => h === x || h.endsWith('.' + x)) || trustedHosts().indexOf(h) >= 0; }
+  function askLeave(url) {
+    let u; try { u = new URL(url); } catch (e) { return; }
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    if (hostOk(host)) { window.open(url, '_blank', 'noopener,noreferrer'); return; }
+    const m = el('div', null, 'modal open'), c = el('div', null, 'card narrow'); m.append(c);
+    c.append(el('h2', 'Leave the chat?'), el('p', 'You are about to open a link to another website. Only continue if you trust it.', 'hint'));
+    const box = el('div', host, 'linkbox'); c.append(box, el('small', url.length > 140 ? url.slice(0, 140) + '…' : url, 'hint'));
+    const lab = el('label', null, 'chk'), cb = document.createElement('input'); cb.type = 'checkbox'; lab.append(cb, document.createTextNode(' Don’t ask again for this site')); c.append(lab);
+    const act = el('div', null, 'modal-actions'), no = el('button', 'Cancel', 'btn ghost'), go = el('button', 'Open link', 'btn'); no.type = go.type = 'button'; act.append(no, go); c.append(act);
+    const close = () => m.remove();
+    no.addEventListener('click', close); m.addEventListener('mousedown', e => { if (e.target === m) close(); });
+    go.addEventListener('click', () => { if (cb.checked) { const t = trustedHosts(); t.push(host); store.set('trustedHosts', t); } close(); window.open(url, '_blank', 'noopener,noreferrer'); });
+    document.body.append(m); go.focus();
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('#list a[href], #rpBody a[href]');
+    if (!a || !/^https?:/i.test(a.href)) return;
+    e.preventDefault(); askLeave(a.href);
+  });
+
+  /* ---- right-hand panels: pins and threads share one slot ---- */
+  let rpMode = '';
+  function rpOpen(mode, title) {
+    closeSearch(); rpMode = mode; $('#rpTitle').textContent = title; $('#rpanel').classList.add('on'); $('#rpBody').innerHTML = ''; $('#rpFoot').innerHTML = ''; $('#rpFoot').style.display = 'none';
+  }
+  function rpClose() { $('#rpanel').classList.remove('on'); rpMode = ''; SR.thr = null; }
+  function miniMsg(m, opts) {
+    opts = opts || {};
+    const d = el('div', null, 'mini'), top = el('div', null, 'mtop');
+    const av = avatarEl(m, 28); av.addEventListener('click', ev => openProfile(m.uid, av));
+    const nm = el('b', m.name, 'thname'); nm.style.color = m.color; nm.addEventListener('click', () => openProfile(m.uid, nm));
+    top.append(av, nm, el('span', new Date(m.time).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: !S.h24 }), 'time'));
+    const b = el('div', null, 'body'); if (pollOf(m)) b.append(el('i', '📊 Poll')); else renderBody(b, m.text);
+    d.append(top, b); return d;
+  }
+
+  /* ---- pins ---- */
+  function chFlag(k) { const c = currentChannel(); return !c || c[k] !== false; }
+  function updatePinBtn() {
+    const b = $('#pinBtn'); if (!b) return; const on = chFlag('pins') && !(currentChannel() || {}).games;
+    b.style.display = on ? '' : 'none';
+    const n = (SR.pinIds || []).length; b.dataset.n = n ? String(n) : ''; b.classList.toggle('has', n > 0);
+  }
+  function openPins() {
+    if (rpMode === 'pins') { rpClose(); return; }
+    rpOpen('pins', 'Pinned messages'); const body = $('#rpBody'); body.append(el('div', 'Loading…', 'sphint'));
+    loadPins();
+  }
+  function loadPins() {
+    api('listPins', { channel: channel }).then(r => {
+      if (rpMode !== 'pins') return; const body = $('#rpBody'); body.innerHTML = '';
+      if (!r || !r.ok) { body.append(el('div', 'Could not load pins.', 'sphint')); return; }
+      SR.pinIds = r.pins.map(p => p.id); updatePinBtn();
+      if (!r.pins.length) { body.append(el('div', me.admin ? 'Nothing pinned yet. Use the pin button on a message.' : 'Nothing is pinned in this channel.', 'sphint')); return; }
+      r.pins.forEach(m => {
+        const it = miniMsg(m); it.classList.add('pin');
+        const act = el('div', null, 'pinact'), j = el('button', 'Jump', 'btn ghost sm'); j.type = 'button'; j.addEventListener('click', () => { tryJump(m.id); if (innerWidth <= 760) rpClose(); });
+        act.append(j);
+        if (me.admin) { const u = el('button', 'Unpin', 'btn ghost sm'); u.type = 'button'; u.addEventListener('click', () => pinMsg(m, true)); act.append(u); }
+        it.append(act); body.append(it);
+      });
+    }).catch(() => { if (rpMode === 'pins') { $('#rpBody').innerHTML = ''; $('#rpBody').append(el('div', 'Could not load pins.', 'sphint')); } });
+  }
+  const PIN_ERR = { not_admin: 'Only admins can pin.', pins_off: 'Pins are turned off in this channel.', too_many: 'This channel already has 20 pins. Unpin one first.', gone: 'That message is gone.', bad: "That can't be pinned." };
+  function pinMsg(m, unpin) {
+    api('pinMessage', { id: m.id, unpin: !!unpin }).then(r => {
+      if (!r || !r.ok) { toast((r && PIN_ERR[r.error]) || 'Could not pin that.'); return; }
+      SR.pinIds = r.pins; updatePinBtn(); toast(unpin ? 'Unpinned.' : 'Pinned.'); if (rpMode === 'pins') loadPins(); pollNow();
+    }).catch(() => toast('Could not pin that.'));
+  }
+
+  /* ---- threads ---- */
+  function replyCount(rootId) { let n = 0, last = 0; msgs.forEach(m => { if (m.thread === rootId) { n++; last = Math.max(last, m.time); } }); return [n, last]; }
+  function ago(t) { const s = Math.max(1, Math.round((Date.now() - t) / 1000)); if (s < 60) return 'just now'; if (s < 3600) return Math.round(s / 60) + 'm ago'; if (s < 86400) return Math.round(s / 3600) + 'h ago'; return Math.round(s / 86400) + 'd ago'; }
+  function threadChip(m) {
+    const c = replyCount(m.id); if (!c[0]) return null;
+    const b = el('button', null, 'thchip'); b.type = 'button'; b.innerHTML = svg('thread');
+    b.append(el('b', c[0] + (c[0] === 1 ? ' reply' : ' replies')), el('span', 'Last reply ' + ago(c[1])));
+    b.addEventListener('click', ev => { ev.stopPropagation(); openThread(m.id); }); return b;
+  }
+  function refreshThreadChip(rootId) {
+    const node = list.querySelector('.msg[data-id="' + rootId + '"]'), m = msgs.get(rootId); if (!node || !m) return;
+    const old = node.querySelector('.thchip'); if (old) old.remove();
+    const chip = threadChip(m); if (chip) { const r = node.querySelector('.reacts'); if (r) r.before(chip); }
+  }
+  function openThread(rootId) {
+    rpOpen('thread', 'Thread'); SR.thr = { root: null, fetched: new Map(), id: rootId };
+    const body = $('#rpBody'); body.append(el('div', 'Loading…', 'sphint'));
+    const foot = $('#rpFoot'); foot.style.display = 'flex';
+    const ta = document.createElement('textarea'); ta.rows = 1; ta.maxLength = 1000; ta.placeholder = 'Reply in thread'; ta.id = 'thIn';
+    const sb = el('button', null, 'icon'); sb.type = 'button'; sb.title = 'Send'; sb.innerHTML = svg('send');
+    foot.append(ta, sb);
+    const go = () => sendThread(ta);
+    sb.addEventListener('click', go); ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } });
+    api('threadMessages', { root: rootId }).then(r => {
+      if (!SR.thr || SR.thr.id !== rootId) return;
+      if (!r || !r.ok) { body.innerHTML = ''; body.append(el('div', 'This thread is no longer available.', 'sphint')); foot.style.display = 'none'; return; }
+      SR.thr.root = r.root; r.replies.forEach(x => SR.thr.fetched.set(x.id, x)); renderThread(true); ta.focus();
+    }).catch(() => { body.innerHTML = ''; body.append(el('div', 'Could not load this thread.', 'sphint')); });
+  }
+  function renderThread(stick) {
+    const t = SR.thr; if (!t || !t.root || rpMode !== 'thread') return;
+    const body = $('#rpBody'), keep = body.scrollTop, bottom = body.scrollHeight - body.scrollTop - body.clientHeight < 60; body.innerHTML = '';
+    const root = msgs.get(t.root.id) || t.root, rm = miniMsg(root); rm.classList.add('troot'); body.append(rm);
+    const all = new Map(t.fetched); msgs.forEach(m => { if (m.thread === t.root.id) all.set(m.id, m); });
+    const rs = Array.from(all.values()).sort((a, b) => a.id - b.id);
+    body.append(el('div', rs.length ? rs.length + (rs.length === 1 ? ' reply' : ' replies') : 'No replies yet. Start the conversation.', 'thcount'));
+    rs.forEach(m => {
+      const it = miniMsg(m); const act = el('div', null, 'pinact');
+      if (m.uid !== me.uid && !m.bot) { const r = el('button', 'Report', 'btn ghost sm'); r.type = 'button'; r.addEventListener('click', () => openReport(m)); act.append(r); }
+      if (me.admin) { const d = el('button', 'Delete', 'btn ghost sm admin-only'); d.type = 'button'; d.addEventListener('click', () => { deleteMsg(m); t.fetched.delete(m.id); msgs.delete(m.id); setTimeout(() => { renderThread(); refreshThreadChip(t.root.id); }, 300); }); act.append(d); }
+      if (act.children.length) it.append(act); body.append(it);
+    });
+    if (stick || bottom) body.scrollTop = body.scrollHeight; else body.scrollTop = keep;
+  }
+  function sendThread(ta) {
+    const t = SR.thr; if (!t || !t.root) return; const text = ta.value.trim(); if (!text) return;
+    if (isMuted() || isLocked()) return; if (!S.name) { openSettings(true); return; }
+    ta.disabled = true;
+    api('sendMessage', { name: S.name, text: text, channel: t.root.channel, thread: t.root.id, color: S.color, avatar: S.avatar }).then(r => {
+      ta.disabled = false;
+      if (!r || !r.ok) { if (r && r.error === 'muted') { me.mutedUntil = r.until; updateComposer(); toast("You're muted."); } else if (r && r.error === 'slowmode') toast('Slowmode is on. Wait ' + r.wait + ' more second' + (r.wait === 1 ? '' : 's') + '.'); else toast((r && (SEND_ERR[r.error] || (r.error === 'no_threads' && 'Threads are off in this channel.') || (r.error === 'gone' && 'The original message is gone.'))) || 'Reply failed to send.'); ta.focus(); return; }
+      ta.value = ''; const m = r.msg; if (m) { recentSent.set(m.id, Date.now()); t.fetched.set(m.id, m); if (t.root.channel === channel) msgs.set(m.id, m); lastId = Math.max(lastId, m.id); }
+      renderThread(true); refreshThreadChip(t.root.id); ta.focus();
+    }).catch(() => { ta.disabled = false; toast('Reply failed to send.'); });
+  }
+  function openThreadById(root, ch) { if (ch && ch !== channel) { switchChannel(ch); setTimeout(() => openThread(root), 400); } else openThread(root); }
+
+  /* ---- reports ---- */
+  const REASONS = [['spam', 'Spam or advertising'], ['harassment', 'Harassment or bullying'], ['inappropriate', 'Inappropriate content'], ['other', 'Something else']];
+  const REPORT_ERR = { already: 'You already reported that message.', slow: 'You are reporting too fast. Try again in a few minutes.', bad: "That message can't be reported.", gone: 'That message is gone.' };
+  function openReport(m) {
+    const md = el('div', null, 'modal open'), c = el('div', null, 'card narrow'); md.append(c);
+    c.append(el('h2', 'Report message'), el('p', 'Admins will review it. The person you report will not be told it was you.', 'hint'));
+    c.append(miniMsg(m));
+    let reason = 'spam'; const rg = el('div', null, 'radios');
+    REASONS.forEach((r, i) => { const l = el('label', null, 'chk'), x = document.createElement('input'); x.type = 'radio'; x.name = 'rpr'; x.checked = !i; x.addEventListener('change', () => { reason = r[0]; }); l.append(x, document.createTextNode(' ' + r[1])); rg.append(l); });
+    const note = document.createElement('textarea'); note.rows = 2; note.maxLength = 200; note.placeholder = 'Add a note for the admins (optional)';
+    c.append(rg, note);
+    const act = el('div', null, 'modal-actions'), no = el('button', 'Cancel', 'btn ghost'), go = el('button', 'Send report', 'btn'); no.type = go.type = 'button'; act.append(no, go); c.append(act);
+    no.addEventListener('click', () => md.remove()); md.addEventListener('mousedown', e => { if (e.target === md) md.remove(); });
+    go.addEventListener('click', () => {
+      go.disabled = true;
+      api('reportMessage', { id: m.id, reason: reason, note: note.value }).then(r => {
+        if (r && r.ok) { md.remove(); toast('Report sent. Admins will review it.'); } else { go.disabled = false; toast((r && REPORT_ERR[r.error]) || 'Could not send the report.'); }
+      }).catch(() => { go.disabled = false; toast('Could not send the report.'); });
+    });
+    document.body.append(md);
+  }
+
+  /* ---- moderation: reports and log (admins) ---- */
+  let modTab = 'reports', modEl = null;
+  function closeMod() { if (modEl) { modEl.remove(); modEl = null; } }
+  function openMod(tab) {
+    if (!me.admin) return; closeMod(); modTab = tab || modTab;
+    const m = el('div', null, 'modal open'); modEl = m; const c = el('div', null, 'card wide'); m.append(c);
+    c.append(el('h2', 'Moderation'));
+    const seg = el('div', null, 'seg'); [['reports', 'Reports'], ['log', 'Log']].forEach(t => { const b = el('button', t[1]); b.type = 'button'; if (t[0] === modTab) b.className = 'on'; b.addEventListener('click', () => openMod(t[0])); seg.append(b); });
+    const body = el('div', null, 'modbody'); c.append(seg, body, el('small', 'The log and finished reports are kept for 60 days.', 'hint'));
+    const act = el('div', null, 'modal-actions'), x = el('button', 'Close', 'btn'); x.type = 'button'; act.append(el('span'), x); c.append(act);
+    x.addEventListener('click', closeMod); m.addEventListener('mousedown', e => { if (e.target === m) closeMod(); });
+    document.body.append(m); body.append(el('div', 'Loading…', 'sphint'));
+    if (modTab === 'reports') loadReports(body); else loadLog(body);
+  }
+  function loadReports(body) {
+    api('listReports', {}).then(r => {
+      body.innerHTML = ''; if (!r || !r.ok) { body.append(el('div', 'Could not load reports.', 'sphint')); return; }
+      SR.openReports = r.reports.filter(x => x.status === 'open').length; updateModBtn();
+      if (!r.reports.length) { body.append(el('div', 'No reports. All quiet.', 'sphint')); return; }
+      r.reports.forEach(rp => {
+        const card = el('div', null, 'rep' + (rp.status === 'open' ? '' : ' done'));
+        const top = el('div', null, 'rtop'); top.append(el('span', (REASONS.find(q => q[0] === rp.reason) || [0, rp.reason])[1], 'rtag'), el('span', new Date(rp.time).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: !S.h24 }), 'time'));
+        card.append(top, el('div', null, 'rwho'));
+        card.lastChild.append(el('b', rp.target), document.createTextNode(' in #' + channelName(rp.channel) + ' · reported by '), el('b', rp.reporter));
+        card.append(el('div', rp.snippet || '(no text)', 'rsnip')); if (rp.note) card.append(el('div', 'Note: ' + rp.note, 'rnote'));
+        const act = el('div', null, 'ract');
+        if (rp.status === 'open') {
+          const mk = (t, cls, fn) => { const b = el('button', t, 'btn ' + cls + ' sm'); b.type = 'button'; b.addEventListener('click', fn); act.append(b); return b; };
+          mk('Jump to message', 'ghost', () => { closeMod(); goTo(rp.channel, rp.msgId); });
+          mk('Delete message', 'ghost', () => api('deleteMessage', { id: rp.msgId }).then(() => api('handleReport', { id: rp.id, resolution: 'message deleted' })).then(() => { toast('Message deleted.'); openMod('reports'); pollNow(); }));
+          mk('Manage person…', 'ghost', function () { userMenu(this, rp.targetUid, rp.target, userInfo(rp.targetUid, null)); });
+          mk('Mark handled', '', () => api('handleReport', { id: rp.id, resolution: 'reviewed' }).then(() => { toast('Marked handled. The reporter was notified.'); openMod('reports'); }));
+        } else card.append(el('div', 'Handled by ' + rp.handledBy + (rp.resolution ? ' (' + rp.resolution + ')' : '') + ' · ' + ago(rp.handledAt), 'rnote'));
+        card.append(act); body.append(card);
+      });
+    }).catch(() => { body.innerHTML = ''; body.append(el('div', 'Could not load reports.', 'sphint')); });
+  }
+  function loadLog(body) {
+    api('modLog', {}).then(r => {
+      body.innerHTML = ''; if (!r || !r.ok) { body.append(el('div', 'Could not load the log.', 'sphint')); return; }
+      if (!r.entries.length) { body.append(el('div', 'Nothing logged yet.', 'sphint')); return; }
+      r.entries.forEach(e => {
+        const row = el('div', null, 'logrow'), t = el('span', new Date(e.time).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: !S.h24 }), 'time');
+        const d = el('div', null, 'ltxt'); d.append(el('b', e.actor || 'System'), document.createTextNode(' · ' + e.action + (e.target ? ' · ' : '')), el('b', e.target || ''));
+        if (e.detail) d.append(el('div', e.detail, 'ldet'));
+        row.append(t, d); body.append(row);
+      });
+    }).catch(() => { body.innerHTML = ''; body.append(el('div', 'Could not load the log.', 'sphint')); });
+  }
+  function updateModBtn() { const b = $('#modBtn'); if (!b) return; b.style.display = me.admin ? '' : 'none'; const n = SR.openReports || 0; b.dataset.n = n ? String(Math.min(n, 99)) : ''; b.classList.toggle('has', n > 0); }
+
+  /* ---- search filters ---- */
+  function dayMs(v, end) { if (!v) return 0; const d = new Date(v + 'T00:00:00'); return d.getTime() + (end ? 86400000 - 1 : 0); }
+
+  /* ---- hooks called from the rest of the page ---- */
+  function socialOnPoll(r) {
+    SR.pinIds = r.pins || []; updatePinBtn();
+    if (typeof r.reports === 'number' && r.reports !== SR.openReports) { SR.openReports = r.reports; }
+    updateModBtn();
+    if (r.rn) toast(r.rn === 1 ? 'An admin handled your report. Thanks for flagging it.' : r.rn + ' of your reports were handled by admins.');
+  }
+  function socialOnMsg(m) {                      // a thread reply arrived (from the poll or from us)
+    refreshThreadChip(m.thread);
+    if (SR.thr && SR.thr.id === m.thread && rpMode === 'thread') { SR.thr.fetched.set(m.id, m); renderThread(); }
+  }
+  function socialBind() {
+    $('#pinBtn').addEventListener('click', openPins);
+    $('#modBtn').addEventListener('click', () => openMod());
+    $('#rpClose').addEventListener('click', rpClose);
+    $('#sSettingsMod') && $('#sSettingsMod').addEventListener('click', () => { closeSettings(); openMod(); });
+    $('#sEditProf') && $('#sEditProf').addEventListener('click', () => { closeSettings(); openProfEdit(); });
+    ['#sFrom', '#sAfter', '#sBefore'].forEach(id => { const n = $(id); if (n) n.addEventListener('input', () => { clearTimeout(SR.st); SR.st = setTimeout(runSearch, 300); }); });
+    renderBgs(); updatePinBtn(); updateModBtn();
+  }
+/*SOCIALJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -2566,9 +3246,10 @@ var POOL = (function () {
   function closeSearch() { $('#searchPanel').classList.remove('on'); }
   function runSearch() {
     const q = $('#sq').value.trim(), box = $('#sres'), seq = ++sSeq;
-    if (q.length < 2) { box.innerHTML = ''; box.append(el('div', SHINT, 'sphint')); return; }
+    const fFrom = $('#sFrom').value.trim(), fAfter = dayMs($('#sAfter').value, false), fBefore = dayMs($('#sBefore').value, true);
+    if ((q.length < 2 && !fFrom && !fAfter && !fBefore) || (q.length === 1)) { box.innerHTML = ''; box.append(el('div', SHINT, 'sphint')); return; }
     box.innerHTML = ''; box.append(el('div', 'Searching…', 'sphint'));
-    api('search', { q: q, channel: sAll ? '' : channel }).then(r => {
+    api('search', { q: q, channel: sAll ? '' : channel, from: fFrom, after: fAfter, before: fBefore }).then(r => {
       if (seq !== sSeq) return;
       box.innerHTML = '';
       if (!r.ok || !r.results.length) { box.append(el('div', 'No messages found.', 'sphint')); return; }
@@ -2579,7 +3260,8 @@ var POOL = (function () {
         meta.append(n, el('span', '#' + channelName(m.channel)), el('span', new Date(m.time).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: !S.h24 })));
         const txt = el('div', null, 'txt'); highlight(txt, m.text, terms);
         it.append(meta, txt);
-        it.addEventListener('click', () => { goTo(m.channel, m.id); if (innerWidth <= 760) closeSearch(); });
+        if (m.thread) meta.append(el('span', 'in a thread'));
+        it.addEventListener('click', () => { if (m.thread) openThreadById(m.thread, m.channel); else goTo(m.channel, m.id); if (innerWidth <= 760) closeSearch(); });
         box.append(it);
       });
     }).catch(() => { if (seq === sSeq) { box.innerHTML = ''; box.append(el('div', 'Search failed. Try again.', 'sphint')); } });
@@ -2655,7 +3337,7 @@ var POOL = (function () {
   function pollNow() { if (polling) { again = true; return; } clearTimeout(timer); poll(); }
   function poll() {
     if (polling || !API || authDead || !session) return; polling = true;
-    const req = { color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
+    const req = { color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, idle: isIdle(), typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
     api('poll', req)
       .then(r => { polling = false; if (!r || !r.ok) throw new Error('bad response'); setConn(true); try { onPoll(r); } catch (e) { console.error(e); } if (again) { again = false; poll(); } else schedule(); })
       .catch(() => { polling = false; setConn(false); schedule(4000); });
@@ -2667,7 +3349,7 @@ var POOL = (function () {
     if (adminToken && !me.admin) { adminToken = ''; store.set('token', ''); toast('Your admin access ended. Log in again from Settings if you still have it.'); }
     document.body.classList.toggle('admin', me.admin); document.body.classList.toggle('owner', !!me.owner);
     if (wasAdmin !== me.admin || wasOwner !== me.owner) { applyAll(); onlineSig = ''; chSig = ''; if ($('#settings').classList.contains('open')) refreshAdminUI(); }
-    channels = r.channels; renderOnline(r.online);
+    channels = r.channels; renderOnline(r.online); socialOnPoll(r);
     if (!channels.some(c => c.id === channel)) { switchChannel(r.channel); return; }   // our channel was deleted
     if (r.channel !== channel) { renderChannels(); return; }                            // reply to a channel we've since left
     updateComposer();
@@ -2704,7 +3386,7 @@ var POOL = (function () {
     let ding = false, others = 0;
     if (!first) {
       incoming.forEach(m => {
-        if (m.uid === me.uid || m.to) return; others++;
+        if (m.uid === me.uid || m.to) return; if (!m.thread) others++;
         if (away && !divId) divId = m.id;
         const cm = chMute(channel);
         if (cm === 'all' || ((cm === 'mentions' || S.mentionsOnly) && !mentionsMe(m))) return;
@@ -2742,7 +3424,7 @@ var POOL = (function () {
       }
     }
     if (first) scrollBottom();
-    else if ((stick && incoming.length) || (full && stick && editing === null)) scrollBottom(true);
+    else if ((stick && incoming.some(m => !m.thread)) || (full && stick && editing === null)) scrollBottom(true);
     else if (incoming.length && others) { pendingNew += others; const j = $('#jump'); j.textContent = pendingNew + ' new message' + (pendingNew > 1 ? 's' : '') + ' ↓'; j.classList.add('on'); }
     if (first && pendingJump) { const id = pendingJump; pendingJump = 0; setTimeout(() => tryJump(id), 80); }
 
@@ -2829,8 +3511,20 @@ var POOL = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-14-c';
+  const BUILD = '2026-12-15-a';
   const CHANGELOG = [
+    { id: '2026-12-15-a', ts: '2026-12-15T14:55:00-05:00', title: 'Profiles, threads, pins, Battleship and more', items: [
+      'Fixed: messages failing to send ("message failed to send") for everyone.',
+      'Profiles: click anyone to see their avatar, bio, pronouns, role, join date and whether they are online, idle or offline. Edit yours in Settings. Pick your own avatar and profile colors.',
+      'Automatic status: online while you are active, idle after 15 minutes away, offline when you leave. Profiles also show what game someone is playing, with a Watch button for public games.',
+      'Backgrounds: choose from a set of preset looks in Settings. Your background and accent color follow your account to any device.',
+      'Pinned messages: admins and the owner can pin up to 20 messages per channel, and you can switch pins off per channel.',
+      'Threads: reply to any message in a side panel without cluttering the channel. Threads can be switched off per channel.',
+      'Links: they now open in a new tab, with a one-time warning before you leave the chat (you can trust a site to skip it).',
+      'Report button on every message. Admins and the owner get a Moderation panel with reports and a log, kept for 60 days. You get a note when your report is handled.',
+      'Battleship: challenge anyone, or the Dealer. Place your fleet secretly, then take turns firing. A hit earns another shot.',
+      'Spectating: Watch a challenge game, see how many people are watching, and chat in a small box on the card.',
+      'Search can now filter by person and date range, and shows matches highlighted.' ] },
     { id: '2026-12-14-c', ts: '2026-12-14T17:30:00-05:00', title: 'Pool aiming and older pages', items: [
       'Pool: the cue no longer follows your mouse. Click or drag on the table to aim, and it stays locked until you click again.',
       'Pool: new arrow buttons (and the arrow keys) nudge the aim by small steps for precise shots.',
@@ -2901,10 +3595,10 @@ var POOL = (function () {
 
   /* ---------------------------------------------------------------- start */
   function startApp(firstTime) {
-    applyAll(); poll(); checkSeenBuild();
+    applyAll(); poll(); checkSeenBuild(); loadMyProfile();
     if (firstTime) setTimeout(() => openSettings(true), 450);
   }
-  applyAll(); bindSettings(); bindAuth(); renderChannels();
+  applyAll(); bindSettings(); bindAuth(); socialBind(); renderChannels();
   if (!API) {
     $('#setup').classList.add('open');
     $('#apiSave').addEventListener('click', () => {
