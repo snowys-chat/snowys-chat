@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-15-a">
+  <meta name="build" content="2026-12-15-b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -1845,6 +1845,7 @@
   function pump() {
     if (sending || !sendQueue.length) return;
     const job = sendQueue.shift(); sending = true;
+    heat(20000);
     api('sendMessage', { name: S.name, text: job.text, channel: job.channel, replyTo: job.replyTo, color: S.color, avatar: S.avatar })
       .then(r => { sending = false; if (r && r.ok) settle(job, r.msg || null); else fail(job, r || {}); pump(); })
       .catch(() => { sending = false; fail(job, null); pump(); });
@@ -2045,20 +2046,31 @@ var POOL = (function () {
   }
   function refreshGame(m) { const c = gameCards.get(m.id); if (c) c.update(m); }
 
-  function gameAct(c, act, args) {
+  /** opt (optional) draws the move on the card straight away; the server's answer then replaces it, or it is undone if the move is refused. */
+  function gameAct(c, act, args, opt) {
     if (c.busy) return Promise.resolve(null);
-    c.busy = true; c.el.classList.add('busy');
+    c.busy = true; heat(25000);
+    const real = c.m; let shown = false;
+    if (opt) {
+      try {
+        const g0 = gameOf(real), g1 = JSON.parse(JSON.stringify(g0)); opt(g1);
+        c.update(Object.assign({}, real, { text: '\u27e6G\u27e7' + JSON.stringify(g1) })); c.m = real; shown = true;
+      } catch (e) { shown = false; }
+    }
+    if (!shown) c.el.classList.add('busy');
+    const undo = () => { c.busy = false; c.el.classList.remove('busy'); if (shown) { c.sig = ''; c.update(real); } };
     return api('gameAction', { id: c.id, act: act, args: args || {} }).then(r => {
-      c.busy = false; c.el.classList.remove('busy');
       if (!r || !r.ok) {
-        toast(GAME_ERR[r && r.error] || 'That move did not go through.');
+        undo(); toast(GAME_ERR[r && r.error] || 'That move did not go through.');
         if (r && r.error === 'gone') { msgs.delete(c.id); gameCards.delete(c.id); renderAll(); }
         return r;
       }
+      c.busy = false; c.el.classList.remove('busy');
       const m = c.m; m.text = r.text; m.edited = r.edited; editSince = Math.max(editSince || 0, r.edited || 0); c.update(m);
       return r;
-    }).catch(() => { c.busy = false; c.el.classList.remove('busy'); toast('Could not reach the server.'); return null; });
+    }).catch(() => { undo(); toast('Could not reach the server.'); return null; });
   }
+  function liveGameOpen() { let on = false; gameCards.forEach(c => { if (c.g && c.g.st === 'play' && !isSolo(c.g) && c.el.isConnected && (myIdx(c.g) >= 0 || c.watching)) on = true; }); return on; }
 
   function statusText(g, pi) {
     const solo = isSolo(g);
@@ -2179,7 +2191,7 @@ var POOL = (function () {
       const ch = g.b[i], b = gh('button', 'tcell ' + (ch === 'X' ? 'x' : ch === 'O' ? 'o' : '') + (g.ln && g.ln.indexOf(i) >= 0 ? ' win' : '')); b.type = 'button';
       if (ch !== ' ') b.append(gh('span', null, ch === 'X' ? '✕' : '◯'));
       b.disabled = !(g.st === 'play' && pi === g.turn && ch === ' ');
-      b.addEventListener('click', ev => { ev.stopPropagation(); gameAct(c, 'move', { i: i }); }); grid.append(b);
+      b.addEventListener('click', ev => { ev.stopPropagation(); gameAct(c, 'move', { i: i }, g1 => { g1.b = g1.b.slice(0, i) + (pi ? 'O' : 'X') + g1.b.slice(i + 1); g1.turn = 1 - g1.turn; }); }); grid.append(b);
     }
     const st = statusText(g, pi); gb.append(playersBar(g), grid, gh('div', 'gstatus ' + st.k, st.t));
   };
@@ -2191,7 +2203,7 @@ var POOL = (function () {
       for (let r = 0; r < 6; r++) {
         const ch = g.b[r][col]; b.append(gh('span', 'disc ' + (ch === 'X' ? 'x' : ch === 'O' ? 'o' : '') + (g.last && g.last[0] === r && g.last[1] === col ? ' last' : '') + (win[r + ',' + col] ? ' win' : '')));
       }
-      b.addEventListener('click', ev => { ev.stopPropagation(); gameAct(c, 'drop', { c: col }); }); board.append(b);
+      b.addEventListener('click', ev => { ev.stopPropagation(); gameAct(c, 'drop', { c: col }, g1 => { for (let r = 5; r >= 0; r--) if (g1.b[r][col] === '.') { g1.b[r] = g1.b[r].slice(0, col) + (pi ? 'O' : 'X') + g1.b[r].slice(col + 1); g1.last = [r, col]; break; } g1.turn = 1 - g1.turn; }); }); board.append(b);
     }
     const st = statusText(g, pi); gb.append(playersBar(g), board, gh('div', 'gstatus ' + st.k, st.t));
   };
@@ -2679,6 +2691,7 @@ var POOL = (function () {
 
   /* ----- watching: viewer count, Watch button, small chat on public two-player cards ----- */
   function quietAct(c, act, args) {
+    if (act === 'chat') heat(25000);
     return api('gameAction', { id: c.id, act: act, args: args || {} }).then(r => {
       if (r && r.ok) { const m = c.m; m.text = r.text; m.edited = r.edited; editSince = Math.max(editSince || 0, r.edited || 0); c.update(m); }
       return r;
@@ -3328,9 +3341,15 @@ var POOL = (function () {
 
   /* -------------------------------------------------------------- polling */
   function setConn(ok) { $('#conn').classList.toggle('on', !ok); }
+  /* How soon to ask again. Fast while something is going on (you just sent something, someone is typing or replying, a game is being played), slower when quiet. */
+  let hotUntil = 0;
+  function heat(ms) { hotUntil = Math.max(hotUntil, Date.now() + (ms || 20000)); }
   function pollDelay() {
-    if (document.hidden || !document.hasFocus()) return 3000;
-    return Date.now() - lastActive < 30000 ? 1800 : POLL_MS;      // check a bit faster while you're actively chatting
+    if (document.hidden) return 3500;
+    let live = false; try { live = liveGameOpen(); } catch (e) {}
+    if (Date.now() < hotUntil || live) return 1000;
+    if (!document.hasFocus()) return POLL_MS;
+    return Date.now() - lastActive < 30000 ? 1600 : POLL_MS;
   }
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(poll, ms || pollDelay()); }
   ['keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
@@ -3338,8 +3357,9 @@ var POOL = (function () {
   function poll() {
     if (polling || !API || authDead || !session) return; polling = true;
     const req = { color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, idle: isIdle(), typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
+    const t0 = Date.now();
     api('poll', req)
-      .then(r => { polling = false; if (!r || !r.ok) throw new Error('bad response'); setConn(true); try { onPoll(r); } catch (e) { console.error(e); } if (again) { again = false; poll(); } else schedule(); })
+      .then(r => { polling = false; if (!r || !r.ok) throw new Error('bad response'); setConn(true); try { onPoll(r); } catch (e) { console.error(e); } if (again) { again = false; poll(); } else schedule(Math.max(250, pollDelay() - (Date.now() - t0))); })
       .catch(() => { polling = false; setConn(false); schedule(4000); });
   }
   function onPoll(r) {
@@ -3356,6 +3376,7 @@ var POOL = (function () {
 
     const first = !loaded; loaded = true;
     const incoming = [], incomingIds = new Set();
+    if (!first && ((r.typing && r.typing.length) || (r.edits && r.edits.length) || r.msgs.some(m => m.uid !== me.uid))) heat(15000);
     r.msgs.forEach(m => { if (!msgs.has(m.id)) { msgs.set(m.id, m); incoming.push(m); incomingIds.add(m.id); } lastId = Math.max(lastId, m.id); });
 
     // edits made by others
@@ -3511,8 +3532,13 @@ var POOL = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-15-a';
+  const BUILD = '2026-12-15-b';
   const CHANGELOG = [
+    { id: '2026-12-15-b', ts: '2026-12-15T19:46:00-05:00', title: 'Big speed boost', items: [
+      'Chat and games now react much faster: the server does far less work on every check, so messages, moves and replies come through sooner.',
+      'Tic-tac-toe and Connect Four moves show up the instant you click, then the server confirms them (and takes a move back if it was refused).',
+      'The page checks for news about once a second while you are chatting, playing or watching a game, and slows down when things are quiet.',
+      'Fixed: a busy channel could make every check slow once the recent history outgrew the server cache.' ] },
     { id: '2026-12-15-a', ts: '2026-12-15T14:55:00-05:00', title: 'Profiles, threads, pins, Battleship and more', items: [
       'Fixed: messages failing to send ("message failed to send") for everyone.',
       'Profiles: click anyone to see their avatar, bio, pronouns, role, join date and whether they are online, idle or offline. Edit yours in Settings. Pick your own avatar and profile colors.',
