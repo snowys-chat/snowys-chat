@@ -2,12 +2,13 @@
 <!-- GAMES_PATCHED -->
 <!-- SOCIAL_PATCHED -->
 <!-- EXTRAS_PATCHED -->
+<!-- LEVELS_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-16-a">
+  <meta name="build" content="2026-12-16-b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -727,6 +728,183 @@
     .bchip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
     #profEdit select { max-width: 220px; }
 /*EXTRASCSS_END*/
+/*LEVELSCSS_BEGIN*/
+    /* ---- levels, frames and name styles ---- */
+    .av.hasfr { position: relative; overflow: visible; }
+    .frm { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); transform: translate(-50%, -50%); pointer-events: none; z-index: 2; }
+    .frm * { box-sizing: border-box; }
+    .frm::before { content: ''; position: absolute; inset: 14.3%; border-radius: 50%; }
+    .frm .pt { position: absolute; }
+    /* animations only run where the animation setting allows (and never under reduced motion) */
+    .frm, .frm *, .nmx, .nmx::after, .pfx, .pfx *, .pfx::after { animation-play-state: paused !important; }
+    body.anim-all .frm, body.anim-all .frm *, body.anim-all .nmx, body.anim-all .nmx::after, body.anim-all .pfx, body.anim-all .pfx *, body.anim-all .pfx::after { animation-play-state: running !important; }
+    body.anim-prof .pcard .frm, body.anim-prof .pcard .frm *, body.anim-prof .pcard .nmx, body.anim-prof .pcard .pfx, body.anim-prof .pcard .pfx *, body.anim-prof .pcard .pfx::after,
+    body.anim-prof .rw .frm, body.anim-prof .rw .frm *, body.anim-prof .rw .nmx, body.anim-prof .rw .pfx, body.anim-prof .rw .pfx *, body.anim-prof .rw .pfx::after { animation-play-state: running !important; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+    @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
+    @keyframes nmShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+    .f-ring::before { border: max(2px, calc(var(--s) * .05)) solid rgba(255,255,255,.88); box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+    .f-glow::before { box-shadow: 0 0 calc(var(--s) * .22) calc(var(--s) * .04) rgba(130,170,255,.85), inset 0 0 calc(var(--s) * .08) rgba(130,170,255,.6); border: 2px solid rgba(190,210,255,.9); }
+    .f-neon::before { border: max(2px, calc(var(--s) * .05)) solid #ff4fd8; box-shadow: 0 0 calc(var(--s) * .16) #ff4fd8, 0 0 calc(var(--s) * .3) #38e1ff, inset 0 0 calc(var(--s) * .12) #38e1ff; animation: pulseGlow 1.8s ease-in-out infinite; }
+
+    /* sakura: a pink ring, petals falling across the avatar */
+    .f-sakura::before { border: max(2px, calc(var(--s) * .045)) solid #f7a8c6; box-shadow: 0 0 calc(var(--s) * .14) rgba(247,168,198,.8); }
+    .f-sakura .pt { top: -4%; left: calc(6% + var(--i) * 12.5%); width: calc(var(--s) * .17); height: calc(var(--s) * .12); background: linear-gradient(135deg, #ffe3ee, #f48fb1); border-radius: 70% 0 70% 0; opacity: 0; animation: petal 5.6s linear infinite; animation-delay: calc(var(--i) * -.75s); }
+    @keyframes petal { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(calc(var(--s) * .14), calc(var(--s) * .62)) rotate(200deg); } 88% { opacity: 1; } 100% { transform: translate(calc(var(--s) * -.1), calc(var(--s) * 1.35)) rotate(380deg); opacity: 0; } }
+
+    .f-frost::before { border: max(2px, calc(var(--s) * .05)) solid #c9ecff; box-shadow: 0 0 calc(var(--s) * .16) #8fd3ff, inset 0 0 calc(var(--s) * .1) rgba(255,255,255,.7); }
+    .f-frost .pt { top: -2%; left: calc(5% + var(--i) * 11.5%); width: calc(var(--s) * .075); height: calc(var(--s) * .075); background: #fff; border-radius: 50%; box-shadow: 0 0 5px #bfe6ff; opacity: 0; animation: snow 6s linear infinite; animation-delay: calc(var(--i) * -.8s); }
+    @keyframes snow { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(calc(var(--s) * .08), calc(var(--s) * .6)); } 90% { opacity: .9; } 100% { transform: translate(calc(var(--s) * -.05), calc(var(--s) * 1.3)); opacity: 0; } }
+
+    .f-embers::before { border: max(2px, calc(var(--s) * .05)) solid #ff8a3d; box-shadow: 0 0 calc(var(--s) * .2) #ff5a00, inset 0 0 calc(var(--s) * .1) rgba(255,120,0,.6); animation: pulseGlow 1.6s ease-in-out infinite; }
+    .f-embers .pt { bottom: 10%; left: calc(14% + var(--i) * 10.5%); width: calc(var(--s) * .1); height: calc(var(--s) * .1); background: radial-gradient(circle, #fff3b0, #ff8a00 60%, transparent); border-radius: 50%; opacity: 0; animation: ember 2.6s ease-out infinite; animation-delay: calc(var(--i) * -.37s); }
+    @keyframes ember { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc((var(--i) - 3) * var(--s) * .04), calc(var(--s) * -.75)) scale(.3); opacity: 0; } }
+
+    .f-laurel::before { border: 1px solid rgba(255,215,100,.35); }
+    .f-laurel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 3px rgba(255,200,60,.55)); animation: pulseGlow 3.2s ease-in-out infinite; }
+
+    .f-storm::before { border: max(2px, calc(var(--s) * .05)) solid #8fb4ff; box-shadow: 0 0 calc(var(--s) * .2) rgba(80,120,255,.8), inset 0 0 calc(var(--s) * .14) rgba(30,40,90,.9); animation: stormRing 3.4s steps(1) infinite; }
+    @keyframes stormRing { 0%, 100% { border-color: #8fb4ff; } 46% { border-color: #8fb4ff; } 47% { border-color: #ffffff; box-shadow: 0 0 calc(var(--s) * .4) #fff; } 49% { border-color: #8fb4ff; } 52% { border-color: #fff; } 54% { border-color: #8fb4ff; } }
+    .f-storm svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .f-storm .bolt { fill: #fff6b0; stroke: #ffe66b; stroke-width: 1; opacity: .45; filter: drop-shadow(0 0 3px #ffe66b); animation: bolt 3.4s steps(1) infinite; }
+    .f-storm .bolt.b2 { animation-delay: -1.7s; }
+    @keyframes bolt { 0%, 44% { opacity: .45; } 46% { opacity: 1; } 48% { opacity: .2; } 51% { opacity: 1; } 53%, 100% { opacity: .45; } }
+
+    .f-aurora::before { background: conic-gradient(#5ef2a6, #4fd8ff, #a56bff, #ff7ad9, #5ef2a6); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); animation: spin 6s linear infinite; filter: drop-shadow(0 0 5px rgba(120,255,200,.7)); }
+
+    .f-galaxy::before { border: max(2px, calc(var(--s) * .05)) solid #3a2a7a; box-shadow: 0 0 calc(var(--s) * .22) rgba(130,90,255,.85), inset 0 0 calc(var(--s) * .12) rgba(20,10,60,.9); }
+    .f-galaxy .pt { inset: calc(var(--i) * 3%); animation: spin calc(5s + var(--i) * 3s) linear infinite; }
+    .f-galaxy .pt:nth-child(2) { animation-direction: reverse; }
+    .f-galaxy .pt::after { content: ''; position: absolute; top: 0; left: 50%; width: calc(var(--s) * .1); height: calc(var(--s) * .1); margin-left: calc(var(--s) * -.05); background: #fff; border-radius: 50%; box-shadow: 0 0 6px 2px #b9a7ff, 0 0 12px 3px rgba(130,90,255,.7); }
+
+    .f-phoenix::before { background: conic-gradient(#ff3d00, #ffb300, #fff176, #ff6d00, #ff3d00); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); animation: spin 3.5s linear infinite; filter: drop-shadow(0 0 6px rgba(255,110,0,.9)); }
+    .f-phoenix .pt { bottom: 6%; left: calc(8% + var(--i) * 11%); width: calc(var(--s) * .1); height: calc(var(--s) * .2); background: linear-gradient(to top, #ff3d00, #ffb300 55%, rgba(255,230,120,0)); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; opacity: 0; transform-origin: 50% 100%; animation: flame 1.9s ease-out infinite; animation-delay: calc(var(--i) * -.24s); }
+    @keyframes flame { 0% { transform: translateY(0) scale(.5); opacity: 0; } 20% { opacity: .95; } 100% { transform: translateY(calc(var(--s) * -.5)) scale(1.1, 1.4); opacity: 0; } }
+
+    .f-ascend::before { background: conic-gradient(#fff2a8, #ffd54f, #fffbe6, #ffc107, #fff2a8); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); animation: spin 5s linear infinite; filter: drop-shadow(0 0 7px rgba(255,220,100,.95)); }
+    .f-ascend .glow { position: absolute; inset: 8%; border-radius: 50%; box-shadow: 0 0 calc(var(--s) * .3) rgba(255,230,140,.6); animation: pulseGlow 2.4s ease-in-out infinite; }
+    .f-ascend .pt { inset: 4%; animation: spin 12s linear infinite; animation-delay: calc(var(--i) * -1.5s); }
+    .f-ascend .pt::after { content: ''; position: absolute; top: 0; left: 50%; width: calc(var(--s) * .08); height: calc(var(--s) * .08); margin-left: calc(var(--s) * -.04); background: #fffbe0; border-radius: 50%; box-shadow: 0 0 6px 2px #ffe58a, 0 0 14px 4px rgba(255,200,60,.6); }
+    .f-ascend .halo { position: absolute; top: -2%; left: 27%; width: 46%; height: 13%; border: max(2px, calc(var(--s) * .035)) solid #ffe27a; border-radius: 50%; box-shadow: 0 0 8px #ffd54f, inset 0 0 6px rgba(255,235,150,.9); transform: rotate(-5deg); animation: halobob 3s ease-in-out infinite; }
+    @keyframes halobob { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(calc(var(--s) * .04)) rotate(-3deg); } }
+
+    .f-guard::before { border: max(2px, calc(var(--s) * .05)) solid #a9bddb; box-shadow: 0 0 calc(var(--s) * .14) rgba(130,170,255,.7); animation: pulseGlow 3s ease-in-out infinite; }
+    .f-guard .shld { position: absolute; right: 8%; bottom: 8%; width: 34%; height: 34%; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); animation: pulseGlow 3s ease-in-out infinite; }
+
+    /* the owner's crown sits on top of the avatar */
+    .f-crown::before { border: 1.5px solid rgba(255,214,102,.6); box-shadow: 0 0 calc(var(--s) * .12) rgba(255,200,60,.55); }
+    .f-crown .crown { position: absolute; left: 25%; top: -7%; width: 50%; height: 36%; transform: rotate(-8deg); transform-origin: 50% 90%; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+    .f-crown .glint { animation: glint 4.2s ease-in-out infinite; }
+    @keyframes glint { 0%, 55% { transform: translateX(-60px); } 80%, 100% { transform: translateX(130px); } }
+    .f-crown .sp { position: absolute; width: calc(var(--s) * .13); height: calc(var(--s) * .13); background: #fff7c2; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.2s ease-in-out infinite; }
+    .f-crown .sp.s1 { left: 18%; top: 4%; } .f-crown .sp.s2 { right: 14%; top: 0; animation-delay: -.8s; } .f-crown .sp.s3 { left: 60%; top: -8%; animation-delay: -1.5s; width: calc(var(--s) * .09); height: calc(var(--s) * .09); }
+    .frm.sm .pt:nth-child(n+5) { display: none; }
+    .frm.sm .sp.s3 { display: none; }
+
+    /* name styles */
+    .nmx { font-weight: 600; }
+    .nmx.grad { color: transparent !important; -webkit-background-clip: text; background-clip: text; background-size: 220% 100%; animation: nmShift 5s linear infinite alternate; }
+    .nm-n_sunset { background-image: linear-gradient(90deg, #ff9a56, #ff5e8a, #c86bff); }
+    .nm-n_ocean { background-image: linear-gradient(90deg, #2fd0ff, #3b82f6, #5eead4); }
+    .nm-n_shimmer { background-image: linear-gradient(110deg, #aebcf2 20%, #ffffff 42%, #aebcf2 64%); background-size: 260% 100%; }
+    html[data-theme="light"] .nm-n_shimmer { background-image: linear-gradient(110deg, #4d62b0 20%, #8ea3ef 42%, #4d62b0 64%); }
+    .nm-n_inferno { background-image: linear-gradient(90deg, #ff3d00, #ff9100, #ffd600, #ff3d00); }
+    .nm-n_flicker { color: #7df9ff !important; text-shadow: 0 0 5px #00e5ff, 0 0 12px #00b8d4; animation: flick 3.4s steps(1) infinite; }
+    html[data-theme="light"] .nm-n_flicker { color: #008fa8 !important; text-shadow: 0 0 4px rgba(0,200,230,.55); }
+    @keyframes flick { 0%, 100% { opacity: 1; } 8% { opacity: .35; } 10% { opacity: 1; } 12% { opacity: .5; } 14% { opacity: 1; } 62% { opacity: 1; } 63% { opacity: .4; } 65% { opacity: 1; } }
+    .nm-n_holo { background-image: linear-gradient(100deg, #ff9ad5, #9ad7ff, #c3ff9a, #ffe39a, #ff9ad5); background-size: 320% 100%; }
+    html[data-theme="light"] .nm-n_holo { background-image: linear-gradient(100deg, #d6329a, #2f8fd6, #4aa61f, #c58d0a, #d6329a); }
+    .nm-n_prism { background-image: linear-gradient(90deg, #ff4d6d, #ffb84d, #f6ff4d, #4dff88, #4dc8ff, #b04dff, #ff4d6d); background-size: 400% 100%; animation-duration: 3.2s; }
+    .nm-n_prism::after { content: '\2726'; display: inline-block; margin-left: 3px; color: #fff; -webkit-text-fill-color: #fff; text-shadow: 0 0 6px #fff, 0 0 12px #ffd8ff; animation: twinkle 1.5s ease-in-out infinite; }
+    .nm-n_royal { background-image: linear-gradient(100deg, #b8860b, #ffe27a, #f1b52a, #fff2b0, #b8860b); background-size: 300% 100%; filter: drop-shadow(0 0 3px rgba(255,200,60,.5)); }
+    .nm-n_guard { background-image: linear-gradient(100deg, #6fa8ff, #cfe0ff, #7fb0ff, #e6eeff, #6fa8ff); background-size: 300% 100%; }
+    html[data-theme="light"] .nm-n_guard { background-image: linear-gradient(100deg, #2f63c9, #5b8fe8, #2f63c9); }
+    html[data-theme="light"] .nm-n_royal { background-image: linear-gradient(100deg, #8a5a00, #c58d0a, #8a5a00, #d9a21c, #8a5a00); }
+    html[data-theme="light"] .nm-n_inferno { background-image: linear-gradient(90deg, #d32f00, #e36a00, #c99a00, #d32f00); }
+    html[data-theme="light"] .nm-n_sunset { background-image: linear-gradient(90deg, #e0661f, #d62c63, #8a3fd0); }
+
+    /* titles and the level section on profile cards */
+    .ptitle { display: inline-block; margin-top: 4px; padding: 1px 8px; font-size: .72em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; background: color-mix(in srgb, var(--accent, #5865f2) 20%, transparent); color: var(--text); }
+    .ptitle.asc { background: linear-gradient(90deg, #ffe27a, #ff9ad5, #7ad7ff, #ffe27a); background-size: 300% 100%; color: #2a1b00; animation: nmShift 4s linear infinite alternate; }
+    .plvl { margin: 8px 0 2px; cursor: pointer; }
+    #lbBtn { margin-left: auto; } #lbBtn + #updBtn { margin-left: 0; }
+    .lvt { display: flex; align-items: center; gap: 8px; font-size: .86em; }
+    .lvpill { padding: 1px 9px; border-radius: 999px; font-weight: 800; background: var(--accent, #5865f2); color: #fff; }
+    .lvpill.max { background: linear-gradient(90deg, #ffd54f, #ff9ad5, #7ad7ff); color: #2a1b00; }
+    .plvl .lvr { margin-left: auto; opacity: .75; }
+    .pbar { height: 7px; border-radius: 999px; background: var(--input); overflow: hidden; margin-top: 5px; }
+    .pbar > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent, #5865f2), #9fb0ff); transition: width .5s cubic-bezier(.2, .8, .3, 1); }
+    .pbar > i.max { background: linear-gradient(90deg, #ffd54f, #ff9ad5, #7ad7ff); }
+    .plvl small { opacity: .7; display: block; margin-top: 3px; font-size: .78em; }
+
+    /* card effects drawn over the profile banner */
+    .pbanner { position: relative; overflow: hidden; }
+    .pfx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .pfx .pt { position: absolute; }
+    .pfx.c_blossom .pt { top: -12px; left: calc(var(--i) * 8.5%); width: 11px; height: 8px; background: linear-gradient(135deg, #ffe3ee, #f48fb1); border-radius: 70% 0 70% 0; opacity: 0; animation: cpetal 5s linear infinite; animation-delay: calc(var(--i) * -.45s); }
+    @keyframes cpetal { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(24px, 80px) rotate(300deg); opacity: 0; } }
+    .pfx.c_blossom { background: linear-gradient(180deg, rgba(255,200,220,.28), transparent); }
+    .pfx.c_aurora { background: linear-gradient(115deg, rgba(60,255,170,.5), rgba(70,160,255,.45), rgba(170,90,255,.5), rgba(60,255,170,.5)); background-size: 300% 100%; animation: nmShift 7s linear infinite alternate; mix-blend-mode: screen; }
+    .pfx.c_stars .pt { top: -20px; left: calc(var(--i) * 10%); width: 2px; height: 22px; background: linear-gradient(to bottom, transparent, #fff); border-radius: 2px; opacity: 0; transform: rotate(28deg); animation: fstar 3s linear infinite; animation-delay: calc(var(--i) * -.33s); }
+    @keyframes fstar { 0% { transform: translate(0, 0) rotate(28deg); opacity: 0; } 15% { opacity: .95; } 100% { transform: translate(-50px, 110px) rotate(28deg); opacity: 0; } }
+    .pfx.c_stars { background: linear-gradient(180deg, rgba(10,12,40,.55), rgba(10,12,40,.1)); }
+    .pfx.c_space, .pfx.c_cosmic { background: radial-gradient(ellipse at 30% 20%, rgba(120,90,255,.35), transparent 60%), #05060f; }
+    .pfx.c_space .pt, .pfx.c_cosmic .pt { width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.21s); }
+    .pfx.c_nebula { background: radial-gradient(circle at 20% 30%, rgba(255,90,200,.55), transparent 45%), radial-gradient(circle at 75% 60%, rgba(80,120,255,.55), transparent 50%), radial-gradient(circle at 50% 90%, rgba(150,60,255,.5), transparent 50%), #0a0618; background-size: 160% 160%; animation: nmShift 9s ease-in-out infinite alternate; }
+    .pfx.c_cosmic::after { content: ''; position: absolute; inset: -40%; background: conic-gradient(from 0deg, rgba(255,120,220,.0), rgba(120,160,255,.35), rgba(255,220,120,.0), rgba(180,90,255,.35), rgba(255,120,220,0)); animation: spin 24s linear infinite; mix-blend-mode: screen; }
+    .pcard[data-cs="c_cosmic"] { box-shadow: 0 0 0 1px rgba(139,108,255,.55), 0 8px 44px rgba(108,76,255,.4); }
+    .pcard[data-cs="c_nebula"] { box-shadow: 0 0 0 1px rgba(255,90,200,.35), 0 8px 34px rgba(150,60,255,.3); }
+
+    /* rewards and level board */
+    .modal .card.rw { width: min(760px, 96vw); max-height: 90vh; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    .rw .rwh { padding: 16px 18px 10px; border-bottom: 1px solid var(--border); }
+    .rw .rwh h2 { margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
+    .rw .rwx { margin-left: auto; }
+    .rw .rwsum { display: flex; gap: 14px; align-items: center; }
+    .rw .rwsum .rwbar { flex: 1; min-width: 0; }
+    .rw .rwnext { font-size: .86em; opacity: .85; margin-top: 4px; }
+    .rw .rwf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+    .rw .rwf button.on { background: var(--accent, #5865f2); color: #fff; border-color: transparent; }
+    .rw .rwf label { margin-left: auto; font-size: .84em; display: flex; gap: 6px; align-items: center; }
+    .rw .rwlist { overflow-y: auto; padding: 8px 18px 18px; flex: 1; }
+    .rw .rwg { margin-top: 14px; }
+    .rw .rwg h3 { margin: 0 0 6px; font-size: .9em; display: flex; gap: 8px; align-items: center; }
+    .rw .rwg h3 span { font-weight: 500; opacity: .7; font-size: .9em; }
+    .rw .rwg.done h3 { opacity: .8; }
+    .rw .rwgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .rw .rwi { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; min-height: 128px; }
+    .rw .rwi.locked .rwp { filter: grayscale(.85) brightness(.75); opacity: .75; }
+    .rw .rwi.worn { border-color: var(--accent, #5865f2); box-shadow: 0 0 0 1px var(--accent, #5865f2) inset; }
+    .rw .rwp { height: 96px; display: grid; place-items: center; width: 100%; position: relative; overflow: visible; }
+    .rw .rwp .pfx { position: absolute; inset: 0; border-radius: 8px; }
+    .rw .rwi b { font-size: .88em; }
+    .rw .rwi small { opacity: .7; font-size: .76em; }
+    .rw .rwi .btn { padding: 2px 10px; font-size: .8em; margin-top: auto; }
+    .rw .rwnow { margin: 14px 0 0; padding: 4px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent, #5865f2) 22%, transparent); font-size: .84em; font-weight: 700; }
+    .rw .rwstaff { margin-top: 12px; padding: 8px 10px; border: 1px dashed var(--border); border-radius: 10px; }
+    .rw .rwstaff h3 { margin: 0 0 6px; font-size: .9em; }
+    .rw .rwtitle { padding: 2px 10px; border-radius: 999px; background: var(--input); font-size: .8em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .lbrow { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; }
+    .lbrow.me { background: color-mix(in srgb, var(--accent, #5865f2) 20%, transparent); }
+    .lbrow .lbr { width: 26px; text-align: right; opacity: .7; font-weight: 700; }
+    .lbrow .lbn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lbrow .lbl { font-weight: 800; }
+    .lbrow .lbx { opacity: .65; font-size: .82em; width: 76px; text-align: right; }
+    .lbrow.top1 .lbr { color: #ffd54f; opacity: 1; } .lbrow.top2 .lbr { color: #cfd8dc; opacity: 1; } .lbrow.top3 .lbr { color: #d99a6c; opacity: 1; }
+    #lvBox h3, #xpBox h3 { margin: 12px 0 6px; }
+    #lvBox .lvrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+    #xpBox { display: none; } body.owner #xpBox { display: block; }
+    #xpBox .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+    #xpBox select, #xpBox input[type=number] { min-width: 0; }
+    html.mobile .rw .rwgrid { grid-template-columns: repeat(2, 1fr); }
+    html.mobile .modal .card.rw { width: 100vw; max-height: 94vh; border-radius: 16px 16px 0 0; }
+
+
+
+    html[data-theme="light"] .nmx.solid { filter: brightness(.72) saturate(1.3); }
+/*LEVELSCSS_END*/
   </style>
 </head>
 <body>
@@ -735,6 +913,7 @@
     <div class="brand">
       <div class="logo"><i class="ic" data-i="quote"></i></div>
       <div><b>Chat</b></div>
+      <button id="lbBtn" class="icon" type="button" title="Level board"><i class="ic" data-i="trophy"></i></button>
       <button id="updBtn" class="icon" type="button" title="Update log"><i class="ic" data-i="info"></i></button>
     </div>
     <div class="sec"><span>Channels</span><button id="addCh" class="icon adminbtn" title="New channel (admins only)"><i class="ic" data-i="plus"></i></button></div>
@@ -1008,6 +1187,7 @@
     bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
     bellOff: '<path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>',
     info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
     pin: '<path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3v2H7v-2l3-3z"/>',
     thread: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/>',
     flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
@@ -1305,7 +1485,7 @@
       ? "You're the owner. You can do everything an admin can, plus give admin to people or take it away: click someone's name in the online list, or the person icon on their message."
       : "You're logged in as an admin. You can create and change channels, delete messages, and mute people.";
     if (me.admin) loadMutes();
-    if (me.owner) { loadRoles(); loadAccounts(); } else { $('#roleList').innerHTML = ''; $('#acctList').innerHTML = ''; }
+    if (me.owner) { loadRoles(); loadAccounts(); xpBoxLoad(); } else { $('#roleList').innerHTML = ''; $('#acctList').innerHTML = ''; }
   }
   function loadAccounts() {
     const box = $('#acctList');
@@ -1625,6 +1805,8 @@
     a.style.width = a.style.height = size + 'px'; a.style.fontSize = Math.round(size * (u.avatar ? 0.5 : 0.45)) + 'px';
     a.style.background = u.color || '#5865f2'; a.style.color = ink(u.color || '#5865f2');
     if (pic) { a.style.backgroundImage = 'url("' + pic + '")'; a.style.backgroundSize = 'cover'; a.style.backgroundPosition = 'center'; }
+    const fr = u.fr !== undefined ? u.fr : ((u.uid && LOOKS[u.uid] && LOOKS[u.uid][1]) || '');
+    if (fr) addFrame(a, fr, size);
     return a;
   }
   function fmtTime(t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: !S.h24 }); }
@@ -1873,7 +2055,7 @@
     row.append(grouped ? el('div', fmtTime(m.time), 'gutter t') : gav);
     const main = el('div', null, 'mainc');
     if (!grouped) {
-      const h = el('div', null, 'head'), n = el('span', m.name, 'name'); n.style.color = m.color; n.addEventListener('click', () => openProfile(m.uid, n)); h.append(n);
+      const h = el('div', null, 'head'), n = el('span', m.name, 'name'); n.style.color = m.color; nameFx(n, m.uid); n.addEventListener('click', () => openProfile(m.uid, n)); h.append(n);
       if (m.owner) h.append(el('span', 'OWNER', 'badge owner')); else if (m.admin) h.append(el('span', 'ADMIN', 'badge')); else if (m.bot) h.append(el('span', 'BOT', 'badge bot'));
       h.append(el('span', fmtTime(m.time), 'time')); main.append(h);
     }
@@ -1945,7 +2127,7 @@
     $('#onlineCount').textContent = users.length; $('#sideCount').textContent = users.length;
     const box = $('#members'); box.innerHTML = '';
     users.forEach(u => {
-      const row = el('div', null, 'member'); row.append(avatarEl(u, 28), el('span', u.name + (u.uid === me.uid ? ' (you)' : ''), 'mname'));
+      const row = el('div', null, 'member'); const mn = el('span', u.name + (u.uid === me.uid ? ' (you)' : ''), 'mname'); nameFx(mn, u.uid); row.append(avatarEl(u, 28), mn);
       if (u.owner) row.append(el('span', 'OWNER', 'badge owner')); else if (u.admin) row.append(el('span', 'ADMIN', 'badge'));
       row.classList.add('clickable'); if (u.idle) row.classList.add('idle'); row.append(statusDot(u.idle ? 'idle' : 'online')); row.addEventListener('click', () => openProfile(u.uid, row));
       box.append(row);
@@ -1987,7 +2169,7 @@
   function send() {
     const text = input.value.trim();
     if (isMuted() || isLocked()) return;
-    if (text[0] === '/') { const nm = text.slice(1).split(/\s/)[0].toLowerCase(); if (CMDS.some(c => c.n === nm)) { runCommand(text); return; } }
+    if (text[0] === '/') { const nm = text.slice(1).split(/\s/)[0].toLowerCase(); if (nm === 'top') { input.value = ''; autosize(); closeMention(); openBoard(); return; } if (CMDS.some(c => c.n === nm)) { runCommand(text); return; } }
     if (!S.name) { openSettings(true); return; }
     let att = '';
     if (staged) {
@@ -2672,6 +2854,7 @@ var POOL = (function () {
 
   /* ------------------------------------------------------ commands and autofill */
   const CMDS = [
+    { n: 'top', d: 'Level leaderboard (works in every channel)' },
     { n: 'challenge', d: 'Challenge someone to a game', a: '@name game' },
     { n: 'blackjack', d: 'Blackjack against the dealer' },
     { n: 'rps', d: 'Rock-paper-scissors vs the Dealer' },
@@ -2693,7 +2876,8 @@ var POOL = (function () {
   /** What should the pop-up above the message box offer for what's typed so far? */
   function cmdSuggest() {
     const v = input.value, ch = currentChannel();
-    if (v[0] !== '/' || input.selectionStart !== v.length || !ch || !ch.games) return null;
+    if (v[0] !== '/' || input.selectionStart !== v.length || !ch) return null;
+    if (!ch.games) { const q0 = v.slice(1).toLowerCase(); return (!/\s/.test(q0) && 'top'.indexOf(q0) === 0) ? { head: 'Commands', items: [{ kind: 'cmd', c: CMDS[0], insert: '/top' }] } : null; }
     const m = v.match(/^\/(\S*)([\s\S]*)$/), name = m[1].toLowerCase(), rest = m[2];
     if (!rest) {
       const list = CMDS.filter(c => c.n.indexOf(name) === 0);
@@ -2973,19 +3157,21 @@ var POOL = (function () {
   function statBox(n, label) { const b = el('div', null, 'pstatbox'); b.append(el('b', String(n)), el('span', label)); return b; }
   /** Builds a whole profile card into `card`. Used for the real card and for the live preview in the editor (preview = true). */
   function fillCard(card, p, uid, anchor, preview) {
-    card.innerHTML = '';
+    card.innerHTML = ''; delete card.dataset.cs;
     const base = p.profileColor || p.avatarColor || colorOf(uid, '#5865f2');
     card.style.setProperty('--pc', base);
     const banner = el('div', null, 'pbanner'); banner.style.background = base;
     if (safeImg(p.banner)) { banner.style.backgroundImage = 'url("' + p.banner + '")'; banner.classList.add('img'); }
-    const av = avatarEl({ uid: uid, name: p.display, color: p.avatarColor || colorOf(uid), avatar: preview ? (S.avatar || '') : avatarOf(uid), pic: p.pic || '' }, 72); av.classList.add('pav');
+    const av = avatarEl({ uid: uid, name: p.display, color: p.avatarColor || colorOf(uid), avatar: preview ? (S.avatar || '') : avatarOf(uid), pic: p.pic || '', fr: p.cz ? (p.cz.fr || '') : undefined }, 72); av.classList.add('pav');
     const wrap = el('div', null, 'pavwrap'); wrap.append(av, statusDot(p.status));
     const body = el('div', null, 'pbody');
-    const nm = el('div', null, 'pname'); nm.append(el('b', p.display));
+    const nm = el('div', null, 'pname'); const nb = el('b', p.display); nameFx(nb, uid, p.cz ? (p.cz.nm || '') : undefined); nm.append(nb);
     if (p.role === 'owner') nm.append(el('span', 'OWNER', 'badge owner')); else if (p.role === 'admin') nm.append(el('span', 'ADMIN', 'badge')); else if (p.role === 'bot') nm.append(el('span', 'BOT', 'badge bot'));
     const sub = el('div', null, 'psub'); sub.append(el('span', '@' + p.username));
     if (p.pronouns) sub.append(el('span', '·'), el('span', p.pronouns));
     body.append(nm, sub);
+    if (p.cz && p.cz.tt && COSM_BY[p.cz.tt]) body.append(titleEl(p.cz.tt));
+    if (p.lvl && !preview) body.append(levelBlock(p, uid));
     if (p.statusLine && (p.statusLine.t || p.statusLine.e)) {
       const sl = el('div', null, 'pstatusline'); if (p.statusLine.e) sl.append(el('span', p.statusLine.e, 'se')); if (p.statusLine.t) sl.append(el('span', p.statusLine.t)); body.append(sl);
     }
@@ -3024,6 +3210,7 @@ var POOL = (function () {
       if (me.owner && p.role !== 'bot') { const b = el('button', 'Badges…', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => ownerBadges(uid, p)); act.append(b); }
     }
     if (act.children.length) body.append(act);
+    if (p.cz && p.cz.cd && COSM_BY[p.cz.cd]) { banner.append(cardFx(p.cz.cd)); card.dataset.cs = p.cz.cd; }
     card.append(banner, wrap, body);
   }
   /** Owner only: give or take away the special badges. */
@@ -3576,6 +3763,394 @@ var POOL = (function () {
     emoRender();
   }
 /*EXTRASJS_END*/
+/*LEVELSJS_BEGIN*/
+/* Cosmetic catalogue shared by the server and the page. s = slot, l = level that unlocks it, r = staff role needed (instead of a level). */
+const COSM = [
+  { id: 'n_sky',     s: 'name',  l: 2,   n: 'Sky',            v: '#6ec1ff' },
+  { id: 'n_coral',   s: 'name',  l: 4,   n: 'Coral',          v: '#ff8a80' },
+  { id: 'n_mint',    s: 'name',  l: 6,   n: 'Mint',           v: '#69f0ae' },
+  { id: 'n_lav',     s: 'name',  l: 8,   n: 'Lavender',       v: '#b39ddb' },
+  { id: 'n_gold',    s: 'name',  l: 12,  n: 'Gold',           v: '#ffd54f' },
+  { id: 'n_sunset',  s: 'name',  l: 18,  n: 'Sunset' },
+  { id: 'n_ocean',   s: 'name',  l: 25,  n: 'Ocean' },
+  { id: 'n_shimmer', s: 'name',  l: 33,  n: 'Shimmer' },
+  { id: 'n_inferno', s: 'name',  l: 45,  n: 'Inferno' },
+  { id: 'n_flicker', s: 'name',  l: 65,  n: 'Neon flicker' },
+  { id: 'n_holo',    s: 'name',  l: 85,  n: 'Holographic' },
+  { id: 'n_prism',   s: 'name',  l: 100, n: 'Prismatic' },
+  { id: 'n_guard',   s: 'name',  r: 'admin', n: 'Guardian blue' },
+  { id: 'n_royal',   s: 'name',  r: 'owner', n: 'Royal gold' },
+  { id: 'f_ring',    s: 'frame', l: 5,   n: 'Clean ring' },
+  { id: 'f_glow',    s: 'frame', l: 9,   n: 'Soft glow' },
+  { id: 'f_neon',    s: 'frame', l: 10,  n: 'Neon pulse' },
+  { id: 'f_sakura',  s: 'frame', l: 20,  n: 'Sakura' },
+  { id: 'f_frost',   s: 'frame', l: 30,  n: 'Frost' },
+  { id: 'f_embers',  s: 'frame', l: 40,  n: 'Embers' },
+  { id: 'f_laurel',  s: 'frame', l: 50,  n: 'Golden laurel' },
+  { id: 'f_storm',   s: 'frame', l: 60,  n: 'Storm' },
+  { id: 'f_aurora',  s: 'frame', l: 75,  n: 'Aurora ring' },
+  { id: 'f_galaxy',  s: 'frame', l: 80,  n: 'Galaxy' },
+  { id: 'f_phoenix', s: 'frame', l: 90,  n: 'Phoenix' },
+  { id: 'f_ascend',  s: 'frame', l: 100, n: 'Ascended halo' },
+  { id: 'f_guard',   s: 'frame', r: 'admin', n: 'Guardian shield' },
+  { id: 'f_crown',   s: 'frame', r: 'owner', n: 'Royal crown' },
+  { id: 'c_blossom', s: 'card',  l: 22,  n: 'Cherry blossom' },
+  { id: 'c_aurora',  s: 'card',  l: 35,  n: 'Aurora' },
+  { id: 'c_stars',   s: 'card',  l: 55,  n: 'Falling stars' },
+  { id: 'c_space',   s: 'card',  l: 70,  n: 'Starfield' },
+  { id: 'c_nebula',  s: 'card',  l: 95,  n: 'Nebula' },
+  { id: 'c_cosmic',  s: 'card',  l: 100, n: 'Cosmic' },
+  { id: 't_new',     s: 'title', l: 3,   n: 'Newcomer' },
+  { id: 't_reg',     s: 'title', l: 7,   n: 'Regular' },
+  { id: 't_chat',    s: 'title', l: 15,  n: 'Chatterbox' },
+  { id: 't_owl',     s: 'title', l: 28,  n: 'Night Owl' },
+  { id: 't_vet',     s: 'title', l: 38,  n: 'Veteran' },
+  { id: 't_half',    s: 'title', l: 50,  n: 'Half-Century' },
+  { id: 't_elite',   s: 'title', l: 75,  n: 'Elite' },
+  { id: 't_almost',  s: 'title', l: 95,  n: 'Almost Ascended' },
+  { id: 't_asc',     s: 'title', l: 100, n: 'Ascended' }
+];
+const COSM_BY = {}; COSM.forEach(function (c) { COSM_BY[c.id] = c; });
+const LV_MAX = 100;
+function xpNeed_(n) { return Math.round(15 + 9.83 * Math.pow(n - 1, 1.2)); }           // XP to go from level n to n + 1
+const XP_CUM = (function () { const a = [0, 0]; for (let n = 1; n < LV_MAX; n++) a.push(a[n] + xpNeed_(n)); return a; })();   // XP_CUM[n] = total XP needed to reach level n
+const XP_TOP = XP_CUM[LV_MAX];
+function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (xp >= XP_CUM[mid]) lo = mid; else hi = mid - 1; } return lo; }
+
+  /* ============================================================== levels, cosmetics, rewards */
+  let LOOKS = {}, lookVer = -1, xdDay = 0, myXp = 0, xpMult = 1, WORN = null;
+  function looksApply(map, ver) {
+    LOOKS = {}; Object.keys(map || {}).forEach(u => { const v = map[u]; if (Array.isArray(v)) LOOKS[u] = [String(v[0] || ''), String(v[1] || '')]; });
+    lookVer = ver; store.set('looks', { v: ver, m: LOOKS });
+  }
+  (function () { const sv = store.get('looks', null); if (sv && sv.m && typeof sv.v === 'number') looksApply(sv.m, sv.v); })();
+  const SLOT_NAME = { name: 'Name style', frame: 'Avatar frame', card: 'Profile card', title: 'Title' };
+  const GRADS = { n_sunset: 1, n_ocean: 1, n_shimmer: 1, n_inferno: 1, n_holo: 1, n_prism: 1, n_royal: 1, n_guard: 1 };
+  function lvInfo(xp) {
+    xp = Math.max(0, Math.min(XP_TOP, Math.floor(Number(xp) || 0)));
+    const l = levelOf_(xp), a = xp - XP_CUM[l], b = l >= LV_MAX ? 0 : XP_CUM[l + 1] - XP_CUM[l];
+    return { l: l, x: xp, a: a, b: b, pct: b ? Math.max(0, Math.min(1, a / b)) : 1 };
+  }
+  function myRole() { return me.owner ? 'owner' : me.admin ? 'admin' : ''; }
+  function itemOk(it, level, role) {
+    if (it.r === 'owner') return role === 'owner';
+    if (it.r === 'admin') return role === 'owner' || role === 'admin';
+    return level >= it.l;
+  }
+
+  /* ---- name styles */
+  function nameFx(span, uid, force) {
+    const id = force !== undefined ? force : ((uid && LOOKS[uid] && LOOKS[uid][0]) || '');
+    const it = id ? COSM_BY[id] : null;
+    if (!it || it.s !== 'name') return span;
+    span.classList.add('nmx');
+    if (it.v) { span.style.setProperty('color', it.v, 'important'); span.classList.add('solid'); }
+    else { span.classList.add('nm-' + id); if (GRADS[id]) span.classList.add('grad'); }
+    return span;
+  }
+  function titleEl(id) { return el('span', COSM_BY[id].n, 'ptitle' + (id === 't_asc' ? ' asc' : '')); }
+
+  /* ---- frames: small pieces of animated art drawn in the page */
+  let svgN = 0;
+  function mk(tag, attrs, html) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k])); if (html) e.innerHTML = html; return e; }
+  function pts(f, n) { for (let i = 0; i < n; i++) { const p = el('span', null, 'pt'); p.style.setProperty('--i', i); f.append(p); } }
+  function frameEl(id, size) {
+    const f = el('div', null, 'frm f-' + id.slice(2) + (size < 34 ? ' sm' : ''));
+    f.style.setProperty('--s', size + 'px');
+    const n = ++svgN;
+    if (id === 'f_sakura') pts(f, 7);
+    else if (id === 'f_frost') pts(f, 8);
+    else if (id === 'f_embers') pts(f, 7);
+    else if (id === 'f_phoenix') pts(f, 8);
+    else if (id === 'f_galaxy') pts(f, 3);
+    else if (id === 'f_ascend') { f.append(el('span', null, 'glow')); pts(f, 8); f.append(el('span', null, 'halo')); }
+    else if (id === 'f_laurel') {
+      const svg = mk('svg', { viewBox: '0 0 100 100' });
+      svg.innerHTML = '<defs><linearGradient id="lg' + n + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f1c232"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs>';
+      const R = 36;
+      for (let k = 0; k < 9; k++) for (const side of [1, -1]) {
+        const phi = (14 + k * 15) * Math.PI / 180, rr = R + (k % 2 ? 3.2 : 1.2);
+        const x = 50 - side * rr * Math.sin(phi), y = 50 + rr * Math.cos(phi);
+        let ang = Math.atan2(-Math.sin(phi), -Math.cos(phi)) * 180 / Math.PI; if (side === -1) ang = 180 - ang;
+        svg.append(mk('ellipse', { cx: x.toFixed(1), cy: y.toFixed(1), rx: '7.4', ry: '3.1', fill: 'url(#lg' + n + ')', stroke: '#8a5a00', 'stroke-width': '.5', transform: 'rotate(' + (ang + (k % 2 ? 14 : -14) * side).toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' }));
+      }
+      svg.append(mk('circle', { cx: 50, cy: 87, r: 3.2, fill: 'url(#lg' + n + ')', stroke: '#8a5a00', 'stroke-width': '.6' }));
+      f.append(svg);
+    } else if (id === 'f_storm') {
+      const svg = mk('svg', { viewBox: '0 0 100 100' });
+      svg.append(mk('path', { class: 'bolt', d: 'M13 18 L24 18 L17 33 L26 33 L9 58 L14 40 L6 40 Z' }));
+      svg.append(mk('path', { class: 'bolt b2', d: 'M87 18 L76 18 L83 33 L74 33 L91 58 L86 40 L94 40 Z' }));
+      f.append(svg);
+    } else if (id === 'f_guard') {
+      const s = mk('svg', { class: 'shld', viewBox: '0 0 24 28' });
+      s.innerHTML = '<path d="M12 1 L22 5 V13 C22 20 17 25 12 27 C7 25 2 20 2 13 V5 Z" fill="#c9d6ee" stroke="#4a5f8a" stroke-width="1.6"/><path d="M12 5 L18 7.5 V13 C18 17.5 15 21 12 22.5 Z" fill="#8fb0e8"/>';
+      f.append(s);
+    } else if (id === 'f_crown') {
+      const s = mk('svg', { class: 'crown', viewBox: '0 0 100 70' });
+      const body = 'M10 56 L8 18 L32 38 L50 8 L68 38 L92 18 L90 56 Z';
+      s.innerHTML = '<defs><linearGradient id="cg' + n + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#f6c33a"/><stop offset="1" stop-color="#b8860b"/></linearGradient><clipPath id="cc' + n + '"><path d="' + body + '"/></clipPath></defs>' +
+        '<path d="' + body + '" fill="url(#cg' + n + ')" stroke="#8a5a00" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<rect x="8" y="52" width="84" height="13" rx="3.5" fill="url(#cg' + n + ')" stroke="#8a5a00" stroke-width="2.5"/>' +
+        '<circle cx="8" cy="16" r="5" fill="#ffeaa6" stroke="#8a5a00" stroke-width="2"/><circle cx="50" cy="6" r="5.5" fill="#ffeaa6" stroke="#8a5a00" stroke-width="2"/><circle cx="92" cy="16" r="5" fill="#ffeaa6" stroke="#8a5a00" stroke-width="2"/>' +
+        '<circle cx="50" cy="40" r="6.5" fill="#e53935" stroke="#7f0000" stroke-width="1.6"/><circle cx="50" cy="38" r="2" fill="#ffb3b0"/>' +
+        '<circle cx="26" cy="59" r="3.6" fill="#42a5f5" stroke="#0d47a1" stroke-width="1.2"/><circle cx="74" cy="59" r="3.6" fill="#43d17a" stroke="#1b5e20" stroke-width="1.2"/><circle cx="50" cy="59" r="3.6" fill="#ff8ad8" stroke="#8e1c6e" stroke-width="1.2"/>' +
+        '<g clip-path="url(#cc' + n + ')"><g transform="skewX(-20)"><rect class="glint" x="-30" y="0" width="16" height="70" fill="rgba(255,255,255,.7)"/></g></g>';
+      f.append(s);
+      for (const c of ['s1', 's2', 's3']) f.append(el('span', null, 'sp ' + c));
+    }
+    return f;
+  }
+  function addFrame(a, id, size) {
+    if (!COSM_BY[id] || COSM_BY[id].s !== 'frame') return;
+    a.classList.add('hasfr'); a.style.position = 'relative'; a.style.overflow = 'visible';
+    a.append(frameEl(id, size));
+  }
+  function sr(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  function cardFx(id) {
+    const f = el('div', null, 'pfx ' + id);
+    const n = { c_blossom: 11, c_stars: 10, c_space: 18, c_cosmic: 24 }[id] || 0;
+    const r = sr(11);
+    for (let i = 0; i < n; i++) {
+      const p = el('span', null, 'pt'); p.style.setProperty('--i', i);
+      if (id === 'c_space' || id === 'c_cosmic') { p.style.left = (r() * 100).toFixed(1) + '%'; p.style.top = (r() * 100).toFixed(1) + '%'; }
+      f.append(p);
+    }
+    return f;
+  }
+
+  /* ---- level data from the server */
+  function levelsOnPoll(r) {
+    if (typeof r.xd === 'number') xdDay = r.xd;
+    if (typeof r.xpm === 'number') xpMult = r.xpm;
+    if (r.looks && typeof r.lv === 'number' && r.lv !== lookVer) {
+      const had = lookVer >= 0; looksApply(r.looks, r.lv); onlineSig = '';
+      if (had && loaded) renderAll();
+    }
+    if (typeof r.xp === 'number') {
+      myXp = r.xp;
+      const l = levelOf_(myXp), key = 'lvSeen_' + me.uid, seen = store.get(key, null), parts = [];
+      if (r.xpb > 0) parts.push('Daily bonus: +' + r.xpb + ' XP');
+      if (typeof seen !== 'number') store.set(key, l);
+      else if (l > seen) {
+        store.set(key, l);
+        const fresh = COSM.filter(i => i.l && i.l > seen && i.l <= l).map(i => i.n + ' ' + SLOT_NAME[i.s].toLowerCase());
+        parts.push('You reached level ' + l + '.' + (fresh.length ? ' New: ' + fresh.slice(0, 2).join(', ') + (fresh.length > 2 ? ' and ' + (fresh.length - 2) + ' more' : '') : ''));
+      } else if (l < seen) store.set(key, l);
+      if (parts.length) toast(parts.join(' · '));
+      lvBoxUpdate();
+    }
+  }
+
+  /* ---- profile card pieces */
+  function levelBlock(p, uid) {
+    const L = p.lvl, box = el('div', null, 'plvl'), t = el('div', null, 'lvt');
+    t.append(el('span', 'Level ' + L.l, 'lvpill' + (L.l >= LV_MAX ? ' max' : '')));
+    if (L.rank) t.append(el('span', '#' + L.rank + ' of ' + L.of, 'lvr'));
+    const bar = el('div', null, 'pbar'), fill = el('i', null, L.l >= LV_MAX ? 'max' : ''); fill.style.width = (L.b ? Math.round(100 * L.a / L.b) : 100) + '%'; bar.append(fill);
+    box.append(t, bar, el('small', L.b ? L.a.toLocaleString() + ' / ' + L.b.toLocaleString() + ' XP to level ' + (L.l + 1) : 'Max level reached'));
+    box.title = 'See rewards';
+    box.addEventListener('click', () => openRewards({ uid: uid, level: L.l, name: p.display, role: p.role }));
+    return box;
+  }
+
+  /* ---- rewards */
+  let rwEl = null;
+  function closeRewards() { if (rwEl) { rwEl.remove(); rwEl = null; } }
+  function openRewards(opts) {
+    opts = opts || {};
+    const self = !opts.uid || opts.uid === me.uid;
+    closeRewards(); closeProfile();
+    const m = el('div', null, 'modal open'), c = el('div', null, 'card rw'); m.append(c); rwEl = m;
+    m.addEventListener('click', e => { if (e.target === m) closeRewards(); });
+    const st = { f: 'all', locked: false, first: true };
+    if (self && !WORN && SR.mine && SR.mine.cz) WORN = SR.mine.cz;
+    if (self) api('myProfile', {}).then(r => { if (r && r.ok && r.profile) { WORN = r.profile.cz || WORN; SR.mine = r.profile; if (rwEl === m) draw(); } }).catch(() => {});
+    document.body.append(m);
+    draw();
+    function draw() {
+      const info = self ? lvInfo(myXp) : lvInfo(XP_CUM[Math.max(1, Math.min(LV_MAX, opts.level || 1))]);
+      const role = self ? myRole() : (opts.role || '');
+      const worn = self ? (WORN || {}) : null;
+      const keep = c.querySelector('.rwlist') ? c.querySelector('.rwlist').scrollTop : 0;
+      c.innerHTML = '';
+      const h = el('div', null, 'rwh'), t = el('h2', self ? 'Rewards' : (opts.name || 'Their') + ' · rewards');
+      const x = el('button', null, 'icon rwx'); x.type = 'button'; x.title = 'Close'; x.innerHTML = '<i class="ic" data-i="x"></i>'; x.addEventListener('click', closeRewards); t.append(x); h.append(t);
+      const sum = el('div', null, 'rwsum');
+      const av = avatarEl({ uid: self ? me.uid : opts.uid, name: self ? S.name : opts.name, color: self ? S.color : colorOf(opts.uid), avatar: self ? S.avatar : avatarOf(opts.uid), fr: self ? (worn.fr || '') : undefined }, 46);
+      const avw = el('div', null, 'rwp'); avw.style.width = '64px'; avw.style.height = '64px'; avw.append(av);
+      const mid = el('div', null, 'rwbar');
+      const nm = el('b', self ? S.name : opts.name); nameFx(nm, self ? me.uid : opts.uid, self ? (worn.nm || '') : undefined);
+      mid.append(el('div', null, 'lvt'));
+      const lt = mid.firstChild; lt.append(nm, el('span', 'Level ' + info.l, 'lvpill' + (info.l >= LV_MAX ? ' max' : '')));
+      if (self) {
+        const bar = el('div', null, 'pbar'), fill = el('i', null, info.l >= LV_MAX ? 'max' : ''); fill.style.width = Math.round(info.pct * 100) + '%'; bar.append(fill); mid.append(bar);
+        const nx = COSM.filter(i => i.l && i.l > info.l).sort((a, b) => a.l - b.l)[0];
+        mid.append(el('div', info.b ? info.a.toLocaleString() + ' / ' + info.b.toLocaleString() + ' XP to level ' + (info.l + 1) + (xpMult > 1 ? ' · ' + xpMult + 'x XP is on' : '') : 'Max level reached', 'rwnext'));
+        if (nx) mid.append(el('div', 'Next reward: ' + nx.n + ' (' + SLOT_NAME[nx.s].toLowerCase() + ') at level ' + nx.l + ' · ' + (XP_CUM[nx.l] - info.x).toLocaleString() + ' XP to go', 'rwnext'));
+      } else mid.append(el('div', 'Unlocked rewards are shown in color.', 'rwnext'));
+      sum.append(avw, mid); h.append(sum);
+      const fl = el('div', null, 'rwf');
+      [['all', 'All'], ['frame', 'Frames'], ['name', 'Name styles'], ['card', 'Card styles'], ['title', 'Titles']].forEach(a => {
+        const b = el('button', a[1], 'btn ghost' + (st.f === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => { st.f = a[0]; draw(); }); fl.append(b);
+      });
+      const lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = st.locked; cb.addEventListener('change', () => { st.locked = cb.checked; draw(); });
+      lab.append(cb, el('span', "Only what I haven't unlocked")); fl.append(lab); h.append(fl);
+      c.append(h);
+
+      const list = el('div', null, 'rwlist');
+      const equipBtn = (it) => {
+        const on = self && worn[{ name: 'nm', frame: 'fr', card: 'cd', title: 'tt' }[it.s]] === it.id;
+        const b = el('button', on ? 'Remove' : 'Equip', 'btn' + (on ? ' ghost' : '')); b.type = 'button';
+        b.addEventListener('click', () => equip(it, !on, draw)); return b;
+      };
+      const itemCard = (it) => {
+        const ok = itemOk(it, info.l, role), key = { name: 'nm', frame: 'fr', card: 'cd', title: 'tt' }[it.s];
+        const card = el('div', null, 'rwi' + (ok ? '' : ' locked') + (self && worn[key] === it.id ? ' worn' : ''));
+        const pv = el('div', null, 'rwp');
+        if (it.s === 'frame') pv.append(avatarEl({ uid: '', name: S.name || 'You', color: S.color, avatar: S.avatar, pic: '', fr: it.id }, 52));
+        else if (it.s === 'name') { const sp = el('span', S.name || 'Your name', 'name'); sp.style.fontSize = '1.1em'; nameFx(sp, '', it.id); pv.append(sp); }
+        else if (it.s === 'card') { pv.style.borderRadius = '8px'; pv.style.overflow = 'hidden'; pv.style.background = 'var(--bg3)'; pv.append(cardFx(it.id), el('small', 'Profile card', 'rwcl')); }
+        else pv.append(titleEl(it.id));
+        card.append(pv, el('b', it.n), el('small', SLOT_NAME[it.s]));
+        if (it.r) card.append(el('small', it.r === 'owner' ? 'Owner only' : 'Admins and owner'));
+        if (self && ok) card.append(equipBtn(it)); else if (!ok && !it.r) card.append(el('small', 'Unlocks at level ' + it.l));
+        return card;
+      };
+      const staff = COSM.filter(i => i.r && (st.f === 'all' || i.s === st.f));
+      if (staff.length && !st.locked) {
+        const sb = el('div', null, 'rwstaff'); sb.append(el('h3', 'Staff rewards'));
+        const g = el('div', null, 'rwgrid'); staff.forEach(i => g.append(itemCard(i))); sb.append(g); list.append(sb);
+      }
+      const levels = Array.from(new Set(COSM.filter(i => i.l).map(i => i.l))).sort((a, b) => a - b);
+      let markerDone = false, marker = null;
+      const place = () => { markerDone = true; marker = el('div', '▶ ' + (self ? 'You are here' : (opts.name || 'They') + ' is here') + ' · level ' + info.l, 'rwnow'); list.append(marker); };
+      levels.forEach(L => {
+        const items = COSM.filter(i => i.l === L && (st.f === 'all' || i.s === st.f));
+        if (!items.length) return;
+        const done = L <= info.l;
+        if (st.locked && done) return;
+        if (!markerDone && !done) place();
+        const g = el('div', null, 'rwg' + (done ? ' done' : '')), hd = el('h3', 'Level ' + L);
+        hd.append(el('span', done ? 'Unlocked' : (self ? (XP_CUM[L] - info.x).toLocaleString() + ' XP to go' : 'Locked')));
+        const grid = el('div', null, 'rwgrid'); items.forEach(i => grid.append(itemCard(i)));
+        g.append(hd, grid); list.append(g);
+      });
+      if (!markerDone) place();
+      c.append(list);
+      if (st.first) { st.first = false; setTimeout(() => { if (marker && marker.isConnected) marker.scrollIntoView({ block: 'center' }); }, 30); } else list.scrollTop = keep;
+    }
+  }
+  function equip(it, on, redraw) {
+    api('equipCosmetic', { slot: it.s, id: on ? it.id : '' }).then(r => {
+      if (r && r.ok) {
+        WORN = r.worn; if (SR.mine) SR.mine.cz = r.worn;
+        LOOKS[me.uid] = [WORN.nm || '', WORN.fr || '']; if (!WORN.nm && !WORN.fr) delete LOOKS[me.uid];
+        onlineSig = ''; if (loaded) renderAll(); redraw(); lvBoxUpdate();
+      } else toast(r && r.error === 'locked' ? "You haven't unlocked that yet." : 'Could not change that. Try again.');
+    }).catch(() => toast('Could not reach the server.'));
+  }
+
+  /* ---- level board */
+  let lbEl = null;
+  function openBoard() {
+    if (lbEl) { lbEl.remove(); lbEl = null; }
+    closeProfile();
+    const m = el('div', null, 'modal open'), c = el('div', null, 'card rw'); m.append(c); lbEl = m;
+    const close = () => { m.remove(); lbEl = null; };
+    m.addEventListener('click', e => { if (e.target === m) close(); });
+    const h = el('div', null, 'rwh'), t = el('h2', 'Level board'); const x = el('button', null, 'icon rwx'); x.type = 'button'; x.title = 'Close'; x.innerHTML = '<i class="ic" data-i="x"></i>'; x.addEventListener('click', close); t.append(x); h.append(t);
+    const sub = el('div', 'Loading…', 'rwnext'); h.append(sub); c.append(h);
+    const list = el('div', null, 'rwlist'); c.append(list); document.body.append(m);
+    api('levelBoard', {}).then(r => {
+      if (!r || !r.ok) { sub.textContent = 'Could not load the board.'; return; }
+      sub.textContent = (r.me.r ? 'Your rank: #' + r.me.r + ' of ' + r.of : 'Earn some XP to get on the board.') + (r.mult > 1 ? ' · ' + r.mult + 'x XP is on' : '');
+      const row = (e, mine) => {
+        const w = el('div', null, 'lbrow' + (e.u === me.uid ? ' me' : '') + (e.r <= 3 ? ' top' + e.r : ''));
+        const nm = el('span', e.n, 'lbn'); nameFx(nm, e.u);
+        w.append(el('span', e.r ? '#' + e.r : '–', 'lbr'), avatarEl({ uid: e.u, name: e.n, color: colorOf(e.u), avatar: avatarOf(e.u) }, 28), nm, el('span', 'Lv ' + e.l, 'lbl'), el('span', e.x.toLocaleString() + ' XP', 'lbx'));
+        w.style.cursor = 'pointer'; w.addEventListener('click', () => { close(); openProfile(e.u, w); });
+        return w;
+      };
+      if (!r.top.length) list.append(el('div', 'Nobody has earned XP yet. Send a message or play a game.', 'sphint'));
+      r.top.forEach(e => list.append(row(e)));
+      if (r.me.r > 25) { list.append(el('div', '…', 'rwnext')); list.append(row(r.me)); }
+      const b = el('button', 'See my rewards', 'btn'); b.type = 'button'; b.style.marginTop = '12px'; b.addEventListener('click', () => { close(); openRewards(); }); list.append(b);
+    }).catch(() => { sub.textContent = 'Could not reach the server.'; });
+  }
+
+  /* ---- settings: level box, animation setting and owner XP controls */
+  const REDUCED = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (REDUCED && REDUCED.addEventListener) REDUCED.addEventListener('change', () => applyAnim());
+  function applyAnim() {
+    const v = (REDUCED && REDUCED.matches) ? 'off' : (['all', 'profiles', 'off'].indexOf(S.anim) >= 0 ? S.anim : 'all');   // a device set to reduce motion always wins
+    document.body.classList.remove('anim-all', 'anim-prof', 'anim-off'); document.body.classList.add(v === 'all' ? 'anim-all' : v === 'profiles' ? 'anim-prof' : 'anim-off');
+  }
+  function lvBoxUpdate() {
+    const box = $('#lvBox'); if (!box) return;
+    const info = lvInfo(myXp), pill = box.querySelector('.lvpill'), fill = box.querySelector('.pbar i'), sm = box.querySelector('small');
+    if (!pill) return;
+    pill.textContent = 'Level ' + info.l; pill.classList.toggle('max', info.l >= LV_MAX);
+    fill.style.width = Math.round(info.pct * 100) + '%'; fill.classList.toggle('max', info.l >= LV_MAX);
+    sm.textContent = info.b ? info.a.toLocaleString() + ' / ' + info.b.toLocaleString() + ' XP to level ' + (info.l + 1) : 'Max level reached';
+  }
+  function levelsBind() {
+    applyAnim();
+    const lv = el('div'); lv.id = 'lvBox';
+    lv.append(el('h3', 'Level and cosmetics'));
+    const top = el('div', null, 'plvl'); top.style.cursor = 'default';
+    const t = el('div', null, 'lvt'); t.append(el('span', 'Level 1', 'lvpill')); const bar = el('div', null, 'pbar'); bar.append(el('i')); top.append(t, bar, el('small', ''));
+    lv.append(top);
+    const row = el('div', null, 'lvrow');
+    const b1 = el('button', 'Rewards and cosmetics', 'btn'); b1.type = 'button'; b1.addEventListener('click', () => openRewards());
+    const b2 = el('button', 'Level board', 'btn ghost'); b2.type = 'button'; b2.addEventListener('click', openBoard);
+    row.append(b1, b2); lv.append(row);
+    const af = el('div', null, 'field'); af.append(el('label', 'Animations'));
+    const sel = el('select'); sel.id = 'sAnim'; [['all', 'Animate everywhere'], ['profiles', 'Only on profiles'], ['off', 'Off']].forEach(a => { const o = el('option', a[1]); o.value = a[0]; sel.append(o); });
+    sel.value = ['all', 'profiles', 'off'].indexOf(S.anim) >= 0 ? S.anim : 'all';
+    sel.addEventListener('change', () => { S.anim = sel.value; saveS(); applyAnim(); });
+    af.append(sel); lv.append(af);
+    const bg = $('#sBgs'); (bg ? bg.closest('.field') : $('#settings .card')).before(lv);
+    lvBoxUpdate();
+    $('#lbBtn').addEventListener('click', openBoard);
+
+    // owner XP controls
+    const xb = el('div'); xb.id = 'xpBox';
+    xb.innerHTML = '<h3>XP controls</h3><div class="row"><label for="xpMult">XP multiplier</label><select id="xpMult"><option value="1">1x (normal)</option><option value="2">2x</option><option value="3">3x</option></select><button id="xpSave" class="btn" type="button">Save</button></div>' +
+      '<div class="hint">Turn XP off in a channel by unticking it:</div><div id="xpCh" class="row"></div>' +
+      '<div class="row"><select id="xpWho"></select><input id="xpAmt" type="number" placeholder="XP" style="width:90px"><button id="xpGive" class="btn ghost" type="button">Give</button><button id="xpTake" class="btn ghost" type="button">Take</button></div>' +
+      '<div class="row"><input id="xpLvl" type="number" min="1" max="100" placeholder="Level" style="width:90px"><button id="xpSet" class="btn ghost" type="button">Set level</button><button id="xpReset" class="btn ghost" type="button">Reset to level 1</button></div><div id="xpMsg" class="hint"></div>';
+    const sb = $('#siteBox'); if (sb) sb.before(xb); else $('#settings .card').append(xb);
+    $('#xpSave').addEventListener('click', () => {
+      const off = Array.from(xb.querySelectorAll('#xpCh input')).filter(i => !i.checked).map(i => i.value);
+      api('xpSettings', { mult: +$('#xpMult').value, off: off }).then(r => { $('#xpMsg').textContent = r && r.ok ? 'Saved.' : 'Could not save.'; }).catch(() => {});
+    });
+    const admin = (mode, extra) => {
+      const who = $('#xpWho').value; if (!who) { $('#xpMsg').textContent = 'Pick a person first.'; return; }
+      if (mode === 'reset' && !confirm('Reset this person to level 1? This removes their XP.')) return;
+      api('xpAdmin', Object.assign({ mode: mode, targetUid: who }, extra)).then(r => { $('#xpMsg').textContent = r && r.ok ? 'Done: now level ' + r.level + ' with ' + r.xp.toLocaleString() + ' XP.' : 'That did not work (check the number).'; }).catch(() => {});
+    };
+    $('#xpGive').addEventListener('click', () => admin('give', { amount: Math.abs(+$('#xpAmt').value || 0) }));
+    $('#xpTake').addEventListener('click', () => admin('give', { amount: -Math.abs(+$('#xpAmt').value || 0) }));
+    $('#xpSet').addEventListener('click', () => admin('set', { level: +$('#xpLvl').value }));
+    $('#xpReset').addEventListener('click', () => admin('reset', {}));
+  }
+  function xpBoxLoad() {
+    if (!me.owner || !$('#xpBox')) return;
+    api('xpConfig', {}).then(r => {
+      if (!r || !r.ok) return;
+      $('#xpMult').value = String(r.mult);
+      const box = $('#xpCh'); box.innerHTML = '';
+      r.channels.forEach(c => { const l = el('label'); const i = el('input'); i.type = 'checkbox'; i.value = c.id; i.checked = r.off.indexOf(c.id) < 0; l.append(i, el('span', ' #' + c.name)); l.style.marginRight = '10px'; box.append(l); });
+    }).catch(() => {});
+    api('listAccounts').then(r => {
+      if (!r || !r.ok) return;
+      const sel = $('#xpWho'), cur = sel.value; sel.innerHTML = '';
+      const o0 = el('option', 'Choose a person…'); o0.value = ''; sel.append(o0);
+      r.accounts.sort((a, b) => a.display.localeCompare(b.display)).forEach(a => { const o = el('option', a.display + ' (@' + a.username + ')'); o.value = a.uid; sel.append(o); });
+      sel.value = cur;
+    }).catch(() => {});
+  }
+/*LEVELSJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -3818,7 +4393,7 @@ var POOL = (function () {
   function pollNow() { if (polling) { again = true; return; } clearTimeout(timer); poll(); }
   function poll() {
     if (polling || !API || authDead || downOn || !session) return; polling = true;
-    const req = { ev: emoVer, pv: picVer, color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, idle: isIdle(), typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
+    const req = { ev: emoVer, pv: picVer, lv: lookVer, xd: xdDay, color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, idle: isIdle(), typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
     const t0 = Date.now();
     api('poll', req)
       .then(r => { polling = false; if (!r || !r.ok) throw new Error('bad response'); setConn(true); try { onPoll(r); } catch (e) { console.error(e); } if (again) { again = false; poll(); } else schedule(Math.max(250, pollDelay() - (Date.now() - t0))); })
@@ -3840,7 +4415,7 @@ var POOL = (function () {
       const had = picVer >= 0; picApply(r.pics, r.pv); onlineSig = '';
       if (had && loaded) renderAll();
     }
-    channels = r.channels; renderOnline(r.online); socialOnPoll(r);
+    levelsOnPoll(r); channels = r.channels; renderOnline(r.online); socialOnPoll(r);
     if (!channels.some(c => c.id === channel)) { switchChannel(r.channel); return; }   // our channel was deleted
     if (r.channel !== channel) { renderChannels(); return; }                            // reply to a channel we've since left
     updateComposer();
@@ -4003,8 +4578,17 @@ var POOL = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-16-a';
+  const BUILD = '2026-12-16-b';
   const CHANGELOG = [
+    { id: '2026-12-16-b', ts: '2026-12-16T13:25:00-05:00', title: 'Levels, XP and cosmetics', items: [
+      'Levels: earn XP from chatting, finishing games and your first visit each day, and climb to level 100. Level 2 comes after just a few messages; the higher levels take much longer. Levels show on profiles only.',
+      'Cosmetics: unlock name colors and styles, animated avatar frames (a sakura frame with falling petals at level 20, frost, embers, storm, galaxy, phoenix and more), profile card effects and titles. Level 100 unlocks the Ascended set.',
+      'See every reward and the level it unlocks in Rewards (from your profile, Settings or the level board). Equip things from there.',
+      'Level board: the trophy button in the sidebar, or type /top in any channel.',
+      'Admins get a Guardian shield frame and a blue shimmering name; the owner gets a gold crown over their avatar and a royal gold name.',
+      'New Battleship badges: Clean sweep, Sharpshooter, Hat trick, Fleet Captain (10 ranked wins) and Fleet Admiral (25 ranked wins). Reaching level 100 earns the Ascended badge.',
+      'Animations can be set to everywhere, only on profiles, or off in Settings, and follow your device\'s reduce motion setting.',
+      'Owner only: XP controls in Settings to give or take XP, set a level, reset someone, run double or triple XP, or turn XP off in a channel.' ] },
     { id: '2026-12-16-a', ts: '2026-12-16T12:30:00-05:00', title: 'Formatting, custom emojis, richer profiles and a site switch', items: [
       'Message formatting: **bold**, *italic*, __underline__, ~~strike~~, `code`, code blocks, ||spoilers|| (click to reveal), quotes, and formatting inside formatting. Ctrl/Cmd + B, I, U and Shift + X work in the message box. Tips are in Settings.',
       '@everyone (admins and owner only), @admins and @owner. They show in the @ suggestions, highlight for the people they reach, and count in the unread badges.',
@@ -4103,7 +4687,7 @@ var POOL = (function () {
     applyAll(); poll(); checkSeenBuild(); loadMyProfile();
     if (firstTime) setTimeout(() => openSettings(true), 450);
   }
-  applyAll(); bindSettings(); bindAuth(); socialBind(); renderChannels();
+  applyAll(); bindSettings(); bindAuth(); socialBind(); levelsBind(); renderChannels();
   if (!API) {
     $('#setup').classList.add('open');
     $('#apiSave').addEventListener('click', () => {
