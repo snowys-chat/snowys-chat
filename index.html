@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <!-- GAMES_PATCHED -->
 <!-- SOCIAL_PATCHED -->
+<!-- EXTRAS_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-15-b">
+  <meta name="build" content="2026-12-16-a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -660,6 +661,72 @@
     html.mobile #rpanel.on { animation: panelFade .18s ease-out; }
     html.mobile .pcard { width: auto; }
 /*SOCIALCSS_END*/
+/*EXTRASCSS_BEGIN*/
+    /* ---- site switch ---- */
+    #downScreen { z-index: 95; }
+    #downScreen .card { max-width: 420px; text-align: center; }
+    #downScreen .big { font-size: 42px; margin-bottom: 4px; }
+    #downScreen details { margin-top: 18px; text-align: left; }
+    #downScreen summary { cursor: pointer; color: var(--muted); font-size: 13px; text-align: center; }
+    #downBar { display: none; align-items: center; justify-content: center; gap: 10px; padding: 7px 12px; background: #b3541e; color: #fff; font-size: 13px; cursor: pointer; }
+    #downBar.on { display: flex; }
+    #downBar b { font-weight: 650; }
+    .btn.danger { background: #d83c3e; color: #fff; }
+    .btn.danger:hover { background: #bf3335; }
+    #siteBox { margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--border); }
+
+    /* ---- message formatting ---- */
+    .body u { text-decoration: underline; text-underline-offset: 2px; }
+    .body pre { margin: 4px 0; padding: 8px 10px; background: var(--bg3); border: 1px solid var(--line, rgba(127,127,127,.2)); border-radius: 6px; overflow-x: auto; max-width: 100%; }
+    .body pre code { background: none; padding: 0; font-size: .88em; white-space: pre; }
+    .spoiler { background: var(--muted); border-radius: 4px; cursor: pointer; padding: 0 2px; transition: background .15s; }
+    .spoiler, .spoiler * { color: transparent !important; user-select: none; }
+    .spoiler * { pointer-events: none; }
+    .spoiler.on { background: color-mix(in srgb, var(--muted) 25%, transparent); cursor: text; }
+    .spoiler.on, .spoiler.on * { color: inherit !important; user-select: text; }
+    .spoiler.on * { pointer-events: auto; }
+    .spoiler img { visibility: hidden; }
+    .spoiler.on img { visibility: visible; }
+    .mention.role { background: color-mix(in srgb, #faa61a 24%, transparent); color: #faa61a; }
+    .mention.role.me { background: #faa61a; color: #1b1b1e; }
+    .msg.mentionme .mention.role { box-shadow: none; }
+    img.cemoji { width: 1.4em; height: 1.4em; vertical-align: -0.3em; object-fit: contain; margin: 0 1px; }
+    .fmtgrid { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; margin: 4px 0 2px; }
+    .fmtgrid code { background: var(--bg3); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+    details.fmt { margin: 6px 0 2px; } details.fmt summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+
+    #emoBox { display: none; } body.admin #emoBox { display: block; }
+    #emoList { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; max-height: 220px; overflow-y: auto; }
+    .emorow { display: flex; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 8px; background: var(--bg3); }
+    .emorow .emn { font-weight: 600; } .emorow .emby { color: var(--muted); flex: 1; }
+    img.cemoji.big { width: 32px; height: 32px; vertical-align: middle; }
+    .pop.grid .emhead { grid-column: 1 / -1; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 6px 4px 2px; }
+    .pop.grid button img { width: 24px; height: 24px; object-fit: contain; display: block; margin: auto; }
+    .mitem img.cemoji { width: 22px; height: 22px; margin: 0; }
+
+    /* ---- profile extras ---- */
+    .pbanner.img { background-size: cover !important; background-position: center !important; height: 96px; }
+    .av { background-size: cover; background-position: center; }
+    .pstatusline { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; padding: 4px 8px; border-radius: 8px; background: color-mix(in srgb, var(--pc, #5865f2) 16%, transparent); width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+    .pstatusline .se { font-size: 15px; }
+    .pbadges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .pbadge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg3); font-size: 15px; cursor: default; }
+    .plink { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: 12px; padding: 2px 4px; }
+    .pbadgelist { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .pbl { display: grid; grid-template-columns: 28px auto; column-gap: 8px; align-items: center; font-size: 13px; }
+    .pbl .pbadge { grid-row: span 2; } .pbl small { color: var(--muted); grid-column: 2; }
+    .pnp { margin-top: 8px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    .pstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pstatbox { background: var(--bg3); border-radius: 8px; padding: 6px 4px; text-align: center; display: flex; flex-direction: column; }
+    .pstatbox b { font-size: 16px; } .pstatbox span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+    .pfav, .pgames { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    #profEdit .card { max-height: 90vh; overflow-y: auto; }
+    .picprev { flex: none; }
+    .badgepick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bchip { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg3); color: inherit; cursor: pointer; font-size: 13px; }
+    .bchip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+    #profEdit select { max-width: 220px; }
+/*EXTRASCSS_END*/
   </style>
 </head>
 <body>
@@ -764,6 +831,8 @@
   </div>
 </div>
 
+<div id="downBar"><span><b>The site is down for everyone else.</b> Owners can still chat.</span><button class="btn ghost" type="button" style="padding:2px 10px">Bring it back</button></div>
+<div id="downScreen" class="modal auth"><div class="card authcard"><div class="big">&#128736;</div><h2>The chat is down for now</h2><p class="hint" id="downMsg"></p><p class="hint" id="downUntil"></p><details><summary>Owner</summary><div class="field"><label for="downPw">Owner password</label><input id="downPw" type="password" autocomplete="off"></div><button id="downGo" class="btn" type="button">Bring it back</button><p class="err" id="downErr" style="margin-top:8px"></p></details></div></div>
 <div id="authModal" class="modal auth">
   <div class="card authcard">
     <div id="authForm">
@@ -837,7 +906,7 @@
     <h3>Profile</h3>
     <div class="field"><label for="sAvatar">Avatar emoji</label><input id="sAvatar" type="text" maxlength="4" placeholder="optional, e.g. 🦊"></div>
     <div class="field"><label>Avatar color</label><div class="sw" id="sColors"></div></div>
-    <div class="field"><label>Profile card</label><button id="sEditProf" class="btn ghost" type="button">Edit bio, pronouns and colors</button></div>
+    <div class="field"><label>Profile card</label><button id="sEditProf" class="btn ghost" type="button">Edit your profile (bio, status, pictures, badges)</button></div>
 
     <h3>Appearance</h3>
     <div class="field"><label>Theme</label><div class="seg" id="sTheme"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
@@ -848,6 +917,33 @@
     <div class="field"><label for="sFont">Text size</label><input id="sFont" type="range" min="13" max="19" step="1"></div>
     <div class="field"><label></label><label><input id="sCompact" type="checkbox"> Compact mode (no avatars)</label></div>
     <div class="field"><label></label><label><input id="s24h" type="checkbox"> 24-hour clock</label></div>
+
+    <div id="emoBox">
+      <h3>Custom emojis</h3>
+      <p class="hint">Type <b>:name:</b> in a message to use one. Admins and the owner can add them, and any admin or the owner can delete them.</p>
+      <div id="emoList"></div>
+      <div class="field"><label for="emoName">Name</label><input id="emoName" type="text" maxlength="24" placeholder="e.g. party_cat" autocomplete="off"></div>
+      <div class="field"><label>Image</label><button id="emoPick" class="btn ghost" type="button">Choose image…</button><input id="emoFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden><img id="emoPrev" class="cemoji big" alt="" style="display:none"></div>
+      <div class="field"><label></label><button id="emoAdd" class="btn" type="button">Add emoji</button></div>
+      <p class="hint" id="emoMsg"></p>
+    </div>
+
+    <h3>Formatting</h3>
+    <details class="fmt"><summary>Show formatting tips</summary>
+      <div class="fmtgrid">
+        <span>**bold**</span><span><b>bold</b> &nbsp;(Ctrl/Cmd + B)</span>
+        <span>*italic*</span><span><i>italic</i> &nbsp;(Ctrl/Cmd + I)</span>
+        <span>__underline__</span><span><u>underline</u> &nbsp;(Ctrl/Cmd + U)</span>
+        <span>~~strike~~</span><span><s>strikethrough</s> &nbsp;(Ctrl/Cmd + Shift + X)</span>
+        <span>`code`</span><span>inline code</span>
+        <span>```code block```</span><span>a block of code (put it on its own lines)</span>
+        <span>||spoiler||</span><span>hidden until someone clicks it</span>
+        <span>&gt; quote</span><span>a quote (start the line with &gt;)</span>
+        <span>:name:</span><span>a custom emoji (type <b>:</b> to search)</span>
+        <span>@everyone</span><span>pings the channel (admins and owner only)</span>
+        <span>@admins</span><span>pings the admins &nbsp;·&nbsp; <b>@owner</b> pings the owner</span>
+      </div>
+    </details>
 
     <h3>Notifications</h3>
     <div class="field"><label></label><label><input id="sSound" type="checkbox"> Play a sound for new messages when this tab isn't focused</label></div>
@@ -868,6 +964,7 @@
       <div id="muteList"></div>
       <div id="roleList"></div>
       <div id="acctList"></div>
+      <div id="siteBox" style="display:none"><h3>Site switch</h3><div id="siteUpBox"><div class="field"><label for="sdMsg">Message</label><input id="sdMsg" maxlength="140" placeholder="Back soon, updating things"></div><div class="field"><label for="sdFor">Back in</label><select id="sdFor"><option value="0">Until I bring it back</option><option value="15">15 minutes</option><option value="60">1 hour</option><option value="360">6 hours</option></select></div><button id="sdGo" class="btn danger" type="button">Take the site down</button><p class="hint">Everyone except owners sees a "down" page. Owners can still use the chat. You need the owner password to bring it back.</p></div><div id="siteDownBox" style="display:none"><p class="hint">The site is down for everyone except owners.</p><div class="field"><label for="sdPw">Owner password</label><input id="sdPw" type="password" autocomplete="off"><button id="sdUp" class="btn" type="button">Bring it back</button></div><p class="err" id="sdErr"></p></div></div>
       <button id="sLogout" class="btn ghost" type="button" style="margin-top:8px">Leave admin mode</button>
     </div>
 
@@ -946,6 +1043,7 @@
         if (j && j.ok === false && !authDead) {
           if (j.error === 'auth' && action !== 'login' && action !== 'register') onAuthLost();
           else if (j.error === 'banned') showBanned(j);
+          else if (j.error === 'down' && action !== 'siteStatus' && action !== 'siteUp') showDown(j);
         }
         return j;
       })
@@ -998,7 +1096,7 @@
     document.body.classList.toggle('compact', !!S.compact);
     $('#themeBtn').innerHTML = svg(S.theme === 'dark' ? 'sun' : 'moon');
     const box = $('#meBox'); box.innerHTML = '';
-    box.append(avatarEl({ name: S.name || '?', color: S.color, avatar: S.avatar }, 32));
+    box.append(avatarEl({ uid: me.uid, name: S.name || '?', color: S.color, avatar: S.avatar }, 32));
     const who = el('div', null, 'who'); who.append(el('b', S.name || 'Set a name'), el('small', me.owner ? 'Owner' : me.admin ? 'Admin' : 'Online'));
     box.append(who);
     const g = el('span', null, 'ic'); g.innerHTML = svg('gear'); box.append(g);
@@ -1496,9 +1594,17 @@
     items.forEach(it => { const b = el('button', it.label, 'mi'); b.type = 'button'; b.addEventListener('click', () => { hidePop(); it.fn(); }); pop.append(b); });
     placePop(anchor);
   }
-  function showEmojiPicker(anchor, onPick) {
+  function showEmojiPicker(anchor, onPick, withCustom) {
     pop.className = 'pop grid'; pop.innerHTML = '';
     EMOJIS.forEach(em => { const b = el('button', em); b.type = 'button'; b.addEventListener('click', () => { hidePop(); onPick(em); }); pop.append(b); });
+    if (withCustom && emoList.length) {
+      pop.append(el('div', 'Custom', 'emhead'));
+      emoList.forEach(x => {
+        const b = el('button'); b.type = 'button'; b.title = ':' + x.n + ':';
+        const im = el('img'); im.src = x.u; im.alt = ':' + x.n + ':'; im.loading = 'lazy'; b.append(im);
+        b.addEventListener('click', () => { hidePop(); onPick(':' + x.n + ': '); }); pop.append(b);
+      });
+    }
     placePop(anchor);
   }
   document.addEventListener('mousedown', e => { if (!pop.contains(e.target)) hidePop(); });
@@ -1513,9 +1619,13 @@
 
   /* ------------------------------------------------------------ rendering */
   function avatarEl(u, size) {
-    const a = el('div', u.avatar || Array.from(u.name || '?')[0].toUpperCase(), 'av');
+    let pic = u.pic !== undefined ? u.pic : ((u.uid && PICS[u.uid]) || '');
+    if (pic && !/^(https:\/\/|data:image\/)/.test(pic)) pic = '';
+    const a = el('div', pic ? '' : (u.avatar || Array.from(u.name || '?')[0].toUpperCase()), 'av');
     a.style.width = a.style.height = size + 'px'; a.style.fontSize = Math.round(size * (u.avatar ? 0.5 : 0.45)) + 'px';
-    a.style.background = u.color || '#5865f2'; a.style.color = ink(u.color || '#5865f2'); return a;
+    a.style.background = u.color || '#5865f2'; a.style.color = ink(u.color || '#5865f2');
+    if (pic) { a.style.backgroundImage = 'url("' + pic + '")'; a.style.backgroundSize = 'cover'; a.style.backgroundPosition = 'center'; }
+    return a;
   }
   function fmtTime(t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: !S.h24 }); }
   function dayKey(t) { const d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
@@ -1525,35 +1635,74 @@
     if (dayKey(t) === dayKey(y)) return 'Yesterday';
     return new Date(t).toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
   }
-  function mentionsMe(m) { return !!S.name && m.text.toLowerCase().indexOf('@' + S.name.toLowerCase()) >= 0; }
+  function mentionsMe(m) {
+    const t = m.text.toLowerCase();
+    if (t.indexOf('@') < 0) return false;
+    if (S.name && t.indexOf('@' + S.name.toLowerCase()) >= 0) return true;
+    if (/@everyone(?![a-z0-9_])/.test(t) && (m.admin || m.owner)) return true;     // only counts when an admin or the owner wrote it
+    if (me.admin && /@admins?(?![a-z0-9_])/.test(t)) return true;
+    if (me.owner && /@owner(?![a-z0-9_])/.test(t)) return true;
+    return false;
+  }
 
-  function inline(parent, s) {
-    const re = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(\*[^*\n]+\*)|(~~[^~\n]+~~)|((?:https?:\/\/|www\.)[^\s<>"]+)|(@[^\s@]{1,24})/g;
+  let EMO = {}, emoList = [], emoVer = -1;                                       // custom emoji: name -> image url
+  function emoApply(list, ver) {
+    emoList = (list || []).filter(x => x && /^[a-z0-9_]{2,24}$/.test(x.n) && /^https:\/\//.test(x.u)); emoVer = ver; EMO = {};
+    emoList.forEach(x => { EMO[x.n] = x.u; });
+    store.set('emojis', { v: ver, l: emoList });
+  }
+  (function () { const sv = store.get('emojis', null); if (sv && sv.l && typeof sv.v === 'number') emoApply(sv.l, sv.v); })();
+  let PICS = {}, picVer = -1;                                                    // avatar pictures: uid -> image url
+  function picApply(map, ver) {
+    PICS = {}; Object.keys(map || {}).forEach(u => { const v = map[u]; if (typeof v === 'string' && /^https:\/\//.test(v) && !/["'()\s\\]/.test(v)) PICS[u] = v; });
+    picVer = ver; store.set('pics', { v: ver, m: PICS });
+  }
+  (function () { const sv = store.get('pics', null); if (sv && sv.m && typeof sv.v === 'number') picApply(sv.m, sv.v); })();
+  let RB_PRIV = false;                                                           // is the message being drawn from an admin or the owner
+  const INLINE_RE = /(`[^`\n]+`)|(\|\|[^\n]+?\|\|)|(\*\*\*\S(?:[^\n]*?\S)?\*\*\*)|(\*\*\S(?:[^\n]*?\S)?\*\*)|(__\S(?:[^\n]*?\S)?__)|(\*\S(?:[^*\n]*?\S)?\*)|(~~[^\n]+?~~)|((?:https?:\/\/|www\.)[^\s<>"]+)|(@[^\s@]{1,24})|(:[a-z0-9_]{2,24}:)/gi;
+  function inline(parent, s, depth) {
+    depth = depth || 0;
+    const re = new RegExp(INLINE_RE.source, 'gi');
     let last = 0, m;
     while ((m = re.exec(s))) {
       if (m.index > last) parent.append(s.slice(last, m.index));
       let t = m[0], n;
       if (m[1]) n = el('code', t.slice(1, -1));
-      else if (m[2]) n = el('strong', t.slice(2, -2));
-      else if (m[3]) n = el('em', t.slice(1, -1));
-      else if (m[4]) n = el('s', t.slice(2, -2));
-      else if (m[5]) {
+      else if (m[2]) { n = el('span', null, 'spoiler'); n.title = 'Click to reveal'; if (depth < 4) inline(n, t.slice(2, -2), depth + 1); else n.textContent = t.slice(2, -2); }
+      else if (m[3]) { n = el('strong'); const e2 = el('em'); n.append(e2); if (depth < 4) inline(e2, t.slice(3, -3), depth + 1); else e2.textContent = t.slice(3, -3); }
+      else if (m[4] || m[5] || m[6] || m[7]) {
+        const w = m[6] ? 1 : 2, tag = m[4] ? 'strong' : m[5] ? 'u' : m[6] ? 'em' : 's';
+        n = el(tag); if (depth < 4) inline(n, t.slice(w, -w), depth + 1); else n.textContent = t.slice(w, -w);
+      } else if (m[8]) {
         t = t.replace(/[.,;:!?)]+$/, ''); re.lastIndex = m.index + t.length;
         n = el('a', t); n.href = /^www\./i.test(t) ? 'https://' + t : t; n.target = '_blank'; n.rel = 'noopener noreferrer';
+      } else if (m[10]) {
+        const nm = t.slice(1, -1).toLowerCase();
+        if (EMO[nm]) { n = el('img', null, 'cemoji'); n.src = EMO[nm]; n.alt = t; n.title = t; n.loading = 'lazy'; n.draggable = false; }
+        else { parent.append(':'); last = m.index + 1; re.lastIndex = last; continue; }   // not an emoji: keep the text, let the next colon start a new try
       } else {
         const rest = s.slice(m.index + 1), low = rest.toLowerCase();
+        let named = false;
         for (let k = 0; k < knownNames.length; k++) {                    // names with spaces, e.g. @Snowy Fox
           const nm = knownNames[k].toLowerCase();
-          if (nm.length > t.length - 1 && low.indexOf(nm) === 0 && (rest.length === nm.length || /[\s.,!?;:)]/.test(rest[nm.length]))) { t = s.substr(m.index, nm.length + 1); re.lastIndex = m.index + t.length; break; }
+          if (nm.length > t.length - 1 && low.indexOf(nm) === 0 && (rest.length === nm.length || /[\s.,!?;:)]/.test(rest[nm.length]))) { t = s.substr(m.index, nm.length + 1); re.lastIndex = m.index + t.length; named = true; break; }
         }
-        n = el('span', t, 'mention');
-        if (S.name && (t.toLowerCase() === '@' + S.name.toLowerCase() || t.toLowerCase() === '@' + S.name.toLowerCase().split(' ')[0])) n.classList.add('me');
+        if (!named) { const tt = t.replace(/[.,!?;:)]+$/, ''); if (tt.length > 1) { t = tt; re.lastIndex = m.index + t.length; } }
+        const word = t.toLowerCase();
+        if (word === '@everyone' && !RB_PRIV) n = document.createTextNode(t);           // only admins and the owner can ping everyone
+        else if (word === '@everyone' || word === '@admins' || word === '@admin' || word === '@owner') {
+          n = el('span', t, 'mention role');
+          if (word === '@everyone' || (word !== '@owner' && me.admin) || (word === '@owner' && me.owner)) n.classList.add('me');
+        } else {
+          n = el('span', t, 'mention');
+          if (S.name && (word === '@' + S.name.toLowerCase() || word === '@' + S.name.toLowerCase().split(' ')[0])) n.classList.add('me');
+        }
       }
       parent.append(n); last = re.lastIndex;
     }
     if (last < s.length) parent.append(s.slice(last));
   }
-  function renderBody(c, text) {
+  function renderLines(c, text) {
     let q = null, p = null;
     text.split('\n').forEach(line => {
       if (/^>\s?/.test(line)) {
@@ -1564,6 +1713,22 @@
         inline(p, line);
       }
     });
+  }
+  function renderBody(c, text, m) {
+    RB_PRIV = !!(m && (m.admin || m.owner));
+    const parts = text.split(/```([\s\S]*?)```/);                                  // odd entries are fenced code blocks
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) {
+        let t = parts[i];
+        if (i > 0) t = t.replace(/^\n/, '');
+        if (i < parts.length - 1) t = t.replace(/\n$/, '');
+        if (t !== '' || parts.length === 1) renderLines(c, t);
+      }
+      else {
+        let code = parts[i].replace(/^[a-z0-9+#-]{0,12}\n/i, '').replace(/^\n+|\n+$/g, '');
+        const pre = el('pre'); pre.append(el('code', code || ' ')); c.append(pre);
+      }
+    }
   }
 
   /* ---- image and GIF embeds ---- */
@@ -1713,7 +1878,7 @@
       h.append(el('span', fmtTime(m.time), 'time')); main.append(h);
     }
     const isPoll = !!pollOf(m), isGame = !!gameOf(m);
-    const body = el('div', null, 'body'); if (isPoll) renderPoll(body, m); else if (isGame) renderGame(body, m); else renderBody(body, m.text);
+    const body = el('div', null, 'body'); if (isPoll) renderPoll(body, m); else if (isGame) renderGame(body, m); else renderBody(body, m.text, m);
     if (m.edited && !isPoll && !isGame) {
       const tag = el('span', '(edited)', 'edited'); tag.title = 'Edited ' + new Date(m.edited).toLocaleString();
       const lastEl = body.lastElementChild;
@@ -2803,6 +2968,82 @@ var POOL = (function () {
   function closeProfile() { if (pcEl) { pcEl.remove(); pcEl = null; pcFor = ''; } }
   function fmtJoined(t) { return t ? new Date(t).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) : 'Unknown'; }
   function goToGame(ch, id) { closeProfile(); watchWanted = id; if (ch !== channel) { pendingJump = id; switchChannel(ch, id); } else tryJump(id); }
+  function safeImg(u) { return typeof u === 'string' && /^(https:\/\/|data:image\/)/.test(u) && !/["'()\s\\]/.test(u); }
+  const SPECIAL_BADGES = [{ id: 'founder', e: '⭐', n: 'Founding member' }, { id: 'vip', e: '💜', n: 'VIP' }, { id: 'helper', e: '🤝', n: 'Helper' }, { id: 'mvp', e: '🎖️', n: 'MVP' }];
+  function statBox(n, label) { const b = el('div', null, 'pstatbox'); b.append(el('b', String(n)), el('span', label)); return b; }
+  /** Builds a whole profile card into `card`. Used for the real card and for the live preview in the editor (preview = true). */
+  function fillCard(card, p, uid, anchor, preview) {
+    card.innerHTML = '';
+    const base = p.profileColor || p.avatarColor || colorOf(uid, '#5865f2');
+    card.style.setProperty('--pc', base);
+    const banner = el('div', null, 'pbanner'); banner.style.background = base;
+    if (safeImg(p.banner)) { banner.style.backgroundImage = 'url("' + p.banner + '")'; banner.classList.add('img'); }
+    const av = avatarEl({ uid: uid, name: p.display, color: p.avatarColor || colorOf(uid), avatar: preview ? (S.avatar || '') : avatarOf(uid), pic: p.pic || '' }, 72); av.classList.add('pav');
+    const wrap = el('div', null, 'pavwrap'); wrap.append(av, statusDot(p.status));
+    const body = el('div', null, 'pbody');
+    const nm = el('div', null, 'pname'); nm.append(el('b', p.display));
+    if (p.role === 'owner') nm.append(el('span', 'OWNER', 'badge owner')); else if (p.role === 'admin') nm.append(el('span', 'ADMIN', 'badge')); else if (p.role === 'bot') nm.append(el('span', 'BOT', 'badge bot'));
+    const sub = el('div', null, 'psub'); sub.append(el('span', '@' + p.username));
+    if (p.pronouns) sub.append(el('span', '·'), el('span', p.pronouns));
+    body.append(nm, sub);
+    if (p.statusLine && (p.statusLine.t || p.statusLine.e)) {
+      const sl = el('div', null, 'pstatusline'); if (p.statusLine.e) sl.append(el('span', p.statusLine.e, 'se')); if (p.statusLine.t) sl.append(el('span', p.statusLine.t)); body.append(sl);
+    }
+    body.append(el('div', p.status === 'online' ? 'Online' : p.status === 'idle' ? 'Idle' : 'Offline', 'pstat'));
+    if (p.badges && p.badges.length) {
+      const row = el('div', null, 'pbadges');
+      p.badges.forEach(b => { const c = el('span', b.e, 'pbadge'); c.title = b.n + ' — ' + b.d; row.append(c); });
+      const all = p.badgesAll || [];
+      if (all.length > p.badges.length) {
+        const more = el('button', 'See all (' + all.length + ')', 'plink'); more.type = 'button';
+        const list = el('div', null, 'pbadgelist'); list.style.display = 'none';
+        all.forEach(b => { const r = el('div', null, 'pbl'); r.append(el('span', b.e, 'pbadge'), el('b', b.n), el('small', b.d)); list.append(r); });
+        more.addEventListener('click', () => { const on = list.style.display === 'none'; list.style.display = on ? '' : 'none'; more.textContent = on ? 'Hide' : 'See all (' + all.length + ')'; if (anchor) placeCard(card, anchor); });
+        row.append(more); body.append(row, list);
+      } else body.append(row);
+    }
+    if (p.nowPlaying) body.append(el('div', '🎵 ' + p.nowPlaying, 'pnp'));
+    if (p.playing && !preview) {
+      const g = el('div', null, 'pplay'); g.append(el('span', '🎮'), el('span', 'Playing ' + p.playing.game + (p.playing.vs ? ' vs ' + p.playing.vs : '')));
+      if (p.playing.id) { const w = el('button', 'Watch', 'btn'); w.type = 'button'; w.addEventListener('click', () => goToGame(p.playing.channel, p.playing.id)); g.append(w); }
+      body.append(g);
+    }
+    if (p.bio) { body.append(el('div', 'ABOUT ME', 'psec'), el('div', p.bio, 'pbio')); }
+    const sx = p.stats;
+    if (sx && (sx.wins + sx.losses + sx.draws) > 0) {
+      body.append(el('div', 'GAME RECORD', 'psec'));
+      const line = el('div', null, 'pstats'); line.append(statBox(sx.wins, 'Wins'), statBox(sx.losses, 'Losses'), statBox(sx.draws, 'Draws'), statBox(sx.best, 'Best streak')); body.append(line);
+      if (sx.fav) body.append(el('div', 'Favorite game: ' + sx.fav.n, 'pfav'));
+      if (sx.games && sx.games.length > 1) body.append(el('div', sx.games.slice(0, 4).map(g => g.n + ' ' + g.w + '–' + g.l).join('  ·  '), 'pgames'));
+    }
+    if (!preview) { body.append(el('div', 'MEMBER SINCE', 'psec'), el('div', fmtJoined(p.joined), 'pjoin')); }
+    const act = el('div', null, 'pact');
+    if (!preview) {
+      if (uid === me.uid) { const b = el('button', 'Edit profile', 'btn'); b.type = 'button'; b.addEventListener('click', () => { closeProfile(); openProfEdit(); }); act.append(b); }
+      else if (me.admin && p.role !== 'bot') { const b = el('button', 'Manage…', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => userMenu(b, uid, p.display, userInfo(uid, null))); act.append(b); }
+      if (me.owner && p.role !== 'bot') { const b = el('button', 'Badges…', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => ownerBadges(uid, p)); act.append(b); }
+    }
+    if (act.children.length) body.append(act);
+    card.append(banner, wrap, body);
+  }
+  /** Owner only: give or take away the special badges. */
+  function ownerBadges(uid, p) {
+    closeProfile();
+    const m = el('div', null, 'modal open'), c = el('div', null, 'card narrow'); m.append(c);
+    c.append(el('h2', 'Special badges for ' + p.display), el('p', 'These show on their profile for everyone. They can pick which ones to display.', 'hint'));
+    const have = (p.badgesAll || []).map(b => b.id);
+    SPECIAL_BADGES.forEach(b => {
+      const lab = el('label', null, 'chk'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = have.indexOf(b.id) >= 0;
+      cb.addEventListener('change', () => {
+        cb.disabled = true;
+        api('awardBadge', { uid: uid, badge: b.id, remove: !cb.checked }).then(r => { cb.disabled = false; if (!r || !r.ok) { cb.checked = !cb.checked; toast('Could not change that badge.'); } else toast(cb.checked ? 'Gave ' + b.n : 'Removed ' + b.n); }).catch(() => { cb.disabled = false; cb.checked = !cb.checked; toast('Could not reach the server.'); });
+      });
+      lab.append(cb, document.createTextNode(' ' + b.e + ' ' + b.n)); c.append(lab);
+    });
+    const act = el('div', null, 'modal-actions'), done = el('button', 'Done', 'btn'); done.type = 'button'; act.append(done); c.append(act);
+    const close = () => m.remove(); done.addEventListener('click', close); m.addEventListener('mousedown', e => { if (e.target === m) close(); });
+    document.body.append(m);
+  }
   function openProfile(uid, anchor) {
     if (!uid) return;
     if (pcEl && pcFor === uid) { closeProfile(); return; }
@@ -2812,31 +3053,7 @@ var POOL = (function () {
     api('getProfile', { uid: uid }).then(r => {
       if (pcEl !== card) return;
       if (!r || !r.ok) { card.innerHTML = ''; card.append(el('div', r && r.error === 'not_found' ? 'This person has no profile (their account may predate profiles).' : 'Could not load this profile.', 'pload')); return; }
-      const p = r.profile; card.innerHTML = '';
-      const base = p.profileColor || p.avatarColor || colorOf(uid, '#5865f2');
-      card.style.setProperty('--pc', base);
-      const banner = el('div', null, 'pbanner'); banner.style.background = base;
-      const av = avatarEl({ name: p.display, color: p.avatarColor || colorOf(uid), avatar: avatarOf(uid) }, 72); av.classList.add('pav');
-      const wrap = el('div', null, 'pavwrap'); wrap.append(av, statusDot(p.status));
-      const body = el('div', null, 'pbody');
-      const nm = el('div', null, 'pname'); nm.append(el('b', p.display));
-      if (p.role === 'owner') nm.append(el('span', 'OWNER', 'badge owner')); else if (p.role === 'admin') nm.append(el('span', 'ADMIN', 'badge')); else if (p.role === 'bot') nm.append(el('span', 'BOT', 'badge bot'));
-      const sub = el('div', null, 'psub'); sub.append(el('span', '@' + p.username));
-      if (p.pronouns) sub.append(el('span', '·'), el('span', p.pronouns));
-      body.append(nm, sub);
-      const st = el('div', p.status === 'online' ? 'Online' : p.status === 'idle' ? 'Idle' : 'Offline', 'pstat'); body.append(st);
-      if (p.playing) {
-        const g = el('div', null, 'pplay'); g.append(el('span', '🎮'), el('span', 'Playing ' + p.playing.game + (p.playing.vs ? ' vs ' + p.playing.vs : '')));
-        if (p.playing.id) { const w = el('button', 'Watch', 'btn'); w.type = 'button'; w.addEventListener('click', () => goToGame(p.playing.channel, p.playing.id)); g.append(w); }
-        body.append(g);
-      }
-      if (p.bio) { body.append(el('div', 'ABOUT ME', 'psec'), el('div', p.bio, 'pbio')); }
-      body.append(el('div', 'MEMBER SINCE', 'psec'), el('div', fmtJoined(p.joined), 'pjoin'));
-      const act = el('div', null, 'pact');
-      if (uid === me.uid) { const b = el('button', 'Edit profile', 'btn'); b.type = 'button'; b.addEventListener('click', () => { closeProfile(); openProfEdit(); }); act.append(b); }
-      else if (me.admin && p.role !== 'bot') { const b = el('button', 'Manage…', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => userMenu(b, uid, p.display, userInfo(uid, null))); act.append(b); }
-      if (act.children.length) body.append(act);
-      card.append(banner, wrap, body); placeCard(card, anchor);
+      fillCard(card, r.profile, uid, anchor, false); placeCard(card, anchor);
     }).catch(() => { if (pcEl === card) { card.innerHTML = ''; card.append(el('div', 'Could not load this profile.', 'pload')); } });
   }
   function placeCard(card, anchor) {
@@ -2862,42 +3079,118 @@ var POOL = (function () {
     if (allowNone) { const n = el('button', 'Match my avatar color', 'btn ghost sm'); n.type = 'button'; n.addEventListener('click', () => { setV(''); draw(); }); f.append(n); }
     draw(); return f;
   }
+  const PROF_ERR = { bad_link: "That link doesn't look like a picture. Use an https link to a .png, .jpg, .gif or .webp file.", too_big: 'That image is too big.', bad_type: "That file type isn't supported.", slow: 'Wait a few seconds and try again.', sharing: 'Google blocked public sharing on the Drive, so the picture could not be shared.', failed: 'The upload failed. Try again.' };
   function openProfEdit() {
     if (!acct) { toast('Log in first.'); return; }
+    api('myProfile').then(r => { if (r && r.ok) SR.mine = Object.assign({}, SR.mine || {}, r.profile); buildProfEdit(); }).catch(() => buildProfEdit());
+  }
+  function buildProfEdit() {
     if (peEl) peEl.remove();
-    const cur = SR.mine || { bio: '', pronouns: '', avatarColor: S.color, profileColor: '' };
-    const st = { bio: cur.bio || '', pr: cur.pronouns || '', ac: cur.avatarColor || S.color, pc: cur.profileColor || '' };
+    const cur = SR.mine || {};
+    const sl = cur.statusLine || null;
+    const st = {
+      bio: cur.bio || '', pr: cur.pronouns || '', ac: cur.avatarColor || S.color, pc: cur.profileColor || '',
+      banner: cur.banner || '', bannerData: '', bannerChanged: false, pic: cur.pic || '', picData: '', picClear: false,
+      stText: sl ? sl.t : '', stEmoji: sl ? sl.e : '', stFor: 0, stDirty: false, np: cur.nowPlaying || '', bd: (cur.badgesShown || []).slice()
+    };
     const m = el('div', null, 'modal open'); peEl = m; m.id = 'profEdit';
     const c = el('div', null, 'card'); m.append(c); c.append(el('h2', 'Edit profile'));
     const pre = el('div', null, 'pcard prev');
-    const bioF = el('div', null, 'field col'); bioF.append(el('label', 'About me'));
+    const field = (label, ...kids) => { const f = el('div', null, 'field col'); f.append(el('label', label)); kids.forEach(k => f.append(k)); return f; };
+    const input = (val, max, ph) => { const i = document.createElement('input'); i.type = 'text'; i.maxLength = max; i.value = val; if (ph) i.placeholder = ph; return i; };
+    const btn = (t, cls) => { const b = el('button', t, cls || 'btn ghost sm'); b.type = 'button'; return b; };
+
     const bio = document.createElement('textarea'); bio.maxLength = 190; bio.rows = 3; bio.value = st.bio; bio.placeholder = 'Tell people a little about you';
-    const cnt = el('small', st.bio.length + '/190', 'hint'); bioF.append(bio, cnt);
-    const prF = el('div', null, 'field col'); prF.append(el('label', 'Pronouns (optional)'));
-    const pr = document.createElement('input'); pr.type = 'text'; pr.maxLength = 20; pr.value = st.pr; pr.placeholder = 'e.g. she/her'; prF.append(pr);
+    const cnt = el('small', st.bio.length + '/190', 'hint');
+    const pr = input(st.pr, 20, 'e.g. she/her');
+    const stE = input(st.stEmoji, 4, '🙂'), stT = input(st.stText, 40, "What's up?"), stF = document.createElement('select');
+    [['0', "Don't clear"], ['60', 'Clear in 1 hour'], ['1440', 'Clear in 1 day']].forEach(o => { const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; stF.append(op); });
+    stE.style.cssText = 'width:64px;flex:0 0 64px;text-align:center'; const stRow = el('div', null, 'cprow'); stRow.append(stE, stT);
+    const stNote = el('small', sl && sl.until ? 'Clears automatically ' + new Date(sl.until).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '. Change it to restart the timer.' : '', 'hint');
+    const stClear = btn('Clear status');
+    const np = input(st.np, 40, 'e.g. Lo-fi beats');
+
+    const picPrev = el('div', null, 'picprev'), picFile = document.createElement('input'); picFile.type = 'file'; picFile.accept = 'image/png,image/jpeg,image/gif,image/webp'; picFile.hidden = true;
+    const picUp = btn('Upload picture'), picRm = btn('Remove'), picMsg = el('small', '', 'hint');
+    const bnFile = document.createElement('input'); bnFile.type = 'file'; bnFile.accept = 'image/png,image/jpeg,image/gif,image/webp'; bnFile.hidden = true;
+    const bnUp = btn('Upload banner'), bnRm = btn('Remove'), bnMsg = el('small', '', 'hint');
+    const bnLink = input(/^https:/.test(st.banner) && !/googleusercontent/.test(st.banner) ? st.banner : '', 300, 'or paste an image link (https://…)');
+
+    const badgeBox = el('div', null, 'badgepick'), bdNote = el('small', '', 'hint');
+    const earned = (cur.badgesAll || []).filter(b => !b.role);
+
     const redraw = () => {
-      pre.innerHTML = ''; const base = st.pc || st.ac; pre.style.setProperty('--pc', base);
-      const b = el('div', null, 'pbanner'); b.style.background = base;
-      const av = avatarEl({ name: S.name, color: st.ac, avatar: S.avatar }, 72); av.classList.add('pav'); const w = el('div', null, 'pavwrap'); w.append(av);
-      const body = el('div', null, 'pbody'), nm = el('div', null, 'pname'); nm.append(el('b', S.name || 'You'));
-      const sub = el('div', null, 'psub'); sub.append(el('span', '@' + (acct.username || 'you'))); if (st.pr) sub.append(el('span', '·'), el('span', st.pr));
-      body.append(nm, sub); if (st.bio) body.append(el('div', 'ABOUT ME', 'psec'), el('div', st.bio, 'pbio'));
-      pre.append(b, w, body);
+      const p = {
+        display: S.name || 'You', username: acct.username || 'you', role: me.owner ? 'owner' : me.admin ? 'admin' : '', pronouns: st.pr, bio: st.bio,
+        avatarColor: st.ac, profileColor: st.pc, banner: st.banner, pic: st.pic, status: 'online', nowPlaying: st.np, stats: cur.stats,
+        statusLine: (st.stText || st.stEmoji) ? { t: st.stText, e: st.stEmoji } : null,
+        badges: earned.filter(b => st.bd.indexOf(b.id) >= 0), badgesAll: []
+      };
+      if (!p.badges.length && !st.bd.length) p.badges = earned.slice(0, 3);
+      fillCard(pre, p, me.uid, null, true);
+      picPrev.innerHTML = ''; picPrev.append(avatarEl({ uid: me.uid, name: S.name, color: st.ac, avatar: S.avatar, pic: st.pic }, 56));
+      picRm.style.display = st.pic ? '' : 'none'; bnRm.style.display = st.banner ? '' : 'none';
+      badgeBox.innerHTML = '';
+      if (!earned.length) badgeBox.append(el('small', 'No badges yet. Play ranked games, pin a message or start a thread to earn some.', 'hint'));
+      earned.forEach(b => {
+        const chip = el('button', null, 'bchip' + (st.bd.indexOf(b.id) >= 0 ? ' on' : '')); chip.type = 'button'; chip.title = b.d;
+        chip.append(el('span', b.e), el('span', b.n));
+        chip.addEventListener('click', () => {
+          const i = st.bd.indexOf(b.id);
+          if (i >= 0) st.bd.splice(i, 1); else if (st.bd.length >= 3) { bdNote.textContent = 'You can show up to 3. Click one to take it off first.'; return; } else st.bd.push(b.id);
+          bdNote.textContent = ''; redraw();
+        });
+        badgeBox.append(chip);
+      });
     };
+    const dirtyStatus = () => { st.stDirty = true; st.stFor = Number(stF.value); st.stEmoji = stE.value; st.stText = stT.value; redraw(); };
     bio.addEventListener('input', () => { st.bio = bio.value; cnt.textContent = bio.value.length + '/190'; redraw(); });
     pr.addEventListener('input', () => { st.pr = pr.value; redraw(); });
-    c.append(pre, bioF, prF, colorPicker('Avatar color', () => st.ac, v => { st.ac = v || S.color; redraw(); }), colorPicker('Profile color (banner and card)', () => st.pc, v => { st.pc = v; redraw(); }, true));
+    stE.addEventListener('input', dirtyStatus); stT.addEventListener('input', dirtyStatus); stF.addEventListener('change', dirtyStatus);
+    stClear.addEventListener('click', () => { stE.value = ''; stT.value = ''; stF.value = '0'; stNote.textContent = ''; dirtyStatus(); });
+    np.addEventListener('input', () => { st.np = np.value; redraw(); });
+
+    picUp.addEventListener('click', () => picFile.click());
+    picFile.addEventListener('change', () => {
+      const f = picFile.files[0]; picFile.value = ''; if (!f) return; picMsg.textContent = '';
+      imgPrep(f, { w: 256, h: 256, fit: 'cover', type: 'image/jpeg', q: 0.88, maxBytes: 1048576 }).then(r => { st.picData = r.b64; st.pic = r.url; st.picClear = false; redraw(); }).catch(er => { picMsg.textContent = String(er); });
+    });
+    picRm.addEventListener('click', () => { st.pic = ''; st.picData = ''; st.picClear = true; redraw(); });
+    bnUp.addEventListener('click', () => bnFile.click());
+    bnFile.addEventListener('change', () => {
+      const f = bnFile.files[0]; bnFile.value = ''; if (!f) return; bnMsg.textContent = '';
+      imgPrep(f, { w: 960, h: 320, fit: 'cover', type: 'image/jpeg', q: 0.85, maxBytes: 1048576 }).then(r => { st.bannerData = r.b64; st.banner = r.url; st.bannerChanged = true; bnLink.value = ''; redraw(); }).catch(er => { bnMsg.textContent = String(er); });
+    });
+    bnLink.addEventListener('change', () => { const v = bnLink.value.trim(); st.bannerData = ''; st.banner = v; st.bannerChanged = true; bnMsg.textContent = ''; redraw(); });
+    bnRm.addEventListener('click', () => { st.banner = ''; st.bannerData = ''; st.bannerChanged = true; bnLink.value = ''; redraw(); });
+
+    const picRow = el('div', null, 'cprow'); picRow.append(picPrev, picUp, picRm);
+    const bnRow = el('div', null, 'cprow'); bnRow.append(bnUp, bnRm);
+    c.append(pre,
+      field('About me', bio, cnt), field('Pronouns (optional)', pr),
+      field('Custom status', stRow, stF, stNote, stClear), field('Now playing (optional)', np),
+      field('Avatar picture', picRow, picMsg, picFile),
+      colorPicker('Avatar color', () => st.ac, v => { st.ac = v || S.color; redraw(); }),
+      colorPicker('Profile color (card and bio area)', () => st.pc, v => { st.pc = v; redraw(); }, true),
+      field('Banner', bnRow, bnLink, bnMsg, bnFile),
+      field('Badges to show (up to 3)', badgeBox, bdNote));
     const act = el('div', null, 'modal-actions'), cancel = el('button', 'Cancel', 'btn ghost'), save = el('button', 'Save', 'btn');
     cancel.type = save.type = 'button'; act.append(cancel, save); c.append(act);
     cancel.addEventListener('click', () => { m.remove(); peEl = null; });
     m.addEventListener('mousedown', e => { if (e.target === m) { m.remove(); peEl = null; } });
     save.addEventListener('click', () => {
-      save.disabled = true;
-      api('saveProfile', { bio: st.bio, pronouns: st.pr, avatarColor: st.ac, profileColor: st.pc }).then(r => {
-        save.disabled = false;
-        if (!r || !r.ok) { toast('Could not save your profile.'); return; }
-        SR.mine = Object.assign({}, SR.mine || {}, r.profile); S.color = st.ac; saveSLocal(); applyAll(); m.remove(); peEl = null; toast('Profile saved.');
-      }).catch(() => { save.disabled = false; toast('Could not save your profile.'); });
+      const body = { bio: st.bio, pronouns: st.pr, avatarColor: st.ac, profileColor: st.pc, nowPlaying: st.np, badges: st.bd };
+      if (st.stDirty) { body.statusText = st.stText; body.statusEmoji = st.stEmoji; body.statusFor = st.stFor; }
+      if (st.bannerData) body.bannerData = st.bannerData; else if (st.bannerChanged) body.banner = st.banner;
+      if (st.picData) body.picData = st.picData; else if (st.picClear) body.picClear = true;
+      save.disabled = true; save.textContent = 'Saving…';
+      api('saveProfile', body, 45000).then(r => {
+        save.disabled = false; save.textContent = 'Save';
+        if (!r || !r.ok) { toast((r && PROF_ERR[r.error]) || 'Could not save your profile.'); return; }
+        SR.mine = Object.assign({}, SR.mine || {}, r.profile); S.color = st.ac; saveSLocal();
+        if (st.picData || st.picClear) { if (r.profile.pic) PICS[me.uid] = r.profile.pic; else delete PICS[me.uid]; onlineSig = ''; }
+        applyAll(); renderAll(); m.remove(); peEl = null; toast('Profile saved.');
+      }).catch(() => { save.disabled = false; save.textContent = 'Save'; toast('Could not save your profile.'); });
     });
     document.body.append(m); redraw();
   }
@@ -3112,6 +3405,7 @@ var POOL = (function () {
 
   /* ---- hooks called from the rest of the page ---- */
   function socialOnPoll(r) {
+    try { extrasOnPoll(r); } catch (e) { console.error(e); }
     SR.pinIds = r.pins || []; updatePinBtn();
     if (typeof r.reports === 'number' && r.reports !== SR.openReports) { SR.openReports = r.reports; }
     updateModBtn();
@@ -3122,6 +3416,7 @@ var POOL = (function () {
     if (SR.thr && SR.thr.id === m.thread && rpMode === 'thread') { SR.thr.fetched.set(m.id, m); renderThread(); }
   }
   function socialBind() {
+    extrasBind();
     $('#pinBtn').addEventListener('click', openPins);
     $('#modBtn').addEventListener('click', () => openMod());
     $('#rpClose').addEventListener('click', rpClose);
@@ -3131,6 +3426,156 @@ var POOL = (function () {
     renderBgs(); updatePinBtn(); updateModBtn();
   }
 /*SOCIALJS_END*/
+/*EXTRASJS_BEGIN*/
+  /* ============================================================== this round: site switch, formatting, emojis, badges */
+  let downOn = false, downTimer = null;
+  function showDown(j) {
+    downOn = true; clearTimeout(timer);
+    $('#downMsg').textContent = j.msg || 'We will be back soon.';
+    $('#downUntil').textContent = j.until ? 'Expected back around ' + new Date(j.until).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.' : '';
+    $('#authModal').classList.remove('open'); $('#settings').classList.remove('open');
+    $('#downScreen').classList.add('open');
+    clearInterval(downTimer); downTimer = setInterval(checkUp, 6000);
+  }
+  function checkUp() {
+    fetch(API, { method: 'POST', body: JSON.stringify({ action: 'siteStatus', cv: BUILD }) }).then(r => r.json()).then(j => { if (j && j.ok && !j.down) location.reload(); }).catch(() => {});
+  }
+  function bringBack(pw, errEl, btn) {
+    if (!pw) { errEl.textContent = 'Enter the owner password.'; return; }
+    btn.disabled = true; errEl.textContent = '';
+    api('siteUp', { password: pw }).then(r => {
+      btn.disabled = false;
+      if (r && r.ok) { toast('The site is back up.'); setTimeout(() => location.reload(), 400); return; }
+      errEl.textContent = r && r.error === 'locked' ? 'Too many wrong tries. Wait 10 minutes.' : r && r.error === 'not_configured' ? 'No owner password is set on the server.' : 'Wrong password.';
+    });
+  }
+  function siteSync(d) {
+    const owner = !!me.owner; $('#siteBox').style.display = owner ? '' : 'none';
+    $('#siteUpBox').style.display = d ? 'none' : ''; $('#siteDownBox').style.display = d ? '' : 'none';
+    $('#downBar').classList.toggle('on', !!(owner && d));
+  }
+  let emoAdminSig = null;
+  function extrasOnPoll(r) { siteSync(r.down || null); if (emoAdminSig !== !!me.admin) { emoAdminSig = !!me.admin; try { emoRender(); } catch (e) {} } }
+  function extrasBind() {
+    formatBind(); emoBind();
+    $('#downGo').addEventListener('click', () => bringBack($('#downPw').value, $('#downErr'), $('#downGo')));
+    $('#downPw').addEventListener('keydown', ev => { if (ev.key === 'Enter') $('#downGo').click(); });
+    $('#sdUp').addEventListener('click', () => bringBack($('#sdPw').value, $('#sdErr'), $('#sdUp')));
+    $('#sdGo').addEventListener('click', () => {
+      if (!confirm('Take the site down for everyone except owners?')) return;
+      api('siteDown', { message: $('#sdMsg').value, minutes: Number($('#sdFor').value) }).then(r => { if (r && r.ok) { toast('The site is down for everyone else.'); siteSync(r.down); } else toast('Could not take the site down.'); });
+    });
+    $('#downBar').addEventListener('click', () => { openSettings(); });
+  }
+
+  /* ---- message formatting: spoilers and composer shortcuts ---- */
+  function wrapSel(w) {
+    const a = input.selectionStart, b = input.selectionEnd, v = input.value, sel = v.slice(a, b), L = w.length;
+    if (a >= L && v.slice(a - L, a) === w && v.slice(b, b + L) === w) {            // markers just outside the selection: take them off
+      input.value = v.slice(0, a - L) + sel + v.slice(b + L); input.setSelectionRange(a - L, b - L);
+    } else if (sel.length >= L * 2 && sel.slice(0, L) === w && sel.slice(-L) === w) {   // markers inside the selection: take them off
+      input.value = v.slice(0, a) + sel.slice(L, -L) + v.slice(b); input.setSelectionRange(a, b - L * 2);
+    } else {
+      input.value = v.slice(0, a) + w + sel + w + v.slice(b); input.setSelectionRange(a + L, b + L);
+    }
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  function formatBind() {
+    document.addEventListener('click', ev => {
+      const sp = ev.target.closest && ev.target.closest('.spoiler');
+      if (sp && !sp.classList.contains('on')) { sp.classList.add('on'); sp.title = ''; ev.preventDefault(); }
+    });
+    input.addEventListener('keydown', ev => {
+      if (!(ev.ctrlKey || ev.metaKey) || ev.altKey) return;
+      const k = ev.key.toLowerCase();
+      const w = !ev.shiftKey && k === 'b' ? '**' : !ev.shiftKey && k === 'i' ? '*' : !ev.shiftKey && k === 'u' ? '__' : ev.shiftKey && k === 'x' ? '~~' : null;
+      if (!w) return;
+      ev.preventDefault(); wrapSel(w);
+    });
+  }
+
+  /* ---- shrinking a picked image in the browser (shared by emojis, avatar pictures and banners) ---- */
+  function imgPrep(file, o) {
+    return new Promise((res, rej) => {
+      if (!file || !/^image\/(png|jpeg|gif|webp)$/.test(file.type)) return rej('That file type is not supported. Use png, jpg, gif or webp.');
+      const rd = new FileReader();
+      rd.onerror = () => rej('Could not read that file.');
+      rd.onload = () => {
+        const buf = String(rd.result);
+        if (file.type === 'image/gif') {                                         // keep animation: send as it is
+          if (file.size > o.maxBytes) return rej('That GIF is too big (' + Math.round(o.maxBytes / 1024) + ' KB max).');
+          return res({ b64: buf.split(',')[1], url: buf, gif: true });
+        }
+        const im = new Image();
+        im.onerror = () => rej('Could not open that image.');
+        im.onload = () => {
+          const W = o.w, H = o.h, c = document.createElement('canvas');
+          let cw, ch;
+          if (o.fit === 'cover') { cw = W; ch = H; } else { const k = Math.min(1, W / im.width, H / im.height); cw = Math.max(1, Math.round(im.width * k)); ch = Math.max(1, Math.round(im.height * k)); }
+          c.width = cw; c.height = ch;
+          const g = c.getContext('2d');
+          if (o.fit === 'cover') { const k = Math.max(W / im.width, H / im.height), dw = im.width * k, dh = im.height * k; g.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh); }
+          else g.drawImage(im, 0, 0, cw, ch);
+          const url = c.toDataURL(o.type || 'image/png', o.q || 0.88), b64 = url.split(',')[1];
+          if (b64.length * 0.75 > o.maxBytes) return rej('That image is still too big after shrinking.');
+          res({ b64, url });
+        };
+        im.src = buf;
+      };
+      rd.readAsDataURL(file);
+    });
+  }
+
+  /* ---- custom emojis: management list in Settings (admins and owner) ---- */
+  const EMO_ERR = { forbidden: 'Only admins and the owner can do that.', bad_name: 'Pick a name with at least 2 letters or numbers.', taken: 'That name is already used.', full: 'The server is full (60 emojis). Delete one first.', slow: 'Wait a few seconds between uploads.', too_big: 'That image is too big (256 KB max).', bad_type: "That file type isn't supported.", sharing: 'Google blocked public sharing on your Drive, so the image could not be shared.', failed: 'The upload failed. Try again.' };
+  let emoPicked = null;
+  function emoRender() {
+    const box = $('#emoList'); if (!box) return;
+    box.innerHTML = '';
+    if (!emoList.length) box.append(el('p', 'No custom emojis yet.', 'hint'));
+    emoList.forEach(x => {
+      const row = el('div', null, 'emorow');
+      const im = el('img', null, 'cemoji big'); im.src = x.u; im.alt = '';
+      row.append(im, el('span', ':' + x.n + ':', 'emn'), el('small', x.by ? 'by ' + x.by : '', 'emby'));
+      if (me.admin) {
+        const d = el('button', 'Delete', 'btn danger sm'); d.type = 'button';
+        d.addEventListener('click', () => {
+          if (!confirm('Delete :' + x.n + ': for everyone?')) return;
+          api('deleteEmoji', { name: x.n }).then(r => {
+            if (r && r.ok) { emoApply(r.emojis, r.ev); emoRender(); renderAll(); toast('Deleted :' + x.n + ':'); }
+            else toast((r && EMO_ERR[r.error]) || 'Could not delete that emoji.');
+          }).catch(() => toast('Could not reach the server.'));
+        });
+        row.append(d);
+      }
+      box.append(row);
+    });
+  }
+  function emoBind() {
+    const msg = t => { $('#emoMsg').textContent = t || ''; };
+    $('#emoPick').addEventListener('click', () => $('#emoFile').click());
+    $('#emoFile').addEventListener('change', () => {
+      const f = $('#emoFile').files[0]; emoPicked = null; $('#emoPrev').style.display = 'none'; msg('');
+      if (!f) return;
+      imgPrep(f, { w: 128, h: 128, fit: 'contain', type: 'image/png', maxBytes: 262144 }).then(p => {
+        emoPicked = p; $('#emoPrev').src = p.url; $('#emoPrev').style.display = '';
+        if (!$('#emoName').value) $('#emoName').value = f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24);
+      }).catch(err => msg(String(err)));
+    });
+    $('#emoAdd').addEventListener('click', () => {
+      const name = $('#emoName').value.toLowerCase().replace(/[^a-z0-9_]/g, '');
+      if (name.length < 2) { msg(EMO_ERR.bad_name); return; }
+      if (!emoPicked) { msg('Choose an image first.'); return; }
+      const btn = $('#emoAdd'); btn.disabled = true; msg('Uploading…');
+      api('addEmoji', { name: name, data: emoPicked.b64 }, 40000).then(r => {
+        btn.disabled = false;
+        if (r && r.ok) { emoApply(r.emojis, r.ev); emoRender(); renderAll(); msg(''); $('#emoName').value = ''; $('#emoFile').value = ''; $('#emoPrev').style.display = 'none'; emoPicked = null; toast('Added :' + name + ':'); }
+        else msg((r && EMO_ERR[r.error]) || 'Could not add that emoji.');
+      }).catch(() => { btn.disabled = false; msg('Could not reach the server.'); });
+    });
+    emoRender();
+  }
+/*EXTRASJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -3142,21 +3587,33 @@ var POOL = (function () {
     if (sg) { mList = sg.items; mHead = sg.head; mRange = null; mIdx = Math.min(mIdx, mList.length - 1); renderMention(); return; }
     if (input.value[0] === '/' && currentChannel() && currentChannel().games) { closeMention(); return; }
     mHead = 'People online';
+    const eq = input.disabled || !emoList.length ? null : input.value.slice(0, input.selectionStart).match(/(^|\s):([a-z0-9_]{2,24})$/i);
+    if (eq) {
+      const w = eq[2].toLowerCase();
+      mList = emoList.filter(x => x.n.indexOf(w) >= 0).sort((a, b) => (b.n.indexOf(w) === 0) - (a.n.indexOf(w) === 0)).slice(0, 8).map(x => ({ kind: 'emo', n: x.n, u: x.u, q: eq[2] }));
+      if (mList.length) { mHead = 'Custom emoji'; mRange = null; mIdx = Math.min(mIdx, mList.length - 1); renderMention(); return; }
+    }
     const q = input.disabled ? null : mentionQuery();
     if (!q) { closeMention(); return; }
     const ql = q.query.toLowerCase();
     mList = onlineUsers.filter(u => u.uid !== me.uid && u.name.toLowerCase().indexOf(ql) >= 0)
       .sort((a, b) => (b.name.toLowerCase().indexOf(ql) === 0) - (a.name.toLowerCase().indexOf(ql) === 0)).slice(0, 8);
+    let roles = [{ kind: 'role', name: 'admins', sub: 'Notify all admins' }, { kind: 'role', name: 'owner', sub: 'Notify the owner' }];
+    if (me.admin) roles.unshift({ kind: 'role', name: 'everyone', sub: 'Notify everyone in this channel' });
+    roles = roles.filter(r => !ql || r.name.indexOf(ql) === 0);
+    mList = mList.slice(0, 6).concat(roles);
     if (!mList.length) { closeMention(); return; }
     mRange = q; mIdx = Math.min(mIdx, mList.length - 1); renderMention();
   }
   function renderMention() {
     const box = $('#mentionBox'); box.innerHTML = ''; box.append(el('div', mHead, 'mhead'));
-    box.classList.toggle('wide', mList.some(x => x.kind === 'cmd' || x.kind === 'opt'));
+    box.classList.toggle('wide', mList.some(x => x.kind === 'cmd' || x.kind === 'opt' || x.kind === 'role'));
     mList.forEach((u, i) => {
       const row = el('div', null, 'mitem' + (i === mIdx ? ' on' : ''));
       if (u.kind === 'cmd') { row.classList.add('cmd'); row.append(el('span', '/' + u.c.n, 'cn')); if (u.c.a) row.append(el('span', u.c.a, 'ca')); row.append(el('span', u.c.d, 'cd')); }
       else if (u.kind === 'opt') { row.classList.add('cmd'); row.append(el('span', u.label, 'cn'), el('span', u.sub || '', 'cd')); }
+      else if (u.kind === 'emo') { const im = el('img', null, 'cemoji'); im.src = u.u; im.alt = ''; row.append(im, el('span', ':' + u.n + ':', 'mname')); }
+      else if (u.kind === 'role') { row.classList.add('cmd'); row.append(el('span', '@' + u.name, 'cn'), el('span', u.sub, 'cd')); }
       else if (u.kind === 'user') row.append(avatarEl(u.user, 22), el('span', u.name, 'mname'));
       else row.append(avatarEl(u, 22), el('span', u.name, 'mname'));
       if (!u.kind && u.owner) row.append(el('span', 'OWNER', 'badge owner')); else if (!u.kind && u.admin) row.append(el('span', 'ADMIN', 'badge'));
@@ -3169,6 +3626,11 @@ var POOL = (function () {
   }
   function closeMention() { $('#mentionBox').classList.remove('on'); mOpen = false; mIdx = 0; }
   function pickMention(u) {
+    if (u && u.kind === 'emo') {
+      const pos = input.selectionStart, before = input.value.slice(0, pos), at = before.length - u.q.length - 1;
+      input.value = before.slice(0, at) + ':' + u.n + ': ' + input.value.slice(pos); const p = at + u.n.length + 3; input.setSelectionRange(p, p);
+      closeMention(); autosize(); input.focus(); return;
+    }
     if (u && u.insert !== undefined) { input.value = u.insert; const e = input.value.length; input.setSelectionRange(e, e); mIdx = 0; autosize(); input.focus(); updateMention(); return; }
     const q = mentionQuery() || mRange; if (!u || !q) { closeMention(); return; }
     const ins = '@' + u.name + ' ', end = q.start + 1 + q.query.length;
@@ -3355,8 +3817,8 @@ var POOL = (function () {
   ['keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
   function pollNow() { if (polling) { again = true; return; } clearTimeout(timer); poll(); }
   function poll() {
-    if (polling || !API || authDead || !session) return; polling = true;
-    const req = { color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, idle: isIdle(), typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
+    if (polling || !API || authDead || downOn || !session) return; polling = true;
+    const req = { ev: emoVer, pv: picVer, color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, idle: isIdle(), typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
     const t0 = Date.now();
     api('poll', req)
       .then(r => { polling = false; if (!r || !r.ok) throw new Error('bad response'); setConn(true); try { onPoll(r); } catch (e) { console.error(e); } if (again) { again = false; poll(); } else schedule(Math.max(250, pollDelay() - (Date.now() - t0))); })
@@ -3369,6 +3831,15 @@ var POOL = (function () {
     if (adminToken && !me.admin) { adminToken = ''; store.set('token', ''); toast('Your admin access ended. Log in again from Settings if you still have it.'); }
     document.body.classList.toggle('admin', me.admin); document.body.classList.toggle('owner', !!me.owner);
     if (wasAdmin !== me.admin || wasOwner !== me.owner) { applyAll(); onlineSig = ''; chSig = ''; if ($('#settings').classList.contains('open')) refreshAdminUI(); }
+    if (r.emojis && typeof r.ev === 'number' && r.ev !== emoVer) {              // custom emojis changed (or first load)
+      const had = emoVer >= 0; emoApply(r.emojis, r.ev);
+      if (had && loaded) renderAll();
+      try { emoRender(); } catch (e) {}
+    }
+    if (r.pics && typeof r.pv === 'number' && r.pv !== picVer) {                // someone changed their avatar picture (or first load)
+      const had = picVer >= 0; picApply(r.pics, r.pv); onlineSig = '';
+      if (had && loaded) renderAll();
+    }
     channels = r.channels; renderOnline(r.online); socialOnPoll(r);
     if (!channels.some(c => c.id === channel)) { switchChannel(r.channel); return; }   // our channel was deleted
     if (r.channel !== channel) { renderChannels(); return; }                            // reply to a channel we've since left
@@ -3474,7 +3945,7 @@ var POOL = (function () {
     }
   });
   $('#sendBtn').addEventListener('click', send);
-  $('#emojiBtn').addEventListener('click', e => showEmojiPicker(e.currentTarget, em => { input.value += em; input.focus(); autosize(); }));
+  $('#emojiBtn').addEventListener('click', e => showEmojiPicker(e.currentTarget, em => { input.value += em; input.focus(); autosize(); }, true));
   $('#replyX').addEventListener('click', clearReply);
   $('#attachBtn').addEventListener('click', () => $('#fileIn').click());
   $('#fileIn').addEventListener('change', e => { stageFile(e.target.files[0]); e.target.value = ''; });
@@ -3532,8 +4003,16 @@ var POOL = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-15-b';
+  const BUILD = '2026-12-16-a';
   const CHANGELOG = [
+    { id: '2026-12-16-a', ts: '2026-12-16T12:30:00-05:00', title: 'Formatting, custom emojis, richer profiles and a site switch', items: [
+      'Message formatting: **bold**, *italic*, __underline__, ~~strike~~, `code`, code blocks, ||spoilers|| (click to reveal), quotes, and formatting inside formatting. Ctrl/Cmd + B, I, U and Shift + X work in the message box. Tips are in Settings.',
+      '@everyone (admins and owner only), @admins and @owner. They show in the @ suggestions, highlight for the people they reach, and count in the unread badges.',
+      'Custom emojis: admins and the owner add them in Settings, and any admin or the owner can delete them. Type :name: or pick them from the emoji button.',
+      'Profiles: a banner picture (upload or image link), an avatar picture that shows next to your messages, a custom status with an emoji and optional timer, a now-playing line, and up to 3 badges you choose to show.',
+      'Badges are earned from ranked wins, win streaks, beating the Dealer, account age, pinning and threads. The owner can also give special badges. Profiles now show your game record against other people.',
+      'Owner only: a Site switch in Settings takes the chat down for everyone else until the owner password brings it back. Owners can still use the chat while it is down.',
+      'Fixed: the owner showed as an admin on their profile card.' ] },
     { id: '2026-12-15-b', ts: '2026-12-15T19:46:00-05:00', title: 'Big speed boost', items: [
       'Chat and games now react much faster: the server does far less work on every check, so messages, moves and replies come through sooner.',
       'Tic-tac-toe and Connect Four moves show up the instant you click, then the server confirms them (and takes a move back if it was refused).',
