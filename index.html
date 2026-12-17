@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <!-- GAMES_PATCHED -->
 <!-- SOCIAL_PATCHED -->
@@ -8,12 +7,13 @@
 <!-- LEVELS3_PATCHED -->
 <!-- LOBBY_PATCHED -->
 <!-- LOBBY2_PATCHED -->
+<!-- LOBBY3_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-17-b">
+  <meta name="build" content="2026-12-17-c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -1323,6 +1323,9 @@
     /* panels and rows */
     .lbtwo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; align-items: start; }
     .lbpanel { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .lbxp { max-width: 520px; }
+    .lbxpbig { font-size: 30px; font-weight: 800; margin: 2px 0 8px; }
+    .lbxpq { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 2px; }
     .lbpanel.lbwide { margin-bottom: 14px; }
     .lbmrow, .lbbrow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
     .lbmrow:first-of-type { border-top: 0; }
@@ -1345,7 +1348,7 @@
     .lbscard small { color: var(--muted); font-size: 12px; } .lbowned { color: #3ba55d !important; font-weight: 700; }
     .lbscard .gbtn { margin-top: 6px; width: 100%; }
     .lbsprev { height: 74px; width: 100%; display: grid; place-items: center; background: var(--bg); border-radius: 10px; overflow: hidden; margin-bottom: 4px; position: relative; }
-    .lbsprev.card .pfx { position: absolute; inset: 0; }
+    .lbsprev.cardprev .pfx { position: absolute; inset: 0; }
     .lbsname { font-weight: 800; font-size: 17px; } .lbsico { font-size: 30px; }
     .lbprice { font-weight: 700; } .lbprice s { color: var(--muted); font-weight: 400; margin-right: 4px; }
     /* settings */
@@ -5665,18 +5668,24 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       lbBar.append(chip);
     }
   }
+  function lbXpTrade(parent, after) {
+    const w = LB.wallet; if (!w) return null;
+    const room = Math.max(0, w.xpCap - w.xb), max = Math.min(room, Math.floor(w.c / w.perXp));
+    parent.append(el('div', 'Trade coins for XP', 'lbph'), el('div', w.perXp + ' coins = 1 XP · up to ' + w.xpCap + ' XP a day (' + room + ' left today)', 'lbsm'));
+    const row = el('div', null, 'lbrow2'), inp = el('input'); inp.type = 'number'; inp.min = '1'; inp.max = String(Math.max(1, max)); inp.value = String(Math.min(10, Math.max(1, max))); inp.disabled = max < 1;
+    const go = el('button', 'Trade', 'gbtn pri'); go.type = 'button'; go.disabled = max < 1;
+    const trade = n => { go.disabled = true; api('buyXp', { xp: n }).then(r => { if (r && r.ok) { LB.wallet = r.wallet; toast('+' + r.xp + ' XP for ' + fmtN(r.spent) + ' coins'); try { xpBoxLoad(); } catch (e) {} } else toast(r && r.error === 'cap' ? "You have reached today's XP limit." : r && r.error === 'poor' ? "You don't have enough coins." : 'That did not work.'); after(); }); };
+    go.addEventListener('click', () => trade(Math.max(1, Math.min(max, Math.floor(Number(inp.value) || 0)))));
+    row.append(inp, el('span', 'XP'), go); parent.append(row);
+    return { max: max, trade: trade };
+  }
   function lbWalletPop(anchor) {
     const old = lbById('lbPop'); if (old) { old.remove(); return; }
     const w = LB.wallet; if (!w) return;
     const pop = el('div', null, 'lbpop'); pop.id = 'lbPop';
     pop.append(el('div', 'Your coins', 'lbph'), el('div', fmtN(w.c) + ' 🪙', 'lbpbig'));
     if (w.bonus) { const b = el('button', 'Claim daily bonus (+' + w.daily + ')', 'gbtn pri'); b.type = 'button'; b.addEventListener('click', () => { b.disabled = true; api('dailyBonus', {}).then(r => { if (r && r.ok) { LB.wallet = r.wallet; toast('+' + r.amount + ' coins'); } else toast('Already claimed today.'); pop.remove(); lbRenderBar(); lbRender(); }); }); pop.append(b); }
-    const room = Math.max(0, w.xpCap - w.xb), max = Math.min(room, Math.floor(w.c / w.perXp));
-    pop.append(el('div', 'Trade coins for XP', 'lbph'), el('div', w.perXp + ' coins = 1 XP · up to ' + w.xpCap + ' XP a day (' + room + ' left today)', 'lbsm'));
-    const row = el('div', null, 'lbrow2'), inp = el('input'); inp.type = 'number'; inp.min = '1'; inp.max = String(Math.max(1, max)); inp.value = String(Math.min(10, Math.max(1, max))); inp.disabled = max < 1;
-    const go = el('button', 'Trade', 'gbtn pri'); go.type = 'button'; go.disabled = max < 1;
-    go.addEventListener('click', () => { const n = Math.max(1, Math.min(max, Math.floor(Number(inp.value) || 0))); go.disabled = true; api('buyXp', { xp: n }).then(r => { if (r && r.ok) { LB.wallet = r.wallet; toast('+' + r.xp + ' XP for ' + fmtN(r.spent) + ' coins'); try { xpBoxLoad(); } catch (e) {} } else toast(r && r.error === 'cap' ? 'You have reached today\'s XP limit.' : r && r.error === 'poor' ? "You don't have enough coins." : 'That did not work.'); pop.remove(); lbRenderBar(); }); });
-    row.append(inp, el('span', 'XP'), go); pop.append(row);
+    lbXpTrade(pop, () => { pop.remove(); lbRenderBar(); });
     const bar = lbBar.getBoundingClientRect(); pop.style.top = (bar.bottom + 6) + 'px';
     document.body.append(pop);
     setTimeout(() => { const close = ev => { if (!pop.contains(ev.target) && !anchor.contains(ev.target)) { pop.remove(); document.removeEventListener('mousedown', close); } }; document.addEventListener('mousedown', close); }, 0);
@@ -5912,14 +5921,25 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   }
 
   /* ---- Shop */
-  const SHOP_TABS = [['name', 'Name colours'], ['title', 'Titles'], ['frame', 'Avatar sparkles'], ['card', 'Profile cards'], ['misc', 'Extras']];
+  const SHOP_TABS = [['name', 'Name colours'], ['title', 'Titles'], ['frame', 'Avatar sparkles'], ['card', 'Profile cards'], ['misc', 'Extras'], ['xp', 'Buy XP']];
   function lbShop() {
     lbRoot.append(el('div', null, 'lbsech')); lbRoot.lastChild.append(el('h3', 'Shop'), el('small', 'Spend coins you earn from games. Level rewards stay the prized ones: the Shop is for extra style.'));
     const wrap = el('div'); lbRoot.append(wrap);
     const draw = () => {
       wrap.innerHTML = ''; const pills = el('div', null, 'lbpills');
       SHOP_TABS.forEach(a => { const p = el('button', a[1], 'lbpill' + (LB.shopTab === a[0] ? ' on' : '')); p.type = 'button'; p.addEventListener('click', () => { LB.shopTab = a[0]; draw(); }); pills.append(p); });
-      wrap.append(pills); const grid = el('div', null, 'lbshop');
+      wrap.append(pills);
+      if (LB.shopTab === 'xp') {
+        const w = LB.wallet, note = el('div', 'Turn the coins you win into level XP. A daily limit keeps levels something you earn by playing.', 'lbsm'); note.style.margin = '14px 0 10px'; wrap.append(note);
+        const pan = el('div', null, 'lbpanel lbxp');
+        if (!w) { pan.append(el('div', 'Loading…', 'lbempty sm')); wrap.append(pan); return; }
+        pan.append(el('div', 'Your coins', 'lbph'), el('div', fmtN(w.c) + ' 🪙', 'lbxpbig'));
+        const t = lbXpTrade(pan, () => { lbRenderBar(); draw(); });
+        const q = el('div', null, 'lbxpq');
+        [[10, '10 XP'], [25, '25 XP'], [t ? t.max : 0, 'Max']].forEach(a => { const b = el('button', a[1] + (a[0] > 0 ? ' · ' + fmtN(a[0] * w.perXp) + ' 🪙' : ''), 'gbtn'); b.type = 'button'; b.disabled = !t || a[0] < 1 || a[0] > t.max; b.addEventListener('click', () => t.trade(a[0])); q.append(b); });
+        pan.append(q); wrap.append(pan); return;
+      }
+      const grid = el('div', null, 'lbshop');
       const items = (LB.shop ? LB.shop.items : []).filter(i => i.s === LB.shopTab && (i.open || i.owned));
       if (!items.length) grid.append(el('div', 'Nothing here right now. Seasonal items come and go.', 'lbempty sm'));
       items.forEach(i => grid.append(lbShopCard(i, draw))); wrap.append(grid);
@@ -5932,7 +5952,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     if (i.s === 'name') { const n = el('span', 'Your name', 'lbsname'); nameFx(n, '', i.id); box.append(n); }
     else if (i.s === 'title') box.append(el('span', i.n, 'ptitle'));
     else if (i.s === 'frame') { const a = avatarEl({ uid: me.uid, name: me.name, color: colorOf(me.uid), avatar: avatarOf(me.uid) }, 56); addFrame(a, i.id, 56); box.append(a); }
-    else if (i.s === 'card') { box.classList.add('card'); box.append(cardFx(i.id)); }
+    else if (i.s === 'card') { box.classList.add('cardprev'); box.append(cardFx(i.id)); }
     else box.append(el('span', '🏷️', 'lbsico'));
     return box;
   }
@@ -6859,11 +6879,15 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-17-b';
+  const BUILD = '2026-12-17-c';
   const CHANGELOG = [
-    { id: '2026-12-17-b', ts: '2026-12-16T22:30:00-05:00', title: 'Games fixes', items: [
-      'Fixed 2048: a new tile no longer jumps to the corner and leaves a hole in the board.',
-      'Fixed the Wordle and blackjack chip colours clashing with other styles.' ] },
+    { id: '2026-12-17-c', ts: '2026-12-17T16:00:00-05:00', title: 'Buy XP tab and a 2048 fix', items: [
+      'The Shop has a new Buy XP tab, so trading coins for XP is easy to find. The coin popup still works too.',
+      'Fixed 2048: a new tile no longer jumps to the top-left corner and leaves a hole in the board.',
+      'Fixed the preview of profile cards in the Shop picking up the wrong style.' ] },
+    { id: '2026-12-17-b', ts: '2026-12-17T14:00:00-05:00', title: 'Games are always on', items: [
+      'Checkers, Wordle, 2048, Minesweeper and Sudoku are now always on. The per-game on/off switches are gone from Game settings.',
+      'Fixed: a solo game stayed open behind the other tabs when you switched tabs or channels.' ] },
     { id: '2026-12-17-a', ts: '2026-12-17T12:00:00-05:00', title: 'The new Games lobby', items: [
       'The games channel is now a games site. Pick a game from the lobby, see who is playing and who has challenged you, and watch live matches. The Chat tab still has the normal chat, and every slash command still works.',
       'New games: Checkers (challenge a friend or play the Dealer), a daily Wordle with a streak, 2048, Minesweeper and Sudoku. Wordle, 2048, Minesweeper and Sudoku are solo and do not use leaderboards.',
