@@ -3,12 +3,13 @@
 <!-- SOCIAL_PATCHED -->
 <!-- EXTRAS_PATCHED -->
 <!-- LEVELS_PATCHED -->
+<!-- LEVELS2_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-16-b">
+  <meta name="build" content="2026-12-16-c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -731,77 +732,214 @@
 /*LEVELSCSS_BEGIN*/
     /* ---- levels, frames and name styles ---- */
     .av.hasfr { position: relative; overflow: visible; }
-    .frm { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); transform: translate(-50%, -50%); pointer-events: none; z-index: 2; }
+    /* ---- avatar frames: SVG art in avatar-radius units ---- */
+    .frm { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * var(--k, 1.4)); height: calc(var(--s) * var(--k, 1.4)); transform: translate(-50%, -50%); pointer-events: none; z-index: 2; }
     .frm * { box-sizing: border-box; }
-    .frm::before { content: ''; position: absolute; inset: 14.3%; border-radius: 50%; }
-    .frm .pt { position: absolute; }
+    .frm svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .frm.f-ring::before, .frm.f-glow::before { content: ''; position: absolute; inset: 14.3%; border-radius: 50%; }
+    .frm.lite .hv, .frm.sm .tw { display: none; }
     /* animations only run where the animation setting allows (and never under reduced motion) */
-    .frm, .frm *, .nmx, .nmx::after, .pfx, .pfx *, .pfx::after { animation-play-state: paused !important; }
-    body.anim-all .frm, body.anim-all .frm *, body.anim-all .nmx, body.anim-all .nmx::after, body.anim-all .pfx, body.anim-all .pfx *, body.anim-all .pfx::after { animation-play-state: running !important; }
-    body.anim-prof .pcard .frm, body.anim-prof .pcard .frm *, body.anim-prof .pcard .nmx, body.anim-prof .pcard .pfx, body.anim-prof .pcard .pfx *, body.anim-prof .pcard .pfx::after,
-    body.anim-prof .rw .frm, body.anim-prof .rw .frm *, body.anim-prof .rw .nmx, body.anim-prof .rw .pfx, body.anim-prof .rw .pfx *, body.anim-prof .rw .pfx::after { animation-play-state: running !important; }
+    .frm, .frm *, .nmx, .nmx::after, .pfx, .pfx *, .pfx::after, .rv *, .rwi.q4 { animation-play-state: paused !important; }
+    body.anim-all .frm, body.anim-all .frm *, body.anim-all .nmx, body.anim-all .nmx::after, body.anim-all .pfx, body.anim-all .pfx *, body.anim-all .pfx::after, body.anim-all .rwi.q4 { animation-play-state: running !important; }
+    body.anim-prof .pcard .frm, body.anim-prof .pcard .frm *, body.anim-prof .pcard .nmx, body.anim-prof .pcard .pfx, body.anim-prof .pcard .pfx *, body.anim-prof .pcard .pfx::after, body.anim-prof .rw .frm, body.anim-prof .rw .frm *, body.anim-prof .rw .nmx, body.anim-prof .rw .pfx, body.anim-prof .rw .pfx *, body.anim-prof .rw .pfx::after, body.anim-prof .rw .rwi.q4, body.anim-prof #crownBox .frm, body.anim-prof #crownBox .frm * { animation-play-state: running !important; }
+    body:not(.anim-off) .rv * { animation-play-state: running !important; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes aSpin { to { transform: rotate(360deg); } }
     @keyframes pulseGlow { 0%, 100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
     @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
     @keyframes nmShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    @keyframes aPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes aHot { 0%, 100% { opacity: .7; transform: scale(.97); } 50% { opacity: 1; transform: scale(1.03); } }
+    @keyframes aTw { 0%, 100% { opacity: .15; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(30deg); } }
+    @keyframes aFall { 0% { transform: translate(calc(var(--x) * 1px), -1.6px) rotate(0); opacity: 0; } 10% { opacity: .95; } 50% { transform: translate(calc((var(--x) + var(--dx)) * 1px), 0px) rotate(220deg); } 90% { opacity: .9; } 100% { transform: translate(calc((var(--x) - var(--dx) * .6) * 1px), 1.7px) rotate(420deg); opacity: 0; } }
+    @keyframes aDash { to { stroke-dashoffset: -7.04; } }
+    @keyframes aDash2 { to { stroke-dashoffset: 7.04; } }
+    @keyframes aFlick { 0%, 100% { opacity: 1; } 6% { opacity: .15; } 8% { opacity: 1; } 11% { opacity: .3; } 13% { opacity: 1; } 60% { opacity: 1; } 61% { opacity: .1; } 63% { opacity: 1; } }
+    @keyframes aBreathe { 0%, 100% { transform: scale(.93); } 50% { transform: scale(1.09); } }
+    @keyframes aFlame { 0% { transform: scale(.88, .74) skewX(-5deg); } 100% { transform: scale(1.08, 1.22) skewX(5deg); } }
+    @keyframes aSpark { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)) scale(.3); opacity: 0; } }
+    @keyframes aSway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+    @keyframes aLight { 0%, 38% { opacity: .45; } 39% { opacity: 1; } 41% { opacity: .15; } 43% { opacity: 1; } 46%, 100% { opacity: .45; } }
+    @keyframes aFlash { 0%, 38% { opacity: 0; } 39% { opacity: .9; } 41% { opacity: .1; } 43% { opacity: 1; } 47%, 100% { opacity: 0; } }
+    @keyframes aRain { 0% { transform: translate(calc(var(--x) * 1px), -1.4px); opacity: 0; } 15% { opacity: .8; } 100% { transform: translate(calc((var(--x) - .3) * 1px), 1.5px); opacity: 0; } }
+    @keyframes aWave { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.85); opacity: 0; } }
+    @keyframes aBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(.05px); } }
+    @keyframes aGlint { 0%, 50% { transform: translateX(-1.5px); } 82%, 100% { transform: translateX(3.4px); } }
+    @keyframes aFlap { from { transform: rotate(-3deg); } to { transform: rotate(4.5deg); } }
+    @keyframes aOx { from { transform: translateX(calc(var(--rx) * -1px)); } to { transform: translateX(calc(var(--rx) * 1px)); } }
+    @keyframes aOy { from { transform: translateY(calc(var(--ry) * -1px)); } to { transform: translateY(calc(var(--ry) * 1px)); } }
+    @keyframes aShoot { 0%, 78% { opacity: 0; transform: translate(1.3px, -1.1px); } 80% { opacity: 1; } 92% { opacity: 0; transform: translate(-.9px, .8px); } 100% { opacity: 0; } }
+    @keyframes aShine { 0%, 40% { transform: translateX(-1.5px); } 85%, 100% { transform: translateX(3px); } }
 
+    :is(.frm, .pfx) .npulse { animation: aPulse 2.6s ease-in-out infinite; }
+    :is(.frm, .pfx) .ehot { transform-origin: 0 0; animation: aHot 3.4s ease-in-out infinite; }
+    :is(.frm, .pfx) .tw { fill: #fff; transform-box: fill-box; transform-origin: center; animation: aTw 2.4s ease-in-out infinite; }
+    :is(.frm, .pfx) .tw-p { fill: #ffd1e3; } :is(.frm, .pfx) .tw-w { fill: #e6f6ff; } :is(.frm, .pfx) .tw-g { fill: #fff3b0; }
+    :is(.frm, .pfx) .nrun { animation: aDash 2.4s linear infinite; } :is(.frm, .pfx) .nrun2 { animation: aDash2 3.2s linear infinite; }
+    :is(.frm, .pfx) .nflick { animation: aFlick 3.2s steps(1) infinite; }
     .f-ring::before { border: max(2px, calc(var(--s) * .05)) solid rgba(255,255,255,.88); box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
     .f-glow::before { box-shadow: 0 0 calc(var(--s) * .22) calc(var(--s) * .04) rgba(130,170,255,.85), inset 0 0 calc(var(--s) * .08) rgba(130,170,255,.6); border: 2px solid rgba(190,210,255,.9); }
-    .f-neon::before { border: max(2px, calc(var(--s) * .05)) solid #ff4fd8; box-shadow: 0 0 calc(var(--s) * .16) #ff4fd8, 0 0 calc(var(--s) * .3) #38e1ff, inset 0 0 calc(var(--s) * .12) #38e1ff; animation: pulseGlow 1.8s ease-in-out infinite; }
 
-    /* sakura: a pink ring, petals falling across the avatar */
-    .f-sakura::before { border: max(2px, calc(var(--s) * .045)) solid #f7a8c6; box-shadow: 0 0 calc(var(--s) * .14) rgba(247,168,198,.8); }
-    .f-sakura .pt { top: -4%; left: calc(6% + var(--i) * 12.5%); width: calc(var(--s) * .17); height: calc(var(--s) * .12); background: linear-gradient(135deg, #ffe3ee, #f48fb1); border-radius: 70% 0 70% 0; opacity: 0; animation: petal 5.6s linear infinite; animation-delay: calc(var(--i) * -.75s); }
-    @keyframes petal { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(calc(var(--s) * .14), calc(var(--s) * .62)) rotate(200deg); } 88% { opacity: 1; } 100% { transform: translate(calc(var(--s) * -.1), calc(var(--s) * 1.35)) rotate(380deg); opacity: 0; } }
+    :is(.frm, .pfx) .saura { transform-origin: 0 0; animation: aHot 4.2s ease-in-out infinite; }
+    :is(.frm, .pfx) .bl { transform-box: fill-box; transform-origin: center; animation: aBreathe 5s ease-in-out infinite; }
+    :is(.frm, .pfx) .pet5 path { fill: #ffcadc; stroke: rgba(200,80,125,.55); stroke-width: .07; stroke-linejoin: round; }
+    :is(.frm, .pfx) .pet5h path { fill: #fff3f8; opacity: .92; }
+    :is(.frm, .pfx) .ctr { fill: #ff6b9d; } :is(.frm, .pfx) .stm line { stroke: #d9487e; stroke-width: .045; } :is(.frm, .pfx) .stm circle { fill: #ffd34d; }
+    :is(.frm, .pfx) .spet { fill: #ffc7da; stroke: rgba(205,80,125,.5); stroke-width: .012; opacity: 0; animation: aFall linear infinite; }
+    :is(.frm, .pfx) .fmist { transform-origin: 0 0; animation: aHot 6s ease-in-out infinite; }
+    :is(.frm, .pfx) .shard { animation: aPulse 3s ease-in-out infinite; }
+    :is(.frm, .pfx) .snow { fill: #fff; opacity: 0; animation: aFall linear infinite; }
+    :is(.frm, .pfx) .lsway { animation: aSway 5s ease-in-out infinite alternate; }
+    :is(.frm, .pfx) .lshine { animation: aShine 3.8s ease-in-out infinite; }
+    :is(.frm, .pfx) .flm { transform-origin: 0 -1px; animation: aFlame 1.2s ease-in-out infinite alternate; }
+    :is(.frm, .pfx) .spark { fill: #ffd36b; opacity: 0; animation: aSpark ease-out infinite; }
+    :is(.frm, .pfx) .sflash { opacity: 0; animation: aFlash 4.2s steps(1) infinite; }
+    :is(.frm, .pfx) .cl1 { animation: aSpin 46s linear infinite; } :is(.frm, .pfx) .cl2 { animation: aSpin 70s linear infinite reverse; }
+    :is(.frm, .pfx) .bolt { opacity: .45; animation: aLight 4.2s steps(1) infinite; } :is(.frm, .pfx) .bolt.b1 { animation-delay: -1.4s; } :is(.frm, .pfx) .bolt.b2 { animation-delay: -2.8s; }
+    :is(.frm, .pfx) .rain { stroke: #bcd4ff; stroke-width: .014; opacity: 0; animation: aRain linear infinite; }
+    :is(.frm, .pfx) .rb1 { animation: aSpin 20s linear infinite; } :is(.frm, .pfx) .rb2 { animation: aSpin 30s linear infinite reverse; } :is(.frm, .pfx) .rb3 { animation: aSpin 38s linear infinite; }
+    :is(.frm, .pfx) .garm { animation: aSpin 40s linear infinite; } :is(.frm, .pfx) .garm.g2 { animation-duration: 52s; }
+    :is(.frm, .pfx) .ox { animation: aOx ease-in-out infinite alternate; animation-timing-function: cubic-bezier(.45, .05, .55, .95); } :is(.frm, .pfx) .oy { animation: aOy ease-in-out infinite alternate; animation-timing-function: cubic-bezier(.45, .05, .55, .95); }
+    :is(.frm, .pfx) .sw { fill: #fff; animation: aTw 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    :is(.frm, .pfx) .shoot { opacity: 0; animation: aShoot 7s linear infinite; }
+    :is(.frm, .pfx) .wing { animation: aFlap 3.4s ease-in-out infinite alternate; }
+    :is(.frm, .pfx) .fth { animation: aPulse 1.8s ease-in-out infinite; }
+    :is(.frm, .pfx) .flm2 { transform-origin: 0 1px; animation: aFlame 1s ease-in-out infinite alternate; }
+    :is(.frm, .pfx) .rays { animation: aSpin 70s linear infinite; }
+    :is(.frm, .pfx) .wave { transform-origin: 0 0; opacity: 0; animation: aWave 3.6s ease-out infinite; } :is(.frm, .pfx) .wave.w2 { animation-delay: -1.2s; } :is(.frm, .pfx) .wave.w3 { animation-delay: -2.4s; }
+    :is(.frm, .pfx) .prism { animation: aSpin 9s linear infinite; }
+    :is(.frm, .pfx) .orb1 { animation: aSpin 15s linear infinite; } :is(.frm, .pfx) .orb2 { animation: aSpin 24s linear infinite reverse; }
+    :is(.frm, .pfx) .halo { animation: aBob 3s ease-in-out infinite; }
+    :is(.frm, .pfx) .glint { animation: aGlint 4.6s ease-in-out infinite; }
+    :is(.frm, .pfx) .gspin { animation: aSpin 12s linear infinite; }
 
-    .f-frost::before { border: max(2px, calc(var(--s) * .05)) solid #c9ecff; box-shadow: 0 0 calc(var(--s) * .16) #8fd3ff, inset 0 0 calc(var(--s) * .1) rgba(255,255,255,.7); }
-    .f-frost .pt { top: -2%; left: calc(5% + var(--i) * 11.5%); width: calc(var(--s) * .075); height: calc(var(--s) * .075); background: #fff; border-radius: 50%; box-shadow: 0 0 5px #bfe6ff; opacity: 0; animation: snow 6s linear infinite; animation-delay: calc(var(--i) * -.8s); }
-    @keyframes snow { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(calc(var(--s) * .08), calc(var(--s) * .6)); } 90% { opacity: .9; } 100% { transform: translate(calc(var(--s) * -.05), calc(var(--s) * 1.3)); opacity: 0; } }
+    /* ---- profile card scenes ---- */
+    .pfx svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .pfx .sw { fill: #fff; }
+    @keyframes cDrift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+    @keyframes cDrift2 { from { transform: translateX(26px); } to { transform: translateX(-26px); } }
+    @keyframes cScroll { to { transform: translateX(-320px); } }
+    @keyframes cMeteor { 0% { opacity: 0; transform: translate(0, 0); } 3% { opacity: 1; } 20% { opacity: 0; transform: translate(-170px, 70px); } 100% { opacity: 0; transform: translate(-170px, 70px); } }
+    @keyframes cWpet { 0% { transform: translate(340px, calc(var(--y) * 1px)) rotate(0); opacity: 0; } 8% { opacity: 1; } 50% { transform: translate(160px, calc((var(--y) + var(--dy) * .6) * 1px)) rotate(260deg); } 100% { transform: translate(-20px, calc((var(--y) + var(--dy)) * 1px)) rotate(540deg); opacity: 0; } }
+    @keyframes cCur { 0% { transform: translateX(-16px) scaleY(.9); } 100% { transform: translateX(16px) scaleY(1.12); } }
+    @keyframes cFall { from { transform: rotate(var(--a)) scale(1); opacity: 1; } 85% { opacity: 1; } to { transform: rotate(calc(var(--a) - 540deg)) scale(.12); opacity: 0; } }
+    @keyframes cDash { to { stroke-dashoffset: -64; } }
+    @keyframes cBlob { 0% { transform: translate(-14px, 4px) scale(.92); } 100% { transform: translate(14px, -5px) scale(1.12); } }
+    @keyframes cFire { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+    @keyframes cRise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)); opacity: 0; } }
+    @keyframes cGloss { 0%, 55% { transform: skewX(-20deg) translateX(0); } 100% { transform: skewX(-20deg) translateX(520px); } }
+    @keyframes cShoot { 0%, 70% { opacity: 0; transform: translate(340px, 4px); } 72% { opacity: 1; } 86% { opacity: 0; transform: translate(80px, 70px); } 100% { opacity: 0; } }
+    @keyframes cFlashB { 0%, 38% { opacity: 0; } 39% { opacity: .55; } 41% { opacity: .05; } 43% { opacity: .7; } 48%, 100% { opacity: 0; } }
+    :is(.frm, .pfx) .cur { animation: cCur 9s ease-in-out infinite alternate; } :is(.frm, .pfx) .cur.c2 { animation-duration: 12s; animation-direction: alternate-reverse; } :is(.frm, .pfx) .cur.c3 { animation-duration: 15s; }
+    :is(.frm, .pfx) .drift1 { animation: cDrift 22s ease-in-out infinite alternate; } :is(.frm, .pfx) .drift2 { animation: cDrift2 17s ease-in-out infinite alternate; } :is(.frm, .pfx) .drift3 { animation: cDrift 28s ease-in-out infinite alternate; }
+    :is(.frm, .pfx) .dr1 { animation: cScroll 22s linear infinite; } :is(.frm, .pfx) .dr2 { animation: cScroll 40s linear infinite; } :is(.frm, .pfx) .dr3 { animation: cScroll 70s linear infinite; }
+    :is(.frm, .pfx) .met { animation: cMeteor 5s linear infinite; }
+    :is(.frm, .pfx) .wpet { fill: #ffc7da; stroke: rgba(205,80,125,.5); stroke-width: .4; opacity: 0; animation: cWpet linear infinite; }
+    :is(.frm, .pfx) .rays2 { transform-origin: 262px 16px; animation: aSpin 90s linear infinite; }
+    :is(.frm, .pfx) .cflash { opacity: 0; animation: cFlashB 5.4s steps(1) infinite; }
+    :is(.frm, .pfx) .bolt2 { opacity: 0; animation: cFlashB 5.4s steps(1) infinite; } :is(.frm, .pfx) .bolt2.bb1 { animation-delay: -2.7s; }
+    :is(.frm, .pfx) .moon { animation: cDrift 30s ease-in-out infinite alternate; }
+    :is(.frm, .pfx) .dsh1 { animation: cDash 3s linear infinite; } :is(.frm, .pfx) .dsh2 { animation: cDash 4.4s linear infinite reverse; }
+    :is(.frm, .pfx) .fall { transform-origin: 215px 40px; animation: cFall linear infinite; }
+    :is(.frm, .pfx) .blob { animation: cBlob 14s ease-in-out infinite alternate; } :is(.frm, .pfx) .blob.nb2 { animation-duration: 18s; animation-direction: alternate-reverse; } :is(.frm, .pfx) .blob.nb3 { animation-duration: 11s; } :is(.frm, .pfx) .blob.nb4 { animation-duration: 21s; }
+    :is(.frm, .pfx) .fsea { animation: cFire 3.2s ease-in-out infinite alternate; } :is(.frm, .pfx) .fsea.f2 { animation-duration: 2.4s; animation-direction: alternate-reverse; } :is(.frm, .pfx) .fsea.f3 { animation-duration: 1.9s; }
+    :is(.frm, .pfx) .spark2 { fill: #ffd36b; opacity: 0; animation: cRise ease-out infinite; }
+    :is(.frm, .pfx) .gspin2 { animation: aSpin 70s linear infinite; }
+    :is(.frm, .pfx) .gloss { animation: cGloss 6s ease-in-out infinite; }
+    :is(.frm, .pfx) .shoot2 { opacity: 0; animation: cShoot 8s linear infinite; }
+    .pfx.c_storm .rain { stroke-width: .8; }
+    .pfx.c_storm .rain { animation-name: cRainB; } @keyframes cRainB { 0% { transform: translate(calc(var(--x) * 1px), -10px); opacity: 0; } 15% { opacity: .7; } 100% { transform: translate(calc((var(--x) - 16) * 1px), 92px); opacity: 0; } }
 
-    .f-embers::before { border: max(2px, calc(var(--s) * .05)) solid #ff8a3d; box-shadow: 0 0 calc(var(--s) * .2) #ff5a00, inset 0 0 calc(var(--s) * .1) rgba(255,120,0,.6); animation: pulseGlow 1.6s ease-in-out infinite; }
-    .f-embers .pt { bottom: 10%; left: calc(14% + var(--i) * 10.5%); width: calc(var(--s) * .1); height: calc(var(--s) * .1); background: radial-gradient(circle, #fff3b0, #ff8a00 60%, transparent); border-radius: 50%; opacity: 0; animation: ember 2.6s ease-out infinite; animation-delay: calc(var(--i) * -.37s); }
-    @keyframes ember { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc((var(--i) - 3) * var(--s) * .04), calc(var(--s) * -.75)) scale(.3); opacity: 0; } }
+    :is(.frm, .pfx) .sglide { opacity: 0; animation: aGlide 4.8s linear infinite; }
+    @keyframes aGlide { 0% { stroke-dashoffset: 1.7; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { stroke-dashoffset: -6.1; opacity: 0; } }
+    :is(.frm, .pfx) .nseg { animation: aSpin 14s linear infinite; } :is(.frm, .pfx) .nseg2 { animation: aSpin 22s linear infinite reverse; }
+    :is(.frm, .pfx) .zap { opacity: 0; animation: aZap 2.6s steps(1) infinite; } :is(.frm, .pfx) .zap.z2 { animation-delay: -.9s; } :is(.frm, .pfx) .zap.z3 { animation-delay: -1.7s; }
+    @keyframes aZap { 0%, 100% { opacity: 0; } 6% { opacity: 1; } 8% { opacity: 0; } 11% { opacity: 1; } 13% { opacity: 0; } }
+    :is(.frm, .pfx) .gspin2b { animation: aSpin 18s linear infinite reverse; }
+    .frm.f-ring::after { content: ''; position: absolute; inset: 14.3%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 62%, rgba(255,255,255,.95) 82%, transparent 100%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .06)), #000 calc(100% - max(3px, var(--s) * .06))); mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .06)), #000 calc(100% - max(3px, var(--s) * .06))); animation: aSpin 4.5s linear infinite; }
+    .frm.f-glow::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 calc(var(--s) * .4) rgba(130,170,255,.55); animation: aPulse 2.8s ease-in-out infinite; }
 
-    .f-laurel::before { border: 1px solid rgba(255,215,100,.35); }
-    .f-laurel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 3px rgba(255,200,60,.55)); animation: pulseGlow 3.2s ease-in-out infinite; }
+    :is(.frm, .pfx) .bpet { fill: #ffc4d6; stroke: rgba(205,80,125,.55); stroke-width: .012; opacity: 0; transform-box: fill-box; transform-origin: center; animation: aBlow ease-in-out infinite; }
+    @keyframes aBlow { 0% { transform: translate(0, 0) rotate(0) scale(.5); opacity: 0; } 10% { opacity: .95; } 35% { transform: translate(calc(var(--dx) * .35px), calc(var(--dy) * .3px + var(--wy) * 1px)) rotate(calc(var(--rot) * .3)) scale(1); } 65% { transform: translate(calc(var(--dx) * .7px), calc(var(--dy) * .7px - var(--wy) * 1px)) rotate(calc(var(--rot) * .65)) scale(1); opacity: .85; } 100% { transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)) rotate(var(--rot)) scale(.8); opacity: 0; } }
+    :is(.frm, .pfx) .gl { fill: rgba(255,255,255,.9); animation: aTw 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    :is(.frm, .pfx) .mote { fill: #ffe27a; opacity: 0; animation: aRise 4s ease-in infinite; }
+    @keyframes aRise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-.7px); opacity: 0; } }
 
-    .f-storm::before { border: max(2px, calc(var(--s) * .05)) solid #8fb4ff; box-shadow: 0 0 calc(var(--s) * .2) rgba(80,120,255,.8), inset 0 0 calc(var(--s) * .14) rgba(30,40,90,.9); animation: stormRing 3.4s steps(1) infinite; }
-    @keyframes stormRing { 0%, 100% { border-color: #8fb4ff; } 46% { border-color: #8fb4ff; } 47% { border-color: #ffffff; box-shadow: 0 0 calc(var(--s) * .4) #fff; } 49% { border-color: #8fb4ff; } 52% { border-color: #fff; } 54% { border-color: #8fb4ff; } }
-    .f-storm svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .f-storm .bolt { fill: #fff6b0; stroke: #ffe66b; stroke-width: 1; opacity: .45; filter: drop-shadow(0 0 3px #ffe66b); animation: bolt 3.4s steps(1) infinite; }
-    .f-storm .bolt.b2 { animation-delay: -1.7s; }
-    @keyframes bolt { 0%, 44% { opacity: .45; } 46% { opacity: 1; } 48% { opacity: .2; } 51% { opacity: 1; } 53%, 100% { opacity: .45; } }
+    :is(.frm, .pfx) .spk { fill: #fff6c8; opacity: 0; transform-box: fill-box; transform-origin: center; animation: aSpk 3s ease-out infinite; }
+    @keyframes aSpk { 0% { transform: translateY(0) scale(.3); opacity: 0; } 20% { opacity: 1; transform: translateY(-.1px) scale(1); } 60% { opacity: .9; } 100% { transform: translateY(-.6px) scale(.25); opacity: 0; } }
 
-    .f-aurora::before { background: conic-gradient(#5ef2a6, #4fd8ff, #a56bff, #ff7ad9, #5ef2a6); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); animation: spin 6s linear infinite; filter: drop-shadow(0 0 5px rgba(120,255,200,.7)); }
+    :is(.frm, .pfx) .slow { animation: aSpin 46s linear infinite; } :is(.frm, .pfx) .slow2 { animation: aSpin 30s linear infinite reverse; }
+    :is(.frm, .pfx) .flick { transform-box: fill-box; transform-origin: 50% 100%; animation: aFlick 1.1s ease-in-out infinite; }
+    @keyframes aFlick { 0%, 100% { transform: scale(1, 1) skewX(0); } 30% { transform: scale(.94, 1.1) skewX(3deg); } 65% { transform: scale(1.05, .93) skewX(-3deg); } }
+    :is(.frm, .pfx) .wingf { transform-origin: 0 0; animation: aFlap 3.4s ease-in-out infinite; }
+    @keyframes aFlap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg); } }
+    :is(.frm, .pfx) .ember { fill: #ffb347; opacity: 0; animation: aEmb 3s ease-in infinite; }
+    @keyframes aEmb { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .95; } 100% { transform: translate(.15px, -1.1px); opacity: 0; } }
+    :is(.frm, .pfx) .rise { fill: #fff4b8; opacity: 0; animation: aEmb 4.5s ease-in infinite; }
+    :is(.frm, .pfx) .beam { opacity: 0; animation: aBeam 6s ease-in-out infinite; }
+    @keyframes aBeam { 0% { opacity: 0; transform: translateY(.5px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-.5px); } }
 
-    .f-galaxy::before { border: max(2px, calc(var(--s) * .05)) solid #3a2a7a; box-shadow: 0 0 calc(var(--s) * .22) rgba(130,90,255,.85), inset 0 0 calc(var(--s) * .12) rgba(20,10,60,.9); }
-    .f-galaxy .pt { inset: calc(var(--i) * 3%); animation: spin calc(5s + var(--i) * 3s) linear infinite; }
-    .f-galaxy .pt:nth-child(2) { animation-direction: reverse; }
-    .f-galaxy .pt::after { content: ''; position: absolute; top: 0; left: 50%; width: calc(var(--s) * .1); height: calc(var(--s) * .1); margin-left: calc(var(--s) * -.05); background: #fff; border-radius: 50%; box-shadow: 0 0 6px 2px #b9a7ff, 0 0 12px 3px rgba(130,90,255,.7); }
+    :is(.frm, .pfx) .comet { animation: aCom 3.6s linear infinite; } @keyframes aCom { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+    :is(.frm, .pfx) .bob { animation: aBob 3.4s ease-in-out infinite; } @keyframes aBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.07px); } }
+    :is(.frm, .pfx) .rise2 { fill: #aaffe6; opacity: 0; animation: aEmb 4.5s ease-in infinite; }
 
-    .f-phoenix::before { background: conic-gradient(#ff3d00, #ffb300, #fff176, #ff6d00, #ff3d00); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); animation: spin 3.5s linear infinite; filter: drop-shadow(0 0 6px rgba(255,110,0,.9)); }
-    .f-phoenix .pt { bottom: 6%; left: calc(8% + var(--i) * 11%); width: calc(var(--s) * .1); height: calc(var(--s) * .2); background: linear-gradient(to top, #ff3d00, #ffb300 55%, rgba(255,230,120,0)); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; opacity: 0; transform-origin: 50% 100%; animation: flame 1.9s ease-out infinite; animation-delay: calc(var(--i) * -.24s); }
-    @keyframes flame { 0% { transform: translateY(0) scale(.5); opacity: 0; } 20% { opacity: .95; } 100% { transform: translateY(calc(var(--s) * -.5)) scale(1.1, 1.4); opacity: 0; } }
+    :is(.frm, .pfx) .vr { animation: aVr 3.6s ease-in-out infinite; } @keyframes aVr { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+    :is(.frm, .pfx) .rise3 { fill: #d9a8ff; opacity: 0; animation: aEmb 4.5s ease-in infinite; }
+    :is(.frm, .pfx) .cdrift { animation: aCd 7s ease-in-out infinite alternate; } @keyframes aCd { from { transform: translateX(-.04px); } to { transform: translateX(.04px); } }
+    :is(.frm, .pfx) .cflash { opacity: 0; animation: aFlash 4.2s steps(1) infinite; }
+    :is(.frm, .pfx) .wv1 { animation: aWv 6s ease-in-out infinite alternate; } :is(.frm, .pfx) .wv2 { animation: aWv 8s ease-in-out infinite alternate-reverse; } :is(.frm, .pfx) .wv3 { animation: aWv 7s ease-in-out infinite alternate; }
+    @keyframes aWv { from { transform: translate(-.12px, .03px) skewX(-4deg); } to { transform: translate(.12px, -.03px) skewX(4deg); } }
 
-    .f-ascend::before { background: conic-gradient(#fff2a8, #ffd54f, #fffbe6, #ffc107, #fff2a8); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); mask: radial-gradient(farthest-side, transparent calc(100% - max(3px, var(--s) * .07)), #000 calc(100% - max(2px, var(--s) * .07))); animation: spin 5s linear infinite; filter: drop-shadow(0 0 7px rgba(255,220,100,.95)); }
-    .f-ascend .glow { position: absolute; inset: 8%; border-radius: 50%; box-shadow: 0 0 calc(var(--s) * .3) rgba(255,230,140,.6); animation: pulseGlow 2.4s ease-in-out infinite; }
-    .f-ascend .pt { inset: 4%; animation: spin 12s linear infinite; animation-delay: calc(var(--i) * -1.5s); }
-    .f-ascend .pt::after { content: ''; position: absolute; top: 0; left: 50%; width: calc(var(--s) * .08); height: calc(var(--s) * .08); margin-left: calc(var(--s) * -.04); background: #fffbe0; border-radius: 50%; box-shadow: 0 0 6px 2px #ffe58a, 0 0 14px 4px rgba(255,200,60,.6); }
-    .f-ascend .halo { position: absolute; top: -2%; left: 27%; width: 46%; height: 13%; border: max(2px, calc(var(--s) * .035)) solid #ffe27a; border-radius: 50%; box-shadow: 0 0 8px #ffd54f, inset 0 0 6px rgba(255,235,150,.9); transform: rotate(-5deg); animation: halobob 3s ease-in-out infinite; }
-    @keyframes halobob { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(calc(var(--s) * .04)) rotate(-3deg); } }
+    :is(.frm, .pfx) .whisk { transform-origin: .3px .04px; animation: aWhisk 3.2s ease-in-out infinite alternate; } @keyframes aWhisk { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
 
-    .f-guard::before { border: max(2px, calc(var(--s) * .05)) solid #a9bddb; box-shadow: 0 0 calc(var(--s) * .14) rgba(130,170,255,.7); animation: pulseGlow 3s ease-in-out infinite; }
-    .f-guard .shld { position: absolute; right: 8%; bottom: 8%; width: 34%; height: 34%; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); animation: pulseGlow 3s ease-in-out infinite; }
+    :is(.frm, .pfx) .wingb { transform-origin: -.62px -.8px; animation: aWingb 4.2s ease-in-out infinite alternate; } @keyframes aWingb { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
 
-    /* the owner's crown sits on top of the avatar */
-    .f-crown::before { border: 1.5px solid rgba(255,214,102,.6); box-shadow: 0 0 calc(var(--s) * .12) rgba(255,200,60,.55); }
-    .f-crown .crown { position: absolute; left: 25%; top: -7%; width: 50%; height: 36%; transform: rotate(-8deg); transform-origin: 50% 90%; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
-    .f-crown .glint { animation: glint 4.2s ease-in-out infinite; }
-    @keyframes glint { 0%, 55% { transform: translateX(-60px); } 80%, 100% { transform: translateX(130px); } }
-    .f-crown .sp { position: absolute; width: calc(var(--s) * .13); height: calc(var(--s) * .13); background: #fff7c2; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.2s ease-in-out infinite; }
-    .f-crown .sp.s1 { left: 18%; top: 4%; } .f-crown .sp.s2 { right: 14%; top: 0; animation-delay: -.8s; } .f-crown .sp.s3 { left: 60%; top: -8%; animation-delay: -1.5s; width: calc(var(--s) * .09); height: calc(var(--s) * .09); }
-    .frm.sm .pt:nth-child(n+5) { display: none; }
-    .frm.sm .sp.s3 { display: none; }
+    /* ---- dragon: flies in, circles, lands and coils, rests, then uncoils and flies away (20s). Un-animated = landed. ---- */
+    :is(.frm, .pfx) .dfly { transform-origin: 0 0; transform: rotate(150deg) translate(.98px, 0) rotate(-128deg) scale(1.45); animation: aDfly 20s linear infinite; animation-delay: -10s; }
+    :is(.frm, .pfx) .dfx { opacity: 0; animation: aDfx 20s linear infinite; animation-delay: -10s; }
+    :is(.frm, .pfx) .dland { animation: aDland 20s linear infinite; animation-delay: -10s; }
+    :is(.frm, .pfx) .dmask { animation: aDmask 20s linear infinite; animation-delay: -10s; }
+    :is(.frm, .pfx) .wflp { transform-origin: -.25px 0; animation: aFlp .5s ease-in-out infinite alternate; } @keyframes aFlp { from { transform: scale(1, 1); } to { transform: scale(1, .5); } }
+    @keyframes aDfly {
+      0% { transform: rotate(640deg) translate(1.9px, 0) rotate(-90deg) scale(.55); opacity: 0; }
+      3% { transform: rotate(600deg) translate(1.75px, 0) rotate(-90deg) scale(.8); opacity: 1; }
+      12% { transform: rotate(250deg) translate(1.6px, 0) rotate(-90deg) scale(.9); opacity: 1; }
+      16% { transform: rotate(112deg) translate(1.08px, 0) rotate(-90deg) scale(1.1); opacity: 1; }
+      32% { transform: rotate(-208deg) translate(.98px, 0) rotate(-128deg) scale(1.45); opacity: 1; }
+      70% { transform: rotate(-208deg) translate(.98px, 0) rotate(-128deg) scale(1.45); opacity: 1; }
+      74% { transform: rotate(-232deg) translate(1.04px, 0) rotate(-90deg) scale(1.0); opacity: 1; }
+      86% { transform: rotate(-420deg) translate(1.6px, 0) rotate(-90deg) scale(.9); opacity: 1; }
+      93% { transform: rotate(-560deg) translate(1.8px, 0) rotate(-90deg) scale(.7); opacity: .8; }
+      100% { transform: rotate(-640deg) translate(1.9px, 0) rotate(-90deg) scale(.55); opacity: 0; }
+    }
+    @keyframes aDfx { 0%, 12% { opacity: 1; } 16.5% { opacity: 0; } 72% { opacity: 0; } 75.5% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes aDland { 0%, 27% { opacity: 0; } 32% { opacity: 1; } 70% { opacity: 1; } 73% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes aDmask {
+      0%, 16% { stroke-dasharray: .01 400; stroke-dashoffset: 0; }
+      32% { stroke-dasharray: 320 400; stroke-dashoffset: 0; }
+      70% { stroke-dasharray: 320 400; stroke-dashoffset: 0; }
+      90%, 100% { stroke-dasharray: 320 400; stroke-dashoffset: -320; }
+    }
+
+    :is(.frm, .pfx) .crk { animation: aCrk 2.6s ease-in-out infinite; } @keyframes aCrk { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+    /* frost bloom: grows in from the rim, rests, melts. Un-animated = fully grown. */
+    :is(.frm, .pfx) .fbl { animation: aFbl 14s linear infinite; animation-delay: -7s; }
+    @keyframes aFbl {
+      0% { transform: scale(.04); opacity: 0; animation-timing-function: cubic-bezier(.25, .7, .3, 1); }
+      2% { transform: scale(.06); opacity: 1; }
+      38% { transform: scale(1); opacity: 1; }
+      80% { transform: scale(1); opacity: 1; }
+      92%, 100% { transform: scale(1); opacity: 0; }
+    }
+
+    :is(.frm, .pfx) .dragc { animation: aDragc 18s ease-in-out infinite alternate; } @keyframes aDragc { from { transform: translate(-6px, 2px); } to { transform: translate(8px, -3px); } }
+    :is(.frm, .pfx) .whisk2 { transform-box: fill-box; transform-origin: left center; animation: aWhisk 3s ease-in-out infinite alternate; }
+    :is(.frm, .pfx) .npulse2 { animation: aPulseDot 2.4s ease-in-out infinite; } @keyframes aPulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+    :is(.frm, .pfx) .bob2 { animation: aBob2 3.2s ease-in-out infinite alternate; transform-origin: 0 4px; } @keyframes aBob2 { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-1px); } }
+
+    :is(.frm, .pfx) .bowsw { transform-origin: 0 1.06px; animation: aBow 4s ease-in-out infinite alternate; } @keyframes aBow { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 
     /* name styles */
     .nmx { font-weight: 600; }
@@ -824,6 +962,8 @@
     html[data-theme="light"] .nm-n_royal { background-image: linear-gradient(100deg, #8a5a00, #c58d0a, #8a5a00, #d9a21c, #8a5a00); }
     html[data-theme="light"] .nm-n_inferno { background-image: linear-gradient(90deg, #d32f00, #e36a00, #c99a00, #d32f00); }
     html[data-theme="light"] .nm-n_sunset { background-image: linear-gradient(90deg, #e0661f, #d62c63, #8a3fd0); }
+    .nm-n_nova { background-image: linear-gradient(100deg, #ffd27a, #ff7a59, #ff4fa8, #8a6bff, #ffd27a); background-size: 320% 100%; filter: drop-shadow(0 0 4px rgba(255,140,90,.55)); }
+    html[data-theme="light"] .nm-n_nova { background-image: linear-gradient(100deg, #c27a00, #d6451c, #c2227a, #5b3fd0, #c27a00); }
 
     /* titles and the level section on profile cards */
     .ptitle { display: inline-block; margin-top: 4px; padding: 1px 8px; font-size: .72em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; background: color-mix(in srgb, var(--accent, #5865f2) 20%, transparent); color: var(--text); }
@@ -839,53 +979,109 @@
     .pbar > i.max { background: linear-gradient(90deg, #ffd54f, #ff9ad5, #7ad7ff); }
     .plvl small { opacity: .7; display: block; margin-top: 3px; font-size: .78em; }
 
-    /* card effects drawn over the profile banner */
+
+    /* card scenes are drawn as SVG by the page */
     .pbanner { position: relative; overflow: hidden; }
     .pfx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .pfx .pt { position: absolute; }
-    .pfx.c_blossom .pt { top: -12px; left: calc(var(--i) * 8.5%); width: 11px; height: 8px; background: linear-gradient(135deg, #ffe3ee, #f48fb1); border-radius: 70% 0 70% 0; opacity: 0; animation: cpetal 5s linear infinite; animation-delay: calc(var(--i) * -.45s); }
-    @keyframes cpetal { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(24px, 80px) rotate(300deg); opacity: 0; } }
-    .pfx.c_blossom { background: linear-gradient(180deg, rgba(255,200,220,.28), transparent); }
-    .pfx.c_aurora { background: linear-gradient(115deg, rgba(60,255,170,.5), rgba(70,160,255,.45), rgba(170,90,255,.5), rgba(60,255,170,.5)); background-size: 300% 100%; animation: nmShift 7s linear infinite alternate; mix-blend-mode: screen; }
-    .pfx.c_stars .pt { top: -20px; left: calc(var(--i) * 10%); width: 2px; height: 22px; background: linear-gradient(to bottom, transparent, #fff); border-radius: 2px; opacity: 0; transform: rotate(28deg); animation: fstar 3s linear infinite; animation-delay: calc(var(--i) * -.33s); }
-    @keyframes fstar { 0% { transform: translate(0, 0) rotate(28deg); opacity: 0; } 15% { opacity: .95; } 100% { transform: translate(-50px, 110px) rotate(28deg); opacity: 0; } }
-    .pfx.c_stars { background: linear-gradient(180deg, rgba(10,12,40,.55), rgba(10,12,40,.1)); }
-    .pfx.c_space, .pfx.c_cosmic { background: radial-gradient(ellipse at 30% 20%, rgba(120,90,255,.35), transparent 60%), #05060f; }
-    .pfx.c_space .pt, .pfx.c_cosmic .pt { width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.21s); }
-    .pfx.c_nebula { background: radial-gradient(circle at 20% 30%, rgba(255,90,200,.55), transparent 45%), radial-gradient(circle at 75% 60%, rgba(80,120,255,.55), transparent 50%), radial-gradient(circle at 50% 90%, rgba(150,60,255,.5), transparent 50%), #0a0618; background-size: 160% 160%; animation: nmShift 9s ease-in-out infinite alternate; }
-    .pfx.c_cosmic::after { content: ''; position: absolute; inset: -40%; background: conic-gradient(from 0deg, rgba(255,120,220,.0), rgba(120,160,255,.35), rgba(255,220,120,.0), rgba(180,90,255,.35), rgba(255,120,220,0)); animation: spin 24s linear infinite; mix-blend-mode: screen; }
-    .pcard[data-cs="c_cosmic"] { box-shadow: 0 0 0 1px rgba(139,108,255,.55), 0 8px 44px rgba(108,76,255,.4); }
+    .pcard[data-cs="c_cosmic"] { box-shadow: 0 0 0 1px rgba(255,200,120,.5), 0 8px 44px rgba(255,150,80,.35); }
     .pcard[data-cs="c_nebula"] { box-shadow: 0 0 0 1px rgba(255,90,200,.35), 0 8px 34px rgba(150,60,255,.3); }
+    .pcard[data-cs="c_dragon"] { box-shadow: 0 0 0 1px rgba(80,220,180,.4), 0 8px 34px rgba(40,160,140,.3); }
 
-    /* rewards and level board */
-    .modal .card.rw { width: min(760px, 96vw); max-height: 90vh; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    /* rewards, challenges and the level board */
+    .modal .card.rw { width: min(780px, 96vw); max-height: 90vh; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
     .rw .rwh { padding: 16px 18px 10px; border-bottom: 1px solid var(--border); }
     .rw .rwh h2 { margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
     .rw .rwx { margin-left: auto; }
-    .rw .rwsum { display: flex; gap: 14px; align-items: center; }
+    .rw .rwsum { display: flex; gap: 16px; align-items: center; }
+    .rw .rwsum .rwme { width: 74px; height: 74px; flex: none; }
     .rw .rwsum .rwbar { flex: 1; min-width: 0; }
-    .rw .rwnext { font-size: .86em; opacity: .85; margin-top: 4px; }
+    .rw .rwsum .lvt b { font-size: 1.05em; }
+    .rw .rwnext { font-size: .85em; opacity: .85; margin-top: 4px; }
+    .rw .rwtabs { display: flex; gap: 6px; margin-top: 10px; }
+    .rw .rwtabs button.on, .rw .rwf button.on { background: var(--accent, #5865f2); color: #fff; border-color: transparent; }
+    .rw .rwready { margin-top: 10px; padding: 7px 11px; border-radius: 9px; font-size: .86em; font-weight: 700; color: #2a1b00; background: linear-gradient(90deg, #ffe27a, #ffb347); }
     .rw .rwf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
-    .rw .rwf button.on { background: var(--accent, #5865f2); color: #fff; border-color: transparent; }
     .rw .rwf label { margin-left: auto; font-size: .84em; display: flex; gap: 6px; align-items: center; }
-    .rw .rwlist { overflow-y: auto; padding: 8px 18px 18px; flex: 1; }
+    .rw .rwlist { overflow-y: auto; padding: 8px 18px 18px; flex: 1; overscroll-behavior: contain; }
     .rw .rwg { margin-top: 14px; }
     .rw .rwg h3 { margin: 0 0 6px; font-size: .9em; display: flex; gap: 8px; align-items: center; }
     .rw .rwg h3 span { font-weight: 500; opacity: .7; font-size: .9em; }
-    .rw .rwg.done h3 { opacity: .8; }
-    .rw .rwgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
-    .rw .rwi { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; min-height: 128px; }
-    .rw .rwi.locked .rwp { filter: grayscale(.85) brightness(.75); opacity: .75; }
-    .rw .rwi.worn { border-color: var(--accent, #5865f2); box-shadow: 0 0 0 1px var(--accent, #5865f2) inset; }
-    .rw .rwp { height: 96px; display: grid; place-items: center; width: 100%; position: relative; overflow: visible; }
+    .rw .rwgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 9px; }
+    .rw .rwi { --qc: #8a93a6; position: relative; background: var(--bg2); border: 1px solid color-mix(in srgb, var(--qc) 45%, var(--border)); border-radius: 11px; padding: 8px; display: flex; flex-direction: column; gap: 5px; align-items: center; text-align: center; min-height: 168px; }
+    .rw .rwi.q2 { box-shadow: 0 0 0 1px color-mix(in srgb, var(--qc) 35%, transparent) inset; }
+    .rw .rwi.q3 { box-shadow: 0 0 14px color-mix(in srgb, var(--qc) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--qc) 55%, transparent) inset; }
+    .rw .rwi.q4 { box-shadow: 0 0 20px color-mix(in srgb, var(--qc) 45%, transparent), 0 0 0 1px var(--qc) inset; background: linear-gradient(160deg, color-mix(in srgb, var(--qc) 14%, var(--bg2)), var(--bg2)); }
+    .rw .rwi.locked .rwp { filter: grayscale(.7) brightness(.62); opacity: .85; }
+    .rw .rwi.locked::after { content: '\1F512'; position: absolute; top: 6px; right: 8px; font-size: .9em; opacity: .85; }
+    .rw .rwi.worn { border-color: var(--accent, #5865f2); box-shadow: 0 0 0 2px var(--accent, #5865f2) inset; }
+    .rw .rwi.ready { animation: readyPulse 1.6s ease-in-out infinite; }
+    @keyframes readyPulse { 0%, 100% { box-shadow: 0 0 0 1px rgba(255,214,102,.5) inset, 0 0 6px rgba(255,214,102,.3); } 50% { box-shadow: 0 0 0 2px rgba(255,214,102,.95) inset, 0 0 16px rgba(255,214,102,.65); } }
+    .rw .rwp { height: 104px; display: grid; place-items: center; width: 100%; position: relative; overflow: visible; }
     .rw .rwp .pfx { position: absolute; inset: 0; border-radius: 8px; }
+    .rw .rwp .rwcl { position: absolute; left: 0; right: 0; bottom: 2px; font-size: .62em; opacity: .8; text-shadow: 0 1px 2px #000; color: #fff; }
     .rw .rwi b { font-size: .88em; }
-    .rw .rwi small { opacity: .7; font-size: .76em; }
-    .rw .rwi .btn { padding: 2px 10px; font-size: .8em; margin-top: auto; }
+    .rw .rwi small { opacity: .72; font-size: .76em; }
+    .rw .rwi .rwq { font-weight: 800; letter-spacing: .04em; color: var(--qc); opacity: 1; text-transform: uppercase; font-size: .9em; }
+    .rw .rwi .rwsub { display: block; }
+    .rw .rwi .btn { padding: 2px 12px; font-size: .8em; margin-top: auto; }
+    .rw .rwi .btn.claim { background: linear-gradient(90deg, #ffd96a, #ff9f43); color: #2a1b00; font-weight: 800; border: 0; box-shadow: 0 0 10px rgba(255,190,70,.55); }
     .rw .rwnow { margin: 14px 0 0; padding: 4px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent, #5865f2) 22%, transparent); font-size: .84em; font-weight: 700; }
     .rw .rwstaff { margin-top: 12px; padding: 8px 10px; border: 1px dashed var(--border); border-radius: 10px; }
     .rw .rwstaff h3 { margin: 0 0 6px; font-size: .9em; }
+    .rw .chs { margin-top: 14px; }
+    .rw .chs h3 { margin: 0 0 8px; font-size: .95em; display: flex; gap: 8px; align-items: center; }
+    .rw .chs h3 span { margin-left: auto; font-weight: 500; opacity: .7; font-size: .85em; }
+    .rw .chr { padding: 9px 11px; border: 1px solid var(--border); background: var(--bg2); border-radius: 10px; margin-bottom: 7px; }
+    .rw .chr.done { border-color: rgba(76,217,100,.5); background: color-mix(in srgb, #4cd964 8%, var(--bg2)); }
+    .rw .cht { display: flex; gap: 8px; align-items: center; }
+    .rw .cht b { flex: 1; min-width: 0; font-size: .92em; }
+    .rw .cht-t { font-size: .68em; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; color: #101010; background: var(--tc); }
+    .rw .cht-x { font-weight: 800; font-size: .85em; color: #ffd54f; }
+    .rw .chr.done .cht-x { color: #4cd964; }
+    .rw .chr small { display: block; margin-top: 4px; opacity: .72; font-size: .78em; }
+    .rw .chnote { margin: 8px 0 0; font-size: .8em; opacity: .75; }
     .rw .rwtitle { padding: 2px 10px; border-radius: 999px; background: var(--input); font-size: .8em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    #lbBtn { position: relative; }
+    .rdot { display: none; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 2px var(--bg2, #2b2d31); }
+    #lvBox .lvrow .btn.glow { box-shadow: 0 0 0 2px rgba(255,214,102,.9), 0 0 12px rgba(255,200,80,.7); }
+    #crownBox { display: none; } body.owner #crownBox { display: block; }
+    #crownBox .crow { display: flex; gap: 16px; align-items: center; }
+    #crownBox #crownPv { width: 112px; height: 112px; display: grid; place-items: center; flex: none; }
+    #crownBox .cctl { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    #crownBox input[type=range] { width: 100%; }
+    #crownBox .chint { display: flex; width: 100%; justify-content: space-between; font-size: .76em; opacity: .75; }
+
+    /* the reveal that plays when you claim a reward */
+    .rv { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, rgba(18,14,34,.86), rgba(4,3,10,.96)); animation: rvIn .35s ease-out both; overflow: hidden; }
+    @keyframes rvIn { from { opacity: 0; } to { opacity: 1; } }
+    .rv .rvflash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: rvFlash .7s ease-out both; pointer-events: none; }
+    @keyframes rvFlash { 0% { opacity: .95; } 100% { opacity: 0; } }
+    .rv .rvrays { position: absolute; width: 190vmax; height: 190vmax; left: 50%; top: 50%; margin: -95vmax 0 0 -95vmax; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--qc, #ffd54f) 32%, transparent) 0 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(circle, #000 0, transparent 38%); mask: radial-gradient(circle, #000 0, transparent 38%); animation: aSpin 40s linear infinite; opacity: .8; pointer-events: none; }
+    .rv.q2 { --qc: #b06bff; } .rv.q3 { --qc: #ffb02e; } .rv.q4 { --qc: #ff5ad1; }
+    .rv .rvp { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; opacity: 0; box-shadow: 0 0 8px currentColor; animation: rvBurst 1.5s cubic-bezier(.15,.8,.3,1) both; pointer-events: none; }
+    @keyframes rvBurst { 0% { opacity: 0; transform: rotate(var(--a)) translateX(0) scale(.4); } 12% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(1); } }
+    .rv .rvring { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid var(--qc); opacity: 0; animation: rvRing 2.2s ease-out both; pointer-events: none; }
+    @keyframes rvRing { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(9); } }
+    .rv .rvcard { position: relative; z-index: 2; text-align: center; padding: 22px 26px 18px; max-width: min(560px, 94vw); background: color-mix(in srgb, var(--bg2, #1e1f22) 90%, transparent); border: 1px solid var(--qc, #ffd54f); border-radius: 16px; box-shadow: 0 0 40px color-mix(in srgb, var(--qc, #ffd54f) 45%, transparent); animation: rvPop .7s cubic-bezier(.2,1.3,.4,1) .15s both; }
+    .rv.q4 .rvcard { animation: rvPop .7s cubic-bezier(.2,1.3,.4,1) .15s both, rvShake .6s ease-in-out .5s; }
+    @keyframes rvPop { from { opacity: 0; transform: scale(.4) translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes rvShake { 0%, 100% { translate: 0 0; } 20% { translate: -5px 2px; } 40% { translate: 5px -2px; } 60% { translate: -3px 1px; } 80% { translate: 3px -1px; } }
+    .rv .rvq { font-size: .78em; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--qc, #ffd54f); }
+    .rv h2 { margin: 6px 0 14px; font-size: 1.5em; }
+    .rv .rvrow { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .rv .rvit { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .84em; animation: rvPop .6s cubic-bezier(.2,1.3,.4,1) both; }
+    .rv .rvpv { min-width: 110px; min-height: 110px; display: grid; place-items: center; position: relative; }
+    .rv .rvpv.card { width: 230px; height: 58px; min-height: 0; border-radius: 10px; overflow: hidden; }
+    .rv .rvpv.title, .rv .rvpv.name { min-height: 64px; }
+    .rv .rvbtn { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+    body.anim-off .rv .rvrays, body.anim-off .rv .rvp, body.anim-off .rv .rvring, body.anim-off .rv .rvflash { display: none; }
+    body.anim-off .rv *, body.anim-off .rv { animation-duration: .01s !important; animation-delay: 0s !important; }
+
+    html.mobile .rw .rwgrid { grid-template-columns: repeat(2, 1fr); }
+    html.mobile .modal .card.rw { width: 100vw; max-height: 94vh; border-radius: 16px 16px 0 0; }
+    html.mobile .rw .rwsum .rwme { width: 58px; height: 58px; }
+    html.mobile #crownBox .crow { flex-direction: column; align-items: stretch; }
+
     .lbrow { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; }
     .lbrow.me { background: color-mix(in srgb, var(--accent, #5865f2) 20%, transparent); }
     .lbrow .lbr { width: 26px; text-align: right; opacity: .7; font-weight: 700; }
@@ -898,10 +1094,10 @@
     #xpBox { display: none; } body.owner #xpBox { display: block; }
     #xpBox .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
     #xpBox select, #xpBox input[type=number] { min-width: 0; }
-    html.mobile .rw .rwgrid { grid-template-columns: repeat(2, 1fr); }
-    html.mobile .modal .card.rw { width: 100vw; max-height: 94vh; border-radius: 16px 16px 0 0; }
 
 
+
+    html[data-theme="light"] .nmx.solid { filter: brightness(.72) saturate(1.3); }
 
     html[data-theme="light"] .nmx.solid { filter: brightness(.72) saturate(1.3); }
 /*LEVELSCSS_END*/
@@ -913,7 +1109,7 @@
     <div class="brand">
       <div class="logo"><i class="ic" data-i="quote"></i></div>
       <div><b>Chat</b></div>
-      <button id="lbBtn" class="icon" type="button" title="Level board"><i class="ic" data-i="trophy"></i></button>
+      <button id="lbBtn" class="icon" type="button" title="Level board"><i class="ic" data-i="trophy"></i><i class="rdot"></i></button>
       <button id="updBtn" class="icon" type="button" title="Update log"><i class="ic" data-i="info"></i></button>
     </div>
     <div class="sec"><span>Channels</span><button id="addCh" class="icon adminbtn" title="New channel (admins only)"><i class="ic" data-i="plus"></i></button></div>
@@ -1806,7 +2002,7 @@
     a.style.background = u.color || '#5865f2'; a.style.color = ink(u.color || '#5865f2');
     if (pic) { a.style.backgroundImage = 'url("' + pic + '")'; a.style.backgroundSize = 'cover'; a.style.backgroundPosition = 'center'; }
     const fr = u.fr !== undefined ? u.fr : ((u.uid && LOOKS[u.uid] && LOOKS[u.uid][1]) || '');
-    if (fr) addFrame(a, fr, size);
+    if (fr) addFrame(a, fr, size, u.ct !== undefined ? u.ct : ((u.uid && LOOKS[u.uid] && LOOKS[u.uid][2]) || 0));
     return a;
   }
   function fmtTime(t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: !S.h24 }); }
@@ -3127,7 +3323,7 @@ var POOL = (function () {
   }
   function loadMyProfile() {
     api('myProfile', {}).then(r => {
-      if (!r || !r.ok) return; const p = r.profile; SR.mine = p;
+      if (!r || !r.ok) return; const p = r.profile; SR.mine = p; levelsMine(p);
       if (/^#[0-9a-f]{6}$/i.test(p.avatarColor)) S.color = p.avatarColor;
       const pf = p.prefs || {};
       if (pf.bg) S.bg = pf.bg; if (pf.accent) S.accent = pf.accent; if (pf.mode) S.theme = pf.mode;
@@ -3162,7 +3358,7 @@ var POOL = (function () {
     card.style.setProperty('--pc', base);
     const banner = el('div', null, 'pbanner'); banner.style.background = base;
     if (safeImg(p.banner)) { banner.style.backgroundImage = 'url("' + p.banner + '")'; banner.classList.add('img'); }
-    const av = avatarEl({ uid: uid, name: p.display, color: p.avatarColor || colorOf(uid), avatar: preview ? (S.avatar || '') : avatarOf(uid), pic: p.pic || '', fr: p.cz ? (p.cz.fr || '') : undefined }, 72); av.classList.add('pav');
+    const av = avatarEl({ uid: uid, name: p.display, color: p.avatarColor || colorOf(uid), avatar: preview ? (S.avatar || '') : avatarOf(uid), pic: p.pic || '', fr: p.cz ? (p.cz.fr || '') : undefined, ct: p.ct || 0 }, 72); av.classList.add('pav');
     const wrap = el('div', null, 'pavwrap'); wrap.append(av, statusDot(p.status));
     const body = el('div', null, 'pbody');
     const nm = el('div', null, 'pname'); const nb = el('b', p.display); nameFx(nb, uid, p.cz ? (p.cz.nm || '') : undefined); nm.append(nb);
@@ -3766,66 +3962,613 @@ var POOL = (function () {
 /*LEVELSJS_BEGIN*/
 /* Cosmetic catalogue shared by the server and the page. s = slot, l = level that unlocks it, r = staff role needed (instead of a level). */
 const COSM = [
-  { id: 'n_sky',     s: 'name',  l: 2,   n: 'Sky',            v: '#6ec1ff' },
-  { id: 'n_coral',   s: 'name',  l: 4,   n: 'Coral',          v: '#ff8a80' },
-  { id: 'n_mint',    s: 'name',  l: 6,   n: 'Mint',           v: '#69f0ae' },
-  { id: 'n_lav',     s: 'name',  l: 8,   n: 'Lavender',       v: '#b39ddb' },
-  { id: 'n_gold',    s: 'name',  l: 12,  n: 'Gold',           v: '#ffd54f' },
-  { id: 'n_sunset',  s: 'name',  l: 18,  n: 'Sunset' },
-  { id: 'n_ocean',   s: 'name',  l: 25,  n: 'Ocean' },
-  { id: 'n_shimmer', s: 'name',  l: 33,  n: 'Shimmer' },
-  { id: 'n_inferno', s: 'name',  l: 45,  n: 'Inferno' },
-  { id: 'n_flicker', s: 'name',  l: 65,  n: 'Neon flicker' },
-  { id: 'n_holo',    s: 'name',  l: 85,  n: 'Holographic' },
-  { id: 'n_prism',   s: 'name',  l: 100, n: 'Prismatic' },
-  { id: 'n_guard',   s: 'name',  r: 'admin', n: 'Guardian blue' },
-  { id: 'n_royal',   s: 'name',  r: 'owner', n: 'Royal gold' },
-  { id: 'f_ring',    s: 'frame', l: 5,   n: 'Clean ring' },
-  { id: 'f_glow',    s: 'frame', l: 9,   n: 'Soft glow' },
-  { id: 'f_neon',    s: 'frame', l: 10,  n: 'Neon pulse' },
-  { id: 'f_sakura',  s: 'frame', l: 20,  n: 'Sakura' },
-  { id: 'f_frost',   s: 'frame', l: 30,  n: 'Frost' },
-  { id: 'f_embers',  s: 'frame', l: 40,  n: 'Embers' },
-  { id: 'f_laurel',  s: 'frame', l: 50,  n: 'Golden laurel' },
-  { id: 'f_storm',   s: 'frame', l: 60,  n: 'Storm' },
-  { id: 'f_aurora',  s: 'frame', l: 75,  n: 'Aurora ring' },
-  { id: 'f_galaxy',  s: 'frame', l: 80,  n: 'Galaxy' },
-  { id: 'f_phoenix', s: 'frame', l: 90,  n: 'Phoenix' },
-  { id: 'f_ascend',  s: 'frame', l: 100, n: 'Ascended halo' },
-  { id: 'f_guard',   s: 'frame', r: 'admin', n: 'Guardian shield' },
-  { id: 'f_crown',   s: 'frame', r: 'owner', n: 'Royal crown' },
-  { id: 'c_blossom', s: 'card',  l: 22,  n: 'Cherry blossom' },
-  { id: 'c_aurora',  s: 'card',  l: 35,  n: 'Aurora' },
-  { id: 'c_stars',   s: 'card',  l: 55,  n: 'Falling stars' },
-  { id: 'c_space',   s: 'card',  l: 70,  n: 'Starfield' },
-  { id: 'c_nebula',  s: 'card',  l: 95,  n: 'Nebula' },
-  { id: 'c_cosmic',  s: 'card',  l: 100, n: 'Cosmic' },
-  { id: 't_new',     s: 'title', l: 3,   n: 'Newcomer' },
-  { id: 't_reg',     s: 'title', l: 7,   n: 'Regular' },
-  { id: 't_chat',    s: 'title', l: 15,  n: 'Chatterbox' },
-  { id: 't_owl',     s: 'title', l: 28,  n: 'Night Owl' },
-  { id: 't_vet',     s: 'title', l: 38,  n: 'Veteran' },
-  { id: 't_half',    s: 'title', l: 50,  n: 'Half-Century' },
-  { id: 't_elite',   s: 'title', l: 75,  n: 'Elite' },
-  { id: 't_almost',  s: 'title', l: 95,  n: 'Almost Ascended' },
-  { id: 't_asc',     s: 'title', l: 100, n: 'Ascended' }
+  { id: 'n_sky',     s: 'name',  l: 2,   q: 0, n: 'Sky',            v: '#6ec1ff' },
+  { id: 'n_coral',   s: 'name',  l: 4,   q: 0, n: 'Coral',          v: '#ff8a80' },
+  { id: 'n_mint',    s: 'name',  l: 6,   q: 0, n: 'Mint',           v: '#69f0ae' },
+  { id: 'n_lav',     s: 'name',  l: 8,   q: 0, n: 'Lavender',       v: '#b39ddb' },
+  { id: 'n_gold',    s: 'name',  l: 12,  q: 0, n: 'Gold',           v: '#ffd54f' },
+  { id: 'n_sunset',  s: 'name',  l: 18,  q: 1, n: 'Sunset' },
+  { id: 'n_ocean',   s: 'name',  l: 25,  q: 1, n: 'Ocean' },
+  { id: 'n_shimmer', s: 'name',  l: 33,  q: 1, n: 'Shimmer' },
+  { id: 'n_inferno', s: 'name',  l: 45,  q: 2, n: 'Inferno' },
+  { id: 'n_flicker', s: 'name',  l: 65,  q: 2, n: 'Neon flicker' },
+  { id: 'n_holo',    s: 'name',  l: 85,  q: 3, n: 'Holographic' },
+  { id: 'n_nova',    s: 'name',  l: 90,  q: 3, n: 'Supernova' },
+  { id: 'n_prism',   s: 'name',  l: 100, q: 4, g: 'asc', n: 'Prismatic' },
+  { id: 'n_guard',   s: 'name',  r: 'admin', q: 0, n: 'Guardian blue' },
+  { id: 'n_royal',   s: 'name',  r: 'owner', q: 0, n: 'Royal gold' },
+  { id: 'f_ring',    s: 'frame', l: 5,   q: 0, n: 'Clean ring' },
+  { id: 'f_glow',    s: 'frame', l: 9,   q: 0, n: 'Soft glow' },
+  { id: 'f_neon',    s: 'frame', l: 10,  q: 1, n: 'Neon pulse' },
+  { id: 'f_sakura',  s: 'frame', l: 20,  q: 2, n: 'Sakura ink' },
+  { id: 'f_wreath',  s: 'frame', l: 25,  q: 1, n: 'Winter wreath' },
+  { id: 'f_frost',   s: 'frame', l: 30,  q: 1, n: 'Frost' },
+  { id: 'f_embers',  s: 'frame', l: 40,  q: 2, n: 'Embers' },
+  { id: 'f_laurel',  s: 'frame', l: 50,  q: 1, n: 'Golden laurel' },
+  { id: 'f_storm',   s: 'frame', l: 55,  q: 2, n: 'Storm' },
+  { id: 'f_aurora',  s: 'frame', l: 70,  q: 2, n: 'Aurora ring' },
+  { id: 'f_galaxy',  s: 'frame', l: 85,  q: 3, n: 'Galaxy' },
+  { id: 'f_phoenix', s: 'frame', l: 92,  q: 3, n: 'Dragon' },
+  { id: 'f_ascend',  s: 'frame', l: 100, q: 4, g: 'asc', n: 'Ascended halo' },
+  { id: 'f_guard',   s: 'frame', r: 'admin', q: 0, n: 'Guardian shield' },
+  { id: 'f_crown',   s: 'frame', r: 'owner', q: 0, n: 'Royal crown' },
+  { id: 'c_blossom', s: 'card',  l: 22,  q: 2, n: 'Blossom branch' },
+  { id: 'c_aurora',  s: 'card',  l: 35,  q: 1, n: 'Aurora' },
+  { id: 'c_stars',   s: 'card',  l: 45,  q: 2, n: 'Falling stars' },
+  { id: 'c_storm',   s: 'card',  l: 60,  q: 2, n: 'Thunderhead' },
+  { id: 'c_space',   s: 'card',  l: 70,  q: 2, n: 'Starfield' },
+  { id: 'c_void',    s: 'card',  l: 80,  q: 3, n: 'Event horizon' },
+  { id: 'c_dragon',  s: 'card',  l: 88,  q: 3, n: 'Dragon flight' },
+  { id: 'c_nebula',  s: 'card',  l: 95,  q: 3, n: 'Nebula' },
+  { id: 'c_cosmic',  s: 'card',  l: 100, q: 4, g: 'asc', n: 'Eclipse' },
+  { id: 't_new',     s: 'title', l: 3,   q: 0, n: 'Newcomer' },
+  { id: 't_reg',     s: 'title', l: 7,   q: 0, n: 'Regular' },
+  { id: 't_chat',    s: 'title', l: 15,  q: 0, n: 'Chatterbox' },
+  { id: 't_owl',     s: 'title', l: 28,  q: 0, n: 'Night Owl' },
+  { id: 't_vet',     s: 'title', l: 38,  q: 1, n: 'Veteran' },
+  { id: 't_half',    s: 'title', l: 50,  q: 1, n: 'Half-Century' },
+  { id: 't_elite',   s: 'title', l: 75,  q: 1, n: 'Elite' },
+  { id: 't_almost',  s: 'title', l: 95,  q: 1, n: 'Almost Ascended' },
+  { id: 't_asc',     s: 'title', l: 100, q: 4, g: 'asc', n: 'Ascended' }
 ];
+const QN = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'];
 const COSM_BY = {}; COSM.forEach(function (c) { COSM_BY[c.id] = c; });
 const LV_MAX = 100;
-function xpNeed_(n) { return Math.round(15 + 9.83 * Math.pow(n - 1, 1.2)); }           // XP to go from level n to n + 1
+function xpNeed_(n) { return Math.round(15 + 14.75 * Math.pow(n - 1, 1.2)); }           // XP to go from level n to n + 1
 const XP_CUM = (function () { const a = [0, 0]; for (let n = 1; n < LV_MAX; n++) a.push(a[n] + xpNeed_(n)); return a; })();   // XP_CUM[n] = total XP needed to reach level n
 const XP_TOP = XP_CUM[LV_MAX];
 function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (xp >= XP_CUM[mid]) lo = mid; else hi = mid - 1; } return lo; }
 
+/* Epic and above must be claimed before they can be worn. Items with the same g (the Ascended set) are claimed together. */
+function needClaim_(it) { return !!it && !it.r && it.q >= 2; }
+function claimIds_(id) { const it = COSM_BY[id]; if (!it) return []; return it.g ? COSM.filter(function (c) { return c.g === it.g; }).map(function (c) { return c.id; }) : [id]; }
+
+/* ---- New York days and weeks, for the daily and weekly challenges. Day 0 of a week is Monday. */
+function nyOff_(now) {
+  const y = new Date(now).getUTCFullYear();
+  const nth = function (month, n) { const first = (7 - new Date(Date.UTC(y, month, 1)).getUTCDay()) % 7; return 1 + first + (n - 1) * 7; };   // the n-th Sunday
+  const start = Date.UTC(y, 2, nth(2, 2), 7), end = Date.UTC(y, 10, nth(10, 1), 6);   // 2:00 am EST and 2:00 am EDT, written in UTC
+  return (now >= start && now < end ? -4 : -5) * 3600000;
+}
+function chDay_(now) { return Math.floor((now + nyOff_(now)) / 86400000); }
+function chWeek_(now) { return Math.floor((chDay_(now) + 3) / 7); }
+function chLeft_(now, kind) {   // milliseconds until this kind of challenge resets
+  const toMid = 86400000 - ((now + nyOff_(now)) % 86400000);
+  return kind === 'w' ? toMid + (6 - ((chDay_(now) + 3) % 7)) * 86400000 : toMid;
+}
+
+/* ---- challenges. k = daily or weekly, t = tier (0 easy, 1 medium, 2 hard), xp = reward, goal = amount needed. */
+const CHAL = {
+  d_msg20:   { k: 'd', t: 0, xp: 20,  goal: 20, n: 'Send 20 messages', h: 'One message counts every 30 seconds.' },
+  d_play2:   { k: 'd', t: 0, xp: 20,  goal: 2,  n: 'Finish 2 games', h: 'Against anyone, including the Dealer.' },
+  d_types2:  { k: 'd', t: 0, xp: 20,  goal: 2,  n: 'Play 2 different games', h: 'Any two game types.' },
+  d_types3:  { k: 'd', t: 1, xp: 35,  goal: 3,  n: 'Play 3 different games', h: 'Any three game types.' },
+  d_bp1:     { k: 'd', t: 1, xp: 35,  goal: 1,  n: 'Finish a Battleship or pool game', h: 'Against another person.' },
+  d_win1:    { k: 'd', t: 1, xp: 35,  goal: 1,  n: 'Win a ranked game', h: 'Against another person.' },
+  d_win2:    { k: 'd', t: 2, xp: 60,  goal: 2,  n: 'Win 2 ranked games against different people', h: 'Two different opponents.' },
+  d_sweep:   { k: 'd', t: 2, xp: 60,  goal: 1,  n: 'Win a ranked Battleship game without losing a ship', h: 'A clean sweep against a person.' },
+  d_c4:      { k: 'd', t: 2, xp: 60,  goal: 1,  n: 'Win a ranked Connect Four in 16 moves or fewer', h: 'Both players\' moves count.' },
+  d_poolwin: { k: 'd', t: 2, xp: 60,  goal: 1,  n: 'Win a ranked pool game', h: 'Against another person.' },
+  w_msg150:  { k: 'w', t: 0, xp: 150, goal: 150, n: 'Send 150 messages', h: 'One message counts every 30 seconds.' },
+  w_play10:  { k: 'w', t: 0, xp: 150, goal: 10, n: 'Finish 10 games', h: 'Against anyone, including the Dealer.' },
+  w_types4:  { k: 'w', t: 0, xp: 150, goal: 4,  n: 'Play 4 different games', h: 'Any four game types.' },
+  w_win5:    { k: 'w', t: 1, xp: 200, goal: 5,  n: 'Win 5 ranked games', h: 'Against other people.' },
+  w_diff3:   { k: 'w', t: 1, xp: 200, goal: 3,  n: 'Beat 3 different people in ranked games', h: 'Three different opponents.' },
+  w_wintypes2: { k: 'w', t: 1, xp: 200, goal: 2, n: 'Win ranked games in 2 different games', h: 'Two game types.' },
+  w_msg250:  { k: 'w', t: 1, xp: 200, goal: 250, n: 'Send 250 messages', h: 'One message counts every 30 seconds.' },
+  w_win8:    { k: 'w', t: 2, xp: 300, goal: 8,  n: 'Win 8 ranked games', h: 'Against other people.' },
+  w_diff4:   { k: 'w', t: 2, xp: 300, goal: 4,  n: 'Beat 4 different people in ranked games', h: 'Four different opponents.' },
+  w_wintypes3: { k: 'w', t: 2, xp: 300, goal: 3, n: 'Win ranked games in 3 different games', h: 'Three game types.' },
+  w_streak3: { k: 'w', t: 2, xp: 300, goal: 3,  n: 'Win 3 ranked games in a row', h: 'A ranked loss resets the streak.' }
+};
+const CHAL_POOL = {
+  d: [['d_msg20', 'd_play2', 'd_types2'], ['d_types3', 'd_bp1', 'd_win1'], ['d_win2', 'd_sweep', 'd_c4', 'd_poolwin']],
+  w: [['w_msg150', 'w_play10', 'w_types4'], ['w_win5', 'w_diff3', 'w_wintypes2', 'w_msg250'], ['w_win8', 'w_diff4', 'w_wintypes3', 'w_streak3']]
+};
+function chMix_(key, tier) { let x = (key * 2654435761 + tier * 40503 + 12345) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return x >>> 0; }
+/** The three challenges for a day (kind 'd') or a week (kind 'w'), one per tier; never the same one two days running. */
+function chalSet_(kind, key) {
+  return CHAL_POOL[kind].map(function (pool, tier) {
+    const n = pool.length; let i = chMix_(key, tier) % n; const j = chMix_(key - 1, tier) % n;
+    if (n > 1 && i === j) i = (i + 1) % n;
+    return pool[i];
+  });
+}
+const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
+
+  /* ============================================================== avatar frame art
+   * Every frame is drawn in "avatar radius" units: the avatar is a circle of radius 1 at (0,0), and the frame box is K times its size. */
+  const FK = { f_neon: 1.5, f_sakura: 2.0, f_frost: 1.75, f_laurel: 1.7, f_embers: 1.8, f_storm: 1.7, f_aurora: 1.55, f_galaxy: 1.75, f_phoenix: 2.5, f_wreath: 1.75, f_ascend: 1.9, f_crown: 1.95, f_guard: 1.45 };
+  const dg = a => a * Math.PI / 180;
+  const f3 = n => (+n).toFixed(3);
+  const px = (a, r) => Math.cos(dg(a)) * r, py = (a, r) => Math.sin(dg(a)) * r;
+  const pt2 = (a, r) => f3(px(a, r)) + ' ' + f3(py(a, r));
+  const blurDef = (id, sd) => '<filter id="' + id + '" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="' + sd + '"/></filter>';
+  const star4 = (x, y, s, cls, st) => '<path class="' + (cls || 'tw') + '" ' + (st ? 'style="' + st + '" ' : '') + 'd="M' + f3(x) + ' ' + f3(y - s) + 'L' + f3(x + s * .26) + ' ' + f3(y - s * .26) + 'L' + f3(x + s) + ' ' + f3(y) + 'L' + f3(x + s * .26) + ' ' + f3(y + s * .26) + 'L' + f3(x) + ' ' + f3(y + s) + 'L' + f3(x - s * .26) + ' ' + f3(y + s * .26) + 'L' + f3(x - s) + ' ' + f3(y) + 'L' + f3(x - s * .26) + ' ' + f3(y - s * .26) + 'Z"/>';
+  const grad = (id, stops, x2, y2) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (x2 || 0) + '" y2="' + (y2 === undefined ? 1 : y2) + '">' + stops.map((s, i) => '<stop offset="' + (i / (stops.length - 1)).toFixed(2) + '" stop-color="' + s + '"/>').join('') + '</linearGradient>';
+  const rgrad = (id, stops) => '<radialGradient id="' + id + '">' + stops.map(s => '<stop offset="' + s[0] + '" stop-color="' + s[1] + '" stop-opacity="' + s[2] + '"/>').join('') + '</radialGradient>';
+
+  /* a five-petal blossom, used by the sakura frame and the blossom card */
+  function flower(x, y, s, rot, d) {
+    const petal = 'M0 0C-.55 -.35 -.5 -1.05 0 -1.1C.5 -1.05 .55 -.35 0 0Z';
+    let p = '', h = '', st = '';
+    for (let i = 0; i < 5; i++) { p += '<path d="' + petal + '" transform="rotate(' + i * 72 + ')"/>'; h += '<path d="' + petal + '" transform="rotate(' + (i * 72 + 8) + ') scale(.6)"/>'; }
+    for (let i = 0; i < 6; i++) { const a = dg(i * 60 + 15); st += '<line x1="0" y1="0" x2="' + f3(Math.cos(a) * .44) + '" y2="' + f3(Math.sin(a) * .44) + '"/><circle cx="' + f3(Math.cos(a) * .48) + '" cy="' + f3(Math.sin(a) * .48) + '" r=".07"/>'; }
+    return '<g transform="translate(' + f3(x) + ' ' + f3(y) + ') rotate(' + rot + ') scale(' + f3(s) + ')"><g class="bl" style="animation-delay:' + d + 's"><g class="pet5">' + p + '</g><g class="pet5h">' + h + '</g><circle r=".17" class="ctr"/><g class="stm">' + st + '</g></g></g>';
+  }
+  /* an ink brush stroke along an arc: a ragged, tapering ribbon. a0..a1 are degrees; w(t) is the width at t in 0..1 */
+  function brushPath(a0, a1, rc, w, seed, steps) {
+    const r = sr(seed), out = [], inn = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps, a = a0 + (a1 - a0) * t, rr = rc + .035 * Math.sin(t * 9 + seed), hw = w(t) / 2;
+      out.push(pt2(a, rr + hw * (1 + (r() - .5) * .22)));
+      inn.push(pt2(a, rr - hw * (1 + (r() - .5) * .3)));
+    }
+    return 'M' + out.join('L') + 'L' + inn.reverse().join('L') + 'Z';
+  }
+
+  const ART = {};
+
+  const OUTSIDE = 'M-3 -3H3V3H-3Z M1 0A1 1 0 1 0 -1 0A1 1 0 1 0 1 0Z';
+  const outClip = id => '<clipPath id="' + id + '"><path d="' + OUTSIDE + '" clip-rule="evenodd"/></clipPath>';
+  /* a flame tongue: base at (x,y), pointing up by default; rot turns it, h and w are its size */
+  const flame = (x, y, h, w, rot, gid, delay, inner) => '<g transform="translate(' + f3(x) + ' ' + f3(y) + ') rotate(' + rot + ')"><g class="flick" style="animation-delay:' + delay + 's"><path d="M0 0C' + f3(w) + ' ' + f3(-h * .3) + ' ' + f3(w * .6) + ' ' + f3(-h * .7) + ' 0 ' + f3(-h) + 'C' + f3(-w * .6) + ' ' + f3(-h * .7) + ' ' + f3(-w) + ' ' + f3(-h * .3) + ' 0 0Z" fill="url(#' + gid + ')"/>' + (inner ? '<path d="M0 0C' + f3(w * .5) + ' ' + f3(-h * .25) + ' ' + f3(w * .3) + ' ' + f3(-h * .5) + ' 0 ' + f3(-h * .66) + 'C' + f3(-w * .3) + ' ' + f3(-h * .5) + ' ' + f3(-w * .5) + ' ' + f3(-h * .25) + ' 0 0Z" fill="rgba(255,244,190,.85)"/>' : '') + '</g></g>';
+  ART.f_neon = o => {
+    const n = o.n, lite = o.lite, C = 2 * Math.PI * 1.12, dash = (len, c, cls) => '<circle r="1.12" fill="none" stroke="' + c + '" stroke-width=".1" stroke-linecap="round" stroke-dasharray="' + len + ' ' + f3(C - len) + '" class="' + cls + '"/>';
+    const segs = (r, cnt, gap, w, col, cls) => { let g = ''; const span = 360 / cnt; for (let i = 0; i < cnt; i++) g += '<path d="M' + pt2(i * span + gap / 2, r) + 'A' + r + ' ' + r + ' 0 0 1 ' + pt2((i + 1) * span - gap / 2, r) + '"/>'; return '<g class="' + cls + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round">' + g + '</g>'; };
+    const zap = (a, seed, cls) => { const q = sr(seed); let p = 'M' + pt2(a, 1.14); for (let i = 1; i <= 4; i++) p += 'L' + pt2(a + (q() - .5) * 12, 1.14 + i * .06 + (q() - .5) * .02); return '<path d="' + p + '" fill="none" stroke="#fff" stroke-width=".03" stroke-linejoin="round" class="' + cls + '"/>'; };
+    return '<defs>' + blurDef('nb' + n, '.09') + grad('ng' + n, ['#ff4fd8', '#7a5cff', '#38e1ff'], 1, 1) + '</defs>' +
+      '<g class="hv"><circle r="1.12" fill="none" stroke="url(#ng' + n + ')" stroke-width=".32" opacity=".85" filter="url(#nb' + n + ')" class="npulse"/></g>' +
+      '<circle r="1.12" fill="none" stroke="url(#ng' + n + ')" stroke-width=".1"/><circle r="1.12" fill="none" stroke="#fff" stroke-width=".02" opacity=".85"/>' +
+      dash(1.0, '#ff4fd8', 'nrun') + dash(.8, '#38e1ff', 'nrun2') +
+      '<g class="hv">' + segs(1.3, 8, 14, .04, '#38e1ff', 'nseg') + segs(1.4, 12, 18, .022, '#ff4fd8', 'nseg2') + '<circle r="1.03" fill="none" stroke="#ff4fd8" stroke-width=".014" stroke-dasharray=".06 .08" opacity=".7"/>' +
+      zap(-50, 2, 'zap') + zap(130, 5, 'zap z2') + zap(215, 8, 'zap z3') +
+      '<path d="M' + pt2(-70, 1.12) + 'A1.12 1.12 0 0 1 ' + pt2(-40, 1.12) + '" fill="none" stroke="#fff" stroke-width=".06" stroke-linecap="round" class="nflick"/>' +
+      star4(px(30, 1.5), py(30, 1.5), .09, 'tw') + star4(px(200, 1.5), py(200, 1.5), .07, 'tw', 'animation-delay:-.7s') + '</g>';
+  };
+  ART.f_sakura = o => {
+    const n = o.n, lite = o.lite, RC = 1.05, A0 = 302, A1 = 22;
+    const wprof = t => { const up = Math.min(1, t / .3), dn = t < .5 ? 1 : Math.max(0, 1 - (t - .5) / .5); return .02 + .14 * Math.pow(Math.sin(Math.PI / 2 * up), .8) * Math.pow(dn, 1.2); };
+    const arc = brushPath(A0, A1, RC, wprof, 11, 110);
+    const cen = 'M' + pt2(A0, RC) + 'A' + RC + ' ' + RC + ' 0 1 0 ' + pt2(A0 - 180, RC) + 'A' + RC + ' ' + RC + ' 0 0 0 ' + pt2(A1, RC);
+    let s = '<defs>' + blurDef('sb' + n, '.12') + blurDef('sb2' + n, '.06') + blurDef('sb3' + n, '.2') +
+      '<linearGradient id="si' + n + '" gradientUnits="userSpaceOnUse" x1="-1.3" y1="-1" x2="1.1" y2="1.3"><stop offset="0" stop-color="#0d0a0a"/><stop offset=".5" stop-color="#2a2526"/><stop offset=".85" stop-color="#77737a"/><stop offset="1" stop-color="#b9b6bd"/></linearGradient>' +
+      rgrad('sw' + n, [[0, '#ff9fba', .55], [.6, '#ffb4c8', .25], [1, '#ffc9d8', 0]]) + '</defs>';
+    // soft pink wash, strongest at the top and left where the blossoms are
+    s += '<g filter="url(#sb3' + n + ')" class="saura"><ellipse cx="-.35" cy="-1.1" rx=".95" ry=".4" fill="#ff8fb0" opacity=".5"/><ellipse cx="-1.05" cy="-.1" rx=".35" ry=".8" fill="#ff9db8" opacity=".38"/><ellipse cx=".5" cy="-1.05" rx=".5" ry=".26" fill="#ff7fa6" opacity=".4"/></g>';
+    s += '<path d="' + cen + '" fill="none" stroke="#ff8fb2" stroke-width=".3" stroke-linecap="round" opacity=".32" filter="url(#sb' + n + ')"/>';
+    // the ink branch: a pale edge first so it still shows on dark themes, then the ink
+    s += '<path d="' + arc + '" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".03" stroke-linejoin="round" transform="translate(.0 .0)"/>';
+    s += '<path d="' + arc + '" fill="url(#si' + n + ')"/>';
+    if (!lite) {
+      const r = sr(5); let dry = '';
+      for (let k = 0; k < 7; k++) { const rc = RC + (k - 4.5) * .016, a0 = 280 - r() * 40, a1 = a0 - 60 - r() * 140; dry += '<path d="M' + pt2(a0, rc) + 'A' + f3(rc) + ' ' + f3(rc) + ' 0 ' + (a0 - a1 > 180 ? 1 : 0) + ' 0 ' + pt2(a1, rc) + '" fill="none" stroke="rgba(255,255,255,' + f3(.18 + r() * .22) + ')" stroke-width="' + f3(.006 + r() * .012) + '" stroke-dasharray="' + f3(.15 + r() * .5) + ' ' + f3(.05 + r() * .16) + '"/>'; }
+      s += dry;
+      // twigs reaching off the branch
+      [[292, 1.1, 318, 1.45, .05], [262, 1.12, 250, 1.5, .045], [215, 1.18, 198, 1.52, .04], [140, 1.14, 150, 1.45, .03]].forEach(w => {
+        const x1 = px(w[0], w[1]), y1 = py(w[0], w[1]), x2 = px(w[2], w[3]), y2 = py(w[2], w[3]), cx = (x1 + x2) / 2 + (y2 - y1) * .18, cy = (y1 + y2) / 2 - (x2 - x1) * .18;
+        s += '<path d="M' + f3(x1) + ' ' + f3(y1) + 'Q' + f3(cx) + ' ' + f3(cy) + ' ' + f3(x2) + ' ' + f3(y2) + '" fill="none" stroke="#1c1718" stroke-width="' + (w[4] * .6) + '" stroke-linecap="round"/>';
+      });
+    }
+    const fl = lite ? [[268, 1.3, .14], [300, 1.28, .12], [230, 1.3, .12]] : [[318, 1.48, .11], [304, 1.16, .15], [286, 1.24, .19], [268, 1.2, .14], [250, 1.52, .16], [238, 1.22, .2], [222, 1.26, .13], [198, 1.54, .15], [206, 1.2, .17], [176, 1.18, .12], [150, 1.46, .12], [130, 1.2, .1]];
+    fl.forEach((f, i) => { s += flower(px(f[0], f[1]), py(f[0], f[1]), f[2], (f[0] * 1.7) % 360, (-i * .7).toFixed(1)); });
+    if (!lite) { const q = sr(17); for (let k = 0; k < 14; k++) { const a = 205 + q() * 110, rr = 1.05 + q() * .45; s += '<circle cx="' + f3(px(a, rr)) + '" cy="' + f3(py(a, rr)) + '" r="' + f3(.018 + q() * .026) + '" fill="#ff8aae"/>'; } }
+    // petals that peel off and drift away to the right on a gentle breeze
+    const pr = sr(23), pn = lite ? 5 : 18;
+    for (let i = 0; i < pn; i++) {
+      const a = 195 + pr() * 125, rr = 1.2 + pr() * .4, x = px(a, rr), y = py(a, rr), dx = .2 + pr() * .55, dy = 1.1 + pr() * 1.0, rot = 90 + pr() * 150, wy = (pr() - .5) * .5, dur = (5 + pr() * 4).toFixed(1), dl = -(pr() * 9).toFixed(2), sz = .8 + pr() * .9;
+      s += '<g transform="translate(' + f3(x) + ' ' + f3(y) + ') scale(' + f3(sz) + ')"><path class="bpet" d="M0 0C.05 -.07 .17 -.03 .15 .08C.09 .14 -.02 .1 0 0Z" style="--dx:' + f3(dx) + ';--dy:' + f3(dy) + ';--wy:' + f3(wy) + ';--rot:' + Math.round(rot) + 'deg;animation-duration:' + dur + 's;animation-delay:' + dl + 's"/></g>';
+    }
+    if (!lite) s += star4(px(262, 1.75), py(262, 1.75), .08, 'tw tw-p') + star4(px(325, 1.5), py(325, 1.5), .06, 'tw tw-p', 'animation-delay:-.9s');
+    return s;
+  };
+  ART.f_laurel = o => {
+    const n = o.n, lite = o.lite;
+    let leaves = '', clip = '';
+    for (let k = 0; k < 10; k++) for (const side of [1, -1]) {
+      const phi = 12 + k * 14.5, a = side > 0 ? 90 - phi : 90 + phi, rr = 1.07 + (k % 2 ? .07 : 0);
+      const rot = side > 0 ? (a - 90) + (k % 2 ? 34 : 18) : (a + 90) - (k % 2 ? 34 : 18), sz = k > 7 ? .85 : 1;
+      const tf = 'translate(' + pt2(a, rr) + ') rotate(' + f3(rot) + ')';
+      leaves += '<g transform="' + tf + '" class="lf"><ellipse rx="' + f3(.21 * sz) + '" ry="' + f3(.088 * sz) + '" fill="url(#lg' + n + ')" stroke="#8a5a00" stroke-width=".014"/>' + (lite ? '' : '<path d="M' + f3(-.18 * sz) + ' 0L' + f3(.18 * sz) + ' 0" stroke="rgba(255,248,200,.7)" stroke-width=".01"/>') + '</g>';
+      clip += '<g transform="' + tf + '"><ellipse rx="' + f3(.21 * sz) + '" ry="' + f3(.088 * sz) + '"/></g>';
+    }
+    return '<defs>' + grad('lg' + n, ['#fff3b0', '#f1c232', '#b8860b']) + '<clipPath id="lc' + n + '">' + clip + '</clipPath></defs>' +
+      '<circle r="1.03" fill="none" stroke="rgba(255,215,100,.4)" stroke-width=".02"/>' +
+      '<g class="lsway">' + leaves + '</g>' +
+      (lite ? '' : '<g clip-path="url(#lc' + n + ')"><g transform="skewX(-22)"><rect class="lshine" x="-.3" y="-2" width=".28" height="4" fill="rgba(255,255,255,.75)"/></g></g>') +
+      '<g class="bowsw"><g transform="translate(0 1.06)"><path d="M-.01 .02L-.17 .3L-.07 .25L-.05 .34L.0 .08Z" fill="#c4263a" stroke="#7a0f1e" stroke-width=".014" stroke-linejoin="round"/><path d="M.01 .02L.17 .3L.07 .25L.05 .34L0 .08Z" fill="#d83a4e" stroke="#7a0f1e" stroke-width=".014" stroke-linejoin="round"/><path d="M0 0C-.1 -.2 -.38 -.22 -.43 -.08C-.46 .05 -.22 .1 0 0Z" fill="#d8344a" stroke="#7a0f1e" stroke-width=".016" stroke-linejoin="round"/><path d="M0 0C.1 -.2 .38 -.22 .43 -.08C.46 .05 .22 .1 0 0Z" fill="#c4263a" stroke="#7a0f1e" stroke-width=".016" stroke-linejoin="round"/><path d="M-.12 -.06C-.2 -.1 -.3 -.1 -.36 -.06M.12 -.06C.2 -.1 .3 -.1 .36 -.06" stroke="url(#lg' + n + ')" stroke-width=".022" fill="none" stroke-linecap="round"/><circle r=".075" fill="url(#lg' + n + ')" stroke="#8a5a00" stroke-width=".018"/><circle r=".026" fill="#ff5d6c"/></g></g>' +
+      (lite ? '' : star4(.9, 1.0, .08, 'tw tw-g') + star4(-.95, .85, .06, 'tw tw-g', 'animation-delay:-1s'));
+  };
+  // ---- Winter wreath ----
+  ART.f_wreath = o => {
+    const n = o.n, lite = o.lite;
+    let s = '<defs>' + rgrad('wg' + n, [[.55, '#cfeaff', 0], [.85, '#cfeaff', .22], [1, '#cfeaff', 0]]) + grad('wb' + n, ['#2f7a4f', '#174a32']) + grad('wsn' + n, ['#ffffff', '#e4f1fb']) + grad('wr' + n, ['#eaf6ff', '#9ccaf0']) + '</defs>';
+    s += '<circle r="1.8" fill="url(#wg' + n + ')" class="npulse"/>';
+    const q = sr(21);
+    // the wreath: a dark base ring, then boughs of needles laid along it
+    s += '<circle r="1.04" fill="none" stroke="#123a28" stroke-width=".11"/>';
+    const nb = lite ? 12 : 24;
+    for (let k = 0; k < nb; k++) {
+      const a = k * 360 / nb + (q() - .5) * 4, flip = k % 2 ? 1 : -1, m = lite ? 4 : 7;
+      for (let j = 0; j < m; j++) {
+        const ang = a + j * 2.7, r0 = 1.04 + (q() - .5) * .03, x = px(ang, r0), y = py(ang, r0);
+        [-1, 1].forEach(sd => { const dir = ang + 90 + sd * (48 + q() * 14) * flip * -1 + 0, L = .13 + q() * .07; s += '<path d="M' + f3(x) + ' ' + f3(y) + 'L' + f3(x + Math.cos(dir * Math.PI / 180) * L) + ' ' + f3(y + Math.sin(dir * Math.PI / 180) * L) + '" stroke="' + (j % 2 ? '#2f7a4f' : '#1d5a3b') + '" stroke-width=".03" stroke-linecap="round"/>'; });
+      }
+    }
+    // snow resting on the boughs, heavier near the top
+    const nS = lite ? 9 : 22;
+    for (let i = 0; i < nS; i++) { const a = 200 + q() * 150 + (i % 4 === 0 ? (q() - .5) * 360 : 0), r = 1.05 + q() * .1, rad = .035 + q() * .05, x = px(a, r), y = py(a, r); s += '<circle cx="' + f3(x) + '" cy="' + f3(y + .012) + '" r="' + f3(rad) + '" fill="#b7d4ee"/><circle cx="' + f3(x) + '" cy="' + f3(y) + '" r="' + f3(rad) + '" fill="url(#wsn' + n + ')"/>'; }
+    // berry clusters
+    [[20, 1.06], [95, 1.07], [150, 1.05], [235, 1.07], [300, 1.06], [345, 1.05]].forEach((v, i) => { if (lite && i % 2) return; const cx = px(v[0], v[1]), cy = py(v[0], v[1]); [[0, 0, .05], [.06, .03, .042], [-.04, .06, .04]].forEach(b => { s += '<circle cx="' + f3(cx + b[0]) + '" cy="' + f3(cy + b[1]) + '" r="' + b[2] + '" fill="#f4faff" stroke="#8fb6d8" stroke-width=".01"/><circle cx="' + f3(cx + b[0] - b[2] * .3) + '" cy="' + f3(cy + b[1] - b[2] * .3) + '" r="' + f3(b[2] * .3) + '" fill="#fff"/>'; }); });
+    // an icy ribbon bow over the bottom of the avatar
+    if (!lite) s += '<g transform="translate(0 1.02)"><path d="M0 0C-.1 -.18 -.34 -.2 -.4 -.08C-.44 .04 -.22 .08 0 0Z" fill="url(#wr' + n + ')" stroke="#6f9cc4" stroke-width=".016" stroke-linejoin="round"/><path d="M0 0C.1 -.18 .34 -.2 .4 -.08C.44 .04 .22 .08 0 0Z" fill="url(#wr' + n + ')" stroke="#6f9cc4" stroke-width=".016" stroke-linejoin="round"/><path d="M-.02 .02L-.16 .26L-.06 .22L-.04 .3L.0 .06Z" fill="#cfe6f8" stroke="#6f9cc4" stroke-width=".014" stroke-linejoin="round"/><path d="M.02 .02L.16 .26L.06 .22L.04 .3L0 .06Z" fill="#bcdaf2" stroke="#6f9cc4" stroke-width=".014" stroke-linejoin="round"/><circle r=".07" fill="#e8f4ff" stroke="#6f9cc4" stroke-width=".016"/></g>';
+    if (!lite) { const m = sr(8); for (let i = 0; i < 18; i++) s += '<circle class="snow" cx="0" cy="0" r="' + f3(.014 + m() * .022) + '" style="--x:' + f3((m() - .5) * 2.4) + ';--dx:' + f3((m() - .5) * .5) + ';animation-duration:' + (4 + m() * 4).toFixed(1) + 's;animation-delay:-' + (m() * 7).toFixed(1) + 's"/>'; s += star4(-.8, -1.0, .09, 'tw tw-w') + star4(.85, -.9, .07, 'tw tw-w', 'animation-delay:-1s'); }
+    return s;
+  };
+  // ---- Frost: frosted glass ring, with a frost bloom that grows in ----
+  ART.f_frost = o => {
+    const n = o.n, lite = o.lite;
+    let s = '<defs>' + rgrad('ig' + n, [[.55, '#9fd8ff', 0], [.82, '#9fd8ff', .3], [1, '#9fd8ff', 0]]) + rgrad('ih' + n, [[0, '#ffffff', .62], [.55, '#e6f5ff', .3], [1, '#e6f5ff', 0]]) + '<clipPath id="ic' + n + '"><circle r="1"/></clipPath>' + grad('ir' + n, ['#f4fbff', '#a9d9fb', '#7fbdea']) + '</defs>';
+    s += '<circle r="1.75" fill="url(#ig' + n + ')" class="npulse"/>';
+    // a smooth glass ring with crystal bands, a bright inner edge and a cool outer edge
+    s += '<circle r="1.065" fill="none" stroke="url(#ir' + n + ')" stroke-width=".15"/>';
+    s += '<circle r="1.065" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".15" stroke-dasharray=".26 .26"/>';
+    s += '<circle r="1.0" fill="none" stroke="#fff" stroke-width=".028" stroke-opacity=".95"/><circle r="1.14" fill="none" stroke="#5fa8de" stroke-width=".022" stroke-opacity=".85"/>';
+    if (!lite) for (let i = 0; i < 36; i++) { const a = i * 10 + 5; s += '<path d="M' + pt2(a, 1.0) + 'L' + pt2(a, 1.13) + '" stroke="#fff" stroke-opacity=".28" stroke-width=".01"/>'; }
+    s += '<path class="gl" d="M' + pt2(215, 1.07) + 'A1.07 1.07 0 0 1 ' + pt2(290, 1.07) + '" fill="none" stroke="#fff" stroke-width=".05" stroke-linecap="round"/>';
+    // frost bloom: a hazy patch and fern-like crystals that grow in from the upper-left rim, rest, then melt away
+    s += '<g class="fbl" style="transform-origin:' + f3(px(225, 1.0)) + 'px ' + f3(py(225, 1.0)) + 'px">';
+    s += '<g clip-path="url(#ic' + n + ')"><circle cx="' + f3(px(225, .95)) + '" cy="' + f3(py(225, .95)) + '" r=".95" fill="url(#ih' + n + ')"/></g>';
+    const q = sr(33), seg = [];
+    const branch = (x, y, ang, len, w, d) => { const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len; seg.push([x, y, x2, y2, w]); if (d <= 0) return; branch(x2, y2, ang + (q() - .5) * .25, len * .84, w * .82, d - 1); [-1, 1].forEach(sd => { if (q() < .9) branch(x + (x2 - x) * .5, y + (y2 - y) * .5, ang + sd * (.8 + q() * .3), len * .55, w * .65, d - 2); }); };
+    const stems = lite ? [[205, .62], [240, .5]] : [[185, .66], [208, .78], [232, .72], [256, .6], [280, .46]];
+    stems.forEach(v => branch(px(v[0], 1.04), py(v[0], 1.04), (v[0] + 180) * Math.PI / 180 + (q() - .5) * .25, v[1] * .5, .045, lite ? 3 : 5));
+    s += '<g stroke-linecap="round" clip-path="url(#ic' + n + ')">' + seg.map(v => '<path d="M' + f3(v[0]) + ' ' + f3(v[1]) + 'L' + f3(v[2]) + ' ' + f3(v[3]) + '" stroke="#f6fcff" stroke-width="' + f3(Math.max(.012, v[4])) + '"/>').join('') + '</g>';
+    if (!lite) [[-.55, -.62], [-.32, -.3], [-.1, -.7], [-.62, -.05]].forEach((v, i) => { s += star4(v[0], v[1], .05, 'tw tw-w', 'animation-delay:-' + (i * .7) + 's'); });
+    s += '</g>';
+    if (!lite) { s += star4(.75, -.95, .13, 'tw tw-w') + star4(-1.0, .55, .1, 'tw tw-w', 'animation-delay:-1.3s') + star4(1.05, .3, .08, 'tw tw-w', 'animation-delay:-.6s'); const m = sr(9); for (let i = 0; i < 12; i++) s += '<circle class="snow" cx="0" cy="0" r="' + f3(.012 + m() * .02) + '" style="--x:' + f3((m() - .5) * 2.4) + ';--dx:' + f3((m() - .5) * .5) + ';animation-duration:' + (4 + m() * 4).toFixed(1) + 's;animation-delay:-' + (m() * 7).toFixed(1) + 's"/>'; }
+    return s;
+  };
+  // ---- Embers: molten rock ring with glowing cracks and layered flames licking over the avatar ----
+  ART.f_embers = o => {
+    const n = o.n, lite = o.lite;
+    let s = '<defs>' + grad('mr' + n, ['#5a352a', '#24140f']) + grad('mf1' + n, ['#ffb12b', '#e8431a', '#a31a08']) + grad('mf2' + n, ['#fff3a8', '#ffb12b']) + rgrad('mg' + n, [[.5, '#ff6a14', 0], [.8, '#ff5a14', .4], [1, '#ff5a14', 0]]) + blurDef('mb' + n, '.03') + '</defs>';
+    s += '<circle r="1.9" fill="url(#mg' + n + ')" class="npulse"/>';
+    const q = sr(14), nR = lite ? 14 : 22;
+    // a ring of charred rock, chunky and rounded
+    for (let i = 0; i < nR; i++) { const a = i * 360 / nR, w = 360 / nR * .95, r = 1.045, rr = .07 + q() * .035, pts = []; for (let k = 0; k <= 4; k++) { const aa = a + (k / 4 - .5) * w; pts.push(pt2(aa, r + (k % 4 === 0 ? -.055 : rr * (k === 2 ? 1 : .8)))); } pts.push(pt2(a + w / 2, r - .07), pt2(a - w / 2, r - .07)); s += '<path d="M' + pts.join('L') + 'Z" fill="url(#mr' + n + ')" stroke="#0d0605" stroke-width=".014" stroke-linejoin="round"/>'; }
+    // glowing lava cracks between the rocks
+    for (let i = 0; i < nR; i++) { const a = i * 360 / nR + 180 / nR; s += '<path class="crk" d="M' + pt2(a, .99) + 'L' + pt2(a + 1.2, 1.045) + 'L' + pt2(a - .8, 1.09) + 'L' + pt2(a + .6, 1.13) + '" fill="none" stroke="#ffc13a" stroke-width=".03" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:-' + (i * .31).toFixed(2) + 's"/>'; }
+    s += '<circle r="1.0" fill="none" stroke="#ff8a1a" stroke-width=".03" stroke-opacity=".8" class="npulse"/>';
+    // curvy, leaning tongues of flame in three layers, with a white-hot core
+    const tongue = (x, y, h, w, rot, lean, dl) => '<g transform="translate(' + f3(x) + ' ' + f3(y) + ') rotate(' + rot + ')"><g class="flick" style="animation-delay:' + dl + 's">' + [['mf1', 1, 1], ['mf2', .6, .8]].map(L => { const hh = h * L[1], ww = w * L[1], tx = lean * L[1] * h; return '<path d="M' + f3(-ww) + ' 0C' + f3(-ww * 1.3) + ' ' + f3(-hh * .4) + ' ' + f3(tx - ww * .3) + ' ' + f3(-hh * .55) + ' ' + f3(tx) + ' ' + f3(-hh) + 'C' + f3(tx + ww * .25) + ' ' + f3(-hh * .6) + ' ' + f3(ww * 1.4) + ' ' + f3(-hh * .35) + ' ' + f3(ww) + ' 0Z" fill="url(#' + L[0] + n + ')"/>'; }).join('') + '<path d="M' + f3(-w * .35) + ' 0C' + f3(-w * .4) + ' ' + f3(-h * .2) + ' ' + f3(lean * h * .25) + ' ' + f3(-h * .25) + ' ' + f3(lean * h * .3) + ' ' + f3(-h * .36) + 'C' + f3(w * .5) + ' ' + f3(-h * .22) + ' ' + f3(w * .4) + ' ' + f3(-h * .1) + ' ' + f3(w * .35) + ' 0Z" fill="#fffbe6" opacity=".9"/></g></g>';
+    const nT = lite ? 7 : 13, qq = sr(5);
+    for (let i = 0; i < nT; i++) { const a = 190 + (i + .5) * 160 / nT, mid = Math.sin((a - 190) / 160 * Math.PI), h = .26 + mid * .22 + qq() * .2; s += tongue(px(a, 1.1), py(a, 1.1), h, .12 + qq() * .04, a + 90 + (qq() - .5) * 18, (qq() - .5) * .5, -(i * .17).toFixed(2)); }
+    const nB = lite ? 5 : 9;
+    for (let i = 0; i < nB; i++) { const a = 22 + (i + .5) * 136 / nB; s += tongue(px(a, 1.0), py(a, 1.0), .28 + qq() * .16, .1, (qq() - .5) * 16, (qq() - .5) * .4, -(i * .23).toFixed(2)); }
+    if (!lite) { const m = sr(7); for (let i = 0; i < 22; i++) s += '<circle class="ember" cx="' + f3((m() - .5) * 2.3) + '" cy="' + f3(-.4 + m() * 1.4) + '" r="' + f3(.012 + m() * .024) + '" style="animation-delay:-' + (m() * 4).toFixed(2) + 's;animation-duration:' + (2.6 + m() * 2).toFixed(1) + 's"/>'; }
+    return s;
+  };
+  ART.f_storm = o => {
+    const n = o.n, lite = o.lite, q = sr(31);
+    const zig = (x0, y0, x1, y1, seed) => { const z = sr(seed); let d = 'M' + f3(x0) + ' ' + f3(y0); const N = 6; for (let i = 1; i < N; i++) { const t = i / N; d += 'L' + f3(x0 + (x1 - x0) * t + (z() - .5) * .2) + ' ' + f3(y0 + (y1 - y0) * t); } return d + 'L' + f3(x1) + ' ' + f3(y1); };
+    let s = '<defs>' + blurDef('sb' + n, '.05') + rgrad('sf' + n, [[.4, '#cfe0ff', 0], [.75, '#9fc0ff', .5], [1, '#9fc0ff', 0]]) + grad('sg' + n, ['#9aa8cc', '#59658f', '#2c3454']) + '</defs>';
+    s += '<circle r="1.8" fill="url(#sf' + n + ')" class="sflash"/>';
+    // the cloud: overlapping puffs sitting across the top of the avatar
+    const puffs = [[-.8, -.92, .34], [-.5, -1.12, .4], [-.12, -1.25, .46], [.3, -1.16, .42], [.66, -1.0, .36], [.9, -.86, .26], [-.98, -.78, .24], [-.3, -.96, .4], [.2, -.92, .42]];
+    s += '<g class="cdrift">' + puffs.map(v => '<circle cx="' + v[0] + '" cy="' + v[1] + '" r="' + v[2] + '" fill="url(#sg' + n + ')"/>').join('') + puffs.map(v => '<path d="M' + f3(v[0] - v[2] * .7) + ' ' + f3(v[1] - v[2] * .2) + 'A' + v[2] + ' ' + v[2] + ' 0 0 1 ' + f3(v[0] + v[2] * .5) + ' ' + f3(v[1] - v[2] * .7) + '" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".03" stroke-linecap="round"/>').join('') + '<g class="cflash">' + puffs.map(v => '<circle cx="' + v[0] + '" cy="' + v[1] + '" r="' + v[2] + '" fill="#e8f0ff"/>').join('') + '</g></g>';
+    // lightning that strikes down along the sides of the avatar
+    [[-.78, -.75, -.9, .35, 3], [.72, -.78, .92, .5, 7]].forEach((v, i) => { if (lite && i) return; const d = zig(v[0], v[1], v[2], v[3], v[4]); s += '<g class="bolt b' + i + '"><path d="' + d + '" fill="none" stroke="#bfe0ff" stroke-width=".2" opacity=".75" filter="url(#sb' + n + ')"/><path d="' + d + '" fill="none" stroke="#fff6bf" stroke-width=".065" stroke-linejoin="round" stroke-linecap="round"/></g>'; });
+    if (!lite) for (let i = 0; i < 16; i++) s += '<line class="rain" x1="0" y1="0" x2="-.08" y2=".26" style="--x:' + f3((q() - .5) * 2.3) + ';animation-duration:' + (.7 + q() * .5).toFixed(2) + 's;animation-delay:-' + (q() * 1.2).toFixed(2) + 's"/>';
+    return s;
+  };
+  ART.f_aurora = o => {
+    const n = o.n, lite = o.lite;
+    const rib = (y0, amp, ph, th, gid, cls) => { let top = '', bot = ''; for (let i = 0; i <= 24; i++) { const x = -1.6 + 3.2 * i / 24, y = y0 + amp * Math.sin(i / 24 * Math.PI * 2 + ph); top += (i ? 'L' : 'M') + f3(x) + ' ' + f3(y - th); bot = 'L' + f3(x) + ' ' + f3(y + th) + bot; } return '<g class="' + cls + '"><path d="' + top + bot + 'Z" fill="url(#' + gid + ')"/></g>'; };
+    let s = '<defs>' + blurDef('ab' + n, '.05') + '<linearGradient id="ag1' + n + '" gradientUnits="userSpaceOnUse" x1="-1.6" y1="0" x2="1.6" y2="0"><stop offset="0" stop-color="#5ef2a6" stop-opacity="0"/><stop offset=".25" stop-color="#5ef2a6" stop-opacity=".85"/><stop offset=".6" stop-color="#4fd8ff" stop-opacity=".85"/><stop offset="1" stop-color="#a56bff" stop-opacity="0"/></linearGradient><linearGradient id="ag2' + n + '" gradientUnits="userSpaceOnUse" x1="-1.6" y1="0" x2="1.6" y2="0"><stop offset="0" stop-color="#ff7ad9" stop-opacity="0"/><stop offset=".35" stop-color="#a56bff" stop-opacity=".8"/><stop offset=".75" stop-color="#4fd8ff" stop-opacity=".8"/><stop offset="1" stop-color="#5ef2a6" stop-opacity="0"/></linearGradient></defs>';
+    s += '<g transform="rotate(-14)"><g filter="url(#ab' + n + ')" opacity=".7">' + rib(.42, .2, 0, .17, 'ag1' + n, 'wv1') + rib(.7, .18, 2, .13, 'ag2' + n, 'wv2') + '</g>' + rib(.42, .2, 0, .09, 'ag1' + n, 'wv1') + rib(.7, .18, 2, .07, 'ag2' + n, 'wv2');
+    if (!lite) s += rib(.06, .22, 1, .1, 'ag2' + n, 'wv3') + rib(-.15, .16, 3.3, .06, 'ag1' + n, 'wv2');
+    s += '</g>';
+    if (!lite) { const q = sr(19); for (let i = 0; i < 18; i++) s += '<circle cx="' + f3((q() - .5) * 3) + '" cy="' + f3((q() - .5) * 2.8) + '" r="' + f3(.01 + q() * .02) + '" fill="#e6fffb" opacity="' + f3(.4 + q() * .5) + '"/>'; for (let i = 0; i < 5; i++) s += star4(px(i * 72 + 20, 1.5), py(i * 72 + 20, 1.5), .08, 'tw tw-w', 'animation-delay:-' + (i * .6) + 's'); }
+    return s;
+  };
+  ART.f_galaxy = o => {
+    const n = o.n, lite = o.lite;
+    let s = '<defs>' + outClip('go' + n) + blurDef('gb' + n, '.18') + grad('gp' + n, ['#9f7bff', '#5a3fc8', '#2a1b78']) + rgrad('gm' + n, [[0, '#ffffff', 1], [1, '#bcd0ff', 1]]) + '</defs>';
+    s += '<g clip-path="url(#go' + n + ')"><g filter="url(#gb' + n + ')" class="saura"><ellipse cx="-.9" cy="-.5" rx=".6" ry=".5" fill="#7a4dff" opacity=".6"/><ellipse cx=".95" cy="-.6" rx=".5" ry=".45" fill="#ff5fd2" opacity=".45"/><ellipse cx="-.3" cy="1.1" rx=".7" ry=".4" fill="#3fa8ff" opacity=".5"/><ellipse cx=".6" cy=".95" rx=".5" ry=".4" fill="#8a5cff" opacity=".5"/></g></g>';
+    // star dust across and around the avatar
+    const q = sr(13); for (let i = 0; i < (lite ? 8 : 26); i++) { const a = q() * 360, rr = q() * 1.7; s += '<circle cx="' + f3(px(a, rr)) + '" cy="' + f3(py(a, rr)) + '" r="' + f3(.012 + q() * .022) + '" fill="#fff" opacity="' + f3(.35 + q() * .55) + '" class="' + (i % 3 ? '' : 'tw') + '"' + (i % 3 ? '' : ' style="animation-delay:-' + (q() * 2).toFixed(1) + 's"') + '/>'; }
+    // a ringed planet sitting over the lower right of the avatar
+    const px0 = .66, py0 = .74, pr = .3;
+    s += '<g transform="translate(' + px0 + ' ' + py0 + ')"><g transform="rotate(-24)"><path d="M' + (-pr * 1.7) + ' 0A' + f3(pr * 1.7) + ' ' + f3(pr * .42) + ' 0 0 1 ' + f3(pr * 1.7) + ' 0" fill="none" stroke="#c9b6ff" stroke-width=".05" opacity=".75"/>' +
+      '<circle r="' + pr + '" fill="url(#gp' + n + ')"/><path d="M' + f3(-pr * .9) + ' ' + f3(-pr * .2) + 'Q0 ' + f3(-pr * .5) + ' ' + f3(pr * .9) + ' ' + f3(-pr * .1) + '" fill="none" stroke="rgba(255,255,255,.25)" stroke-width=".035"/><path d="M' + f3(-pr * .85) + ' ' + f3(pr * .3) + 'Q0 ' + f3(pr * .05) + ' ' + f3(pr * .85) + ' ' + f3(pr * .35) + '" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".05"/>' +
+      '<path d="M' + f3(-pr * 1.7) + ' 0A' + f3(pr * 1.7) + ' ' + f3(pr * .42) + ' 0 0 0 ' + f3(pr * 1.7) + ' 0" fill="none" stroke="#e5dbff" stroke-width=".06"/></g></g>';
+    // a small moon circling the avatar
+    s += '<g transform="rotate(-20) translate(0 -.15) scale(1 .42)"><g class="slow">' + '<circle cx="1.3" cy="0" r=".1" fill="url(#gm' + n + ')"/></g></g>';
+    if (!lite) {
+      s += '<circle r="1.16" fill="none" stroke="rgba(190,170,255,.55)" stroke-width=".018" stroke-dasharray=".05 .08" class="slow2"/>';
+      s += star4(-1.05, -.9, .12, 'tw') + star4(1.2, -.3, .09, 'tw', 'animation-delay:-.7s') + star4(-1.25, .5, .08, 'tw', 'animation-delay:-1.4s') + star4(.2, -1.35, .08, 'tw', 'animation-delay:-2s');
+    }
+    return s;
+  };
+  ART.f_phoenix = o => {
+    const n = o.n, lite = o.lite, RC = 1.06, A0 = 96, A1 = -208, MA0 = A0 + 16, GR = 'dg' + n, GOLD = 'dh' + n, HG = 'dq' + n;
+    const wprof = t => { const e = Math.min(1, t / .78); return .035 + .2 * Math.pow(Math.sin(Math.PI / 2 * e), .85); };
+    const body = brushPath(A0, A1, RC, wprof, 3, 150);
+    const belly = brushPath(A0 - 6, A1 + 14, RC - .045, t => wprof(t) * .34, 5, 120);
+    const OUT = 'stroke="#0a4439" stroke-width=".024" stroke-linejoin="round"', GO = 'stroke="#8a5a00" stroke-width=".016" stroke-linejoin="round"';
+    let s = '<defs>' + '<linearGradient id="' + GR + '" gradientUnits="userSpaceOnUse" x1="-1.4" y1="1.3" x2="1.3" y2="-1.3"><stop offset="0" stop-color="#0f5f51"/><stop offset=".5" stop-color="#1d9d85"/><stop offset="1" stop-color="#55d9b6"/></linearGradient>'
+      + '<linearGradient id="' + HG + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46d6b0"/><stop offset=".55" stop-color="#1b9a82"/><stop offset="1" stop-color="#0d6553"/></linearGradient>'
+      + grad('dl' + n, ['#d4fdee', '#86e4c6']) + grad(GOLD, ['#ffe58a', '#e0a92a']) + '<linearGradient id="dw' + n + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fc4b3"/><stop offset="1" stop-color="#0e5a5e"/></linearGradient>'
+      + rgrad('da' + n, [[.5, '#33e0b0', 0], [.8, '#33e0b0', .22], [1, '#33e0b0', 0]])
+      + '<mask id="dm' + n + '" maskUnits="userSpaceOnUse" x="-2" y="-2" width="4" height="4"><path class="dmask" d="M' + pt2(MA0, RC) + 'A' + RC + ' ' + RC + ' 0 1 0 ' + pt2(A1, RC) + '" fill="none" stroke="#fff" stroke-width="1" pathLength="320" stroke-dasharray="320 400"/></mask></defs>';
+    s += '<circle r="2.1" fill="url(#da' + n + ')" class="npulse"/>';
+    // the coiled body. A mask uncovers it behind the head, so it can wind in and out
+    s += '<g mask="url(#dm' + n + ')">';
+    for (let i = 3; i < 100; i += 2) { const t = i / 100, a = A0 + (A1 - A0) * t, w = wprof(t), rO = RC + w / 2 - .01, h = .045 + w * .35; if (w < .06) continue; s += '<path d="M' + pt2(a + 1.8, rO) + 'L' + pt2(a - 1.2, rO + h) + 'L' + pt2(a - 2.4, rO) + 'Z" fill="url(#' + GOLD + ')" ' + GO + '/>'; }
+    s += '<path d="' + body + '" fill="rgba(0,0,0,.35)" transform="translate(.02 .035)"/><path d="' + body + '" fill="url(#' + GR + ')" ' + OUT + '/><path d="' + belly + '" fill="url(#dl' + n + ')" opacity=".92"/>';
+    for (let i = 4; i < 130; i++) { const t = i / 130, a = A0 + (A1 - A0) * t, w = wprof(t), r = RC + w * .1; if (w < .07) continue; s += '<path d="M' + pt2(a + 1.3, r - w * .3) + 'Q' + pt2(a, r - w * .02) + ' ' + pt2(a - 1.3, r - w * .3) + '" fill="none" stroke="rgba(6,62,50,.55)" stroke-width=".012" stroke-linecap="round"/>'; }
+    // a leaf-shaped tail tip
+    s += '<g transform="translate(' + pt2(A0 + 3, RC) + ') rotate(' + (A0 + 3 + 90) + ')"><path d="M0 0C.03 -.07 .13 -.09 .22 0C.13 .09 .03 .07 0 0Z" fill="url(#' + GOLD + ')" ' + GO + '/><path d="M.02 0L.18 0" stroke="#8a5a00" stroke-width=".012"/></g>';
+    s += '</g>';
+    // clawed feet and the folded wing appear once the dragon has settled
+    s += '<g class="dland">';
+    [[196, 0], [330, 1], [40, 0]].forEach((v, i) => { if (lite && i) return; const a = v[0]; s += '<g transform="translate(' + pt2(a, 1.0) + ') rotate(' + (a - 90) + ')"><path d="M-.13 .05C-.14 -.05 -.07 -.1 0 -.1C.07 -.1 .14 -.05 .13 .05C.1 .12 -.1 .12 -.13 .05Z" fill="url(#' + GR + ')" ' + OUT + '/>' + [-.085, 0, .085].map((cx, k) => '<path d="M' + (cx - .02) + ' -.08C' + (cx - .02 + (k - 1) * .02) + ' -.17 ' + (cx + (k - 1) * .04) + ' -.22 ' + (cx + (k - 1) * .05) + ' -.26C' + (cx + .03 + (k - 1) * .02) + ' -.2 ' + (cx + .03) + ' -.14 ' + (cx + .02) + ' -.08Z" fill="#fff6d8" stroke="#8a5a00" stroke-width=".01" stroke-linejoin="round"/>').join('') + '</g>'; });
+    const S = [-.6, -.84], T = [1.14, -.28], pts = [[.94, .04], [.58, -.16], [.16, -.27], [-.26, -.36]];
+    let wing = 'M' + S[0] + ' ' + S[1] + 'Q.05 -1.4 ' + T[0] + ' ' + T[1];
+    [T].concat(pts).concat([S]).forEach((v, i, arr) => { if (!i) return; const u = arr[i - 1], mx = (u[0] + v[0]) / 2, my = (u[1] + v[1]) / 2; wing += 'Q' + f3(mx + (S[0] - mx) * .16) + ' ' + f3(my + (S[1] - my) * .16) + ' ' + v[0] + ' ' + v[1]; });
+    wing += 'Z';
+    s += '<g class="wingb"><path d="' + wing + '" fill="rgba(0,0,0,.3)" transform="translate(.02 .04)"/><path d="' + wing + '" fill="url(#dw' + n + ')" ' + OUT + '/>';
+    [T].concat(pts).forEach(v => { s += '<path d="M' + S[0] + ' ' + S[1] + 'Q' + f3((S[0] + v[0]) / 2) + ' ' + f3(Math.min(S[1], v[1]) - .24) + ' ' + v[0] + ' ' + v[1] + '" fill="none" stroke="url(#' + GOLD + ')" stroke-width=".034" stroke-linecap="round"/>'; });
+    s += '<circle cx="' + S[0] + '" cy="' + S[1] + '" r=".075" fill="url(#' + GOLD + ')" ' + GO + '/></g></g>';
+    // the dragon in flight: the head (landed, it is the head of the coil) with a trailing body and two spread wings
+    s += '<g class="dfly"><g class="dfx">';
+    const wingFly = sg => 'M-.22 ' + f3(sg * .05) + 'C-.3 ' + f3(sg * .3) + ' -.5 ' + f3(sg * .62) + ' -.9 ' + f3(sg * .84) + 'C-.74 ' + f3(sg * .62) + ' -.8 ' + f3(sg * .52) + ' -.66 ' + f3(sg * .44) + 'C-.62 ' + f3(sg * .36) + ' -.55 ' + f3(sg * .26) + ' -.44 ' + f3(sg * .2) + 'C-.4 ' + f3(sg * .14) + ' -.34 ' + f3(sg * .09) + ' -.3 ' + f3(sg * .06) + 'Z';
+    s += '<g class="wflp">';
+    [1, -1].forEach(sg => { s += '<path d="' + wingFly(sg) + '" fill="url(#dw' + n + ')" ' + OUT + '/><path d="M-.22 ' + f3(sg * .05) + 'Q-.5 ' + f3(sg * .5) + ' -.9 ' + f3(sg * .84) + '" fill="none" stroke="url(#' + GOLD + ')" stroke-width=".03" stroke-linecap="round"/>'; });
+    s += '</g>';
+    s += '<path d="M-.08 -.075C-.4 -.1 -.85 -.2 -1.3 -.42C-.9 -.2 -.5 .02 -.08 .085Z" fill="url(#' + HG + ')" ' + OUT + '/>';
+    for (let i = 0; i < 6; i++) { const x = -.26 - i * .17, y = -.105 - i * .047; s += '<path d="M' + f3(x + .04) + ' ' + f3(y) + 'L' + f3(x - .02) + ' ' + f3(y - .075) + 'L' + f3(x - .05) + ' ' + f3(y + .015) + 'Z" fill="url(#' + GOLD + ')" stroke="#8a5a00" stroke-width=".01" stroke-linejoin="round"/>'; }
+    s += '</g>';
+    // head, in profile: frill, horn, skull, snout, open jaw, teeth, eye, whiskers
+    s += '<path d="M-.1 -.1L-.36 -.22L-.3 -.11L-.48 -.07L-.33 .0L-.46 .09L-.29 .08L-.35 .19L-.1 .1Z" fill="url(#' + HG + ')" ' + OUT + '/>';
+    s += '<path d="M-.14 -.07L-.38 -.16M-.14 .0L-.4 .0M-.12 .06L-.33 .14" stroke="url(#' + GOLD + ')" stroke-width=".022" stroke-linecap="round" fill="none"/>';
+    s += '<path d="M-.02 -.14C-.1 -.25 -.24 -.33 -.42 -.31C-.3 -.25 -.24 -.17 -.14 -.09Z" fill="url(#' + GOLD + ')" ' + GO + '/>';
+    s += '<path d="M-.03 .07L.5 .05L.46 .09L.0 .11Z" fill="#5a1010"/>';
+    s += '<path d="M-.04 .075C.1 .07 .3 .07 .5 .05C.54 .09 .46 .15 .36 .15C.2 .16 .02 .17 -.07 .13C-.09 .11 -.07 .09 -.04 .075Z" fill="#14806a" ' + OUT + '/>';
+    s += '<path d="M.14 .1L.16 .13L.19 .1ZM.3 .08L.32 .115L.35 .08Z" fill="#fff6d8" stroke="#8a5a00" stroke-width=".008"/>';
+    s += '<path d="M-.16 .02C-.17 -.08 -.09 -.16 .02 -.16C.1 -.16 .16 -.12 .22 -.11C.32 -.1 .46 -.08 .54 -.04C.58 -.01 .57 .04 .52 .055L.2 .06C.1 .07 .0 .08 -.08 .09C-.13 .09 -.16 .06 -.16 .02Z" fill="url(#' + HG + ')" ' + OUT + '/>';
+    s += '<path d="M.2 .055L.22 .1L.26 .055ZM.38 .05L.4 .092L.44 .05Z" fill="#fff6d8" stroke="#8a5a00" stroke-width=".008"/>';
+    s += '<path d="M.0 -.12C.08 -.13 .15 -.11 .2 -.08" stroke="#0a4439" stroke-width=".02" fill="none" stroke-linecap="round"/>';
+    s += '<g class="npulse"><path d="M.05 -.075C.08 -.115 .15 -.105 .18 -.07C.14 -.055 .09 -.05 .05 -.075Z" fill="#ff5a3a" stroke="#4a1500" stroke-width=".01"/><path d="M.115 -.1L.115 -.062" stroke="#2a0800" stroke-width=".014" stroke-linecap="round"/></g>';
+    s += '<circle cx=".51" cy="-.022" r=".012" fill="#0a4439"/>';
+    s += '<g class="whisk"><path d="M.46 .0C.58 .12 .66 .06 .78 .17" fill="none" stroke="#f4c542" stroke-width=".016" stroke-linecap="round"/><path d="M.44 -.03C.56 -.14 .66 -.1 .76 -.2" fill="none" stroke="#f4c542" stroke-width=".014" stroke-linecap="round"/></g>';
+    s += '</g>';
+    if (!lite) { const m = sr(2); for (let i = 0; i < 10; i++) s += '<circle class="rise3" cx="' + f3((m() - .5) * 2.2) + '" cy="' + f3(.2 + m() * .9) + '" r="' + f3(.012 + m() * .02) + '" style="fill:#9ff5d6;animation-delay:-' + (m() * 5).toFixed(2) + 's;animation-duration:' + (3.2 + m() * 2.6).toFixed(1) + 's"/>'; }
+    return s;
+  };
+  ART.f_ascend = o => {
+    const n = o.n, lite = o.lite, RX = 1.78, RY = .42, ell = 'M' + (-RX) + ' 0A' + RX + ' ' + RY + ' 0 1 1 ' + RX + ' 0A' + RX + ' ' + RY + ' 0 1 1 ' + (-RX) + ' 0Z', front = 'M' + (-RX) + ' 0A' + RX + ' ' + RY + ' 0 0 0 ' + RX + ' 0';
+    let s = '<defs>' + outClip('ao' + n) + blurDef('ab' + n, '.1') + blurDef('ab2' + n, '.035') +
+      '<linearGradient id="ad' + n + '" gradientUnits="userSpaceOnUse" x1="' + (-RX) + '" y1="0" x2="' + RX + '" y2="0"><stop offset="0" stop-color="#5b2cff"/><stop offset=".25" stop-color="#d23cff"/><stop offset=".5" stop-color="#ff9a3c"/><stop offset=".75" stop-color="#ffe27a"/><stop offset="1" stop-color="#7ae8ff"/></linearGradient>' +
+      rgrad('ac' + n, [[.55, '#ffd9a0', 0], [.72, '#ffb35c', .4], [.88, '#8a4cff', .25], [1, '#8a4cff', 0]]) + '</defs>';
+    // glow behind everything, and the corona: a bright rim with flares, like a total eclipse
+    s += '<g clip-path="url(#ao' + n + ')"><circle r="1.95" fill="url(#ac' + n + ')" class="npulse"/>';
+    if (!lite) {
+      let fl = ''; for (let i = 0; i < 9; i++) { const a = i * 40 + 8, L = .2 + (i % 3) * .1; fl += '<path d="M' + pt2(a - 7, 1.0) + 'Q' + pt2(a, 1.0 + L * 1.5) + ' ' + pt2(a + 7, 1.0) + 'Z"/>'; }
+      s += '<g class="slow" fill="rgba(255,226,170,.55)">' + fl + '</g>';
+    }
+    // the back half of the accretion disc, behind the avatar
+    s += '<g transform="rotate(-16)"><path d="' + ell + '" fill="none" stroke="url(#ad' + n + ')" stroke-width=".24" opacity=".55" filter="url(#ab' + n + ')"/><path d="' + ell + '" fill="none" stroke="url(#ad' + n + ')" stroke-width=".14"/></g></g>';
+    s += '<circle r="1.025" fill="none" stroke="#fff4d6" stroke-width=".05" filter="url(#ab2' + n + ')"/><circle r="1.015" fill="none" stroke="#fff" stroke-width=".018"/>';
+    // the front half of the disc sweeps across the lower avatar; a bright comet runs along it
+    s += '<g transform="rotate(-16)"><path d="' + front + '" fill="none" stroke="url(#ad' + n + ')" stroke-width=".26" opacity=".5" filter="url(#ab' + n + ')"/><path d="' + front + '" fill="none" stroke="url(#ad' + n + ')" stroke-width=".15" stroke-linecap="round"/><path d="' + front + '" fill="none" stroke="rgba(255,255,255,.75)" stroke-width=".022"/>' +
+      '<path d="' + ell + '" fill="none" stroke="#fff" stroke-width=".07" stroke-linecap="round" pathLength="1" stroke-dasharray=".07 .93" class="comet" filter="url(#ab2' + n + ')"/></g>';
+    if (!lite) {
+      // crystal shards circling on the disc's plane
+      s += '<g transform="rotate(-16) scale(1 .24)"><g class="slow">' + [0, 120, 240].map(a => '<path transform="rotate(' + a + ') translate(1.78 0) rotate(45)" d="M-.07 -.07H.07V.07H-.07Z" fill="#fff4c8" stroke="#ffb347" stroke-width=".025"/>').join('') + '</g></g>';
+      s += '<circle r="1.3" fill="none" stroke="rgba(255,226,170,.35)" stroke-width=".014" stroke-dasharray=".04 .09" class="slow2"/>';
+      s += star4(1.35, -.75, .13, 'tw tw-g') + star4(-1.4, .55, .1, 'tw tw-g', 'animation-delay:-.9s') + star4(.2, -1.5, .09, 'tw tw-g', 'animation-delay:-1.6s') + star4(-.95, -1.1, .07, 'tw tw-g', 'animation-delay:-2.2s');
+    }
+    return s;
+  };
+  ART.f_crown = o => {
+    const n = o.n, lite = o.lite, tilt = o.tilt || 0, yb = -.62, W = .8;
+    const peaks = 'M' + (-W - .02) + ' -1.2Q-.62 -1.03 -.38 -1Q-.17 -1.02 0 -1.5Q.17 -1.02 .38 -1Q.62 -1.03 ' + (W + .02) + ' -1.2';
+    const sil = 'M' + (-W) + ' ' + yb + 'L' + peaks.slice(1) + 'L' + W + ' ' + yb + 'Q0 -.46 ' + (-W) + ' ' + yb + 'Z';
+    const band = 'M' + (-W) + ' ' + yb + 'Q0 -.46 ' + W + ' ' + yb + 'L' + W + ' -.76Q0 -.6 ' + (-W) + ' -.76Z';
+    const OUT = '#b9700f', BODY = '#ee9d22', TRIM = '#f9cf3d';
+    const dia = (x, y, w, h, c) => '<path d="M' + x + ' ' + (y - h) + 'L' + (x + w) + ' ' + y + 'L' + x + ' ' + (y + h) + 'L' + (x - w) + ' ' + y + 'Z" fill="' + c + '" stroke="' + OUT + '" stroke-width=".02" stroke-linejoin="round"/>';
+    let s = '<defs><clipPath id="cc' + n + '"><path d="' + sil + '"/></clipPath>' + blurDef('cb' + n, '.05') + '</defs>';
+    s += '<g transform="rotate(' + f3(tilt) + ') translate(0 .07)">';
+    s += '<path d="M' + (-W + .04) + ' ' + (yb + .03) + 'Q0 -.43 ' + (W - .04) + ' ' + (yb + .03) + 'L' + (W - .04) + ' ' + (yb + .11) + 'Q0 -.35 ' + (-W + .04) + ' ' + (yb + .11) + 'Z" fill="rgba(0,0,0,.28)" filter="url(#cb' + n + ')"/>';
+    [-.42, .42].forEach(x => { s += '<path d="M' + (x - .07) + ' -.98L' + x + ' -1.2L' + (x + .07) + ' -.98Z" fill="#c97d12"/><circle cx="' + x + '" cy="-1.23" r=".045" fill="#e08a1a"/>'; });
+    s += '<path d="' + sil + '" fill="' + BODY + '" stroke="' + OUT + '" stroke-width=".025" stroke-linejoin="round"/>';
+    s += '<path d="' + peaks + '" fill="none" stroke="' + TRIM + '" stroke-width=".06" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="' + band + '" fill="' + TRIM + '" stroke="' + OUT + '" stroke-width=".025" stroke-linejoin="round"/>';
+    s += dia(0, -1.02, .12, .19, '#d22b36') + dia(-.5, -.9, .075, .12, '#d22b36') + dia(.5, -.9, .075, .12, '#d22b36');
+    [[-W - .02, -1.22, .06], [W + .02, -1.22, .06], [0, -1.54, .08]].forEach(t => { s += '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="' + t[2] + '" fill="' + TRIM + '" stroke="' + OUT + '" stroke-width=".022"/>'; });
+    { // sparkles that lift off the three peaks and fade out
+      const sp = [[-.82, -1.34, .12, 0, 2.8], [-.3, -1.14, .09, -1.1, 3.2], [0, -1.6, .15, -.5, 2.6], [.3, -1.14, .09, -1.9, 3.4], [.82, -1.34, .12, -.9, 3], [-.55, -1.22, .08, -2.2, 3.6], [.55, -1.22, .08, -1.5, 3.1]];
+      s += '<g class="hv">';
+      sp.forEach(q => { s += '<g transform="translate(' + q[0] + ' ' + q[1] + ')"><path class="spk" d="M0 ' + (-q[2]) + 'L' + f3(q[2] * .26) + ' ' + f3(-q[2] * .26) + 'L' + q[2] + ' 0L' + f3(q[2] * .26) + ' ' + f3(q[2] * .26) + 'L0 ' + q[2] + 'L' + f3(-q[2] * .26) + ' ' + f3(q[2] * .26) + 'L' + (-q[2]) + ' 0L' + f3(-q[2] * .26) + ' ' + f3(-q[2] * .26) + 'Z" style="animation-delay:' + q[3] + 's;animation-duration:' + q[4] + 's"/></g>'; });
+      s += '</g>';
+    }
+    if (!lite) s += '<g clip-path="url(#cc' + n + ')"><g transform="skewX(-22)"><rect class="glint" x="-.5" y="-2" width=".12" height="1.6" fill="rgba(255,255,255,.22)"/></g></g>';
+    return s + '</g>';
+  };
+  ART.f_guard = o => {
+    const n = o.n, lite = o.lite;
+    let hex = ''; for (let i = 0; i < 6; i++) hex += (i ? 'L' : 'M') + pt2(i * 60 - 90, 1.2); hex += 'Z';
+    let runes = ''; for (let i = 0; i < 6; i++) runes += '<circle cx="' + f3(px(i * 60 - 90, 1.2)) + '" cy="' + f3(py(i * 60 - 90, 1.2)) + '" r=".045" fill="#cfe0ff"/>';
+    return '<defs>' + blurDef('gb' + n, '.05') + grad('gs' + n, ['#e6eefc', '#aec4ea']) + '</defs>' +
+      '<circle r="1.06" fill="none" stroke="#7aa2f0" stroke-width=".12" opacity=".75" filter="url(#gb' + n + ')" class="npulse"/><circle r="1.06" fill="none" stroke="#a9bddb" stroke-width=".05"/><circle r="1.06" fill="none" stroke="#fff" stroke-width=".012" opacity=".7"/>' +
+      (lite ? '' : '<g class="gspin"><path d="' + hex + '" fill="none" stroke="#8fb0ff" stroke-width=".022" stroke-linejoin="round" opacity=".85"/>' + runes + '</g><g class="gspin2b"><path d="M' + pt2(-60, 1.3) + 'A1.3 1.3 0 0 1 ' + pt2(10, 1.3) + '" fill="none" stroke="#9fc0ff" stroke-width=".03" stroke-linecap="round"/><path d="M' + pt2(120, 1.3) + 'A1.3 1.3 0 0 1 ' + pt2(190, 1.3) + '" fill="none" stroke="#9fc0ff" stroke-width=".03" stroke-linecap="round"/></g>') +
+      '<g transform="translate(.8 .8) scale(.036)" class="npulse"><path d="M0 -12L10 -8V0C10 7 5 12 0 14C-5 12 -10 7 -10 0V-8Z" fill="url(#gs' + n + ')" stroke="#4a5f8a" stroke-width="1.5"/><path d="M0 -8L6 -5.5V0C6 4.5 3 8 0 9.5Z" fill="#7fa4e6"/><path d="M-3 0L-.8 2.6L3.6 -2.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  };
+
+  /* ============================================================== profile card scenes (drawn over the banner, 320 x 80, cropped to fit) */
+  function ribbonPts(p0, p1, p2, p3, w, seed, steps) {
+    const r = sr(seed), L = [], R = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps, u = 1 - t;
+      const x = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], y = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
+      const dx = 3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]), dy = 3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]);
+      const m = Math.hypot(dx, dy) || 1, nx = -dy / m, ny = dx / m, hw = w(t) / 2;
+      L.push([x + nx * hw * (1 + (r() - .5) * .25), y + ny * hw * (1 + (r() - .5) * .25)]); R.push([x - nx * hw * (1 + (r() - .5) * .3), y - ny * hw * (1 + (r() - .5) * .3)]);
+    }
+    return { d: 'M' + L.map(p => f3(p[0]) + ' ' + f3(p[1])).join('L') + 'L' + R.reverse().map(p => f3(p[0]) + ' ' + f3(p[1])).join('L') + 'Z', at: (t) => { const u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]; } };
+  }
+  const starsOf = (n, seed, cls, maxR) => { const r = sr(seed); let s = ''; for (let i = 0; i < n; i++) s += '<circle class="' + (cls || 'sw') + '" cx="' + f3(r() * 320) + '" cy="' + f3(r() * 80) + '" r="' + f3(.35 + r() * (maxR || .9)) + '" style="animation-delay:-' + (r() * 4).toFixed(1) + 's;animation-duration:' + (1.6 + r() * 2.4).toFixed(1) + 's"/>'; return s; };
+  const wavy = (y, amp, per, ph, h, step) => { const p = []; for (let x = -10; x <= 330; x += step || 10) p.push(f3(x) + ' ' + f3(y + amp * Math.sin(x / per + ph))); return 'M' + p.join('L') + 'L330 ' + (y + h) + 'L-10 ' + (y + h) + 'Z'; };
+  const pine = (x, y, h, w, c) => '<path d="M' + f3(x) + ' ' + f3(y - h) + 'L' + f3(x + w * .45) + ' ' + f3(y - h * .55) + 'L' + f3(x + w * .22) + ' ' + f3(y - h * .55) + 'L' + f3(x + w * .6) + ' ' + f3(y - h * .2) + 'L' + f3(x + w * .3) + ' ' + f3(y - h * .2) + 'L' + f3(x + w * .5) + ' ' + f3(y) + 'L' + f3(x - w * .5) + ' ' + f3(y) + 'L' + f3(x - w * .3) + ' ' + f3(y - h * .2) + 'L' + f3(x - w * .6) + ' ' + f3(y - h * .2) + 'L' + f3(x - w * .22) + ' ' + f3(y - h * .55) + 'L' + f3(x - w * .45) + ' ' + f3(y - h * .55) + 'Z" fill="' + c + '"/>';
+  const SC = {};
+  SC.c_blossom = n => {
+    const br = ribbonPts([-16, 4], [60, -8], [150, 46], [340, 30], t => 1.2 + 8.5 * Math.pow(Math.sin(Math.PI * (.06 + t * .94)), .75) * (1 - .86 * Math.pow(t, 2.6)), 4, 90);
+    const tw = ribbonPts([60, 8], [90, 22], [118, 30], [150, 28], t => 3.2 * (1 - t) + .5, 9, 30);
+    let s = '<defs>' + grad('bg' + n, ['#ffeef3', '#ffd9e6', '#ffc3d6']) + grad('bk' + n, ['#16141a', '#3a3139', '#6a5e66'], 1, 0) + rgrad('bs' + n, [[0, '#fff8d8', .95], [1, '#fff8d8', 0]]) + blurDef('bb' + n, '5') + blurDef('bb2' + n, '2') + '</defs>';
+    s += '<rect width="320" height="80" fill="url(#bg' + n + ')"/><circle cx="268" cy="14" r="50" fill="url(#bs' + n + ')" class="ehot"/>';
+    s += '<ellipse class="drift1" cx="90" cy="70" rx="120" ry="11" fill="#fff" opacity=".4" filter="url(#bb' + n + ')"/><ellipse class="drift2" cx="250" cy="64" rx="100" ry="9" fill="#fff" opacity=".35" filter="url(#bb' + n + ')"/>';
+    // a pink wash that follows the branch, then the dark ink branch itself
+    s += '<path d="' + br.d + '" fill="#ff8fb4" opacity=".55" filter="url(#bb' + n + ')" transform="translate(0 4) scale(1 1.15)"/>';
+    s += '<path d="' + br.d + '" fill="url(#bk' + n + ')"/><path d="' + tw.d + '" fill="#2b2429"/>';
+    for (let i = 0; i < 9; i++) { const p = br.at(.06 + i * .1); s += '<path d="M' + f3(p[0] - 14) + ' ' + f3(p[1] - 1 + (i % 3)) + 'l22 ' + ((i % 2) ? .8 : -.6) + '" stroke="#e9dfe5" stroke-width=".45" opacity=".35" stroke-linecap="round"/>'; }
+    [.14, .3, .46, .6, .74, .88].forEach((t, i) => { const p = br.at(t); s += '<path d="M' + f3(p[0]) + ' ' + f3(p[1]) + 'q' + (i % 2 ? 6 : -6) + ' ' + (i % 2 ? 7 : -7) + ' ' + (i % 2 ? 12 : -10) + ' ' + (i % 2 ? 14 : -12) + '" fill="none" stroke="#2b2429" stroke-width="1.3" stroke-linecap="round"/>'; });
+    [[.06, -2, 7.5], [.14, -9, 6], [.2, 3, 8], [.3, -10, 6.4], [.36, 5, 7], [.46, 10, 8.5], [.52, -5, 6], [.6, -11, 7], [.68, 4, 6.5], [.74, 10, 8], [.82, -3, 6], [.9, 6, 5.5]].forEach((v, i) => { const p = br.at(v[0]); s += flower(p[0], p[1] + v[1], v[2], i * 47, -i * .8); });
+    const r = sr(8); for (let i = 0; i < 22; i++) s += '<path class="wpet" d="M0 0C3 -4 9 -2 8 4C5 8 -1 6 0 0Z" style="--y:' + f3(r() * 70) + ';--dy:' + f3(14 + r() * 36) + ';animation-duration:' + (6 + r() * 5).toFixed(1) + 's;animation-delay:-' + (r() * 9).toFixed(1) + 's"/>';
+    return s;
+  };
+  SC.c_aurora = n => {
+    let s = '<defs>' + grad('ag' + n, ['#02101c', '#0a2b3d', '#0d3b44']) + [['g1', '#5ef2a6'], ['g2', '#4fd8ff'], ['g3', '#a56bff']].map(g => '<linearGradient id="' + g[0] + n + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + g[1] + '" stop-opacity="0"/><stop offset=".35" stop-color="' + g[1] + '" stop-opacity=".95"/><stop offset="1" stop-color="' + g[1] + '" stop-opacity="0"/></linearGradient>').join('') + blurDef('ab' + n, '5') + blurDef('ab2' + n, '2') + grad('aw' + n, ['#0a3a46', '#04141c']) + '</defs>';
+    s += '<rect width="320" height="80" fill="url(#ag' + n + ')"/>' + starsOf(40, 6, 'sw', .9);
+    s += '<g filter="url(#ab' + n + ')"><path class="cur c1" d="' + wavy(8, 8, 22, 0, 46, 8) + '" fill="url(#g1' + n + ')"/><path class="cur c2" d="' + wavy(16, 7, 16, 2, 40, 8) + '" fill="url(#g2' + n + ')" opacity=".75"/><path class="cur c3" d="' + wavy(4, 6, 28, 4, 38, 8) + '" fill="url(#g3' + n + ')" opacity=".6"/></g>';
+    const r = sr(12); s += '<g filter="url(#ab2' + n + ')" opacity=".55">'; for (let i = 0; i < 22; i++) { const x = 10 + i * 14 + r() * 8; s += '<path d="M' + f3(x) + ' 4L' + f3(x + (r() - .5) * 8) + ' ' + f3(36 + r() * 12) + '" stroke="#9affd0" stroke-width="' + f3(.8 + r() * 1.4) + '" stroke-linecap="round" opacity="' + f3(.25 + r() * .5) + '"/>'; } s += '</g>';
+    // distant ridge, a still lake that mirrors the sky, and pines along the shore
+    s += '<path d="M-10 60L30 50L62 58L100 46L140 58L190 49L236 58L280 48L330 56L330 62L-10 62Z" fill="#05121a"/>';
+    s += '<rect x="-10" y="60" width="340" height="22" fill="url(#aw' + n + ')"/><g transform="translate(0 120) scale(1 -1)" opacity=".28" clip-path="inset(0 0 0 0)"><g filter="url(#ab' + n + ')" transform="translate(0 20) scale(1 .45)"><path class="cur c1" d="' + wavy(8, 8, 22, 0, 46, 8) + '" fill="url(#g1' + n + ')"/><path class="cur c2" d="' + wavy(16, 7, 16, 2, 40, 8) + '" fill="url(#g2' + n + ')"/></g></g>';
+    s += '<rect x="-10" y="60" width="340" height="22" fill="#031017" opacity=".5"/>';
+    [[10, 61, 16, 8], [22, 61, 12, 6], [36, 61, 20, 9], [52, 61, 11, 5], [266, 61, 14, 7], [280, 61, 20, 9], [296, 61, 12, 6], [310, 61, 17, 8]].forEach(v => { s += pine(v[0], v[1], v[2], v[3], '#020a0f'); });
+    s += '<path d="M-10 61L330 61" stroke="#7fe8d0" stroke-width=".4" opacity=".4"/>';
+    return s;
+  };
+  SC.c_stars = n => {
+    let s = '<defs>' + grad('sg' + n, ['#070b2b', '#1a1458', '#3a2070']) + '<linearGradient id="mt' + n + '" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' + blurDef('sb' + n, '9') + blurDef('sb2' + n, '2') + rgrad('sm' + n, [[.4, '#fff6d6', .5], [1, '#fff6d6', 0]]) + '</defs>';
+    s += '<rect width="320" height="80" fill="url(#sg' + n + ')"/>';
+    s += '<path d="M-20 70L340 8" stroke="#b8a8ff" stroke-width="22" opacity=".28" filter="url(#sb' + n + ')"/><path d="M-20 74L340 14" stroke="#ff9ad8" stroke-width="10" opacity=".16" filter="url(#sb' + n + ')"/>' + starsOf(60, 12, 'sw', 1);
+    s += '<circle cx="272" cy="18" r="22" fill="url(#sm' + n + ')" class="ehot"/><path d="M272 8.5A9.5 9.5 0 1 0 272 27.5A7 9.5 0 1 1 272 8.5Z" fill="#fff6d6"/>';
+    const r = sr(4); for (let i = 0; i < 7; i++) s += '<g transform="translate(' + f3(100 + r() * 240) + ' ' + f3(-10 + r() * 30) + ')"><g class="met" style="animation-duration:' + (4 + r() * 3).toFixed(1) + 's;animation-delay:-' + (r() * 6).toFixed(1) + 's"><line x1="0" y1="0" x2="-34" y2="14" stroke="url(#mt' + n + ')" stroke-width="1.4" stroke-linecap="round"/><circle r="1.5" fill="#fff"/></g></g>';
+    [[60, 22, 4], [150, 12, 3.4], [210, 34, 3.8]].forEach((v, i) => { s += star4(v[0], v[1], v[2], 'tw tw-w', 'animation-delay:-' + (i * .9) + 's'); });
+    s += '<path d="M-10 80L-10 60L24 50L54 62L96 46L134 64L176 54L214 66L254 52L294 63L330 50L330 80Z" fill="#0a0a2a"/><path d="M-10 80L-10 68L40 62L88 70L146 62L204 71L262 64L330 70L330 80Z" fill="#05061a"/>';
+    [[18, 72, 13, 7], [34, 73, 10, 6], [284, 71, 14, 7], [300, 72, 11, 6], [314, 71, 15, 8]].forEach(v => { s += pine(v[0], v[1], v[2], v[3], '#02030d'); });
+    s += '<rect x="138" y="68" width="14" height="9" fill="#02030d"/><path d="M135 68L145 61L155 68Z" fill="#02030d"/><rect x="143" y="70" width="3" height="3.5" fill="#ffd36b" class="sw" filter="url(#sb2' + n + ')"/>';
+    return s;
+  };
+  SC.c_storm = n => {
+    let s = '<defs>' + grad('sg' + n, ['#080b1c', '#1a2240', '#33406a']) + blurDef('cb' + n, '5') + blurDef('cb2' + n, '2') + grad('sw' + n, ['#16203c', '#060a18']) + '</defs>';
+    s += '<rect width="320" height="80" fill="url(#sg' + n + ')"/><rect class="cflash" width="320" height="80" fill="#cfe0ff"/>';
+    const cl = (y, cnt, c, op, cls, seed) => { const r = sr(seed); let g = ''; for (let i = 0; i < cnt; i++) g += '<ellipse cx="' + f3(i * (340 / cnt) + r() * 20) + '" cy="' + f3(y + r() * 10) + '" rx="' + f3(26 + r() * 20) + '" ry="' + f3(10 + r() * 7) + '"/>'; return '<g class="' + cls + '" fill="' + c + '" opacity="' + op + '" filter="url(#cb' + n + ')">' + g + '</g>'; };
+    s += cl(8, 8, '#58648f', .85, 'drift1', 3) + cl(20, 9, '#2c3454', .9, 'drift2', 6) + cl(-2, 8, '#171c36', .95, 'drift3', 9);
+    const bolt = (x, seed, y1) => { const r = sr(seed); let cx = x, cy = 14, p = 'M' + x + ' 14', br = ''; for (let i = 0; i < 7; i++) { cx += (r() - .5) * 18; cy += 6 + r() * 5; p += 'L' + f3(cx) + ' ' + f3(cy); if (i === 2 || i === 4) br += 'M' + f3(cx) + ' ' + f3(cy) + 'l' + f3((r() - .3) * 24) + ' ' + f3(10 + r() * 8) + 'l' + f3((r() - .5) * 8) + ' ' + f3(6 + r() * 6); } return p + br; };
+    [[84, 3, 'bb0'], [236, 5, 'bb1']].forEach(b => { const d = bolt(b[0], b[1]); s += '<g class="bolt2 ' + b[2] + '"><path d="' + d + '" fill="none" stroke="#7fa6ff" stroke-width="9" opacity=".45" filter="url(#cb' + n + ')"/><path d="' + d + '" fill="none" stroke="#cfe0ff" stroke-width="3" stroke-linejoin="round" opacity=".9"/><path d="' + d + '" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></g>'; });
+    // a dark sea with whitecaps, and a small ship riding it
+    s += '<rect x="-10" y="58" width="340" height="24" fill="url(#sw' + n + ')"/><path class="fsea f1" d="' + wavy(58, 2.6, 8, 0, 24, 6) + '" fill="#0d1630"/><path class="fsea f2" d="' + wavy(64, 2.2, 6, 2, 18, 6) + '" fill="#0a1128"/>';
+    const r = sr(31); for (let i = 0; i < 16; i++) s += '<path d="M' + f3(r() * 320) + ' ' + f3(60 + r() * 18) + 'q3 -2.4 6 0" stroke="#aebfe8" stroke-width=".6" fill="none" opacity="' + f3(.3 + r() * .4) + '" stroke-linecap="round"/>';
+    s += '<g transform="translate(206 59)"><g class="bob2"><path d="M-9 0L9 0L6 4L-6 4Z" fill="#020510"/><path d="M0 0L0 -12L7 0Z" fill="#0b1226"/><path d="M-1 0L-1 -9L-6 0Z" fill="#0b1226"/><rect x="-1" y="-13" width=".8" height="13" fill="#020510"/><circle cx="-4" cy="1.4" r=".8" fill="#ffd36b"/></g></g>';
+    const q = sr(19); for (let i = 0; i < 60; i++) s += '<line class="rain" x1="0" y1="0" x2="-3" y2="9" style="--x:' + f3(q() * 330) + ';--w:80;animation-duration:' + (.45 + q() * .4).toFixed(2) + 's;animation-delay:-' + (q()).toFixed(2) + 's"/>';
+    return s;
+  };
+  SC.c_space = n => {
+    const layer = (cnt, seed, cls, mr) => '<g class="' + cls + '">' + starsOf(cnt, seed, 'sw', mr) + '<g transform="translate(320 0)">' + starsOf(cnt, seed, 'sw', mr) + '</g></g>';
+    let s = '<defs>' + rgrad('sg' + n, [[0, '#1a1f55', 1], [1, '#03040c', 1]]) + grad('pg' + n, ['#ffe2b0', '#e0955a', '#7a3a1c'], 1, 1) + grad('gg' + n, ['#3a56b8', '#1a2a6a', '#080d26']) + blurDef('sb' + n, '8') + blurDef('sb2' + n, '1.6') + '<clipPath id="pc' + n + '"><circle r="18"/></clipPath><clipPath id="gc' + n + '"><circle cx="34" cy="86" r="52"/></clipPath></defs>';
+    s += '<rect width="320" height="80" fill="url(#sg' + n + ')"/><ellipse cx="120" cy="30" rx="80" ry="22" fill="#6a3dff" opacity=".18" filter="url(#sb' + n + ')"/><ellipse cx="270" cy="62" rx="70" ry="16" fill="#22d6c8" opacity=".12" filter="url(#sb' + n + ')"/>';
+    s += layer(24, 3, 'dr3') + layer(18, 5, 'dr2', 1.3) + layer(10, 8, 'dr1', 1.6);
+    // a huge gas giant rising from the lower left, banded and rim-lit
+    s += '<circle cx="34" cy="86" r="52" fill="url(#gg' + n + ')"/><g clip-path="url(#gc' + n + ')"><path d="M-30 50Q34 40 100 52" stroke="#6f8cff" stroke-width="3.5" opacity=".3" fill="none"/><path d="M-30 60Q34 50 100 62" stroke="#a9baff" stroke-width="2" opacity=".25" fill="none"/><path d="M-30 70Q34 62 100 72" stroke="#5a74d8" stroke-width="4" opacity=".3" fill="none"/></g><path d="M-14 62A52 52 0 0 1 74 54" fill="none" stroke="#9fb8ff" stroke-width="1.6" opacity=".85" filter="url(#sb2' + n + ')"/>';
+    // a ringed planet with a shaded side, the ring passing behind and in front of it
+    s += '<g transform="translate(246 40)"><g transform="rotate(-18)"><path d="M-36 0A36 8 0 0 1 36 0" fill="none" stroke="#c9b48f" stroke-width="3.6" opacity=".7"/></g><circle r="18" fill="url(#pg' + n + ')"/><g clip-path="url(#pc' + n + ')"><circle cx="9" cy="-6" r="24" fill="#05060f" opacity=".55"/><path d="M-19 -2Q0 8 19 -2" fill="none" stroke="rgba(120,60,30,.4)" stroke-width="2"/><path d="M-17 7Q0 14 17 7" fill="none" stroke="rgba(120,60,30,.3)" stroke-width="2"/></g><g transform="rotate(-18)"><path d="M-36 0A36 8 0 0 0 36 0" fill="none" stroke="#e6d2a8" stroke-width="3.6"/><path d="M-30 0A30 6.4 0 0 0 30 0" fill="none" stroke="#a88a5c" stroke-width="1.4" opacity=".7"/></g></g>';
+    s += '<g class="moon"><circle cx="190" cy="22" r="5" fill="#cfd6ee"/><circle cx="188.5" cy="21" r="1.2" fill="#9aa4c8"/><circle cx="192" cy="24" r="1.6" fill="#a7b0d2"/></g>';
+    s += '<g transform="translate(0 0)"><line class="shoot2" x1="0" y1="0" x2="-40" y2="14" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></g>';
+    const r = sr(44); s += '<g class="dr1">'; for (let i = 0; i < 18; i++) s += '<circle cx="' + f3(80 + r() * 220) + '" cy="' + f3(66 - (r() * 20) + i * .2) + '" r="' + f3(.5 + r() * 1.1) + '" fill="#8b8fa8" opacity=".7"/>'; s += '</g>';
+    return s;
+  };
+  SC.c_void = n => {
+    const G = 'vd' + n;
+    let s = '<defs>' + rgrad('vg' + n, [[0, '#2b0a4a', .85], [1, '#04010a', 1]]) + '<linearGradient id="' + G + '" gradientUnits="userSpaceOnUse" x1="-78" y1="0" x2="78" y2="0"><stop offset="0" stop-color="#ff4d00"/><stop offset=".3" stop-color="#ffb347"/><stop offset=".5" stop-color="#fff6d6"/><stop offset=".7" stop-color="#ffb347"/><stop offset="1" stop-color="#ff4d00"/></linearGradient>' + blurDef('vb' + n, '2.6') + blurDef('vb2' + n, '7') + '</defs>';
+    s += '<rect width="320" height="80" fill="#04010a"/><circle cx="215" cy="40" r="115" fill="url(#vg' + n + ')"/>' + starsOf(30, 9, 'sw', .8);
+    // stars stretched into arcs near the hole
+    for (let i = 0; i < 12; i++) { const a = i * 30 + 10, r = 40 + (i % 3) * 8; s += '<path d="M' + f3(215 + Math.cos(dg(a)) * r) + ' ' + f3(40 + Math.sin(dg(a)) * r * .75) + 'A' + r + ' ' + f3(r * .75) + ' 0 0 1 ' + f3(215 + Math.cos(dg(a + 9)) * r) + ' ' + f3(40 + Math.sin(dg(a + 9)) * r * .75) + '" fill="none" stroke="#cfe0ff" stroke-width=".7" opacity=".7" stroke-linecap="round"/>'; }
+    s += '<g transform="translate(215 40) rotate(-14)">';
+    s += '<path d="M-78 0A78 17 0 0 1 78 0" fill="none" stroke="url(#' + G + ')" stroke-width="10" opacity=".6" filter="url(#vb' + n + ')"/><path d="M-78 0A78 17 0 0 1 78 0" fill="none" stroke="url(#' + G + ')" stroke-width="3.2" class="ehot"/>';
+    s += '</g><circle cx="215" cy="40" r="29" fill="none" stroke="#ffb347" stroke-width="5" opacity=".5" filter="url(#vb' + n + ')"/><circle cx="215" cy="40" r="23.5" fill="#000" stroke="#ffd9a0" stroke-width="1.4"/>';
+    s += '<g transform="translate(215 40) rotate(-14)"><path d="M-78 0A78 17 0 0 0 78 0" fill="none" stroke="url(#' + G + ')" stroke-width="11" opacity=".65" filter="url(#vb' + n + ')"/><path d="M-78 0A78 17 0 0 0 78 0" fill="none" stroke="url(#' + G + ')" stroke-width="4.2"/><path d="M-62 3A62 13 0 0 0 62 3" fill="none" stroke="#fff6d6" stroke-width="1.1" opacity=".9" class="dsh1" stroke-dasharray="26 18"/></g>';
+    const r = sr(14); for (let i = 0; i < 12; i++) s += '<g class="fall" style="animation-duration:' + (5 + r() * 4).toFixed(1) + 's;animation-delay:-' + (r() * 8).toFixed(1) + 's;--a:' + Math.round(r() * 360) + 'deg"><circle cx="' + f3(40 + r() * 70) + '" cy="' + f3(10 + r() * 60) + '" r="' + f3(.5 + r() * .9) + '" fill="#ffd9a0"/></g>';
+    return s;
+  };
+  SC.c_dragon = n => {
+    const sp = ribbonPts([-30, 62], [64, 4], [142, 82], [226, 36], t => 1.6 + 11.5 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), .55) * (1 - .3 * t), 3, 120);
+    const bl = ribbonPts([-30, 63.5], [64, 5.5], [142, 83.5], [226, 37.5], t => .9 + 6 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), .55) * (1 - .3 * t), 3, 120);
+    const hd = sp.at(1), hp = sp.at(.96), ang = Math.atan2(hd[1] - hp[1], hd[0] - hp[0]) * 180 / Math.PI;
+    let s = '<defs>' + grad('dg' + n, ['#03111b', '#0a2a38', '#17464f']) + rgrad('dm' + n, [[0, '#f8fdff', 1], [.75, '#dcedf5', 1], [1, '#b9d6e5', 1]]) + rgrad('dh' + n, [[.3, '#bfe6ff', .55], [1, '#bfe6ff', 0]]) + blurDef('db' + n, '6') + blurDef('db2' + n, '1.2')
+      + grad('dd' + n, ['#0f6b5e', '#0a3d3a']) + grad('db3' + n, ['#16463f', '#0c2a2a']) + grad('dn' + n, ['#46f0c0', '#0e7a6c'], 0, 1) + '</defs>';
+    s += '<rect width="320" height="80" fill="url(#dg' + n + ')"/>' + starsOf(30, 21, 'sw', .8);
+    s += '<circle cx="238" cy="32" r="54" fill="url(#dh' + n + ')" class="ehot"/><circle cx="238" cy="32" r="23" fill="url(#dm' + n + ')"/><circle cx="230" cy="26" r="4.2" fill="#c3d9e6" opacity=".7"/><circle cx="246" cy="41" r="5.8" fill="#c3d9e6" opacity=".55"/><circle cx="249" cy="24" r="2.5" fill="#c3d9e6" opacity=".6"/><circle cx="232" cy="40" r="2" fill="#c3d9e6" opacity=".5"/>';
+    s += '<ellipse class="drift1" cx="70" cy="66" rx="110" ry="10" fill="#4a7d8e" opacity=".3" filter="url(#db' + n + ')"/>';
+    s += '<g class="dragc">';
+    // dorsal mane: a row of flame-shaped spines running the length of the back
+    for (let i = 4; i < 112; i += 2) { const t = i / 116, p = sp.at(t), q = sp.at(Math.min(1, t + .008)), a = Math.atan2(q[1] - p[1], q[0] - p[0]), nx = Math.sin(a), ny = -Math.cos(a), w = (1.6 + 11.5 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), .55) * (1 - .3 * t)) * .5, hh = 3 + 6 * Math.sin(Math.PI * t) + (i % 4 ? 0 : 2), bx = p[0] + nx * w * .8, by = p[1] + ny * w * .8; s += '<path d="M' + f3(bx - Math.cos(a) * 2.2) + ' ' + f3(by - Math.sin(a) * 2.2) + 'C' + f3(bx + nx * hh * .5 - Math.cos(a) * 3) + ' ' + f3(by + ny * hh * .5 - Math.sin(a) * 3) + ' ' + f3(bx + nx * hh - Math.cos(a) * 4.5) + ' ' + f3(by + ny * hh - Math.sin(a) * 4.5) + ' ' + f3(bx + nx * hh - Math.cos(a) * 5.4) + ' ' + f3(by + ny * hh - Math.sin(a) * 5.4) + 'C' + f3(bx + nx * hh * .4 + Math.cos(a) * 1) + ' ' + f3(by + ny * hh * .4 + Math.sin(a) * 1) + ' ' + f3(bx + Math.cos(a) * 1.5) + ' ' + f3(by + Math.sin(a) * 1.5) + ' ' + f3(bx + Math.cos(a) * 2.2) + ' ' + f3(by + Math.sin(a) * 2.2) + 'Z" fill="url(#dn' + n + ')" opacity=".92"/>'; }
+    s += '<path d="' + sp.d + '" fill="url(#dd' + n + ')" stroke="#46f0c0" stroke-width=".6" stroke-opacity=".6" stroke-linejoin="round"/><path d="' + bl.d + '" fill="#1e7a6c" opacity=".55"/>';
+    for (let i = 8; i < 112; i += 3) { const t = i / 116, p = sp.at(t), q = sp.at(Math.min(1, t + .008)), a = Math.atan2(q[1] - p[1], q[0] - p[0]), w = 1.6 + 11.5 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), .55) * (1 - .3 * t); if (w > 5) s += '<path d="M' + f3(p[0] - Math.cos(a) * 1.4) + ' ' + f3(p[1] - Math.sin(a) * 1.4 - w * .2) + 'q1.6 ' + f3(w * .22) + ' 0 ' + f3(w * .44) + '" fill="none" stroke="#052b2a" stroke-width=".5" opacity=".6"/>'; }
+    [.28, .5, .72].forEach(t => { const p = sp.at(t), q = sp.at(t + .01), a = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI; s += '<g transform="translate(' + f3(p[0]) + ' ' + f3(p[1]) + ') rotate(' + f3(a + 90) + ')"><path d="M0 4C2 9 0 13 -4 15M0 4C3 9 5 12 8 13" stroke="#0a3d3a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-4 15l-3 2M-4 15l-1 4M8 13l3 1.5M8 13l1 3.5" stroke="#f4e6a8" stroke-width=".9" stroke-linecap="round"/></g>'; });
+    // head: long snout, open jaw, teeth, branching antlers, flowing mane and whiskers
+    s += '<g transform="translate(' + f3(hd[0]) + ' ' + f3(hd[1]) + ') rotate(' + f3(ang) + ') scale(1.55)">';
+    s += '<g class="whisk2"><path d="M-6 -2C-14 -8 -24 -6 -34 -12M-6 0C-16 0 -26 4 -36 -1M-6 2C-14 6 -22 12 -32 10" stroke="#46f0c0" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/><path d="M-8 -3C-16 -10 -20 -14 -30 -18" stroke="#f4c542" stroke-width=".9" fill="none" stroke-linecap="round"/></g>';
+    s += '<path d="M-4 -7C-8 -14 -14 -18 -23 -19M-9 -13C-9 -18 -7 -20 -3 -22M-14 -16C-15 -21 -13 -23 -10 -24" stroke="#f4c542" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<path d="M-3 4C4 6 11 8 18 12C12 13 5 12 -1 9Z" fill="#0a3d3a" stroke="#46f0c0" stroke-width=".5" stroke-opacity=".6"/>';
+    s += '<path d="M-9 -3C-8 -9 -2 -10 4 -8C10 -6 15 -4 20 -1C21 1 19 3 16 3L5 4C2 6 -3 6 -6 4C-9 3 -9 0 -9 -3Z" fill="url(#dd' + n + ')" stroke="#46f0c0" stroke-width=".6" stroke-opacity=".7" stroke-linejoin="round"/>';
+    s += '<path d="M9 3l1.4 3l1.4-3M13 2.6l1.3 2.8l1.3-2.8M16.6 2.3l1 2.2l1-2.2" fill="#f4f7ee"/><path d="M-2 -6C2 -7 6 -6 9 -4" stroke="#052b2a" stroke-width=".9" fill="none" stroke-linecap="round"/>';
+    s += '<g class="npulse2"><ellipse cx="3.6" cy="-3.4" rx="2.1" ry="1.5" fill="#ffb347"/><path d="M3.6 -4.6L3.6 -2.2" stroke="#2a0d00" stroke-width=".7"/></g><circle cx="17.4" cy="-1.4" r=".7" fill="#052b2a"/>';
+    s += '<path d="M20 0C27 5 34 2 42 8M19 -2C26 -9 33 -7 41 -13" stroke="#f4c542" stroke-width=".9" fill="none" stroke-linecap="round" class="whisk2"/></g></g>';
+    // clouds drifting in front of the dragon give it depth
+    s += '<ellipse class="drift2" cx="120" cy="58" rx="60" ry="8" fill="#0d3440" opacity=".85" filter="url(#db' + n + ')"/><ellipse class="drift3" cx="215" cy="66" rx="70" ry="9" fill="#0b2d38" opacity=".9" filter="url(#db' + n + ')"/><ellipse class="drift1" cx="30" cy="44" rx="40" ry="6" fill="#0f3a46" opacity=".7" filter="url(#db' + n + ')"/>';
+    const r = sr(5); for (let i = 0; i < 10; i++) s += '<circle class="spark2" cx="' + f3(20 + r() * 200) + '" cy="' + f3(40 + r() * 36) + '" r="' + f3(.5 + r() * .8) + '" style="--dy:' + f3(-(14 + r() * 26)) + ';--dx:' + f3((r() - .3) * 16) + ';animation-duration:' + (4 + r() * 3).toFixed(1) + 's;animation-delay:-' + (r() * 6).toFixed(1) + 's;fill:#7ff5d6"/>';
+    return s;
+  };
+  SC.c_nebula = n => {
+    let s = '<defs>' + blurDef('nb' + n, '12') + blurDef('nb2' + n, '3') + grad('np' + n, ['#331637', '#0e0414']) + rgrad('ns' + n, [[0, '#ffe1c4', 1], [.5, '#ff9a5a', .5], [1, '#ff6a2a', 0]]) + '</defs><rect width="320" height="80" fill="#07031a"/>';
+    [['#ff3fb8', 70, 24, 52, 30, 'nb1'], ['#4a6bff', 170, 54, 70, 32, 'nb2'], ['#9a3dff', 250, 26, 62, 28, 'nb3'], ['#22d6c8', 130, 8, 44, 18, 'nb4'], ['#ff7ad9', 300, 62, 46, 22, 'nb1'], ['#ff9a5a', 40, 70, 44, 18, 'nb2']].forEach(b => { s += '<ellipse class="blob ' + b[5] + '" cx="' + b[1] + '" cy="' + b[2] + '" rx="' + b[3] + '" ry="' + b[4] + '" fill="' + b[0] + '" opacity=".55" filter="url(#nb' + n + ')"/>'; });
+    s += starsOf(52, 15, 'sw', 1);
+    // pillars of dust: ragged, bumpy at the top, lit from the upper right
+    const pillar = (x, w, h, lean, seed) => { const r = sr(seed), L = [], R = []; for (let i = 0; i <= 10; i++) { const t = i / 10, y = 84 - h * t, cx = x + lean * Math.pow(t, 1.6) * 24, ww = w * (1 - .45 * Math.pow(t, 1.5)) * (.85 + r() * .3); L.push([cx - ww, y]); R.push([cx + ww, y]); } const top = [R[10][0], R[10][1]], tl = [L[10][0], L[10][1]]; let d = 'M' + L[0][0] + ' 84L' + L.map(p => f3(p[0]) + ' ' + f3(p[1])).join('L') + 'C' + f3(tl[0] - 2) + ' ' + f3(tl[1] - w * .9) + ' ' + f3(top[0] + 2) + ' ' + f3(top[1] - w * .9) + ' ' + f3(top[0]) + ' ' + f3(top[1]) + 'L' + R.slice(0, 10).reverse().map(p => f3(p[0]) + ' ' + f3(p[1])).join('L') + 'L' + R[0][0] + ' 84Z'; return { d, L, R, tip: [(tl[0] + top[0]) / 2, tl[1] - w * .55] }; };
+    [[44, 17, 54, .5, 3], [292, 15, 46, -.55, 7], [96, 9, 28, .3, 11]].forEach(v => { const P = pillar(v[0], v[1], v[2], v[3], v[4]); s += '<path d="' + P.d + '" fill="#ff8a5a" opacity=".5" filter="url(#nb2' + n + ')" transform="translate(.8 -.4)"/><path d="' + P.d + '" fill="url(#np' + n + ')"/><path d="M' + P.R.map(p => f3(p[0]) + ' ' + f3(p[1])).join('L') + '" fill="none" stroke="#ffb08a" stroke-width=".9" opacity=".7" filter="url(#nb2' + n + ')"/>'; s += '<circle cx="' + f3(P.tip[0]) + '" cy="' + f3(P.tip[1]) + '" r="6" fill="url(#ns' + n + ')" class="ehot"/>' + star4(P.tip[0], P.tip[1], 3.4, 'tw tw-w'); });
+    s += '<ellipse cx="160" cy="84" rx="180" ry="12" fill="#ff6aa8" opacity=".25" filter="url(#nb' + n + ')"/>';
+    s += '<g transform="translate(206 22)"><circle r="15" fill="#fff" opacity=".22" filter="url(#nb2' + n + ')" class="ehot"/><circle r="2.8" fill="#fff"/><path d="M-27 0L27 0M0 -27L0 27" stroke="#fff" stroke-width=".9" opacity=".85" class="tw tw-w"/><path d="M-15 -15L15 15M15 -15L-15 15" stroke="#fff" stroke-width=".6" opacity=".5"/></g>';
+    return s;
+  };
+  SC.c_cosmic = n => {
+    const G = 'cx' + n;
+    let s = '<defs>' + rgrad('cg' + n, [[.6, '#fff3d0', 0], [.8, '#ffe9b8', .95], [1, '#ffcf80', 0]]) + rgrad('ch' + n, [[0, '#fff3c8', .9], [.4, '#ffb86b', .35], [1, '#6a3dff', 0]]) + '<linearGradient id="' + G + '" gradientUnits="userSpaceOnUse" x1="-92" y1="0" x2="92" y2="0"><stop offset="0" stop-color="#7a4dff"/><stop offset=".22" stop-color="#ff4fc8"/><stop offset=".45" stop-color="#ff9a3d"/><stop offset=".55" stop-color="#ffe27a"/><stop offset=".78" stop-color="#5ef2d6"/><stop offset="1" stop-color="#4fb0ff"/></linearGradient>' + blurDef('cb' + n, '3') + blurDef('cb2' + n, '9') + '<linearGradient id="cs' + n + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+    s += '<rect width="320" height="80" fill="#05030f"/><path class="cur c2" d="' + wavy(6, 7, 20, 1, 22, 8) + '" fill="#5ef2a6" opacity=".22" filter="url(#cb2' + n + ')"/><path class="cur c1" d="' + wavy(12, 6, 26, 3, 20, 8) + '" fill="#a56bff" opacity=".26" filter="url(#cb2' + n + ')"/>' + starsOf(54, 31, 'sw', 1);
+    s += '<circle cx="226" cy="40" r="60" fill="url(#ch' + n + ')" class="ehot"/>';
+    s += '<g transform="translate(226 40) rotate(-12)"><path d="M-92 0A92 20 0 0 1 92 0" fill="none" stroke="url(#' + G + ')" stroke-width="11" opacity=".6" filter="url(#cb' + n + ')"/><path d="M-92 0A92 20 0 0 1 92 0" fill="none" stroke="url(#' + G + ')" stroke-width="3.4"/></g>';
+    s += '<circle cx="226" cy="40" r="30" fill="url(#cg' + n + ')" class="ehot"/><circle cx="226" cy="40" r="24" fill="#000"/><circle cx="226" cy="40" r="24.5" fill="none" stroke="#fff3d0" stroke-width="1.2" opacity=".9"/>';
+    s += '<g transform="translate(226 40) rotate(-12)"><path d="M-92 0A92 20 0 0 0 92 0" fill="none" stroke="url(#' + G + ')" stroke-width="12" opacity=".65" filter="url(#cb' + n + ')"/><path d="M-92 0A92 20 0 0 0 92 0" fill="none" stroke="url(#' + G + ')" stroke-width="4.4"/><path d="M-70 4A70 15 0 0 0 70 4" fill="none" stroke="#fff" stroke-width="1" opacity=".8" stroke-dasharray="22 16" class="dsh1"/></g>';
+    s += '<path d="M120 40L332 40" stroke="#fff" stroke-width=".7" opacity=".5"/><path d="M226 4L226 76" stroke="#fff" stroke-width=".5" opacity=".35"/>';
+    s += '<g transform="translate(0 0)"><line class="shoot2" x1="0" y1="0" x2="-30" y2="12" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g>';
+    [[40, 20, 5], [120, 56, 4], [180, 14, 4.5], [290, 62, 5], [262, 20, 6]].forEach((v, i) => { s += star4(v[0], v[1], v[2], 'tw tw-w', 'animation-delay:-' + (i * .7) + 's'); });
+    s += '<g style="mix-blend-mode:screen"><rect class="gloss" x="-60" y="-20" width="50" height="120" fill="url(#cs' + n + ')" transform="skewX(-20)"/></g>';
+    return s;
+  };
+  function cardSvg(id) { const f = SC[id]; return f ? '<svg viewBox="0 0 320 80" preserveAspectRatio="xMidYMid slice">' + f(++svgN) + '</svg>' : ''; }
+
   /* ============================================================== levels, cosmetics, rewards */
-  let LOOKS = {}, lookVer = -1, xdDay = 0, myXp = 0, xpMult = 1, WORN = null;
+  let LOOKS = {}, lookVer = -1, xdDay = 0, myXp = 0, xpMult = 1, WORN = null, CL = null, CH = null, chVer = -1, MYCT = 0;
   function looksApply(map, ver) {
-    LOOKS = {}; Object.keys(map || {}).forEach(u => { const v = map[u]; if (Array.isArray(v)) LOOKS[u] = [String(v[0] || ''), String(v[1] || '')]; });
+    LOOKS = {}; Object.keys(map || {}).forEach(u => { const v = map[u]; if (Array.isArray(v)) LOOKS[u] = [String(v[0] || ''), String(v[1] || ''), Number(v[2]) || 0]; });
     lookVer = ver; store.set('looks', { v: ver, m: LOOKS });
   }
   (function () { const sv = store.get('looks', null); if (sv && sv.m && typeof sv.v === 'number') looksApply(sv.m, sv.v); })();
   const SLOT_NAME = { name: 'Name style', frame: 'Avatar frame', card: 'Profile card', title: 'Title' };
-  const GRADS = { n_sunset: 1, n_ocean: 1, n_shimmer: 1, n_inferno: 1, n_holo: 1, n_prism: 1, n_royal: 1, n_guard: 1 };
+  const GRADS = { n_sunset: 1, n_ocean: 1, n_shimmer: 1, n_inferno: 1, n_holo: 1, n_prism: 1, n_royal: 1, n_guard: 1, n_nova: 1 };
   function lvInfo(xp) {
     xp = Math.max(0, Math.min(XP_TOP, Math.floor(Number(xp) || 0)));
     const l = levelOf_(xp), a = xp - XP_CUM[l], b = l >= LV_MAX ? 0 : XP_CUM[l + 1] - XP_CUM[l];
@@ -3850,72 +4593,70 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
   }
   function titleEl(id) { return el('span', COSM_BY[id].n, 'ptitle' + (id === 't_asc' ? ' asc' : '')); }
 
-  /* ---- frames: small pieces of animated art drawn in the page */
+  /* ---- frames and card scenes: the art itself is in the generators above (ART, SC) */
   let svgN = 0;
-  function mk(tag, attrs, html) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k])); if (html) e.innerHTML = html; return e; }
-  function pts(f, n) { for (let i = 0; i < n; i++) { const p = el('span', null, 'pt'); p.style.setProperty('--i', i); f.append(p); } }
-  function frameEl(id, size) {
-    const f = el('div', null, 'frm f-' + id.slice(2) + (size < 34 ? ' sm' : ''));
-    f.style.setProperty('--s', size + 'px');
-    const n = ++svgN;
-    if (id === 'f_sakura') pts(f, 7);
-    else if (id === 'f_frost') pts(f, 8);
-    else if (id === 'f_embers') pts(f, 7);
-    else if (id === 'f_phoenix') pts(f, 8);
-    else if (id === 'f_galaxy') pts(f, 3);
-    else if (id === 'f_ascend') { f.append(el('span', null, 'glow')); pts(f, 8); f.append(el('span', null, 'halo')); }
-    else if (id === 'f_laurel') {
-      const svg = mk('svg', { viewBox: '0 0 100 100' });
-      svg.innerHTML = '<defs><linearGradient id="lg' + n + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f1c232"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs>';
-      const R = 36;
-      for (let k = 0; k < 9; k++) for (const side of [1, -1]) {
-        const phi = (14 + k * 15) * Math.PI / 180, rr = R + (k % 2 ? 3.2 : 1.2);
-        const x = 50 - side * rr * Math.sin(phi), y = 50 + rr * Math.cos(phi);
-        let ang = Math.atan2(-Math.sin(phi), -Math.cos(phi)) * 180 / Math.PI; if (side === -1) ang = 180 - ang;
-        svg.append(mk('ellipse', { cx: x.toFixed(1), cy: y.toFixed(1), rx: '7.4', ry: '3.1', fill: 'url(#lg' + n + ')', stroke: '#8a5a00', 'stroke-width': '.5', transform: 'rotate(' + (ang + (k % 2 ? 14 : -14) * side).toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')' }));
-      }
-      svg.append(mk('circle', { cx: 50, cy: 87, r: 3.2, fill: 'url(#lg' + n + ')', stroke: '#8a5a00', 'stroke-width': '.6' }));
+  function frameEl(id, size, tilt) {
+    const K = FK[id] || 1.4, f = el('div', null, 'frm f-' + id.slice(2) + (size < 44 ? ' lite' : '') + (size < 34 ? ' sm' : ''));
+    f.style.setProperty('--s', size + 'px'); f.style.setProperty('--k', K);
+    const art = ART[id];
+    if (art) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', (-K) + ' ' + (-K) + ' ' + (2 * K) + ' ' + (2 * K));
+      svg.innerHTML = art({ n: ++svgN, lite: size < 44, tilt: tilt || 0 });
       f.append(svg);
-    } else if (id === 'f_storm') {
-      const svg = mk('svg', { viewBox: '0 0 100 100' });
-      svg.append(mk('path', { class: 'bolt', d: 'M13 18 L24 18 L17 33 L26 33 L9 58 L14 40 L6 40 Z' }));
-      svg.append(mk('path', { class: 'bolt b2', d: 'M87 18 L76 18 L83 33 L74 33 L91 58 L86 40 L94 40 Z' }));
-      f.append(svg);
-    } else if (id === 'f_guard') {
-      const s = mk('svg', { class: 'shld', viewBox: '0 0 24 28' });
-      s.innerHTML = '<path d="M12 1 L22 5 V13 C22 20 17 25 12 27 C7 25 2 20 2 13 V5 Z" fill="#c9d6ee" stroke="#4a5f8a" stroke-width="1.6"/><path d="M12 5 L18 7.5 V13 C18 17.5 15 21 12 22.5 Z" fill="#8fb0e8"/>';
-      f.append(s);
-    } else if (id === 'f_crown') {
-      const s = mk('svg', { class: 'crown', viewBox: '0 0 100 70' });
-      const body = 'M10 56 L8 18 L32 38 L50 8 L68 38 L92 18 L90 56 Z';
-      s.innerHTML = '<defs><linearGradient id="cg' + n + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#f6c33a"/><stop offset="1" stop-color="#b8860b"/></linearGradient><clipPath id="cc' + n + '"><path d="' + body + '"/></clipPath></defs>' +
-        '<path d="' + body + '" fill="url(#cg' + n + ')" stroke="#8a5a00" stroke-width="2.5" stroke-linejoin="round"/>' +
-        '<rect x="8" y="52" width="84" height="13" rx="3.5" fill="url(#cg' + n + ')" stroke="#8a5a00" stroke-width="2.5"/>' +
-        '<circle cx="8" cy="16" r="5" fill="#ffeaa6" stroke="#8a5a00" stroke-width="2"/><circle cx="50" cy="6" r="5.5" fill="#ffeaa6" stroke="#8a5a00" stroke-width="2"/><circle cx="92" cy="16" r="5" fill="#ffeaa6" stroke="#8a5a00" stroke-width="2"/>' +
-        '<circle cx="50" cy="40" r="6.5" fill="#e53935" stroke="#7f0000" stroke-width="1.6"/><circle cx="50" cy="38" r="2" fill="#ffb3b0"/>' +
-        '<circle cx="26" cy="59" r="3.6" fill="#42a5f5" stroke="#0d47a1" stroke-width="1.2"/><circle cx="74" cy="59" r="3.6" fill="#43d17a" stroke="#1b5e20" stroke-width="1.2"/><circle cx="50" cy="59" r="3.6" fill="#ff8ad8" stroke="#8e1c6e" stroke-width="1.2"/>' +
-        '<g clip-path="url(#cc' + n + ')"><g transform="skewX(-20)"><rect class="glint" x="-30" y="0" width="16" height="70" fill="rgba(255,255,255,.7)"/></g></g>';
-      f.append(s);
-      for (const c of ['s1', 's2', 's3']) f.append(el('span', null, 'sp ' + c));
     }
     return f;
   }
-  function addFrame(a, id, size) {
+  function addFrame(a, id, size, tilt) {
     if (!COSM_BY[id] || COSM_BY[id].s !== 'frame') return;
     a.classList.add('hasfr'); a.style.position = 'relative'; a.style.overflow = 'visible';
-    a.append(frameEl(id, size));
+    a.append(frameEl(id, size, tilt));
   }
   function sr(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
-  function cardFx(id) {
-    const f = el('div', null, 'pfx ' + id);
-    const n = { c_blossom: 11, c_stars: 10, c_space: 18, c_cosmic: 24 }[id] || 0;
-    const r = sr(11);
-    for (let i = 0; i < n; i++) {
-      const p = el('span', null, 'pt'); p.style.setProperty('--i', i);
-      if (id === 'c_space' || id === 'c_cosmic') { p.style.left = (r() * 100).toFixed(1) + '%'; p.style.top = (r() * 100).toFixed(1) + '%'; }
-      f.append(p);
-    }
-    return f;
+  function cardFx(id) { const f = el('div', null, 'pfx ' + id); f.innerHTML = cardSvg(id); return f; }
+
+  /* ---- claiming: Epic and better rewards must be claimed before they can be worn */
+  const TIER = ['Easy', 'Medium', 'Hard'], TIERC = ['#4cd964', '#ffb02e', '#ff5a5a'];
+  function isClaimed(it) { return !needClaim_(it) || !!it.r || (CL || []).indexOf(it.id) >= 0; }
+  function readyGroups() {
+    const lv = lvInfo(myXp).l, seen = {}, out = [];
+    COSM.forEach(i => { if (needClaim_(i) && i.l <= lv && !isClaimed(i)) { const k = i.g || i.id; if (!seen[k]) { seen[k] = 1; out.push(i); } } });
+    return out;
+  }
+  function dotUpdate() {
+    const d = document.querySelector('#lbBtn .rdot'); if (d) d.style.display = readyGroups().length ? 'block' : 'none';
+    const b = document.querySelector('#lvBox .lvrow .btn'); if (b) b.classList.toggle('glow', readyGroups().length > 0);
+  }
+  function levelsMine(p) {   // our own profile has arrived
+    if (!p) return;
+    WORN = p.cz || WORN; CL = Array.isArray(p.cl) ? p.cl : CL; MYCT = Number(p.ct) || 0;
+    const sl = $('#crownTilt'); if (sl && Number(sl.value) !== MYCT) { sl.value = MYCT; crownPreview(MYCT); }
+    dotUpdate();
+  }
+
+  /* ---- challenges: the page works out the active ones from the New York day and week, the server holds the progress */
+  function fmtLeft(ms) {
+    const m = Math.max(1, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + mm + 'm' : mm + 'm';
+  }
+  function chView() {
+    const now = Date.now(), dk = chDay_(now), wk = chWeek_(now), rec = CH || null;
+    const mk = (kind, key, same, pk, mk2) => chalSet_(kind, key).map((id, i) => {
+      const def = CHAL[id], v = same && rec ? Math.min(def.goal, (rec[pk] || [])[i] || 0) : 0, done = !!(same && rec && ((rec[mk2] || 0) & (1 << i)));
+      return { id: id, def: def, v: done ? def.goal : v, done: done, tier: i };
+    });
+    const streak = rec && (rec.dl === dk || rec.dl === dk - 1) ? (rec.ds || 0) : 0;
+    return { daily: mk('d', dk, rec && rec.d === dk, 'dp', 'dm'), weekly: mk('w', wk, rec && rec.w === wk, 'wp', 'wm'), dl: chLeft_(now, 'd'), wl: chLeft_(now, 'w'), streak: streak, dk: dk };
+  }
+  function chApply(n) {
+    const old = CH; CH = n; chVer = n && typeof n.v === 'number' ? n.v : 0;
+    if (!old || !n) { if (rwRedraw) rwRedraw(); return; }
+    [['d', 'dm', old.d === n.d], ['w', 'wm', old.w === n.w]].forEach(k => {
+      if (!k[2]) return;
+      const gain = (n[k[1]] || 0) & ~(old[k[1]] || 0), set = chalSet_(k[0], k[0] === 'd' ? n.d : n.w);
+      set.forEach((id, i) => { if (gain & (1 << i)) toast('Challenge complete: ' + CHAL[id].n + ' · +' + CHAL[id].xp + ' XP'); });
+    });
+    if (rwRedraw) rwRedraw();
   }
 
   /* ---- level data from the server */
@@ -3926,6 +4667,7 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
       const had = lookVer >= 0; looksApply(r.looks, r.lv); onlineSig = '';
       if (had && loaded) renderAll();
     }
+    if (r.ch) chApply(r.ch);
     if (typeof r.xp === 'number') {
       myXp = r.xp;
       const l = levelOf_(myXp), key = 'lvSeen_' + me.uid, seen = store.get(key, null), parts = [];
@@ -3933,11 +4675,12 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
       if (typeof seen !== 'number') store.set(key, l);
       else if (l > seen) {
         store.set(key, l);
-        const fresh = COSM.filter(i => i.l && i.l > seen && i.l <= l).map(i => i.n + ' ' + SLOT_NAME[i.s].toLowerCase());
-        parts.push('You reached level ' + l + '.' + (fresh.length ? ' New: ' + fresh.slice(0, 2).join(', ') + (fresh.length > 2 ? ' and ' + (fresh.length - 2) + ' more' : '') : ''));
+        const fresh = COSM.filter(i => i.l && i.l > seen && i.l <= l), claim = fresh.filter(i => needClaim_(i)).length;
+        const names = fresh.map(i => i.n + ' ' + SLOT_NAME[i.s].toLowerCase());
+        parts.push('You reached level ' + l + '.' + (names.length ? ' New: ' + names.slice(0, 2).join(', ') + (names.length > 2 ? ' and ' + (names.length - 2) + ' more' : '') : '') + (claim ? ' Ready to claim!' : ''));
       } else if (l < seen) store.set(key, l);
       if (parts.length) toast(parts.join(' · '));
-      lvBoxUpdate();
+      lvBoxUpdate(); dotUpdate();
     }
   }
 
@@ -3949,35 +4692,88 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
     const bar = el('div', null, 'pbar'), fill = el('i', null, L.l >= LV_MAX ? 'max' : ''); fill.style.width = (L.b ? Math.round(100 * L.a / L.b) : 100) + '%'; bar.append(fill);
     box.append(t, bar, el('small', L.b ? L.a.toLocaleString() + ' / ' + L.b.toLocaleString() + ' XP to level ' + (L.l + 1) : 'Max level reached'));
     box.title = 'See rewards';
-    box.addEventListener('click', () => openRewards({ uid: uid, level: L.l, name: p.display, role: p.role }));
+    box.addEventListener('click', () => openRewards({ uid: uid, level: L.l, name: p.display, role: p.role, cl: p.cl }));
     return box;
   }
 
-  /* ---- rewards */
-  let rwEl = null;
-  function closeRewards() { if (rwEl) { rwEl.remove(); rwEl = null; } }
+  /* ---- the reveal that plays when an Epic or better reward is claimed */
+  function openReveal(items, onDone) {
+    const top = Math.max.apply(null, items.map(i => i.q)), o = el('div', null, 'rv q' + top);
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; document.removeEventListener('keydown', key); o.remove(); if (onDone) onDone(); };
+    const key = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', key);
+    o.append(el('div', null, 'rvflash'), el('div', null, 'rvrays'));
+    const R = sr(items[0].id.length * 977 + top), N = [0, 0, 26, 44, 80][top] || 18;
+    for (let i = 0; i < N; i++) {
+      const pt = el('i', null, 'rvp'), big = top >= 4 ? 520 : top >= 3 ? 380 : 280;
+      pt.style.setProperty('--a', Math.round(R() * 360) + 'deg'); pt.style.setProperty('--d', Math.round(110 + R() * big) + 'px'); pt.style.setProperty('--s', (3 + R() * 7).toFixed(1) + 'px');
+      pt.style.animationDelay = (R() * .3).toFixed(2) + 's'; pt.style.background = ['#fff', QCOL[top], '#ffe27a'][i % 3]; o.append(pt);
+    }
+    if (top >= 4) for (let i = 0; i < 3; i++) { const g = el('div', null, 'rvring'); g.style.animationDelay = (i * .35) + 's'; o.append(g); }
+    const card = el('div', null, 'rvcard'); card.style.setProperty('--qc', QCOL[top]);
+    card.append(el('div', QN[top] + ' reward', 'rvq'), el('h2', items.length > 1 ? 'The Ascended set' : items[0].n));
+    const row = el('div', null, 'rvrow');
+    items.forEach((it, i) => {
+      const w = el('div', null, 'rvit'); w.style.animationDelay = (.25 + i * .18) + 's';
+      const pv = el('div', null, 'rvpv ' + it.s);
+      if (it.s === 'frame') pv.append(avatarEl({ uid: '', name: S.name || 'You', color: S.color, avatar: S.avatar, pic: '', fr: it.id, ct: it.id === 'f_crown' ? MYCT : 0 }, 84));
+      else if (it.s === 'name') { const sp = el('span', S.name || 'Your name', 'name'); sp.style.fontSize = '1.5em'; nameFx(sp, '', it.id); pv.append(sp); }
+      else if (it.s === 'card') pv.append(cardFx(it.id));
+      else pv.append(titleEl(it.id));
+      w.append(pv, el('small', SLOT_NAME[it.s] + ': ' + it.n)); row.append(w);
+    });
+    card.append(row);
+    const bt = el('div', null, 'rvbtn'), eq = el('button', items.length > 1 ? 'Equip all' : 'Equip now', 'btn'), dn = el('button', 'Done', 'btn ghost');
+    eq.type = dn.type = 'button';
+    eq.addEventListener('click', () => { eq.disabled = true; equipMany(items).then(close); });
+    dn.addEventListener('click', close); bt.append(eq, dn); card.append(bt);
+    o.append(card); o.addEventListener('click', e => { if (e.target === o) close(); });
+    document.body.append(o); eq.focus();
+  }
+  function equipMany(items) {
+    return items.reduce((p, it) => p.then(() => api('equipCosmetic', { slot: it.s, id: it.id }).then(r => { if (r && r.ok) { WORN = r.worn; if (SR.mine) SR.mine.cz = r.worn; } }).catch(() => {})), Promise.resolve())
+      .then(() => { setLook(); onlineSig = ''; if (loaded) renderAll(); lvBoxUpdate(); });
+  }
+  function setLook() {
+    const w = WORN || {}; LOOKS[me.uid] = [w.nm || '', w.fr || '', MYCT || 0];
+    if (!w.nm && !w.fr && !(me.owner && MYCT)) delete LOOKS[me.uid];
+  }
+  function doClaim(it, redraw) {
+    api('claimCosmetic', { id: it.id }).then(r => {
+      if (r && r.ok) { CL = r.cl; dotUpdate(); openReveal(r.ids.map(id => COSM_BY[id]), redraw); }
+      else toast(r && r.error === 'locked' ? "You haven't reached that level yet." : 'Could not claim that. Try again.');
+    }).catch(() => toast('Could not reach the server.'));
+  }
+
+  /* ---- rewards and challenges */
+  let rwEl = null, rwRedraw = null;
+  function closeRewards() { if (rwEl) { rwEl.remove(); rwEl = null; rwRedraw = null; } }
+  const SLOTKEY = { name: 'nm', frame: 'fr', card: 'cd', title: 'tt' };
   function openRewards(opts) {
     opts = opts || {};
     const self = !opts.uid || opts.uid === me.uid;
     closeRewards(); closeProfile();
     const m = el('div', null, 'modal open'), c = el('div', null, 'card rw'); m.append(c); rwEl = m;
     m.addEventListener('click', e => { if (e.target === m) closeRewards(); });
-    const st = { f: 'all', locked: false, first: true };
+    const st = { f: 'all', locked: false, first: true, tab: self && opts.tab === 'ch' ? 'ch' : 'rw' };
     if (self && !WORN && SR.mine && SR.mine.cz) WORN = SR.mine.cz;
-    if (self) api('myProfile', {}).then(r => { if (r && r.ok && r.profile) { WORN = r.profile.cz || WORN; SR.mine = r.profile; if (rwEl === m) draw(); } }).catch(() => {});
+    if (self) api('myProfile', {}).then(r => { if (r && r.ok && r.profile) { levelsMine(r.profile); SR.mine = r.profile; if (rwEl === m) draw(); } }).catch(() => {});
     document.body.append(m);
+    rwRedraw = () => { if (rwEl === m) draw(); };
     draw();
     function draw() {
       const info = self ? lvInfo(myXp) : lvInfo(XP_CUM[Math.max(1, Math.min(LV_MAX, opts.level || 1))]);
       const role = self ? myRole() : (opts.role || '');
-      const worn = self ? (WORN || {}) : null;
+      const worn = self ? (WORN || {}) : {};
+      const claimedOf = it => self ? isClaimed(it) : (!needClaim_(it) || !!it.r || (opts.cl || []).indexOf(it.id) >= 0);
       const keep = c.querySelector('.rwlist') ? c.querySelector('.rwlist').scrollTop : 0;
       c.innerHTML = '';
-      const h = el('div', null, 'rwh'), t = el('h2', self ? 'Rewards' : (opts.name || 'Their') + ' · rewards');
+      const h = el('div', null, 'rwh'), t = el('h2', self ? (st.tab === 'ch' ? 'Challenges' : 'Rewards') : (opts.name || 'Their') + ' · rewards');
       const x = el('button', null, 'icon rwx'); x.type = 'button'; x.title = 'Close'; x.innerHTML = '<i class="ic" data-i="x"></i>'; x.addEventListener('click', closeRewards); t.append(x); h.append(t);
       const sum = el('div', null, 'rwsum');
-      const av = avatarEl({ uid: self ? me.uid : opts.uid, name: self ? S.name : opts.name, color: self ? S.color : colorOf(opts.uid), avatar: self ? S.avatar : avatarOf(opts.uid), fr: self ? (worn.fr || '') : undefined }, 46);
-      const avw = el('div', null, 'rwp'); avw.style.width = '64px'; avw.style.height = '64px'; avw.append(av);
+      const av = avatarEl({ uid: self ? me.uid : opts.uid, name: self ? S.name : opts.name, color: self ? S.color : colorOf(opts.uid), avatar: self ? S.avatar : avatarOf(opts.uid), fr: self ? (worn.fr || '') : undefined, ct: self ? MYCT : undefined }, 46);
+      const avw = el('div', null, 'rwp rwme'); avw.append(av);
       const mid = el('div', null, 'rwbar');
       const nm = el('b', self ? S.name : opts.name); nameFx(nm, self ? me.uid : opts.uid, self ? (worn.nm || '') : undefined);
       mid.append(el('div', null, 'lvt'));
@@ -3986,34 +4782,49 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
         const bar = el('div', null, 'pbar'), fill = el('i', null, info.l >= LV_MAX ? 'max' : ''); fill.style.width = Math.round(info.pct * 100) + '%'; bar.append(fill); mid.append(bar);
         const nx = COSM.filter(i => i.l && i.l > info.l).sort((a, b) => a.l - b.l)[0];
         mid.append(el('div', info.b ? info.a.toLocaleString() + ' / ' + info.b.toLocaleString() + ' XP to level ' + (info.l + 1) + (xpMult > 1 ? ' · ' + xpMult + 'x XP is on' : '') : 'Max level reached', 'rwnext'));
-        if (nx) mid.append(el('div', 'Next reward: ' + nx.n + ' (' + SLOT_NAME[nx.s].toLowerCase() + ') at level ' + nx.l + ' · ' + (XP_CUM[nx.l] - info.x).toLocaleString() + ' XP to go', 'rwnext'));
+        if (nx) mid.append(el('div', 'Next reward: ' + nx.n + ' (' + SLOT_NAME[nx.s].toLowerCase() + ', ' + QN[nx.q].toLowerCase() + ') at level ' + nx.l + ' · ' + (XP_CUM[nx.l] - info.x).toLocaleString() + ' XP to go', 'rwnext'));
       } else mid.append(el('div', 'Unlocked rewards are shown in color.', 'rwnext'));
       sum.append(avw, mid); h.append(sum);
-      const fl = el('div', null, 'rwf');
-      [['all', 'All'], ['frame', 'Frames'], ['name', 'Name styles'], ['card', 'Card styles'], ['title', 'Titles']].forEach(a => {
-        const b = el('button', a[1], 'btn ghost' + (st.f === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => { st.f = a[0]; draw(); }); fl.append(b);
-      });
-      const lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = st.locked; cb.addEventListener('change', () => { st.locked = cb.checked; draw(); });
-      lab.append(cb, el('span', "Only what I haven't unlocked")); fl.append(lab); h.append(fl);
+      if (self) {
+        const tabs = el('div', null, 'rwtabs');
+        [['rw', 'Rewards'], ['ch', 'Challenges']].forEach(a => { const b = el('button', a[1], 'btn ghost' + (st.tab === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => { st.tab = a[0]; st.first = true; draw(); }); tabs.append(b); });
+        h.append(tabs);
+        const rd = readyGroups();
+        if (rd.length && st.tab === 'rw') h.append(el('div', rd.length + (rd.length > 1 ? ' rewards are' : ' reward is') + ' ready to claim. Look for the gold Claim buttons.', 'rwready'));
+      }
+      if (st.tab === 'rw') {
+        const fl = el('div', null, 'rwf');
+        [['all', 'All'], ['frame', 'Frames'], ['name', 'Name styles'], ['card', 'Card styles'], ['title', 'Titles']].forEach(a => {
+          const b = el('button', a[1], 'btn ghost' + (st.f === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => { st.f = a[0]; draw(); }); fl.append(b);
+        });
+        const lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = st.locked; cb.addEventListener('change', () => { st.locked = cb.checked; draw(); });
+        lab.append(cb, el('span', "Only what I haven't unlocked")); fl.append(lab); h.append(fl);
+      }
       c.append(h);
-
       const list = el('div', null, 'rwlist');
-      const equipBtn = (it) => {
-        const on = self && worn[{ name: 'nm', frame: 'fr', card: 'cd', title: 'tt' }[it.s]] === it.id;
+      if (st.tab === 'ch') { drawChallenges(list); c.append(list); list.scrollTop = 0; return; }
+
+      const equipBtn = it => {
+        const on = self && worn[SLOTKEY[it.s]] === it.id;
         const b = el('button', on ? 'Remove' : 'Equip', 'btn' + (on ? ' ghost' : '')); b.type = 'button';
         b.addEventListener('click', () => equip(it, !on, draw)); return b;
       };
-      const itemCard = (it) => {
-        const ok = itemOk(it, info.l, role), key = { name: 'nm', frame: 'fr', card: 'cd', title: 'tt' }[it.s];
-        const card = el('div', null, 'rwi' + (ok ? '' : ' locked') + (self && worn[key] === it.id ? ' worn' : ''));
+      const itemCard = it => {
+        const ok = itemOk(it, info.l, role), cl = claimedOf(it), key = SLOTKEY[it.s];
+        const card = el('div', null, 'rwi q' + it.q + (ok ? '' : ' locked') + (self && worn[key] === it.id ? ' worn' : '') + (ok && !cl ? ' ready' : ''));
+        card.style.setProperty('--qc', QCOL[it.q]);
         const pv = el('div', null, 'rwp');
-        if (it.s === 'frame') pv.append(avatarEl({ uid: '', name: S.name || 'You', color: S.color, avatar: S.avatar, pic: '', fr: it.id }, 52));
+        if (it.s === 'frame') pv.append(avatarEl({ uid: '', name: S.name || 'You', color: S.color, avatar: S.avatar, pic: '', fr: it.id, ct: it.id === 'f_crown' ? MYCT : 0 }, 56));
         else if (it.s === 'name') { const sp = el('span', S.name || 'Your name', 'name'); sp.style.fontSize = '1.1em'; nameFx(sp, '', it.id); pv.append(sp); }
         else if (it.s === 'card') { pv.style.borderRadius = '8px'; pv.style.overflow = 'hidden'; pv.style.background = 'var(--bg3)'; pv.append(cardFx(it.id), el('small', 'Profile card', 'rwcl')); }
         else pv.append(titleEl(it.id));
-        card.append(pv, el('b', it.n), el('small', SLOT_NAME[it.s]));
+        card.append(pv, el('b', it.n));
+        const sub = el('small', null, 'rwsub'); sub.append(el('span', QN[it.q], 'rwq'), document.createTextNode(' · ' + SLOT_NAME[it.s])); card.append(sub);
         if (it.r) card.append(el('small', it.r === 'owner' ? 'Owner only' : 'Admins and owner'));
-        if (self && ok) card.append(equipBtn(it)); else if (!ok && !it.r) card.append(el('small', 'Unlocks at level ' + it.l));
+        if (self && ok && !cl) { const b = el('button', 'Claim', 'btn claim'); b.type = 'button'; b.addEventListener('click', () => doClaim(it, draw)); card.append(b); }
+        else if (self && ok) card.append(equipBtn(it));
+        else if (!ok && !it.r) card.append(el('small', 'Unlocks at level ' + it.l));
+        else if (!self && ok && !cl) card.append(el('small', 'Not claimed yet'));
         return card;
       };
       const staff = COSM.filter(i => i.r && (st.f === 'all' || i.s === st.f));
@@ -4039,14 +4850,36 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
       c.append(list);
       if (st.first) { st.first = false; setTimeout(() => { if (marker && marker.isConnected) marker.scrollIntoView({ block: 'center' }); }, 30); } else list.scrollTop = keep;
     }
+    function drawChallenges(list) {
+      const v = chView();
+      const sec = (title, arr, left, extra) => {
+        const g = el('div', null, 'chs'), hd = el('h3', title);
+        hd.append(el('span', 'Resets in ' + fmtLeft(left)));
+        g.append(hd);
+        arr.forEach(q => {
+          const row = el('div', null, 'chr' + (q.done ? ' done' : '')), top = el('div', null, 'cht');
+          const tier = el('span', TIER[q.tier], 'cht-t'); tier.style.setProperty('--tc', TIERC[q.tier]);
+          top.append(tier, el('b', q.def.n), el('span', q.done ? 'Done' : '+' + q.def.xp + ' XP', 'cht-x'));
+          const bar = el('div', null, 'pbar'), f = el('i'); f.style.width = Math.round(100 * q.v / q.def.goal) + '%'; if (q.done) f.className = 'max'; bar.append(f);
+          row.append(top, bar, el('small', q.def.h + ' · ' + q.v + ' / ' + q.def.goal));
+          g.append(row);
+        });
+        if (extra) g.append(extra);
+        list.append(g);
+      };
+      const perf = el('div', 'Finish all three for a bonus: +15 XP, plus 5 more for each day in a row (up to +40). ' + (v.streak ? 'Perfect-day streak: ' + v.streak + '.' : 'Your streak starts the first day you finish all three.'), 'chnote');
+      sec('Daily challenges', v.daily, v.dl, perf);
+      sec('Weekly challenges', v.weekly, v.wl, null);
+      list.append(el('div', 'Only ranked games against other people count toward win challenges. Games against the Dealer count toward "finish" and "play" challenges only.', 'chnote'));
+    }
   }
   function equip(it, on, redraw) {
     api('equipCosmetic', { slot: it.s, id: on ? it.id : '' }).then(r => {
       if (r && r.ok) {
         WORN = r.worn; if (SR.mine) SR.mine.cz = r.worn;
-        LOOKS[me.uid] = [WORN.nm || '', WORN.fr || '']; if (!WORN.nm && !WORN.fr) delete LOOKS[me.uid];
+        setLook();
         onlineSig = ''; if (loaded) renderAll(); redraw(); lvBoxUpdate();
-      } else toast(r && r.error === 'locked' ? "You haven't unlocked that yet." : 'Could not change that. Try again.');
+      } else toast(r && r.error === 'locked' ? "You haven't unlocked that yet." : r && r.error === 'claim' ? 'Claim it first.' : 'Could not change that. Try again.');
     }).catch(() => toast('Could not reach the server.'));
   }
 
@@ -4085,6 +4918,18 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
     const v = (REDUCED && REDUCED.matches) ? 'off' : (['all', 'profiles', 'off'].indexOf(S.anim) >= 0 ? S.anim : 'all');   // a device set to reduce motion always wins
     document.body.classList.remove('anim-all', 'anim-prof', 'anim-off'); document.body.classList.add(v === 'all' ? 'anim-all' : v === 'profiles' ? 'anim-prof' : 'anim-off');
   }
+  let cpvTilt = null;
+  function crownPreview(v) {
+    v = Math.max(-25, Math.min(25, Math.round(Number(v) || 0)));
+    const val = $('#crownVal'), pv = $('#crownPv'); if (val) val.textContent = v + '°';
+    if (!pv || cpvTilt === v) return; cpvTilt = v;
+    pv.innerHTML = ''; pv.append(avatarEl({ uid: '', name: S.name || 'You', color: S.color, avatar: S.avatar, pic: '', fr: 'f_crown', ct: v }, 64));
+  }
+  function saveTilt(v) {
+    api('setCrownTilt', { deg: v }).then(r => {
+      if (r && r.ok) { MYCT = r.deg; if (SR.mine) SR.mine.ct = r.deg; setLook(); onlineSig = ''; if (loaded) renderAll(); }
+    }).catch(() => {});
+  }
   function lvBoxUpdate() {
     const box = $('#lvBox'); if (!box) return;
     const info = lvInfo(myXp), pill = box.querySelector('.lvpill'), fill = box.querySelector('.pbar i'), sm = box.querySelector('small');
@@ -4102,15 +4947,23 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
     lv.append(top);
     const row = el('div', null, 'lvrow');
     const b1 = el('button', 'Rewards and cosmetics', 'btn'); b1.type = 'button'; b1.addEventListener('click', () => openRewards());
+    const b3 = el('button', 'Challenges', 'btn ghost'); b3.type = 'button'; b3.addEventListener('click', () => openRewards({ tab: 'ch' }));
     const b2 = el('button', 'Level board', 'btn ghost'); b2.type = 'button'; b2.addEventListener('click', openBoard);
-    row.append(b1, b2); lv.append(row);
+    row.append(b1, b3, b2); lv.append(row);
+    // owner only: tilt the royal crown
+    const cb = el('div'); cb.id = 'crownBox';
+    cb.innerHTML = '<h3>Crown tilt</h3><div class="crow"><div id="crownPv"></div><div class="cctl"><input id="crownTilt" type="range" min="-25" max="25" step="1" value="0"><div class="chint"><span>Tilt left</span><b id="crownVal">0°</b><span>Tilt right</span></div><button id="crownReset" class="btn ghost" type="button">Straighten</button></div></div><p class="hint">Everyone sees your crown at this angle.</p>';
+    lv.append(cb);
+    let ctT = 0;
+    cb.querySelector('#crownTilt').addEventListener('input', e => { const v = +e.target.value; crownPreview(v); clearTimeout(ctT); ctT = setTimeout(() => saveTilt(v), 450); });
+    cb.querySelector('#crownReset').addEventListener('click', () => { cb.querySelector('#crownTilt').value = 0; crownPreview(0); saveTilt(0); });
     const af = el('div', null, 'field'); af.append(el('label', 'Animations'));
     const sel = el('select'); sel.id = 'sAnim'; [['all', 'Animate everywhere'], ['profiles', 'Only on profiles'], ['off', 'Off']].forEach(a => { const o = el('option', a[1]); o.value = a[0]; sel.append(o); });
     sel.value = ['all', 'profiles', 'off'].indexOf(S.anim) >= 0 ? S.anim : 'all';
     sel.addEventListener('change', () => { S.anim = sel.value; saveS(); applyAnim(); });
     af.append(sel); lv.append(af);
     const bg = $('#sBgs'); (bg ? bg.closest('.field') : $('#settings .card')).before(lv);
-    lvBoxUpdate();
+    lvBoxUpdate(); crownPreview(MYCT); dotUpdate();
     $('#lbBtn').addEventListener('click', openBoard);
 
     // owner XP controls
@@ -4393,7 +5246,7 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
   function pollNow() { if (polling) { again = true; return; } clearTimeout(timer); poll(); }
   function poll() {
     if (polling || !API || authDead || downOn || !session) return; polling = true;
-    const req = { ev: emoVer, pv: picVer, lv: lookVer, xd: xdDay, color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, idle: isIdle(), typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
+    const req = { ev: emoVer, pv: picVer, lv: lookVer, xd: xdDay, chv: chVer, color: S.color, avatar: S.avatar, channel: channel, sinceId: lastId, editSince: editSince, idle: isIdle(), typing: Date.now() - lastKey < 3000 && input.value.trim().length > 0, token: adminToken, seen: seen };
     const t0 = Date.now();
     api('poll', req)
       .then(r => { polling = false; if (!r || !r.ok) throw new Error('bad response'); setConn(true); try { onPoll(r); } catch (e) { console.error(e); } if (again) { again = false; poll(); } else schedule(Math.max(250, pollDelay() - (Date.now() - t0))); })
@@ -4578,8 +5431,17 @@ function levelOf_(xp) { let lo = 1, hi = LV_MAX; while (lo < hi) { const mid = (
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-16-b';
+  const BUILD = '2026-12-16-c';
   const CHANGELOG = [
+    { id: '2026-12-16-c', ts: '2026-12-16T19:30:00-05:00', title: 'Rarity, claiming, challenges and all-new cosmetics', items: [
+      'Rewards now have rarities: Common, Rare, Epic, Legendary and Mythic. Epic and better rewards show a gold Claim button when you reach their level. Press it for the reveal, then equip it. The whole Ascended set is claimed in one reveal.',
+      'A red dot on the trophy button tells you when something is ready to claim.',
+      'Challenges: 3 daily and 3 weekly challenges that pay bonus XP. They reset at midnight New York time (weekly on Monday). Win challenges only count ranked games against real people. Find them in Rewards, on the Challenges tab. Finishing all three daily ones gives a bonus that grows with your streak.',
+      'Levels take about 50 percent more XP now. Level 2 still takes just a few messages.',
+      'All-new frame art: Sakura ink branch with drifting petals, Frost that grows across your avatar, Embers, Storm, Aurora, a coiled Dragon that flies in and out, Galaxy, Eclipse (Ascended) and more. Some frames now overlap the avatar.',
+      'New Winter wreath frame at level 25. The Laurel frame has a ribbon bow.',
+      'All-new profile card scenes: Blossom branch, Aurora lake, Falling stars, Thunderhead, Starfield, Event horizon, Dragon flight, Nebula and Eclipse.',
+      'Owner only: the royal crown now sits on the avatar like a real crown, and a slider in Settings tilts it for everyone.' ] },
     { id: '2026-12-16-b', ts: '2026-12-16T13:25:00-05:00', title: 'Levels, XP and cosmetics', items: [
       'Levels: earn XP from chatting, finishing games and your first visit each day, and climb to level 100. Level 2 comes after just a few messages; the higher levels take much longer. Levels show on profiles only.',
       'Cosmetics: unlock name colors and styles, animated avatar frames (a sakura frame with falling petals at level 20, frost, embers, storm, galaxy, phoenix and more), profile card effects and titles. Level 100 unlocks the Ascended set.',
