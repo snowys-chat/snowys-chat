@@ -4,12 +4,13 @@
 <!-- EXTRAS_PATCHED -->
 <!-- LEVELS_PATCHED -->
 <!-- LEVELS2_PATCHED -->
+<!-- LEVELS3_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-16-c">
+  <meta name="build" content="2026-12-16-d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -1014,7 +1015,7 @@
     .rw .rwi.locked .rwp { filter: grayscale(.7) brightness(.62); opacity: .85; }
     .rw .rwi.locked::after { content: '\1F512'; position: absolute; top: 6px; right: 8px; font-size: .9em; opacity: .85; }
     .rw .rwi.worn { border-color: var(--accent, #5865f2); box-shadow: 0 0 0 2px var(--accent, #5865f2) inset; }
-    .rw .rwi.ready { animation: readyPulse 1.6s ease-in-out infinite; }
+    .rw .rwi.ready { animation: readyPulse 3.4s ease-in-out infinite; }
     @keyframes readyPulse { 0%, 100% { box-shadow: 0 0 0 1px rgba(255,214,102,.5) inset, 0 0 6px rgba(255,214,102,.3); } 50% { box-shadow: 0 0 0 2px rgba(255,214,102,.95) inset, 0 0 16px rgba(255,214,102,.65); } }
     .rw .rwp { height: 104px; display: grid; place-items: center; width: 100%; position: relative; overflow: visible; }
     .rw .rwp .pfx { position: absolute; inset: 0; border-radius: 8px; }
@@ -1076,6 +1077,158 @@
     .rv .rvbtn { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
     body.anim-off .rv .rvrays, body.anim-off .rv .rvp, body.anim-off .rv .rvring, body.anim-off .rv .rvflash { display: none; }
     body.anim-off .rv *, body.anim-off .rv { animation-duration: .01s !important; animation-delay: 0s !important; }
+
+    /* ---- Rewards screen (battle-pass style) ---- */
+    .modal .card.rw.bp { width: min(1280px, 97vw); height: min(780px, 94vh); max-height: none; position: relative; background: var(--bg2); }
+    .rw.bp::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(760px 340px at 12% 8%, rgba(88,101,242,.09), transparent 72%), radial-gradient(640px 320px at 90% 14%, color-mix(in srgb, var(--fq, #5865f2) 11%, transparent), transparent 74%); transition: background .4s; }
+    .rw.bp::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(rgba(255,255,255,.045) 1px, transparent 1.2px); background-size: 26px 26px; -webkit-mask: linear-gradient(180deg, #000, transparent 85%); mask: linear-gradient(180deg, #000, transparent 85%); }
+    .rw.bp .stars { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .rw.bp .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0; animation: rwTwk 4s ease-in-out infinite; }
+    @keyframes rwTwk { 50% { opacity: .8; } }
+    .rw.bp > .rwh, .rw.bp > .rwmain { position: relative; z-index: 1; }
+    .rw.bp .rwh { display: flex; align-items: center; gap: 14px; padding: 14px 20px 12px; border-bottom: 1px solid var(--border); flex: none; }
+    .rw.bp .rwh h2 { margin: 0; font-size: 1.3em; display: block; }
+    .rw.bp .rwtabs { display: flex; gap: 6px; margin: 0; }
+    .rw.bp .rwtabs button.on { background: var(--accent, #5865f2); color: #fff; border-color: transparent; }
+    .rw.bp .rwsp { flex: 1; }
+    .rw.bp .rwme2 { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .rw.bp .rwmm { min-width: 230px; }
+    .rw.bp .rwmm .lvt { display: flex; align-items: center; gap: 8px; }
+    .rw.bp .rwmm .rwnext { font-size: .78em; opacity: .8; margin-top: 3px; }
+    .rw.bp .rwx { margin-left: 4px; }
+    .rw.bp .rwmain { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
+    .rw.bp .rwmain > .rwlist { padding: 10px 20px 20px; }
+    .rw.bp .rwfeat { display: flex; gap: 22px; padding: 16px 22px 8px; align-items: flex-start; flex: none; }
+    .rw.bp .rwfpv { width: 230px; height: 190px; flex: none; border-radius: 14px; position: relative; display: grid; place-items: center; background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--qc, #4fa3ff) 28%, transparent), transparent 70%), var(--bg3); border: 1px solid color-mix(in srgb, var(--qc, #4fa3ff) 55%, var(--border)); box-shadow: 0 0 16px color-mix(in srgb, var(--qc, #4fa3ff) 20%, transparent); overflow: visible; }
+    .rw.bp .rwfb { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+    .rw.bp .rwfb .pv { display: grid; place-items: center; }
+    .rw.bp .rwfb.s-card .pv { position: absolute; inset: 14px; }
+    .rw.bp .rwfb.s-card .pfx { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; }
+    .rw.bp .rwcnt { position: absolute; top: 8px; left: 10px; font-size: .68em; font-weight: 700; z-index: 3; padding: 1px 9px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; }
+    .rw.bp .rwnav { display: flex; flex-direction: column; gap: 6px; }
+    .rw.bp .rwnav .btn { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; font-size: 1.25em; line-height: 1; }
+    .rw.bp .rwfinfo { flex: 1; min-width: 0; padding-top: 4px; }
+    .rw.bp .rwchip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .72em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: color-mix(in srgb, var(--qc, #4fa3ff) 75%, #000); }
+    .rw.bp .rwfinfo h3 { margin: 8px 0 4px; padding: 0; border: 0; font-size: 1.9em; line-height: 1.15; text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--text, #fff); }
+    .rw.bp .rwfinfo p { margin: 0 0 12px; opacity: .72; max-width: 46ch; }
+    .rw.bp .rwact .btn { font-size: .95em; padding: 7px 18px; }
+    .rw.bp .rwlock { display: inline-block; padding: 7px 14px; border-radius: 8px; background: var(--bg3); border: 1px solid var(--border); font-weight: 700; }
+    .rw.bp .rwsub { margin-top: 8px; opacity: .65; font-size: .86em; }
+    .rw.bp .ptitle.big { font-size: 1.05em; padding: 5px 16px; margin: 0; }
+    .rw.bp .rwright { width: 450px; flex: none; display: flex; flex-direction: column; gap: 8px; align-self: stretch; }
+    .rw.bp .rwright h4 { margin: 0; font-size: .7em; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+    .rw.bp .rwmile { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rw.bp .rwmc { --qc: #8a93a6; display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; min-width: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--qc) 16%, var(--bg3)), var(--bg3)); border: 1px solid color-mix(in srgb, var(--qc) 45%, var(--border)); }
+    .rw.bp .rwmc.btnlike { cursor: pointer; } .rw.bp .rwmc.btnlike:hover { border-color: var(--qc); }
+    .rw.bp .rwmc.gold { animation: rwGold 3.4s ease-in-out infinite; }
+    @keyframes rwGold { 50% { box-shadow: 0 0 14px rgba(255,214,102,.45); } }
+    .rw.bp .rwmc .mp { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(0,0,0,.25); position: relative; overflow: visible; }
+    .rw.bp .rwmc .mp .pv { height: 56px; display: grid; place-items: center; position: relative; width: 100%; }
+    .rw.bp .rwmc .mp .pfx { position: absolute; inset: 4px; border-radius: 6px; overflow: hidden; }
+    .rw.bp .rwmc .mp .ico { font-size: 1.5em; color: var(--qc); }
+    .rw.bp .rwmc .mp.ttl { width: 98px; padding: 0 6px; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--qc) 18%, transparent), rgba(0,0,0,.25) 75%); }
+    .rw.bp .rwmc .mp.ttl .pv { height: auto; }
+    .rw.bp .rwmc .mp.ttl .ptitle { margin: 0; padding: 4px 9px; font-size: .68em; letter-spacing: .07em; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--qc) 22%, transparent); border: 1px solid color-mix(in srgb, var(--qc) 55%, transparent); color: #fff; }
+    .rw.bp .rwmc .mp.ttl .ptitle.asc { color: #2a1b00; border-color: transparent; }
+    .rw.bp .rwmc small { display: block; font-size: .66em; letter-spacing: .1em; text-transform: uppercase; opacity: .65; font-weight: 700; }
+    .rw.bp .rwmc b { display: block; font-size: .95em; margin: 1px 0; }
+    .rw.bp .rwmc .t { display: block; font-size: .78em; line-height: 1.25; color: var(--qc); font-weight: 700; }
+    .rw.bp .rwmc .t.xp { color: inherit; opacity: .65; font-weight: 600; font-size: .75em; }
+    .rw.bp .rwcoll { display: flex; gap: 8px; }
+    .rw.bp .rwcb { flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; }
+    .rw.bp .rwcb > div:first-child { display: flex; justify-content: space-between; font-size: .75em; opacity: .85; font-weight: 700; }
+    .rw.bp .rwcb .pbar { height: 5px; margin-top: 5px; }
+    .rw.bp .rwf { display: flex; gap: 6px; align-items: center; padding: 10px 22px 0; margin: 0; flex: none; flex-wrap: wrap; }
+    .rw.bp .rwf .rwsp { flex: 1; }
+    .rw.bp .rwf button.on { background: var(--accent, #5865f2); color: #fff; border-color: transparent; }
+    .rw.bp .rwf label { margin: 0; font-size: .82em; opacity: .8; display: flex; gap: 6px; align-items: center; }
+    .rw.bp .rwtot { display: flex; align-items: center; gap: 10px; font-size: .78em; opacity: .8; font-weight: 700; }
+    .rw.bp .rwtot .pbar { width: 170px; margin: 0; }
+    .rw.bp .btn.sm { padding: 3px 11px; font-size: .78em; }
+    .rw.bp .rwtw { position: relative; flex: 1 0 280px; margin-top: 6px; min-height: 0; }
+    .rw.bp .rwtrack { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; cursor: grab; scrollbar-width: thin; scrollbar-color: #3a3d45 transparent; overscroll-behavior-x: contain; touch-action: pan-x; }
+    .rw.bp .rwtrack.drag { cursor: grabbing; user-select: none; }
+    .rw.bp .rwrow { position: relative; display: flex; align-items: flex-end; height: 100%; width: max-content; padding: 0 26px 112px; }
+    .rw.bp .col { display: flex; flex-direction: column; align-items: center; flex: none; margin: 0 6px; position: relative; }
+    .rw.bp .col .cg { display: grid; gap: 7px; justify-content: center; }
+    .rw.bp .gap { width: 15px; flex: none; height: 1px; }
+    .rw.bp .endpad { width: 30px; flex: none; }
+    .rw.bp .col::before { content: ""; position: absolute; left: -14px; right: -14px; bottom: -12px; top: -340px; background: linear-gradient(0deg, color-mix(in srgb, var(--cq) 13%, transparent), transparent 62%); -webkit-mask: linear-gradient(90deg, transparent, #000 32%, #000 68%, transparent); mask: linear-gradient(90deg, transparent, #000 32%, #000 68%, transparent); pointer-events: none; }
+    .rw.bp .col.hi::before { background: linear-gradient(0deg, color-mix(in srgb, var(--cq) 40%, transparent), transparent 75%); }
+    .rw.bp .col.lk::before { opacity: .45; }
+    .rw.bp .col .stl { display: none; }
+    .rw.bp .rwt { --qc: #8a93a6; width: 104px; height: 116px; border-radius: 11px; position: relative; background: linear-gradient(180deg, color-mix(in srgb, var(--qc) 20%, var(--bg3)), var(--bg3) 70%); border: 1px solid color-mix(in srgb, var(--qc) 55%, var(--border)); display: flex; flex-direction: column; align-items: center; padding: 6px 6px 0; overflow: visible; cursor: pointer; text-align: center; }
+    .rw.bp .rwt.q2 { box-shadow: 0 0 0 1px color-mix(in srgb, var(--qc) 30%, transparent) inset; }
+    .rw.bp .rwt.q3 { box-shadow: 0 0 14px color-mix(in srgb, var(--qc) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--qc) 55%, transparent) inset; }
+    .rw.bp .rwt.q4 { box-shadow: 0 0 20px color-mix(in srgb, var(--qc) 45%, transparent), 0 0 0 1px var(--qc) inset; }
+    .rw.bp .rwt.sel { outline: 2px solid #fff; outline-offset: 2px; }
+    .rw.bp .rwt:focus-visible { outline: 2px solid var(--accent, #5865f2); outline-offset: 2px; }
+    .rw.bp .rwt .pv { position: relative; width: 100%; height: 66px; display: grid; place-items: center; }
+    .rw.bp .rwt .pv .pfx { position: absolute; inset: 4px 0; border-radius: 7px; overflow: hidden; }
+    .rw.bp .rwt b { font-size: .8em; margin-top: 3px; max-width: 96px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rw.bp .rwt small { font-size: .6em; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--qc); white-space: nowrap; max-width: 100%; }
+    .rw.bp .rwt .pv .ptitle { white-space: normal; text-align: center; line-height: 1.15; font-size: .6em; padding: 3px 8px; letter-spacing: .03em; margin: 0; max-width: 92%; border-radius: 10px; }
+    .rw.bp .rwt.locked .pv { filter: grayscale(.7) brightness(.62); opacity: .9; }
+    .rw.bp .rwt.locked::after { content: "\1F512"; position: absolute; top: 5px; right: 7px; font-size: .72em; opacity: .85; }
+    .rw.bp .rwt.worn { border-color: var(--accent, #5865f2); }
+    .rw.bp .rwt .rwon { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: .62em; font-weight: 800; padding: 1px 9px; border-radius: 999px; background: var(--accent, #5865f2); color: #fff; }
+    .rw.bp .rwt .cl { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); padding: 1px 12px; font-size: .72em; border-radius: 999px; white-space: nowrap; margin: 0; }
+    .rw.bp .rwt.ready { border-color: #ffd54f; animation: rwReady 3.4s ease-in-out infinite; }
+    @keyframes rwReady { 50% { box-shadow: 0 0 0 2px rgba(255,214,102,.9) inset, 0 0 14px rgba(255,214,102,.55); } }
+    .rw.bp .btn.claim.sm { box-shadow: 0 0 10px rgba(255,190,70,.5); }
+    .rw.bp .nw { position: absolute; left: 0; right: 0; bottom: 30px; height: 74px; pointer-events: none; }
+    .rw.bp .line { position: absolute; top: 12px; height: 16px; border-radius: 99px; background: #3a3d45; box-shadow: inset 0 1px 3px rgba(0,0,0,.6); }
+    .rw.bp .fill { position: absolute; top: 12px; height: 16px; border-radius: 99px; background: linear-gradient(90deg, #5a22c4, #8e55f0 70%, #b98cff); box-shadow: 0 0 16px rgba(150,95,255,.7); overflow: hidden; }
+    .rw.bp .fill .sk { position: absolute; left: 0; height: 1px; border-radius: 1px; width: var(--w); top: var(--y); opacity: 0; background: linear-gradient(90deg, rgba(255,226,122,0), rgba(255,206,70,.9) 65%, #fff3b0 100%); animation: rwShoot var(--d) linear infinite; animation-delay: var(--dl); }
+    .rw.bp .fill .sk.w { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55) 70%, #fff 100%); }
+    @keyframes rwShoot { 0% { transform: translateX(-110%); opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(calc(var(--fw) + 20px)); opacity: 0; } }
+    .rw.bp .fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 78%, rgba(255,240,180,.55)); }
+    .rw.bp .spark { position: absolute; top: 8px; width: 24px; height: 24px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,150,.9), rgba(255,200,60,0) 70%); filter: blur(1px); animation: rwSpark 1.2s ease-in-out infinite; }
+    @keyframes rwSpark { 50% { transform: scale(1.4); opacity: .7; } }
+    .rw.bp .nd { position: absolute; top: 6px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #3a3d45; border: 3px solid #26282d; z-index: 2; }
+    .rw.bp .nd.done { background: #a86bff; border-color: #e4d3ff; box-shadow: 0 0 10px rgba(168,107,255,.8); }
+    .rw.bp .nd.gem { width: 30px; height: 30px; margin-left: -15px; top: 4px; border-radius: 8px; transform: rotate(45deg); border: 3px solid color-mix(in srgb, var(--nq) 60%, #fff); }
+    .rw.bp .nd.gem.done { background: var(--nq); box-shadow: 0 0 14px var(--nq); }
+    .rw.bp .nd.gem:not(.done) { background: #2f3138; border-color: #555a66; }
+    .rw.bp .tick { position: absolute; top: 17px; width: 2px; height: 6px; margin-left: -1px; background: #5a5e69; border-radius: 1px; }
+    .rw.bp .tick.done { background: #d6bdff; }
+    .rw.bp .lvl { position: absolute; top: 42px; margin-left: -20px; width: 40px; text-align: center; font-size: .78em; font-weight: 800; opacity: .45; }
+    .rw.bp .lvl.done { opacity: 1; }
+    .rw.bp .lvl.stf { color: #4da3ff; width: 60px; margin-left: -30px; top: 42px; }
+    .rw.bp .you { position: absolute; top: 0; margin-left: -17px; z-index: 4; }
+    .rw.bp .you .av { border: 3px solid #fff; box-shadow: 0 0 14px rgba(255,255,255,.6); }
+    .rw.bp .you b { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); font-size: .7em; background: #fff; color: #1e1f22; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+    .rw.bp .fade { position: absolute; top: 0; bottom: 0; width: 60px; pointer-events: none; z-index: 3; }
+    .rw.bp .fade.l { left: 0; background: linear-gradient(90deg, var(--bg2), transparent); }
+    .rw.bp .fade.r { right: 0; background: linear-gradient(270deg, var(--bg2), transparent); }
+    .rw.bp .rwjump { position: absolute; right: 22px; bottom: 6px; display: flex; gap: 6px; align-items: center; z-index: 4; }
+    .rw.bp .rwhint { font-size: .72em; opacity: .5; margin-right: 6px; }
+    .rw.bp .rwt .pv .av { overflow: visible; }
+    /* the animations follow the Animations setting */
+    .rw.bp .fill .sk, .rw.bp .spark, .rw.bp .stars i, .rw.bp .rwt.ready, .rw.bp .rwmc.gold { animation-play-state: paused; }
+    body.anim-all .rw.bp .fill .sk, body.anim-all .rw.bp .spark, body.anim-all .rw.bp .stars i, body.anim-all .rw.bp .rwt.ready, body.anim-all .rw.bp .rwmc.gold,
+    body.anim-prof .rw.bp .fill .sk, body.anim-prof .rw.bp .spark, body.anim-prof .rw.bp .stars i, body.anim-prof .rw.bp .rwt.ready, body.anim-prof .rw.bp .rwmc.gold { animation-play-state: running; }
+    body.anim-off .rw.bp .stars i { opacity: .35; }
+
+    /* phones: the screen scrolls up and down, and the track keeps a fixed height */
+    html.mobile .modal .card.rw.bp { width: 100vw; height: 94vh; border-radius: 16px 16px 0 0; align-self: end; }
+    html.mobile .rw.bp .rwh { flex-wrap: wrap; gap: 8px 10px; padding: 12px 14px 10px; }
+    html.mobile .rw.bp .rwtabs { order: 5; width: 100%; overflow-x: auto; }
+    html.mobile .rw.bp .rwtabs .btn { white-space: nowrap; }
+    html.mobile .rw.bp .rwsp { display: none; }
+    html.mobile .rw.bp .rwme2 { flex: 1; min-width: 0; }
+    html.mobile .rw.bp .rwmm { min-width: 0; flex: 1; }
+    html.mobile .rw.bp .rwfeat { flex-direction: column; padding: 12px 14px 4px; gap: 12px; align-items: stretch; }
+    html.mobile .rw.bp .rwfpv { width: 100%; height: 170px; }
+    html.mobile .rw.bp .rwnav { flex-direction: row; justify-content: center; }
+    html.mobile .rw.bp .rwfinfo h3 { font-size: 1.5em; }
+    html.mobile .rw.bp .rwright { width: 100%; }
+    html.mobile .rw.bp .rwmile { grid-template-columns: 1fr; }
+    html.mobile .rw.bp .rwcoll { flex-wrap: wrap; } html.mobile .rw.bp .rwcb { flex: 1 1 40%; }
+    html.mobile .rw.bp .rwf { padding: 10px 14px 0; }
+    html.mobile .rw.bp .rwtot .pbar { width: 90px; }
+    html.mobile .rw.bp .rwtw { flex: none; height: 400px; }
+    html.mobile .rw.bp .rwhint { display: none; }
 
     html.mobile .rw .rwgrid { grid-template-columns: repeat(2, 1fr); }
     html.mobile .modal .card.rw { width: 100vw; max-height: 94vh; border-radius: 16px 16px 0 0; }
@@ -3357,7 +3510,6 @@ var POOL = (function () {
     const base = p.profileColor || p.avatarColor || colorOf(uid, '#5865f2');
     card.style.setProperty('--pc', base);
     const banner = el('div', null, 'pbanner'); banner.style.background = base;
-    if (safeImg(p.banner)) { banner.style.backgroundImage = 'url("' + p.banner + '")'; banner.classList.add('img'); }
     const av = avatarEl({ uid: uid, name: p.display, color: p.avatarColor || colorOf(uid), avatar: preview ? (S.avatar || '') : avatarOf(uid), pic: p.pic || '', fr: p.cz ? (p.cz.fr || '') : undefined, ct: p.ct || 0 }, 72); av.classList.add('pav');
     const wrap = el('div', null, 'pavwrap'); wrap.append(av, statusDot(p.status));
     const body = el('div', null, 'pbody');
@@ -3473,7 +3625,7 @@ var POOL = (function () {
     const sl = cur.statusLine || null;
     const st = {
       bio: cur.bio || '', pr: cur.pronouns || '', ac: cur.avatarColor || S.color, pc: cur.profileColor || '',
-      banner: cur.banner || '', bannerData: '', bannerChanged: false, pic: cur.pic || '', picData: '', picClear: false,
+      pic: cur.pic || '', picData: '', picClear: false,
       stText: sl ? sl.t : '', stEmoji: sl ? sl.e : '', stFor: 0, stDirty: false, np: cur.nowPlaying || '', bd: (cur.badgesShown || []).slice()
     };
     const m = el('div', null, 'modal open'); peEl = m; m.id = 'profEdit';
@@ -3495,9 +3647,6 @@ var POOL = (function () {
 
     const picPrev = el('div', null, 'picprev'), picFile = document.createElement('input'); picFile.type = 'file'; picFile.accept = 'image/png,image/jpeg,image/gif,image/webp'; picFile.hidden = true;
     const picUp = btn('Upload picture'), picRm = btn('Remove'), picMsg = el('small', '', 'hint');
-    const bnFile = document.createElement('input'); bnFile.type = 'file'; bnFile.accept = 'image/png,image/jpeg,image/gif,image/webp'; bnFile.hidden = true;
-    const bnUp = btn('Upload banner'), bnRm = btn('Remove'), bnMsg = el('small', '', 'hint');
-    const bnLink = input(/^https:/.test(st.banner) && !/googleusercontent/.test(st.banner) ? st.banner : '', 300, 'or paste an image link (https://…)');
 
     const badgeBox = el('div', null, 'badgepick'), bdNote = el('small', '', 'hint');
     const earned = (cur.badgesAll || []).filter(b => !b.role);
@@ -3505,14 +3654,14 @@ var POOL = (function () {
     const redraw = () => {
       const p = {
         display: S.name || 'You', username: acct.username || 'you', role: me.owner ? 'owner' : me.admin ? 'admin' : '', pronouns: st.pr, bio: st.bio,
-        avatarColor: st.ac, profileColor: st.pc, banner: st.banner, pic: st.pic, status: 'online', nowPlaying: st.np, stats: cur.stats,
+        avatarColor: st.ac, profileColor: st.pc, pic: st.pic, status: 'online', nowPlaying: st.np, stats: cur.stats,
         statusLine: (st.stText || st.stEmoji) ? { t: st.stText, e: st.stEmoji } : null,
         badges: earned.filter(b => st.bd.indexOf(b.id) >= 0), badgesAll: []
       };
       if (!p.badges.length && !st.bd.length) p.badges = earned.slice(0, 3);
       fillCard(pre, p, me.uid, null, true);
       picPrev.innerHTML = ''; picPrev.append(avatarEl({ uid: me.uid, name: S.name, color: st.ac, avatar: S.avatar, pic: st.pic }, 56));
-      picRm.style.display = st.pic ? '' : 'none'; bnRm.style.display = st.banner ? '' : 'none';
+      picRm.style.display = st.pic ? '' : 'none';
       badgeBox.innerHTML = '';
       if (!earned.length) badgeBox.append(el('small', 'No badges yet. Play ranked games, pin a message or start a thread to earn some.', 'hint'));
       earned.forEach(b => {
@@ -3539,23 +3688,14 @@ var POOL = (function () {
       imgPrep(f, { w: 256, h: 256, fit: 'cover', type: 'image/jpeg', q: 0.88, maxBytes: 1048576 }).then(r => { st.picData = r.b64; st.pic = r.url; st.picClear = false; redraw(); }).catch(er => { picMsg.textContent = String(er); });
     });
     picRm.addEventListener('click', () => { st.pic = ''; st.picData = ''; st.picClear = true; redraw(); });
-    bnUp.addEventListener('click', () => bnFile.click());
-    bnFile.addEventListener('change', () => {
-      const f = bnFile.files[0]; bnFile.value = ''; if (!f) return; bnMsg.textContent = '';
-      imgPrep(f, { w: 960, h: 320, fit: 'cover', type: 'image/jpeg', q: 0.85, maxBytes: 1048576 }).then(r => { st.bannerData = r.b64; st.banner = r.url; st.bannerChanged = true; bnLink.value = ''; redraw(); }).catch(er => { bnMsg.textContent = String(er); });
-    });
-    bnLink.addEventListener('change', () => { const v = bnLink.value.trim(); st.bannerData = ''; st.banner = v; st.bannerChanged = true; bnMsg.textContent = ''; redraw(); });
-    bnRm.addEventListener('click', () => { st.banner = ''; st.bannerData = ''; st.bannerChanged = true; bnLink.value = ''; redraw(); });
 
     const picRow = el('div', null, 'cprow'); picRow.append(picPrev, picUp, picRm);
-    const bnRow = el('div', null, 'cprow'); bnRow.append(bnUp, bnRm);
     c.append(pre,
       field('About me', bio, cnt), field('Pronouns (optional)', pr),
       field('Custom status', stRow, stF, stNote, stClear), field('Now playing (optional)', np),
       field('Avatar picture', picRow, picMsg, picFile),
       colorPicker('Avatar color', () => st.ac, v => { st.ac = v || S.color; redraw(); }),
       colorPicker('Profile color (card and bio area)', () => st.pc, v => { st.pc = v; redraw(); }, true),
-      field('Banner', bnRow, bnLink, bnMsg, bnFile),
       field('Badges to show (up to 3)', badgeBox, bdNote));
     const act = el('div', null, 'modal-actions'), cancel = el('button', 'Cancel', 'btn ghost'), save = el('button', 'Save', 'btn');
     cancel.type = save.type = 'button'; act.append(cancel, save); c.append(act);
@@ -3564,7 +3704,6 @@ var POOL = (function () {
     save.addEventListener('click', () => {
       const body = { bio: st.bio, pronouns: st.pr, avatarColor: st.ac, profileColor: st.pc, nowPlaying: st.np, badges: st.bd };
       if (st.stDirty) { body.statusText = st.stText; body.statusEmoji = st.stEmoji; body.statusFor = st.stFor; }
-      if (st.bannerData) body.bannerData = st.bannerData; else if (st.bannerChanged) body.banner = st.banner;
       if (st.picData) body.picData = st.picData; else if (st.picClear) body.picClear = true;
       save.disabled = true; save.textContent = 'Saving…';
       api('saveProfile', body, 45000).then(r => {
@@ -3980,7 +4119,7 @@ const COSM = [
   { id: 'f_ring',    s: 'frame', l: 5,   q: 0, n: 'Clean ring' },
   { id: 'f_glow',    s: 'frame', l: 9,   q: 0, n: 'Soft glow' },
   { id: 'f_neon',    s: 'frame', l: 10,  q: 1, n: 'Neon pulse' },
-  { id: 'f_sakura',  s: 'frame', l: 20,  q: 2, n: 'Sakura ink' },
+  { id: 'f_sakura',  s: 'frame', l: 20,  q: 2, n: 'Sakura' },
   { id: 'f_wreath',  s: 'frame', l: 25,  q: 1, n: 'Winter wreath' },
   { id: 'f_frost',   s: 'frame', l: 30,  q: 1, n: 'Frost' },
   { id: 'f_embers',  s: 'frame', l: 40,  q: 2, n: 'Embers' },
@@ -4074,6 +4213,24 @@ function chalSet_(kind, key) {
     return pool[i];
   });
 }
+const COSM_DESC = {
+  n_sky: 'A clear sky blue for your name.', n_coral: 'A warm coral for your name.', n_mint: 'A fresh mint green for your name.', n_lav: 'A soft lavender for your name.', n_gold: 'A bright gold for your name.',
+  n_sunset: 'Your name fades from pink through orange as the sun goes down.', n_ocean: 'Cool blue and teal that drift like water.', n_shimmer: 'A pale sheen that sweeps across your name.',
+  n_inferno: 'Your name burns in red, orange and yellow.', n_flicker: 'A neon sign that buzzes and flickers.', n_holo: 'A holographic shine that shifts colors as it moves.', n_nova: 'A supernova of white-hot color with a pulsing glow.', n_prism: 'Every color of light, cycling with a sparkle. Level 100 only.',
+  n_guard: 'A cool blue shimmer for admins.', n_royal: 'An animated gold name, worn only by the owner.',
+  f_ring: 'A clean white ring with a light that runs around it.', f_glow: 'A soft blue glow that breathes around your avatar.', f_neon: 'A neon tube ring with sparks that run around it.',
+  f_sakura: 'A dark ink branch wraps your avatar, with blossoms and petals drifting off on a gentle breeze.', f_wreath: 'Pine boughs, white berries and fresh snow, tied with an icy ribbon.',
+  f_frost: 'Frost creeps across your avatar from the rim, sparkles, then melts away.', f_embers: 'A ring of charred rock with lava cracks, leaping flames and rising sparks.',
+  f_laurel: 'A golden wreath with a ribbon bow that overlaps the bottom edge.', f_storm: 'A thundercloud over your avatar, with lightning at the edges and rain falling in front.',
+  f_aurora: 'Ribbons of green, teal and violet light weave across your avatar.', f_galaxy: 'A ringed planet, drifting nebula and a little moon circle your avatar.',
+  f_phoenix: 'A dragon flies in, circles, coils around your avatar to rest, then takes off again.', f_ascend: 'An eclipse with a glowing disc and a bright corona. The level 100 showpiece.',
+  f_guard: 'A shield badge with a slow blue pulse, for admins.', f_crown: 'A gold crown that sits on your avatar like a head. The owner can tilt it.',
+  c_blossom: 'A dark ink branch with pink blossoms on a dawn sky, petals drifting down.', c_aurora: 'Curtains of light over a still lake and a pine shore.', c_stars: 'A Milky Way night with meteors, a crescent moon and a small cabin.',
+  c_storm: 'Forked lightning over a dark sea, with a small ship riding the waves.', c_space: 'A banded gas giant, a ringed planet and an asteroid field.', c_void: 'A black hole with a bright light ring and a glowing disc.',
+  c_dragon: 'A long dragon flies across a huge moon, with clouds drifting by.', c_nebula: 'Pink and blue clouds, glowing dust pillars and a bright star.', c_cosmic: 'A huge eclipse with a rainbow ring and a shooting star. Level 100 only.',
+  t_new: 'A title for people just getting started.', t_reg: 'You keep showing up.', t_chat: 'You always have something to say.', t_owl: 'For people who are up when everyone else is not.', t_vet: 'You have been around for a while.',
+  t_half: 'Halfway to the top.', t_elite: 'Few get this far.', t_almost: 'One step from the summit.', t_asc: 'A shimmering title for level 100.'
+};
 const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
 
   /* ============================================================== avatar frame art
@@ -4747,108 +4904,254 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   }
 
   /* ---- rewards and challenges */
-  let rwEl = null, rwRedraw = null;
-  function closeRewards() { if (rwEl) { rwEl.remove(); rwEl = null; rwRedraw = null; } }
+  let rwEl = null, rwRedraw = null, rwKeyFn = null;
+  function closeRewards() { if (rwKeyFn) { document.removeEventListener('keydown', rwKeyFn); rwKeyFn = null; } if (rwEl) { rwEl.remove(); rwEl = null; rwRedraw = null; } }
   const SLOTKEY = { name: 'nm', frame: 'fr', card: 'cd', title: 'tt' };
+  const SLOTS = [['frame', 'Frames'], ['name', 'Names'], ['card', 'Cards'], ['title', 'Titles']];
+  const TILE_W = 104, TILE_H = 116, TILE_GAP = 7, COL_M = 6, TICK_W = 15;
   function openRewards(opts) {
     opts = opts || {};
     const self = !opts.uid || opts.uid === me.uid;
     closeRewards(); closeProfile();
-    const m = el('div', null, 'modal open'), c = el('div', null, 'card rw'); m.append(c); rwEl = m;
+    const m = el('div', null, 'modal open'), c = el('div', null, 'card rw bp'); m.append(c); rwEl = m;
     m.addEventListener('click', e => { if (e.target === m) closeRewards(); });
-    const st = { f: 'all', locked: false, first: true, tab: self && opts.tab === 'ch' ? 'ch' : 'rw' };
+    const st = { f: 'all', locked: false, first: true, sel: '', tab: self && opts.tab === 'ch' ? 'ch' : 'rw' };
     if (self && !WORN && SR.mine && SR.mine.cz) WORN = SR.mine.cz;
     if (self) api('myProfile', {}).then(r => { if (r && r.ok && r.profile) { levelsMine(r.profile); SR.mine = r.profile; if (rwEl === m) draw(); } }).catch(() => {});
     document.body.append(m);
     rwRedraw = () => { if (rwEl === m) draw(); };
+    rwKeyFn = e => {
+      if (rwEl !== m || st.tab !== 'rw' || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) return;
+      const tr = c.querySelector('.rwtrack'); if (!tr) return;
+      if (e.key === 'ArrowRight') { tr.scrollBy({ left: 320, behavior: 'smooth' }); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { tr.scrollBy({ left: -320, behavior: 'smooth' }); e.preventDefault(); }
+      else if (e.key === 'Escape') closeRewards();
+    };
+    document.addEventListener('keydown', rwKeyFn);
     draw();
     function draw() {
       const info = self ? lvInfo(myXp) : lvInfo(XP_CUM[Math.max(1, Math.min(LV_MAX, opts.level || 1))]);
       const role = self ? myRole() : (opts.role || '');
       const worn = self ? (WORN || {}) : {};
       const claimedOf = it => self ? isClaimed(it) : (!needClaim_(it) || !!it.r || (opts.cl || []).indexOf(it.id) >= 0);
-      const keep = c.querySelector('.rwlist') ? c.querySelector('.rwlist').scrollTop : 0;
+      const keepL = c.querySelector('.rwtrack') ? c.querySelector('.rwtrack').scrollLeft : 0, keepT = c.querySelector('.rwmain') ? c.querySelector('.rwmain').scrollTop : 0;
       c.innerHTML = '';
-      const h = el('div', null, 'rwh'), t = el('h2', self ? (st.tab === 'ch' ? 'Challenges' : 'Rewards') : (opts.name || 'Their') + ' · rewards');
-      const x = el('button', null, 'icon rwx'); x.type = 'button'; x.title = 'Close'; x.innerHTML = '<i class="ic" data-i="x"></i>'; x.addEventListener('click', closeRewards); t.append(x); h.append(t);
-      const sum = el('div', null, 'rwsum');
-      const av = avatarEl({ uid: self ? me.uid : opts.uid, name: self ? S.name : opts.name, color: self ? S.color : colorOf(opts.uid), avatar: self ? S.avatar : avatarOf(opts.uid), fr: self ? (worn.fr || '') : undefined, ct: self ? MYCT : undefined }, 46);
-      const avw = el('div', null, 'rwp rwme'); avw.append(av);
-      const mid = el('div', null, 'rwbar');
-      const nm = el('b', self ? S.name : opts.name); nameFx(nm, self ? me.uid : opts.uid, self ? (worn.nm || '') : undefined);
-      mid.append(el('div', null, 'lvt'));
-      const lt = mid.firstChild; lt.append(nm, el('span', 'Level ' + info.l, 'lvpill' + (info.l >= LV_MAX ? ' max' : '')));
-      if (self) {
-        const bar = el('div', null, 'pbar'), fill = el('i', null, info.l >= LV_MAX ? 'max' : ''); fill.style.width = Math.round(info.pct * 100) + '%'; bar.append(fill); mid.append(bar);
-        const nx = COSM.filter(i => i.l && i.l > info.l).sort((a, b) => a.l - b.l)[0];
-        mid.append(el('div', info.b ? info.a.toLocaleString() + ' / ' + info.b.toLocaleString() + ' XP to level ' + (info.l + 1) + (xpMult > 1 ? ' · ' + xpMult + 'x XP is on' : '') : 'Max level reached', 'rwnext'));
-        if (nx) mid.append(el('div', 'Next reward: ' + nx.n + ' (' + SLOT_NAME[nx.s].toLowerCase() + ', ' + QN[nx.q].toLowerCase() + ') at level ' + nx.l + ' · ' + (XP_CUM[nx.l] - info.x).toLocaleString() + ' XP to go', 'rwnext'));
-      } else mid.append(el('div', 'Unlocked rewards are shown in color.', 'rwnext'));
-      sum.append(avw, mid); h.append(sum);
+      c.style.setProperty('--fq', QCOL[2]);
+      const stars = el('div', null, 'stars'), R5 = sr(5); for (let k = 0; k < 24; k++) { const d = el('i'); d.style.left = (R5() * 100) + '%'; d.style.top = (R5() * 78) + '%'; d.style.animationDelay = (-R5() * 4).toFixed(2) + 's'; d.style.animationDuration = (3 + R5() * 3).toFixed(2) + 's'; stars.append(d); }
+      c.append(stars);
+
+      /* header: title, tabs and the player's level */
+      const h = el('div', null, 'rwh');
+      h.append(el('h2', self ? 'Rewards' : (opts.name || 'Their') + ' · rewards'));
       if (self) {
         const tabs = el('div', null, 'rwtabs');
-        [['rw', 'Rewards'], ['ch', 'Challenges']].forEach(a => { const b = el('button', a[1], 'btn ghost' + (st.tab === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => { st.tab = a[0]; st.first = true; draw(); }); tabs.append(b); });
-        h.append(tabs);
-        const rd = readyGroups();
-        if (rd.length && st.tab === 'rw') h.append(el('div', rd.length + (rd.length > 1 ? ' rewards are' : ' reward is') + ' ready to claim. Look for the gold Claim buttons.', 'rwready'));
-      }
-      if (st.tab === 'rw') {
-        const fl = el('div', null, 'rwf');
-        [['all', 'All'], ['frame', 'Frames'], ['name', 'Name styles'], ['card', 'Card styles'], ['title', 'Titles']].forEach(a => {
-          const b = el('button', a[1], 'btn ghost' + (st.f === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => { st.f = a[0]; draw(); }); fl.append(b);
+        [['rw', 'Rewards'], ['ch', 'Challenges'], ['lb', 'Level board']].forEach(a => {
+          const b = el('button', a[1], 'btn ghost' + (st.tab === a[0] ? ' on' : '')); b.type = 'button';
+          b.addEventListener('click', () => { if (a[0] === 'lb') { closeRewards(); openBoard(); return; } st.tab = a[0]; st.first = true; draw(); });
+          tabs.append(b);
         });
-        const lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = st.locked; cb.addEventListener('change', () => { st.locked = cb.checked; draw(); });
-        lab.append(cb, el('span', "Only what I haven't unlocked")); fl.append(lab); h.append(fl);
+        h.append(tabs);
       }
+      h.append(el('div', null, 'rwsp'));
+      const me_ = el('div', null, 'rwme2');
+      me_.append(avatarEl({ uid: self ? me.uid : opts.uid, name: self ? S.name : opts.name, color: self ? S.color : colorOf(opts.uid), avatar: self ? S.avatar : avatarOf(opts.uid), fr: self ? (worn.fr || '') : undefined, ct: self ? MYCT : undefined }, 46));
+      const mm = el('div', null, 'rwmm'), nmRow = el('div', null, 'lvt'), nm = el('b', self ? S.name : opts.name);
+      nameFx(nm, self ? me.uid : opts.uid, self ? (worn.nm || '') : undefined);
+      nmRow.append(nm, el('span', 'Level ' + info.l, 'lvpill' + (info.l >= LV_MAX ? ' max' : ''))); mm.append(nmRow);
+      if (self) {
+        const bar = el('div', null, 'pbar'), fill = el('i', null, info.l >= LV_MAX ? 'max' : ''); fill.style.width = Math.round(info.pct * 100) + '%'; bar.append(fill); mm.append(bar);
+        mm.append(el('div', info.b ? info.a.toLocaleString() + ' / ' + info.b.toLocaleString() + ' XP to level ' + (info.l + 1) + (xpMult > 1 ? ' · ' + xpMult + 'x XP is on' : '') : 'Max level reached', 'rwnext'));
+      } else mm.append(el('div', 'Unlocked rewards are shown in color.', 'rwnext'));
+      me_.append(mm); h.append(me_);
+      const x = el('button', null, 'icon rwx'); x.type = 'button'; x.title = 'Close'; x.innerHTML = '<i class="ic" data-i="x"></i>'; x.addEventListener('click', closeRewards); h.append(x);
       c.append(h);
-      const list = el('div', null, 'rwlist');
-      if (st.tab === 'ch') { drawChallenges(list); c.append(list); list.scrollTop = 0; return; }
 
-      const equipBtn = it => {
-        const on = self && worn[SLOTKEY[it.s]] === it.id;
-        const b = el('button', on ? 'Remove' : 'Equip', 'btn' + (on ? ' ghost' : '')); b.type = 'button';
-        b.addEventListener('click', () => equip(it, !on, draw)); return b;
+      const main = el('div', null, 'rwmain'); c.append(main);
+      if (st.tab === 'ch') { const list = el('div', null, 'rwlist'); drawChallenges(list); main.append(list); return; }
+
+      /* the catalogue for this view */
+      const all = COSM.filter(i => i.l && !i.r);
+      const staff = COSM.filter(i => i.r);
+      const shown = i => (st.f === 'all' || i.s === st.f) && !(st.locked && itemOk(i, info.l, role) && claimedOf(i));
+      const list = all.filter(shown).sort((a, b) => a.l - b.l || b.q - a.q);
+      const staffShown = staff.filter(i => (st.f === 'all' || i.s === st.f) && !(st.locked && itemOk(i, info.l, role)));
+      const nav = list.concat(staffShown);
+      const readyList = self ? all.concat(staff).filter(i => itemOk(i, info.l, role) && !claimedOf(i)).sort((a, b) => a.l - b.l) : [];
+      const futureList = all.filter(i => i.l > info.l).sort((a, b) => a.l - b.l || b.q - a.q);
+      if (!st.sel || !COSM_BY[st.sel]) st.sel = (readyList[0] || futureList[0] || all[all.length - 1]).id;
+      if (nav.length && !nav.some(i => i.id === st.sel)) st.sel = nav[0].id;
+
+      const ok = it => itemOk(it, info.l, role), key = it => SLOTKEY[it.s];
+      const prevEl = (it, size, big) => {   // a live preview of a reward in a box
+        const p = el('div', null, 'pv');
+        if (it.s === 'frame') p.append(avatarEl({ uid: '', name: S.name || 'You', color: S.color, avatar: S.avatar, pic: '', fr: it.id, ct: it.id === 'f_crown' ? MYCT : 0 }, size));
+        else if (it.s === 'name') { const sp = el('span', S.name || 'Your name', 'name'); sp.style.fontSize = big ? '28px' : '16px'; sp.style.fontWeight = '800'; nameFx(sp, '', it.id); p.append(sp); }
+        else if (it.s === 'card') p.append(cardFx(it.id));
+        else { const t = titleEl(it.id); if (big) t.classList.add('big'); p.append(t); }
+        return p;
       };
-      const itemCard = it => {
-        const ok = itemOk(it, info.l, role), cl = claimedOf(it), key = SLOTKEY[it.s];
-        const card = el('div', null, 'rwi q' + it.q + (ok ? '' : ' locked') + (self && worn[key] === it.id ? ' worn' : '') + (ok && !cl ? ' ready' : ''));
-        card.style.setProperty('--qc', QCOL[it.q]);
-        const pv = el('div', null, 'rwp');
-        if (it.s === 'frame') pv.append(avatarEl({ uid: '', name: S.name || 'You', color: S.color, avatar: S.avatar, pic: '', fr: it.id, ct: it.id === 'f_crown' ? MYCT : 0 }, 56));
-        else if (it.s === 'name') { const sp = el('span', S.name || 'Your name', 'name'); sp.style.fontSize = '1.1em'; nameFx(sp, '', it.id); pv.append(sp); }
-        else if (it.s === 'card') { pv.style.borderRadius = '8px'; pv.style.overflow = 'hidden'; pv.style.background = 'var(--bg3)'; pv.append(cardFx(it.id), el('small', 'Profile card', 'rwcl')); }
-        else pv.append(titleEl(it.id));
-        card.append(pv, el('b', it.n));
-        const sub = el('small', null, 'rwsub'); sub.append(el('span', QN[it.q], 'rwq'), document.createTextNode(' · ' + SLOT_NAME[it.s])); card.append(sub);
-        if (it.r) card.append(el('small', it.r === 'owner' ? 'Owner only' : 'Admins and owner'));
-        if (self && ok && !cl) { const b = el('button', 'Claim', 'btn claim'); b.type = 'button'; b.addEventListener('click', () => doClaim(it, draw)); card.append(b); }
-        else if (self && ok) card.append(equipBtn(it));
-        else if (!ok && !it.r) card.append(el('small', 'Unlocks at level ' + it.l));
-        else if (!self && ok && !cl) card.append(el('small', 'Not claimed yet'));
-        return card;
+      const mileText = it => it.l <= info.l ? 'Unlocked' : 'Level ' + it.l;
+
+      /* the featured reward, its milestones and the collection */
+      const feat = el('div', null, 'rwfeat');
+      const fpv = el('div', null, 'rwfpv'), fnav = el('div', null, 'rwnav'), finfo = el('div', null, 'rwfinfo');
+      const mile = el('div', null, 'rwmile'), coll = el('div', null, 'rwcoll');
+      const fb = el('div', null, 'rwfb'); fpv.append(fb);
+      const cnt = el('span', null, 'rwcnt'); fpv.append(cnt);
+      const prevB = el('button', '‹', 'btn ghost'), nextB = el('button', '›', 'btn ghost'); prevB.type = nextB.type = 'button'; prevB.title = 'Previous reward'; nextB.title = 'Next reward'; fnav.append(prevB, nextB);
+      feat.append(fpv, fnav, finfo);
+      const rightCol = el('div', null, 'rwright'); rightCol.append(el('h4', 'Milestones'), mile, el('h4', 'Collection'), coll); feat.append(rightCol);
+      main.append(feat);
+
+      const tilesById = {};
+      const showSel = (scroll) => {
+        const it = COSM_BY[st.sel]; if (!it) return;
+        const okk = ok(it), cl = claimedOf(it), on = self && worn[key(it)] === it.id;
+        c.style.setProperty('--fq', QCOL[it.q]);
+        fpv.style.setProperty('--qc', QCOL[it.q]); finfo.style.setProperty('--qc', QCOL[it.q]);
+        fb.innerHTML = ''; fb.className = 'rwfb s-' + it.s; fb.append(prevEl(it, 128, true));
+        const idx = nav.findIndex(i => i.id === it.id); cnt.textContent = idx >= 0 ? (idx + 1) + ' of ' + nav.length : '';
+        finfo.innerHTML = '';
+        finfo.append(el('span', QN[it.q] + ' · ' + SLOT_NAME[it.s], 'rwchip'), el('h3', it.n));
+        if (COSM_DESC[it.id]) finfo.append(el('p', COSM_DESC[it.id]));
+        const act = el('div', null, 'rwact');
+        if (self && okk && !cl) { const b = el('button', 'Claim', 'btn claim'); b.type = 'button'; b.addEventListener('click', () => doClaim(it, draw)); act.append(b); }
+        else if (self && okk) { const b = el('button', on ? 'Remove' : 'Equip', 'btn' + (on ? ' ghost' : '')); b.type = 'button'; b.addEventListener('click', () => equip(it, !on, draw)); act.append(b); }
+        else if (!okk && it.r) act.append(el('span', it.r === 'owner' ? 'Owner only' : 'Admins and owner', 'rwlock'));
+        else if (!okk) act.append(el('span', 'Unlocks at level ' + it.l, 'rwlock'));
+        else act.append(el('span', 'Not claimed yet', 'rwlock'));
+        finfo.append(act);
+        if (!okk && !it.r && self) finfo.append(el('div', (XP_CUM[it.l] - info.x).toLocaleString() + ' XP to go', 'rwsub'));
+        else if (okk && !it.r) finfo.append(el('div', 'Unlocked at level ' + it.l, 'rwsub'));
+        Object.keys(tilesById).forEach(k => tilesById[k].classList.toggle('sel', k === it.id));
+        if (scroll && tilesById[it.id]) { const tr = c.querySelector('.rwtrack'); const col = tilesById[it.id].closest('.col') || tilesById[it.id]; if (tr) tr.scrollTo({ left: Math.max(0, col.offsetLeft + col.offsetWidth / 2 - tr.clientWidth / 2), behavior: 'smooth' }); }
       };
-      const staff = COSM.filter(i => i.r && (st.f === 'all' || i.s === st.f));
-      if (staff.length && !st.locked) {
-        const sb = el('div', null, 'rwstaff'); sb.append(el('h3', 'Staff rewards'));
-        const g = el('div', null, 'rwgrid'); staff.forEach(i => g.append(itemCard(i))); sb.append(g); list.append(sb);
-      }
-      const levels = Array.from(new Set(COSM.filter(i => i.l).map(i => i.l))).sort((a, b) => a - b);
-      let markerDone = false, marker = null;
-      const place = () => { markerDone = true; marker = el('div', '▶ ' + (self ? 'You are here' : (opts.name || 'They') + ' is here') + ' · level ' + info.l, 'rwnow'); list.append(marker); };
-      levels.forEach(L => {
-        const items = COSM.filter(i => i.l === L && (st.f === 'all' || i.s === st.f));
-        if (!items.length) return;
-        const done = L <= info.l;
-        if (st.locked && done) return;
-        if (!markerDone && !done) place();
-        const g = el('div', null, 'rwg' + (done ? ' done' : '')), hd = el('h3', 'Level ' + L);
-        hd.append(el('span', done ? 'Unlocked' : (self ? (XP_CUM[L] - info.x).toLocaleString() + ' XP to go' : 'Locked')));
-        const grid = el('div', null, 'rwgrid'); items.forEach(i => grid.append(itemCard(i)));
-        g.append(hd, grid); list.append(g);
+      const step = d => { if (!nav.length) return; let i = nav.findIndex(a => a.id === st.sel); i = (i + d + nav.length) % nav.length; st.sel = nav[i].id; showSel(true); };
+      prevB.addEventListener('click', () => step(-1)); nextB.addEventListener('click', () => step(1));
+
+      /* milestones: they follow the level, so they change as you level up */
+      const mcard = (lab, it, o) => {
+        const cd = el('div', null, 'rwmc' + (o && o.cls ? ' ' + o.cls : '')); cd.style.setProperty('--qc', o && o.color ? o.color : QCOL[it ? it.q : 0]);
+        const mp = el('div', null, 'mp' + (it && it.s === 'title' ? ' ttl' : '')); if (it && !(o && o.noprev)) mp.append(prevEl(it, 38)); else mp.append(el('span', o && o.icon || '✓', 'ico'));
+        const t = el('div'); t.append(el('small', lab), el('b', o && o.name || it.n));
+        (o && o.lines || []).forEach((ln, k) => t.append(el('span', ln, 't' + (k ? ' xp' : ''))));
+        cd.append(mp, t); if (it && !(o && o.noclick)) { cd.classList.add('btnlike'); cd.addEventListener('click', () => { st.sel = it.id; showSel(true); }); }
+        return cd;
+      };
+      const togo = it => self ? (XP_CUM[it.l] - info.x).toLocaleString() + ' XP to go' : '';
+      const ln = it => ['Level ' + it.l].concat(self ? [togo(it)] : []);
+      const rd0 = readyList[0];
+      if (rd0) mile.append(mcard('Ready to claim', rd0, { cls: 'gold', color: '#ffd54f', lines: ['Level ' + rd0.l, readyList.length > 1 ? 'and ' + (readyList.length - 1) + ' more' : 'Press Claim'] }));
+      else if (futureList[0]) mile.append(mcard('Next reward', futureList[0], { lines: ln(futureList[0]) }));
+      else mile.append(mcard('Next reward', null, { noclick: 1, noprev: 1, name: 'Everything unlocked', color: '#4cd964', lines: ['Nothing left to climb'] }));
+      const ne = futureList.find(i => i.q === 2), nl = futureList.find(i => i.q === 3), asc = COSM_BY.f_ascend;
+      mile.append(ne ? mcard('Next epic', ne, { lines: ln(ne) }) : mcard('Next epic', null, { noclick: 1, noprev: 1, name: 'All Epics unlocked', color: QCOL[2], lines: ['Nicely done'] }));
+      mile.append(nl ? mcard('Next legendary', nl, { lines: ln(nl) }) : mcard('Next legendary', null, { noclick: 1, noprev: 1, name: 'All Legendaries unlocked', color: QCOL[3], lines: ['Nicely done'] }));
+      mile.append(info.l >= LV_MAX ? mcard('Level 100 goal', null, { noclick: 1, noprev: 1, name: 'Max level reached', color: QCOL[4], icon: '★', lines: ['The Ascended set is yours'] }) : mcard('Level 100 goal', asc, { name: 'Ascended set', lines: ln(asc) }));
+      SLOTS.forEach(a => {
+        const tot = all.filter(i => i.s === a[0]).length, got = all.filter(i => i.s === a[0] && i.l <= info.l).length;
+        const d = el('div', null, 'rwcb'), t = el('div'); t.append(el('span', a[1]), el('b', got + '/' + tot));
+        const pb = el('div', null, 'pbar'), f = el('i'); f.style.width = Math.round(100 * got / Math.max(1, tot)) + '%'; pb.append(f); d.append(t, pb); coll.append(d);
       });
-      if (!markerDone) place();
-      c.append(list);
-      if (st.first) { st.first = false; setTimeout(() => { if (marker && marker.isConnected) marker.scrollIntoView({ block: 'center' }); }, 30); } else list.scrollTop = keep;
+
+      /* filter chips */
+      const chips = el('div', null, 'rwf');
+      [['all', 'All'], ['frame', 'Frames'], ['name', 'Name styles'], ['card', 'Card styles'], ['title', 'Titles']].forEach(a => {
+        const b = el('button', a[1], 'btn ghost' + (st.f === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => { st.f = a[0]; draw(); }); chips.append(b);
+      });
+      chips.append(el('div', null, 'rwsp'));
+      if (self && readyList.length) { const rb = el('button', readyList.length + ' ready to claim', 'btn claim sm'); rb.type = 'button'; rb.addEventListener('click', () => { st.sel = readyList[0].id; showSel(true); }); chips.append(rb); }
+      const got = all.filter(i => i.l <= info.l).length, tot = el('div', null, 'rwtot'); tot.append(el('span', got + ' of ' + all.length + ' unlocked'));
+      const tb = el('div', null, 'pbar'), tf = el('i'); tf.style.width = Math.round(100 * got / all.length) + '%'; tb.append(tf); tot.append(tb); chips.append(tot);
+      const lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = st.locked; cb.addEventListener('change', () => { st.locked = cb.checked; draw(); });
+      lab.append(cb, el('span', "Only what I haven't unlocked")); chips.append(lab);
+      main.append(chips);
+
+      /* the track: reward columns, ticks for empty levels, and the progress line */
+      const tw = el('div', null, 'rwtw'), track = el('div', null, 'rwtrack'), row = el('div', null, 'rwrow'); track.append(row); tw.append(track); main.append(tw);
+      const byL = {}; list.forEach(i => { (byL[i.l] = byL[i.l] || []).push(i); });
+      const avail = Math.max(120, tw.clientHeight - 112);
+      const mkTile = it => {
+        const okk = ok(it), cl = claimedOf(it), ready = self && okk && !cl;
+        const t = el('div', null, 'rwt q' + it.q + (okk ? '' : ' locked') + (self && worn[key(it)] === it.id ? ' worn' : '') + (ready ? ' ready' : '') + (it.id === st.sel ? ' sel' : ''));
+        t.style.setProperty('--qc', QCOL[it.q]); t.tabIndex = 0; t.setAttribute('role', 'button');
+        t.append(prevEl(it, 44), el('b', it.n));
+        t.append(el('small', QN[it.q] + ' · ' + SLOT_NAME[it.s].replace('Avatar frame', 'Frame').replace('Profile card', 'Card').replace('Name style', 'Name')));
+        if (ready) { const b = el('button', 'Claim', 'btn claim cl'); b.type = 'button'; b.addEventListener('click', e => { e.stopPropagation(); doClaim(it, draw); }); t.append(b); }
+        else if (self && worn[key(it)] === it.id) t.append(el('span', 'On', 'rwon'));
+        t.addEventListener('click', () => { if (row.dataset.drag === '1') return; st.sel = it.id; showSel(false); });
+        t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { st.sel = it.id; showSel(false); e.preventDefault(); } });
+        tilesById[it.id] = t; return t;
+      };
+      const pos = {}, nodes = [];
+      const per = Math.max(1, Math.floor((avail + TILE_GAP) / (TILE_H + TILE_GAP)));
+      const stack = (col, its) => {   // tiles stack from the bottom; a tall stack becomes two or more columns so nothing is cut off
+        const cols = Math.max(1, Math.ceil(its.length / per)), g = el('div', null, 'cg'); g.style.gridTemplateColumns = 'repeat(' + cols + ',' + TILE_W + 'px)';
+        const chunks = []; for (let k = 0; k < its.length; k += cols) chunks.push(its.slice(k, k + cols));
+        chunks.reverse().forEach(ch => ch.forEach(i => g.append(mkTile(i)))); col.append(g);
+      };
+      if (staffShown.length) {
+        const col = el('div', null, 'col staff'); col.style.setProperty('--cq', '#4da3ff');
+        stack(col, staffShown); row.append(col);
+      }
+      const first = row.lastChild;
+      for (let L = 2; L <= LV_MAX; L++) {
+        const its = byL[L];
+        if (its && its.length) {
+          const topQ = Math.max.apply(null, its.map(i => i.q));
+          const col = el('div', null, 'col' + (topQ >= 2 ? ' hi' : '') + (L > info.l ? ' lk' : '')); col.style.setProperty('--cq', QCOL[topQ]);
+          stack(col, its); row.append(col); pos[L] = col; col.dataset.q = topQ;
+        } else { const gap = el('div', null, 'gap'); row.append(gap); pos[L] = gap; }
+      }
+      row.append(el('div', null, 'endpad'));
+      const nw = el('div', null, 'nw'); row.append(nw);
+      const rowL = () => row.getBoundingClientRect().left;
+      const X = L => { const r = pos[Math.max(2, Math.min(LV_MAX, L))].getBoundingClientRect(); return r.left - rowL() + r.width / 2; };
+      const x0 = X(2) - 14, x1 = X(LV_MAX) + 14;
+      const line = el('div', null, 'line'); line.style.left = x0 + 'px'; line.style.width = (x1 - x0) + 'px'; nw.append(line);
+      const lvC = Math.max(2, Math.min(LV_MAX, info.l)), fx = info.l < 2 ? x0 : (info.l >= LV_MAX ? X(LV_MAX) : X(lvC) + (X(lvC + 1) - X(lvC)) * Math.max(0, Math.min(1, info.pct))), fw = Math.max(0, fx - x0);
+      const fill = el('div', null, 'fill'); fill.style.left = x0 + 'px'; fill.style.width = fw + 'px'; fill.style.setProperty('--fw', fw + 'px');
+      const R = sr(11), lanes = [1, 3.5, 6, 8.5, 11, 13.5], speed = Math.max(1, fw / 900);   // thin streaks in separate lanes: yellow, with white ones between
+      lanes.forEach((y, li) => {
+        const white = li % 2 === 1, dur = (2.1 + R() * 1.6) * speed, len = white ? (40 + R() * 50) : (70 + R() * 70);
+        for (let k = 0; k < 2; k++) { const s = el('i', null, 'sk' + (white ? ' w' : '')); s.style.setProperty('--y', y + 'px'); s.style.setProperty('--w', Math.round(len) + 'px'); s.style.setProperty('--d', dur.toFixed(2) + 's'); s.style.setProperty('--dl', (-(dur * k / 2 + li * dur / lanes.length)).toFixed(2) + 's'); fill.append(s); }
+      });
+      nw.append(fill);
+      const spk = el('div', null, 'spark'); spk.style.left = (fx - 12) + 'px'; nw.append(spk);
+      for (let L = 2; L <= LV_MAX; L++) {
+        const xx = X(L), its = byL[L];
+        if (its && its.length) {
+          const tq = +pos[L].dataset.q, n = el('div', null, 'nd' + (tq >= 2 ? ' gem' : '') + (L <= info.l ? ' done' : '')); n.style.setProperty('--nq', QCOL[tq]); n.style.left = xx + 'px'; nw.append(n);
+          const lv = el('div', L, 'lvl' + (L <= info.l ? ' done' : '')); lv.style.left = xx + 'px'; nw.append(lv);
+        } else { const t = el('div', null, 'tick' + (L <= info.l ? ' done' : '')); t.style.left = xx + 'px'; nw.append(t); }
+      }
+      if (staffShown.length && first) { const sl = el('div', 'Staff', 'lvl stf'); sl.style.left = (first.offsetLeft + first.offsetWidth / 2) + 'px'; nw.append(sl); }
+      const you = el('div', null, 'you'); you.style.left = fx + 'px';
+      you.append(avatarEl({ uid: self ? me.uid : opts.uid, name: self ? S.name : opts.name, color: self ? S.color : colorOf(opts.uid), avatar: self ? S.avatar : avatarOf(opts.uid), fr: '' }, 34));
+      you.append(el('b', (self ? 'You' : (opts.name || 'They')) + ' · Lv ' + info.l)); nw.append(you);
+      const fl = el('div', null, 'fade l'), fr = el('div', null, 'fade r'); tw.append(fl, fr);
+
+      /* jump buttons and hint */
+      const jump = el('div', null, 'rwjump');
+      const goTo = x => track.scrollTo({ left: Math.max(0, x - track.clientWidth / 2), behavior: 'smooth' });
+      const j1 = el('button', 'My level', 'btn ghost sm'), j2 = el('button', 'Next reward', 'btn ghost sm'), j3 = el('button', 'Level 100', 'btn ghost sm');
+      [j1, j2, j3].forEach(b => b.type = 'button');
+      j1.addEventListener('click', () => goTo(fx));
+      j2.addEventListener('click', () => { const n = futureList.find(shown); if (n && pos[n.l]) goTo(X(n.l)); });
+      j3.addEventListener('click', () => goTo(X(LV_MAX)));
+      jump.append(el('span', 'Drag, scroll or use the arrow keys', 'rwhint'), j1, j2, j3); tw.append(jump);
+
+      /* drag to scroll, and the mouse wheel scrolls sideways */
+      let dx0 = 0, sl0 = 0, down = false, moved = false;
+      track.addEventListener('pointerdown', e => { if (e.button !== 0 || e.target.closest('button')) return; down = true; moved = false; dx0 = e.clientX; sl0 = track.scrollLeft; });
+      window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
+      function onMove(e) { if (!down) return; const d = e.clientX - dx0; if (!moved && Math.abs(d) > 6) { moved = true; row.dataset.drag = '1'; track.classList.add('drag'); } if (moved) track.scrollLeft = sl0 - d; }
+      function onUp() { if (!down) return; down = false; track.classList.remove('drag'); setTimeout(() => { row.dataset.drag = ''; }, 0); if (!rwEl) { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); } }
+      track.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { track.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+
+      showSel(false);
+      if (st.first) { st.first = false; setTimeout(() => { if (track.isConnected) track.scrollLeft = Math.max(0, fx - track.clientWidth * 0.4); }, 0); }
+      else { track.scrollLeft = keepL; main.scrollTop = keepT; }
     }
     function drawChallenges(list) {
       const v = chView();
@@ -5431,8 +5734,14 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-16-c';
+  const BUILD = '2026-12-16-d';
   const CHANGELOG = [
+    { id: '2026-12-16-d', ts: '2026-12-16T19:59:00-05:00', title: 'A new Rewards screen', items: [
+      'The Rewards screen has been rebuilt. A big preview shows the reward you pick, with arrows to flip through them. Milestone cards show your next reward, next Epic, next Legendary and the Level 100 goal, and they change as you level up.',
+      'A scrolling track runs from level 2 to level 100 with a purple progress line that fills to where you are. Drag it, scroll it, use the arrow keys, or use the My level, Next reward and Level 100 buttons.',
+      'Collection bars show how many frames, names, cards and titles you have. Filters and the Only what I have not unlocked switch still work, and the Challenges tab and the Level board are one click away.',
+      'The Sakura frame is now simply called Sakura.',
+      'Custom profile banner pictures have been removed. Profile card scenes from the Rewards track are still there.' ] },
     { id: '2026-12-16-c', ts: '2026-12-16T19:30:00-05:00', title: 'Rarity, claiming, challenges and all-new cosmetics', items: [
       'Rewards now have rarities: Common, Rare, Epic, Legendary and Mythic. Epic and better rewards show a gold Claim button when you reach their level. Press it for the reveal, then equip it. The whole Ascended set is claimed in one reveal.',
       'A red dot on the trophy button tells you when something is ready to claim.',
