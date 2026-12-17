@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <!-- GAMES_PATCHED -->
 <!-- SOCIAL_PATCHED -->
@@ -6,12 +7,13 @@
 <!-- LEVELS2_PATCHED -->
 <!-- LEVELS3_PATCHED -->
 <!-- LOBBY_PATCHED -->
+<!-- LOBBY2_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-17-a">
+  <meta name="build" content="2026-12-17-b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -1307,7 +1309,7 @@
     .lbfr { position: relative; z-index: 1; }
     .lbmini { display: grid; grid-template-columns: repeat(5, 34px); gap: 5px; }
     .lbmc { width: 34px; height: 34px; border-radius: 6px; background: rgba(255, 255, 255, .13); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 16px; color: #fff; }
-    .lbmc.cg { background: #3d9a5a; } .lbmc.cy { background: #c9a227; } .lbmc.cx { background: rgba(0, 0, 0, .35); }
+    .lbmc.wg { background: #3d9a5a; } .lbmc.wy { background: #c9a227; } .lbmc.wx { background: rgba(0, 0, 0, .35); }
     /* game tiles */
     .lbgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
     .lbtile { border: 1px solid var(--border); background: var(--bg2); color: var(--text); border-radius: 14px; padding: 0; cursor: pointer; text-align: left; overflow: hidden; display: flex; flex-direction: column; font: inherit; transition: transform .18s ease, box-shadow .18s ease, border-color .18s; position: relative; }
@@ -1378,8 +1380,8 @@
     .bjfelt .bjrow .lbl { color: #b7e6cb; } .bjfelt .bjrow .lbl b { color: #fff; }
     .bjbet { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
     .bjbet b { margin-left: 8px; font-size: 13px; }
-    .chip { width: 22px; height: 22px; border-radius: 50%; border: 3px dashed rgba(255, 255, 255, .85); background: #c0392b; display: inline-block; box-shadow: 0 2px 3px rgba(0, 0, 0, .4); }
-    .chip.c2 { background: #2b6fd0; margin-left: -12px; }
+    .bjchip { width: 22px; height: 22px; border-radius: 50%; border: 3px dashed rgba(255, 255, 255, .85); background: #c0392b; display: inline-block; box-shadow: 0 2px 3px rgba(0, 0, 0, .4); }
+    .bjchip.c2 { background: #2b6fd0; margin-left: -12px; }
     /* hangman */
     .hang { gap: 22px; }
     .hfwrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -1425,17 +1427,17 @@
     @keyframes lbShake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
     .wdt { width: 58px; height: 58px; border: 2px solid var(--border); border-radius: 8px; display: grid; place-items: center; font-size: 28px; font-weight: 800; background: var(--bg); transition: border-color .1s; }
     .wdt.typed { border-color: var(--muted); animation: lbDraw .1s ease-out; }
-    .wdt.cg { background: #3d9a5a; border-color: #3d9a5a; color: #fff; } .wdt.cy { background: #c9a227; border-color: #c9a227; color: #fff; } .wdt.cx { background: #4a4d55; border-color: #4a4d55; color: #fff; }
+    .wdt.wg { background: #3d9a5a; border-color: #3d9a5a; color: #fff; } .wdt.wy { background: #c9a227; border-color: #c9a227; color: #fff; } .wdt.wx { background: #4a4d55; border-color: #4a4d55; color: #fff; }
     .wdt.flip { animation: lbFlip .5s ease-in-out backwards; }
     @keyframes lbFlip { 0% { transform: rotateX(0); background: var(--bg); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
     .wdkb { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-top: 8px; }
     .wdkr { display: flex; gap: 5px; }
     .wdk { min-width: 38px; height: 50px; border: 0; border-radius: 6px; background: color-mix(in srgb, var(--muted) 30%, var(--bg3)); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; padding: 0 4px; }
     .wdk.wide { min-width: 60px; font-size: 12px; } .wdk:hover { filter: brightness(1.15); }
-    .wdk.cg { background: #3d9a5a; color: #fff; } .wdk.cy { background: #c9a227; color: #fff; } .wdk.cx { background: #2f3136; color: var(--muted); }
+    .wdk.wg { background: #3d9a5a; color: #fff; } .wdk.wy { background: #c9a227; color: #fff; } .wdk.wx { background: #2f3136; color: var(--muted); }
     .g48b { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 10px; background: #8a7a68; border-radius: 12px; max-width: 420px; margin: 0 auto; touch-action: none; }
     .g48t { aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 30px; background: rgba(238, 228, 218, .35); color: #776e65; }
-    .g48t.pop { animation: lbDraw .18s ease-out; }
+    .g48t.spawn { animation: lbDraw .18s ease-out; }
     .g48t.v2 { background: #eee4da; } .g48t.v4 { background: #ede0c8; } .g48t.v8 { background: #f2b179; color: #fff; } .g48t.v16 { background: #f59563; color: #fff; } .g48t.v32 { background: #f67c5f; color: #fff; } .g48t.v64 { background: #f65e3b; color: #fff; }
     .g48t.v128 { background: #edcf72; color: #fff; font-size: 26px; } .g48t.v256 { background: #edcc61; color: #fff; font-size: 26px; } .g48t.v512 { background: #edc850; color: #fff; font-size: 26px; } .g48t.v1024 { background: #edc53f; color: #fff; font-size: 21px; } .g48t.v2048 { background: #edc22e; color: #fff; font-size: 21px; box-shadow: 0 0 20px rgba(237, 194, 46, .6); } .g48t.vbig { background: #3c3a32; color: #fff; font-size: 18px; }
     .msroot .gline, .sdroot .gline { justify-content: center; margin-bottom: 12px; }
@@ -5631,7 +5633,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const on = lbOn(), show = on && LB.tab !== 'chat';
     document.body.classList.toggle('lobbyOn', show);
     lbBar.style.display = on ? '' : 'none'; lbRoot.style.display = show ? '' : 'none';
-    if (!on) { lbClosePlay(true); LB.sig = ''; return; }
+    if (!on) { lbClosePlay(true); lbCloseSolo(true); LB.sig = ''; return; }
     lbRenderBar();
     if (show) { lbLoad(); lbRender(); }
   }
@@ -5643,7 +5645,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       if (r && r.ok) { LB.cfg = r.cfg; LB.wallet = r.wallet; LB.wd = r.wd; LB.owner = !!r.owner; LB.loadedAt = Date.now(); LB.sig = ''; if (lbOn()) { lbRenderBar(); lbRender(); } }
     }).catch(() => { LB.loading = false; });
   }
-  function lbTab(t) { LB.tab = t; if (t !== 'play') { lbClosePlay(true); } LB.sig = ''; lbSync(); if (t === 'chat') { try { $('#text').focus(); } catch (e) {} } }
+  function lbTab(t) { LB.tab = t; lbClosePlay(true); lbCloseSolo(true); LB.sig = ''; lbSync(); if (t === 'chat') { try { $('#text').focus(); } catch (e) {} } }
 
   /* ---- the tab bar, with the wallet */
   function lbRenderBar() {
@@ -5717,7 +5719,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       row.append(go); if (LB.wd) row.append(el('span', 'Streak ' + LB.wd.streak, 'lbstreak')); if (LB.cfg.wordle) row.append(el('span', '+' + LB.cfg.wordle + ' 🪙 for a solve', 'lbstreak'));
       l.append(row);
       const grid = el('div', null, 'lbmini'), rows = (LB.wd ? LB.wd.g : []).slice(0, 6);
-      for (let i = 0; i < 3; i++) { const rr = rows[i]; for (let j = 0; j < 5; j++) { const c = el('i', rr ? rr.w[j] : '', 'lbmc ' + (rr ? 'c' + rr.e[j] : '')); grid.append(c); } }
+      for (let i = 0; i < 3; i++) { const rr = rows[i]; for (let j = 0; j < 5; j++) { const c = el('i', rr ? rr.w[j] : '', 'lbmc ' + (rr ? 'w' + rr.e[j] : '')); grid.append(c); } }
       r.append(grid); f.append(l, r); lbRoot.append(f);
     }
     const head = el('div', null, 'lbsech'); head.append(el('h3', 'All games'));
@@ -5965,8 +5967,6 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       const cfg = JSON.parse(JSON.stringify(d.cfg)); wrap.innerHTML = '';
       const sec = (t, sub) => { const s = el('div', null, 'lbpanel lbwide'); s.append(el('div', t, 'lbph')); if (sub) s.append(el('div', sub, 'lbsm')); wrap.append(s); return s; };
       const numRow = (par, label, get, set, min, max) => { const r = el('label', null, 'lbnrow'), i = el('input'); i.type = 'number'; i.min = String(min); i.max = String(max); i.value = String(get()); i.addEventListener('input', () => set(Number(i.value))); r.append(el('span', label), i); par.append(r); };
-      const sw = sec('Games switched on', 'New games start switched off. Turn them on one at a time, and you can still open an off game yourself to test it.');
-      d.games.forEach(k => { const r = el('label', null, 'lbchk'), c = el('input'); c.type = 'checkbox'; c.checked = cfg.off.indexOf(k) < 0; c.addEventListener('change', () => { cfg.off = cfg.off.filter(x => x !== k); if (!c.checked) cfg.off.push(k); }); r.append(c, document.createTextNode(' ' + d.names[k])); sw.append(r); });
       const pay = sec('Coins for a win', 'Per game: friendly, ranked, and against the Dealer. Set a box to 0 to stop that game paying coins.');
       const tbl = el('div', null, 'lbpay'); ['Game', 'Friendly', 'Ranked', 'Dealer'].forEach(h => tbl.append(el('b', h)));
       d.payGames.forEach(k => { tbl.append(el('span', d.titles[k] || k)); [0, 1, 2].forEach(j => { const i = el('input'); i.type = 'number'; i.min = '0'; i.max = '5000'; i.value = String(cfg.pay[k][j]); i.addEventListener('input', () => { cfg.pay[k][j] = Number(i.value); }); tbl.append(i); }); });
@@ -6169,7 +6169,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     };
     const felt = gh('div', 'bjfelt');
     felt.append(row('Dealer', g.dc, g.hid, g.hid ? 'showing ' + bjVal(g.dc) : String(bjVal(g.dc))), row('You', g.pc, 0, String(bjVal(g.pc))));
-    if (g.bet) { const ch = gh('div', 'bjbet'); ch.append(gh('i', 'chip'), gh('i', 'chip c2'), gh('b', null, fmtN(g.bet) + ' coins' + (g.dbl ? ' (doubled)' : ''))); felt.append(ch); }
+    if (g.bet) { const ch = gh('div', 'bjbet'); ch.append(gh('i', 'bjchip'), gh('i', 'bjchip c2'), gh('b', null, fmtN(g.bet) + ' coins' + (g.dbl ? ' (doubled)' : ''))); felt.append(ch); }
     gb.append(felt);
     if (g.st === 'play') {
       const r = gh('div', 'gline'); r.append(gbtn('Hit', 'pri', () => gameAct(c, 'hit')), gbtn('Stand', '', () => gameAct(c, 'stand')));
@@ -6202,7 +6202,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
         const row = gh('div', 'wdrow' + (r === shake ? ' shake' : '')), done = wd && wd.g[r];
         for (let i = 0; i < 5; i++) {
           let ch = '', cls = '';
-          if (done) { ch = done.w[i]; cls = 'c' + done.e[i]; if (r === flipRow) cls += ' flip'; }
+          if (done) { ch = done.w[i]; cls = 'w' + done.e[i]; if (r === flipRow) cls += ' flip'; }
           else if (wd && r === wd.g.length && !wd.x) { ch = cur[i] || ''; if (ch) cls = 'typed'; }
           const t = gh('div', 'wdt ' + cls, ch); if (r === flipRow) t.style.animationDelay = (i * 120) + 'ms'; row.append(t);
         }
@@ -6212,7 +6212,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       ROWS.forEach((rw, ri) => {
         const kr = gh('div', 'wdkr');
         if (ri === 2) kr.append(wk('Enter', 'ENTER', 'wide'));
-        rw.split('').forEach(L => kr.append(wk(L, L, bs[L] ? 'c' + bs[L] : '')));
+        rw.split('').forEach(L => kr.append(wk(L, L, bs[L] ? 'w' + bs[L] : '')));
         if (ri === 2) kr.append(wk('⌫', 'BACK', 'wide'));
         kb.append(kr);
       });
@@ -6278,7 +6278,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const draw = () => {
       head.innerHTML = ''; head.append(chip('Score ' + fmtN(score)), chip('Best ' + fmtN(best)), gbtn('New game', '', start), gbtn('Undo', '', () => { if (prev) { b = prev.b; score = prev.score; prev = null; over = false; draw(); } }));
       board.innerHTML = '';
-      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const v = b[r][c], t = gh('div', 'g48t v' + (v > 2048 ? 'big' : v) + (b.__new && b.__new[0] === r && b.__new[1] === c ? ' pop' : ''), v ? String(v) : ''); board.append(t); }
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const v = b[r][c], t = gh('div', 'g48t v' + (v > 2048 ? 'big' : v) + (b.__new && b.__new[0] === r && b.__new[1] === c ? ' spawn' : ''), v ? String(v) : ''); board.append(t); }
       msg.innerHTML = '';
       if (over) msg.append(gh('b', 'lose', 'No moves left. Final score ' + fmtN(score) + '.'), gbtn('Play again', 'pri', start));
       else if (won && !keepGoing) msg.append(gh('b', 'win', 'You made 2048!'), gbtn('Keep going', 'pri', () => { keepGoing = true; won = false; draw(); }));
@@ -6859,8 +6859,11 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-17-a';
+  const BUILD = '2026-12-17-b';
   const CHANGELOG = [
+    { id: '2026-12-17-b', ts: '2026-12-16T22:30:00-05:00', title: 'Games fixes', items: [
+      'Fixed 2048: a new tile no longer jumps to the corner and leaves a hole in the board.',
+      'Fixed the Wordle and blackjack chip colours clashing with other styles.' ] },
     { id: '2026-12-17-a', ts: '2026-12-17T12:00:00-05:00', title: 'The new Games lobby', items: [
       'The games channel is now a games site. Pick a game from the lobby, see who is playing and who has challenged you, and watch live matches. The Chat tab still has the normal chat, and every slash command still works.',
       'New games: Checkers (challenge a friend or play the Dealer), a daily Wordle with a streak, 2048, Minesweeper and Sudoku. Wordle, 2048, Minesweeper and Sudoku are solo and do not use leaderboards.',
