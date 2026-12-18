@@ -17,12 +17,13 @@
 <!-- DROPI_PATCHED -->
 <!-- DROPI2_PATCHED -->
 <!-- DROPJ_PATCHED -->
+<!-- DROPJ2_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-18-a">
+  <meta name="build" content="2026-12-18-b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -563,11 +564,10 @@
     .pcnt { text-align: center; flex: none; min-width: 56px; } .pcnt b { display: block; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
     .pcnt small { display: block; margin-top: 4px; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
     .pmid { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .pmid b { font-size: 21px; font-variant-numeric: tabular-nums; } .pmid small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .pcap { position: absolute; left: 50%; top: 11%; transform: translateX(-50%); padding: 7px 16px; border-radius: 99px; background: rgba(10, 12, 16, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .14); color: #fff; font-weight: 700; font-size: 13px; white-space: nowrap; pointer-events: none; max-width: 92%; overflow: hidden; text-overflow: ellipsis; z-index: 3; }
     .pctl2 { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 18px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--input); border: 1px solid var(--border); min-height: 92px; }
     .pctl2.wait { display: flex; justify-content: center; } .pctl2.off { display: none; } .pwm { color: var(--muted); font-weight: 600; }
     .pplab { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; } .pplab b { color: var(--text); font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-    .ppow input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 16px; margin: 0; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .08); outline: none; cursor: pointer; background: linear-gradient(90deg, #3ba55d, #d9c93a 55%, #ef6a3c) 0 0 / var(--p, 60%) 100% no-repeat, #16181c; }
+    .ppow input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 16px; margin: 0; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .08); outline: none; cursor: pointer; background: linear-gradient(90deg, #3ba55d, #d9c93a 55%, #ef6a3c) 0 0 / calc(3px + (100% - 6px) * var(--f, .58)) 100% no-repeat, #16181c; }
     .ppow input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 6px; height: 26px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .5); }
     .ppow input[type=range]::-moz-range-thumb { width: 6px; height: 26px; border: 0; border-radius: 3px; background: #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .5); }
     .ptick { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); margin-top: 8px; padding: 0 2px; }
@@ -4924,10 +4924,10 @@ var POOL = (function () {
   function PoolView(card) {
     const M0 = POOLART.M, CW = POOLART.VW, CH = POOLART.VH, R = POOL.R, RAIL = M0;
     const v = { latest: null, g: null, bd: null, shownN: undefined, running: false, pending: null, aim: [1, 0], aimSet: false, cue: null, power: 0.6, frames: null, raf: 0, drag: false, dead: false, hover: null, ori: [], sph: [], rollI: 0, stroke: null, live: null, tl: [], tlOff: null, aimQ: 0, smp: [], smpBase: 0, smpLast: 0, smpFirst: 0, sentOk: true };
-    const el0 = gh('div', 'pool'), hdr = gh('div', 'phdr'), main = gh('div', 'pmain'), bar = gh('div', 'pstrip'), wrap = gh('div', 'ptable'), cv = document.createElement('canvas'), ctl = gh('div', 'pctl2'), msg = gh('div', 'gstatus'), hint = gh('div', 'phint'), side = gh('div', 'pside'), cap = gh('div', 'pcap');
+    const el0 = gh('div', 'pool'), hdr = gh('div', 'phdr'), main = gh('div', 'pmain'), bar = gh('div', 'pstrip'), wrap = gh('div', 'ptable'), cv = document.createElement('canvas'), ctl = gh('div', 'pctl2'), msg = gh('div', 'gstatus'), hint = gh('div', 'phint'), side = gh('div', 'pside');
     const lBase = gh('div', 'pl pl-base'), lAnim = gh('div', 'pl pl-anim'), lTop = gh('div', 'pl pl-top');
     const dpr = Math.min(2, window.devicePixelRatio || 1), sc = dpr; cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
-    const ctx = cv.getContext('2d'); wrap.append(lBase, lAnim, cv, lTop, cap); v.el = el0; v.side = side; main.append(bar, wrap, msg, ctl, hint); el0.append(hdr, main, side);
+    const ctx = cv.getContext('2d'); wrap.append(lBase, lAnim, cv, lTop); v.el = el0; v.side = side; main.append(bar, wrap, msg, ctl, hint); el0.append(hdr, main, side);
     const clone = bd => bd.map(p => p ? p.slice() : null);
     const mine = () => { const g = v.g; return !!g && g.st === 'play' && myIdx(g) === g.turn; };
     const liveOn = () => !(typeof LB !== 'undefined' && LB && LB.cfg && LB.cfg.poolLive === false);
@@ -5000,8 +5000,6 @@ var POOL = (function () {
       ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(x0 - 4, -1.1); ctx.lineTo(x0 - Lc * .6, -2.9); ctx.stroke();
       ctx.restore();
     }
-    let capT = null;
-    function setCap(t) { if (t === capT) return; capT = t; cap.textContent = t; cap.style.display = t ? '' : 'none'; }
     function draw() {
       if (v.dead) return;
       cv.dataset.aim = v.aim[0].toFixed(4) + ',' + v.aim[1].toFixed(4);
@@ -5009,10 +5007,9 @@ var POOL = (function () {
       ctx.setTransform(cv.width / CW, 0, 0, cv.height / CH, 0, 0); ctx.clearRect(0, 0, CW, CH);
       ctx.save(); ctx.translate(RAIL, RAIL);
       if (v.g && v.g.brk) { ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(200, 4); ctx.lineTo(200, POOL.H - 4); ctx.stroke(); }
-      const pos = curPos(); let cue = null, capText = '';
+      const pos = curPos(); let cue = null;
       if (v.canShoot() && pos[0]) {
         const c = pos[0], a = v.aim, hh = ray(c, a, pos), ex = c[0] + a[0] * hh.t, ey = c[1] + a[1] * hh.t;
-        capText = placing() ? 'Your shot · Place the cue ball, then aim' : 'Your shot · Aiming at ' + (hh.hit ? ballWords(hh.hit) : 'the cushion');
         ctx.save(); ctx.setLineDash([7, 7]); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2; ctx.shadowColor = 'rgba(255,255,255,.55)'; ctx.shadowBlur = 6; ctx.beginPath(); ctx.moveTo(c[0] + a[0] * R, c[1] + a[1] * R); ctx.lineTo(ex, ey); ctx.stroke(); ctx.restore();
         ctx.beginPath(); ctx.arc(ex, ey, R, 0, 6.2832); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fill();
         if (hh.hit) {
@@ -5024,8 +5021,6 @@ var POOL = (function () {
         if (placing()) { ctx.beginPath(); ctx.arc(c[0], c[1], R + 5, 0, 6.2832); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]); }
         cue = c;
       }
-      if (!capText && v.g && v.g.st === 'play' && !v.running && !v.stroke) { const pi2 = myIdx(v.g), t = v.g.p[v.g.turn]; capText = pi2 < 0 ? t.n + ' is playing' : t.n + (v.live ? ' is aiming…' : ' to shoot'); }
-      setCap(capText);
       for (let i = 15; i >= 0; i--) if (pos[i]) drawBall(i, pos[i][0], pos[i][1]);
       if (cue) cueStick(cue, v.aim, 14 + v.power * 46);
       else if (v.stroke) cueStick(v.stroke.c, v.stroke.a, v.stroke.pull);
@@ -5121,8 +5116,6 @@ var POOL = (function () {
     const timers = [setInterval(pollLive, 1200), setInterval(flushAim, 1500), setInterval(tickRing, 1000), setInterval(() => { if (v.g && !v.dead) { head(v.g); sidePanels(v.g); } }, 15000)];
 
     /* ----- the screen around the table: header tags, player cards, controls and the side panels ----- */
-    const BALL_NAME = ['', 'yellow', 'blue', 'red', 'purple', 'orange', 'green', 'maroon', 'black'];
-    const ballWords = b => b === 8 ? 'the black 8' : b > 8 ? 'the ' + BALL_NAME[b - 8] + ' stripe ' + b : 'the ' + BALL_NAME[b] + ' ' + b;
     const miniBall = (b, out) => { const d = gh('i', 'pb' + (b > 8 ? ' str' : '') + (b === 8 ? ' eight' : '') + (out ? ' out' : ''), String(b)); d.style.setProperty('--bc', ballColor(b)); return d; };
     const ago = ts => { const s2 = Math.max(0, Math.round((Date.now() - ts) / 1000)); return s2 < 20 ? 'now' : s2 < 90 ? s2 + 's' : s2 < 5400 ? Math.round(s2 / 60) + 'm' : Math.round(s2 / 3600) + 'h'; };
     const nameOf = (g, i) => (g.p[i] && g.p[i].u === me.uid) ? 'You' : (g.p[i] ? g.p[i].n : 'Someone');
@@ -5134,7 +5127,7 @@ var POOL = (function () {
       const p = g.p[i], grp = g.gr[i], turn = g.st === 'play' && g.turn === i, box = gh('div', 'ppl' + (turn ? ' turn' : '') + (right ? ' r' : ''));
       const ring = gh('div', 'pring'); ring.innerHTML = '<svg viewBox="0 0 50 50" aria-hidden="true"><circle class="rt" cx="25" cy="25" r="22"/><circle class="rp" cx="25" cy="25" r="22" pathLength="100" stroke-dasharray="100" style="stroke-dashoffset:0"/></svg>';
       if (turn && g.td) { ring.dataset.td = String(g.td); ring.querySelector('.rp').style.strokeDashoffset = String((1 - ringFrac(g.td)) * 100); }
-      ring.append(avatarEl({ uid: p.u, name: p.n, color: colorOf(p.u), avatar: avatarOf(p.u) }, 34));
+      ring.append(avatarEl({ uid: p.u, name: p.n, color: colorOf(p.u), avatar: avatarOf(p.u), fr: '' }, 34));   /* fr: '' = no frame effect, it would spill over the card at this size */
       const nm = gh('div', 'pnm'), line = gh('b'); line.append(gh('span', 'pn1', p.n)); if (p.u === me.uid) line.append(gh('em', 'pyou', 'You')); nm.append(line);
       const onT = b => !!(v.bd && v.bd[b]); let big, lab, dots = gh('div', 'pdots');
       if (grp) {
@@ -5195,8 +5188,8 @@ var POOL = (function () {
       msg.textContent = (/^Break!/.test(g.msg || '') && v.canShoot() ? '' : (g.msg || '')) + (v.pending ? ' Waiting…' : '');
       if (v.canShoot()) {
         const pw = gh('div', 'ppow'), top = gh('div', 'pplab'), pct = gh('b', null, Math.round(v.power * 100) + '%'), rng = gh('input'); top.append(gh('span', null, 'Power'), pct);
-        rng.type = 'range'; rng.min = 5; rng.max = 100; rng.value = Math.round(v.power * 100); rng.style.setProperty('--p', rng.value + '%'); rng.setAttribute('aria-label', 'Shot power');
-        rng.addEventListener('input', () => { v.power = rng.value / 100; pct.textContent = rng.value + '%'; rng.style.setProperty('--p', rng.value + '%'); recordAim(true); draw(); });
+        rng.type = 'range'; rng.min = 5; rng.max = 100; rng.value = Math.round(v.power * 100); const fill = () => rng.style.setProperty('--f', String((rng.value - rng.min) / (rng.max - rng.min))); fill(); rng.setAttribute('aria-label', 'Shot power');
+        rng.addEventListener('input', () => { v.power = rng.value / 100; pct.textContent = rng.value + '%'; fill(); recordAim(true); draw(); });
         const tk = gh('div', 'ptick'); ['Soft', 'Medium', 'Hard', 'Break'].forEach(t => tk.append(gh('span', null, t))); pw.append(top, rng, tk);
         const fw = gh('div', 'pfinew'), fine = gh('span', 'pfine'); fine.title = 'Fine-tune the aim'; fw.append(gh('small', null, 'Fine aim'), fine);
         [['«', -0.25], ['‹', -0.05], ['›', 0.05], ['»', 0.25]].forEach(a => {
@@ -9873,8 +9866,12 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-18-a';
+  const BUILD = '2026-12-18-b';
   const CHANGELOG = [
+    { id: '2026-12-18-b', ts: '2026-12-18T14:00:00-05:00', title: 'Pool screen fixes', items: [
+      'Pool: the Your shot / Aiming at label on the table is gone.',
+      'Pool: your avatar frame effect no longer spills over the player cards, so the avatar shows clean.',
+      'Pool: the power meter fill now stops exactly at the slider.' ] },
     { id: '2026-12-18-a', ts: '2026-12-18T12:00:00-05:00', title: 'New Pool screen', items: [
       'Pool has a new screen: a header with the Ranked tag, your table style, the shot number and how many people are watching; player cards with whose turn it is and how many balls each side has left; a Potted panel, a Shot log of the last six shots, and a How to shoot guide.',
       'The power bar is now a coloured meter (Soft, Medium, Hard, Break), the aim caption names the ball you are lined up on, and the Shoot button is bigger.',
