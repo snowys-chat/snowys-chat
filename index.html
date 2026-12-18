@@ -15,12 +15,13 @@
 <!-- DROP2_PATCHED -->
 <!-- DROPH_PATCHED -->
 <!-- DROPI_PATCHED -->
+<!-- DROPI2_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-17-i">
+  <meta name="build" content="2026-12-17-i2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -2849,7 +2850,11 @@
     }
 
     /* ---- Shop storefront ---- */
-    .shshop { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 0; margin: 14px auto 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--bg); min-height: 640px; }
+    .shshop { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 0; margin: 14px auto 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--bg); min-height: max(640px, calc(100vh - 196px)); }
+    #lobby > .shshop { max-width: min(1720px, 100%); }
+    /* Connect Four boards are as wide as their card, so in a small shop card they are scaled to fit the picture box */
+    .shpv .shprev:not(.lbgsbig) .c4wrap { width: 146px; margin: 0 auto; }
+    .shpv .shprev:not(.lbgsbig) .cs-neon.c4wrap { width: 128px; margin-top: 22px; }
     .shnav { background: color-mix(in srgb, var(--bg2) 70%, var(--bg)); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 1px; }
     .shwal { padding: 11px 13px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg2); margin-bottom: 14px; white-space: nowrap; }
     .shl, .shgl { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
@@ -2940,7 +2945,7 @@
     .shbtn:not([disabled]):hover { filter: brightness(1.1); transform: translateY(-1px); } .shbtn[disabled]:not(.in) { background: color-mix(in srgb, var(--text) 10%, var(--bg2)); color: var(--muted); cursor: not-allowed; }
     .shbtn:focus-visible, .shdot:focus-visible, .sheye:focus-visible, .shbig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (max-width: 860px) {
-      .shshop { grid-template-columns: 1fr; border-radius: 14px; }
+      .shshop { grid-template-columns: 1fr; border-radius: 14px; min-height: 0; }
       .shnav { flex-direction: row; overflow-x: auto; gap: 6px; padding: 10px; border-right: 0; border-bottom: 1px solid var(--border); align-items: center; }
       .shwal { margin: 0 6px 0 0; flex: none; padding: 7px 11px; } .shwal .shl, .shgl { display: none; } .shwv { font-size: 16px; } .shdl { display: none; }
       .shni { flex: none; padding: 0 12px; background: var(--bg2); border: 1px solid var(--border); } .shni.on::before { display: none; } .shni em { display: none; }
@@ -9302,6 +9307,7 @@ function theme(key, variant) {
   if (key === 'koi') (vs[variant] || vs.wave)(t); else if (vs && vs[variant]) vs[variant](t);
   return t;
 }
+const PKS = [[0, 0, 26], [W / 2, -4, 24], [W, 0, 26], [0, H, 26], [W / 2, H + 4, 24], [W, H, 26]];   // same centres and radii as POOL.POCKETS
 let UID = 0;
 function uniq(s, k) { return s.replace(/id="(\w+)"/g, (m, i) => 'id="' + i + k + '"').replace(/url\(#(\w+)\)/g, (m, i) => 'url(#' + i + k + ')'); }
 function head() { return '<svg viewBox="0 0 ' + VW + ' ' + VH + '" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">'; }
@@ -9332,15 +9338,18 @@ function layers(styleId, variant) {
   b += dm(M / 2, M + H / 2) + dm(VW - M / 2, M + H / 2);
   if (T.feltD) b += '<g clip-path="url(#ft)">' + T.feltD(M, W, H) + '</g>';
   if (T.railD) b += T.railD(M, W, H, VW, VH);
+  /* Pockets sit UNDER the balls, drawn like the original table: the black hole is a little smaller than the capture radius, so a ball is
+     only ever covered by a pocket it has really dropped into (the game pockets a ball when its centre is within p[2] of the pocket centre). */
+  b += '<defs><radialGradient id="pk" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#000"/><stop offset=".9" stop-color="#05060a"/><stop offset="1" stop-color="#1b1e28"/></radialGradient><linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + T.brass[0] + '"/><stop offset="1" stop-color="' + T.brass[1] + '"/></linearGradient></defs>';
+  PKS.forEach(p => {
+    const x = X(p[0]), y = Y(p[1]), r = p[2], c = '<circle cx="' + x + '" cy="' + y + '" ';
+    b += c + 'r="' + (r * 1.2).toFixed(1) + '" fill="#000" opacity=".35" filter="url(#bl8)"/>' + c + 'r="' + (r * 1.07).toFixed(1) + '" fill="url(#br)"/>' + c + 'r="' + (r * 1.07).toFixed(1) + '" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/>' + c + 'r="' + (r * .93).toFixed(1) + '" fill="#1a110a"/>' + c + 'r="' + (r * .86).toFixed(1) + '" fill="url(#pk)"/>';
+    for (let q = 0; q < 360; q += 30) { const u = q * Math.PI / 180; b += '<line x1="' + (x + Math.cos(u) * 4) + '" y1="' + (y + Math.sin(u) * 4) + '" x2="' + (x + Math.cos(u) * r * .86) + '" y2="' + (y + Math.sin(u) * r * .86) + '" stroke="rgba(255,255,255,.05)"/>'; }
+  });
   b += '</svg>';
   let a = '';
-  if (T.animD) a = head() + '<defs><clipPath id="ft"><rect x="' + M + '" y="' + M + '" width="' + W + '" height="' + H + '" rx="6"/></clipPath><filter id="bl8"><feGaussianBlur stdDeviation="5"/></filter></defs><g clip-path="url(#ft)">' + T.animD(M, W, H) + '</g></svg>';
+  if (T.animD) a = head() + '<defs><clipPath id="ft"><rect x="' + M + '" y="' + M + '" width="' + W + '" height="' + H + '" rx="6"/></clipPath><filter id="bl8"><feGaussianBlur stdDeviation="5"/></filter><mask id="pm" maskUnits="userSpaceOnUse" x="0" y="0" width="' + VW + '" height="' + VH + '"><rect width="' + VW + '" height="' + VH + '" fill="#fff"/>' + PKS.map(p => '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="' + (p[2] * 1.07).toFixed(1) + '" fill="#000"/>').join('') + '</mask></defs><g mask="url(#pm)"><g clip-path="url(#ft)">' + T.animD(M, W, H) + '</g></g></svg>';
   let t = head() + '<defs><radialGradient id="pk" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#000"/><stop offset=".86" stop-color="#05060a"/><stop offset="1" stop-color="#232733"/></radialGradient><linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + T.brass[0] + '"/><stop offset="1" stop-color="' + T.brass[1] + '"/></linearGradient><filter id="bl8"><feGaussianBlur stdDeviation="5"/></filter></defs>';
-  [[0, 0, 26], [W / 2, -4, 24], [W, 0, 26], [0, H, 26], [W / 2, H + 4, 24], [W, H, 26]].forEach(p => {
-    const x = X(p[0]), y = Y(p[1]), r = p[2];
-    t += '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 14) + '" fill="#000" opacity=".4" filter="url(#bl8)"/><circle cx="' + x + '" cy="' + y + '" r="' + (r + 10) + '" fill="url(#br)"/><circle cx="' + x + '" cy="' + y + '" r="' + (r + 10) + '" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/><circle cx="' + x + '" cy="' + y + '" r="' + (r + 6) + '" fill="#1a110a"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#pk)"/>';
-    for (let q = 0; q < 360; q += 30) { const u = q * Math.PI / 180; t += '<line x1="' + (x + Math.cos(u) * 4) + '" y1="' + (y + Math.sin(u) * 4) + '" x2="' + (x + Math.cos(u) * r) + '" y2="' + (y + Math.sin(u) * r) + '" stroke="rgba(255,255,255,.05)"/>'; }
-  });
   if (T.deco) t += T.deco(M, W, H, VW, VH, X, Y);
   t += '</svg>';
   return { base: uniq(b, k + 'b'), anim: a ? uniq(a, k + 'a') : '', top: uniq(t, k + 't'), animated: !!a };
@@ -9786,8 +9795,11 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-17-i';
+  const BUILD = '2026-12-17-i2';
   const CHANGELOG = [
+    { id: '2026-12-17-i2', ts: '2026-12-17T23:59:00-05:00', title: 'Pool pockets fixed, bigger Shop', items: [
+      'Pool: the pockets are drawn at their old, smaller size again and sit underneath the balls. Before, the pocket and its gold rim were drawn on top and covered balls that had not actually dropped in. A ball is still pocketed under exactly the same rule as before.',
+      'The Shop now fills the whole window on large screens instead of leaving empty space, and Connect Four boards show in full in their cards.' ] },
     { id: '2026-12-17-i', ts: '2026-12-17T23:20:00-05:00', title: 'New Pool, Pool styles, a new Shop and Uno styles', items: [
       'Pool has a new screen. The table is bigger and better lit, the balls roll like real balls (faster shots spin faster), and a bar above the table shows whose turn it is, who has Solids and Stripes, and how many balls each player has left. The table, pockets and balls are exactly the same size as before.',
       'You can see your opponent aim. While they line up a shot you watch their cue glide into place a couple of seconds behind them, and when they shoot you see the cue pull back and strike before the balls move. The owner can turn the live aim off in Game settings if the site feels slow.',
