@@ -18,12 +18,14 @@
 <!-- DROPI2_PATCHED -->
 <!-- DROPJ_PATCHED -->
 <!-- DROPJ2_PATCHED -->
+<!-- DROPK_PATCHED -->
+<!-- DROPL_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-18-b">
+  <meta name="build" content="2026-12-18-c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -81,6 +83,9 @@
     .chrow.on { background: var(--hover); color: var(--text); font-weight: 600; }
     .chrow.on::before { content: ""; position: absolute; left: -8px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
     .chrow.unread { color: var(--text); font-weight: 600; }
+    .tbadge { background: #f5a524; color: #231800; font-size: 10px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; padding: 2px 7px; border-radius: 10px; animation: tpulse 1.8s ease-in-out infinite; white-space: nowrap; }
+    @keyframes tpulse { 0%, 100% { opacity: 1 } 50% { opacity: .55 } }
+    @media (prefers-reduced-motion: reduce) { .tbadge { animation: none; } }
     .chname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .chlock { color: var(--muted); display: inline-flex; }
     .chlock svg { width: 12px; height: 12px; }
@@ -926,17 +931,9 @@
     .gfpill { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; background: rgba(5, 15, 30, .82); font-size: 12.5px; color: #eef6ff; }
     .gfpill small { color: #a9c9e8; font-size: 11px; }
     .gfopp.turn .gfpill { box-shadow: 0 0 0 2px #f6c933; }
-    .gfpondbox { position: relative; width: 100%; max-width: 520px; margin: 4px auto 8px; aspect-ratio: 2.2; border-radius: 50%; border: 6px solid rgba(160, 215, 255, .22); background: radial-gradient(ellipse at 50% 40%, #1d8fc9, #0d5f9a 55%, #08406e); box-shadow: inset 0 0 40px rgba(0, 20, 60, .5), 0 8px 20px rgba(0, 0, 0, .4); overflow: hidden; }
+    .gfpondbox { position: relative; width: 100%; max-width: 660px; margin: 4px auto 8px; aspect-ratio: 1000 / 524; } .gfsvg { display: block; width: 100%; height: 100%; }
     .gfdeck { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 2; }
     .gfdeck small { font-size: 11px; letter-spacing: .1em; font-weight: 700; color: #dff3ff; }
-    .gfrip { position: absolute; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .26); } .gfrip.a { left: 18%; top: 56%; width: 22%; height: 18%; } .gfrip.b { right: 14%; top: 22%; width: 26%; height: 20%; }
-    .gfish { position: absolute; left: 6%; width: 11%; min-width: 30px; z-index: 1; } .gfish svg { display: block; width: 100%; }
-    body.anim-all .gfish { animation: gfSwim var(--dur, 12s) ease-in-out var(--dly, 0s) infinite; }
-    body.anim-all .gfish .ft { transform-box: fill-box; transform-origin: 0 50%; animation: gfTail .55s ease-in-out infinite alternate; }
-    body.anim-all .gfrip { animation: gfRip 5s ease-out infinite; } body.anim-all .gfrip.b { animation-delay: 2.2s; }
-    @keyframes gfSwim { 0% { left: 6%; transform: scaleX(1); } 48% { left: 78%; transform: scaleX(1); } 50% { left: 78%; transform: scaleX(-1); } 98% { left: 6%; transform: scaleX(-1); } 100% { left: 6%; transform: scaleX(1); } }
-    @keyframes gfTail { from { transform: skewY(-14deg); } to { transform: skewY(14deg); } }
-    @keyframes gfRip { 0% { transform: scale(.7); opacity: .8; } 100% { transform: scale(1.25); opacity: 0; } }
     .gfbookbar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: max-content; max-width: 100%; margin: 0 auto 6px; padding: 6px 16px; border-radius: 99px; background: rgba(5, 20, 40, .72); border: 1px solid rgba(120, 190, 255, .26); color: #cfe6fb; font-size: 12px; }
     .gfbl { font-size: 11px; letter-spacing: .14em; font-weight: 700; color: #f6c933; }
     .gfbadge { background: #fff; color: #10243a; border-radius: 5px; padding: 2px 8px; font-weight: 800; }
@@ -2975,6 +2972,34 @@
       .shmain { padding: 0 14px 22px; } .shfeat { height: 300px; } .shsl { padding: 0 20px 52px; align-items: flex-start; padding-top: 22px; } .shtx { width: 100%; } .shtx p { display: none; } .shtx h2 { font-size: 24px; margin: 8px 0 12px; } .shart { display: none; }
       .shfn { left: 20px; right: 16px; } .shctl { margin-left: 0; } .shgrid { grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 12px; } .shpv { height: 140px; } .shpool { width: 150px; }
     }
+
+    /* ---- coins: send, owner, history, bonus */
+    .cncard { max-width: 400px; width: calc(100% - 32px); }
+    .cncard .field.col { margin: 10px 0; }
+    .cnnote { margin: 4px 0 10px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+    .cnbig { font-size: 40px; font-weight: 800; text-align: center; margin: 6px 0 2px; letter-spacing: -.5px; }
+    .cnrow { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .cnerr { display: block; color: #f0616d; min-height: 16px; margin-top: 4px; }
+    .cnhist { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px; }
+    .cnrowh { display: flex; align-items: baseline; gap: 8px; font-size: 13px; }
+    .cnrowh .cnwhat { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+    .cnpos { color: #3dd68c; font-variant-numeric: tabular-nums; } .cnneg { color: #f0616d; font-variant-numeric: tabular-nums; }
+    .cnwhen { color: var(--muted); font-style: normal; font-size: 11px; width: 28px; text-align: right; }
+
+    /* ---- framed game screens (every game except Pool) ---- */
+    .frtags, .frpills { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lbframed .lbptop { gap: 10px; }
+    .lbframed .lbptitle { font-size: 17px; }
+    .gcard.fr:not(.mpg) > .ghead { display: none; }
+    .gcard.fr.mpg > .ghead > span:first-child, .gcard.fr .ghead .gchip.rk { display: none; }
+    .frpanels { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .frd { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; box-shadow: inset 0 -2px 3px rgba(0,0,0,.3); }
+    .frchips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .frletters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .frletters b { min-width: 26px; height: 26px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+    .frletters b.ok { background: #1f6b3a; color: #fff; } .frletters b.no { background: #7a2a2d; color: #fff; }
+    .lbframed .lbplaycols.pool2 { align-items: start; }
+    @media (max-width: 640px) { .lbframed .lbptop { flex-wrap: wrap; row-gap: 8px; } .lbframed .lbptitle { font-size: 15px; white-space: nowrap; } .lbframed .lbptop .grow { display: none; } .lbframed .frpills { margin-left: auto; } .frtags .ptag, .frpills .ppill { font-size: 10px; padding: 3px 9px; } }
 /*LOBBYCSS_END*/
   </style>
 </head>
@@ -3200,6 +3225,7 @@
     <div class="field"><label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step="0.05"><button id="sTest" class="btn ghost" type="button">Test</button></div>
     <div class="field"><label></label><label><input id="sDesktop" type="checkbox"> Desktop notifications</label></div>
     <div class="field"><label></label><label><input id="sMentions" type="checkbox"> Only notify when I'm @mentioned</label></div>
+    <div class="field"><label></label><label><input id="sTurn" type="checkbox"> Alert me when it's my turn in a game</label></div>
 
     <h3>Images</h3>
     <div class="field"><label></label><label><input id="sAnyImg" type="checkbox"> Load images from any website automatically</label></div>
@@ -3277,7 +3303,7 @@
     set(k, v) { mem[k] = v; try { localStorage.setItem('chat.' + k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  const defaults = { name: '', avatar: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)], accent: '#5865f2', theme: 'dark', font: 15, compact: false, h24: false, sound: true, volume: 0.5, desktop: false, mentionsOnly: false, anyImg: false, layout: 'auto' };
+  const defaults = { name: '', avatar: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)], accent: '#5865f2', theme: 'dark', font: 15, compact: false, h24: false, sound: true, turnAlert: true, volume: 0.5, desktop: false, mentionsOnly: false, anyImg: false, layout: 'auto' };
   const S = Object.assign({}, defaults, store.get('settings', {}));
   function saveS() { store.set('settings', S); queueSync(); }
   let session = store.get('session', ''), acct = store.get('acct', null), authDead = false;
@@ -3371,7 +3397,7 @@
     document.querySelectorAll('#sTheme button').forEach(b => b.classList.toggle('on', b.dataset.v === S.theme));
     document.querySelectorAll('#sLayout button').forEach(b => b.classList.toggle('on', b.dataset.v === S.layout));
     $('#sFont').value = S.font; $('#sCompact').checked = S.compact; $('#s24h').checked = S.h24;
-    $('#sSound').checked = S.sound; $('#sVol').value = S.volume; $('#sDesktop').checked = S.desktop; $('#sMentions').checked = S.mentionsOnly;
+    $('#sSound').checked = S.sound; $('#sVol').value = S.volume; $('#sDesktop').checked = S.desktop; $('#sMentions').checked = S.mentionsOnly; $('#sTurn').checked = S.turnAlert !== false;
     $('#sAnyImg').checked = S.anyImg;
     refreshAdminUI();
     $('#settings').classList.add('open');
@@ -3398,6 +3424,7 @@
     $('#sVol').addEventListener('input', e => { S.volume = +e.target.value; saveS(); });
     $('#sTest').addEventListener('click', () => { unlockAudio(); ping(); });
     $('#sMentions').addEventListener('change', e => { S.mentionsOnly = e.target.checked; saveS(); });
+    $('#sTurn').addEventListener('change', e => { S.turnAlert = e.target.checked; saveS(); if (!e.target.checked) updateTitle(); });
     $('#sAnyImg').addEventListener('change', e => { S.anyImg = e.target.checked; saveS(); renderAll(); });
     $('#sDesktop').addEventListener('change', e => {
       if (!e.target.checked) { S.desktop = false; saveS(); return; }
@@ -3721,7 +3748,7 @@
 
   function renderChannels() {
     renderHeader(); updateComposer();
-    const sig = JSON.stringify(channels) + channel + JSON.stringify(unreadCounts) + me.admin + JSON.stringify(chMutes);
+    const sig = JSON.stringify(channels) + channel + JSON.stringify(unreadCounts) + me.admin + JSON.stringify(chMutes) + turnsWaiting;
     if (sig === chSig) return; chSig = sig;
     const bellBtn = $('#chBell'); bellBtn.innerHTML = svg(chMute(channel) ? 'bellOff' : 'bell');
     const box = $('#channels'); box.innerHTML = '';
@@ -3733,6 +3760,7 @@
       const rt = el('span', null, 'rt');
       if (ms) { const m = el('span', null, 'chmuted'); m.innerHTML = svg('bellOff'); m.title = ms === 'mentions' ? 'Only @mentions notify you' : 'Muted'; rt.append(m); }
       if (c.adminOnly) { const l = el('span', null, 'chlock'); l.innerHTML = svg('lock'); l.title = 'Only admins can post'; rt.append(l); }
+      if (c.games && turnsWaiting > 0 && S.turnAlert !== false) rt.append(el('span', turnsWaiting > 1 ? 'Your turn ×' + turnsWaiting : 'Your turn', 'tbadge'));
       if (bd.n) rt.append(el('span', bd.n > 99 ? '99+' : String(bd.n), 'ubadge' + (bd.mention ? ' mention' : '')));
       const bell = el('button', null, 'icon cfg'); bell.type = 'button'; bell.title = 'Mute options'; bell.innerHTML = svg(ms ? 'bellOff' : 'bell');
       bell.addEventListener('click', ev => { ev.stopPropagation(); chMenu(bell, c); });
@@ -4575,6 +4603,7 @@ var POOL = (function () {
       const mpOpen = !!(g.mp && g.st === 'open'), mpClosed = !!(g.mp && (g.st === 'cancelled' || g.st === 'expired' || (mpOpen && Date.now() - g.ts > MP_OPEN_MS)));
       const exp = g.st === 'invite' && Date.now() - g.ts > INVITE_MS, view = mpClosed ? 'closed' : mpOpen ? 'open' : exp ? 'expired' : g.st === 'invite' ? 'invite' : 'game';
       const sig = nm.text + '|' + view + '|' + me.uid + '|' + (c.mpv ? JSON.stringify(c.mpv) : '');
+      if (c.onUpdate) { try { c.onUpdate(g, view); } catch (e) {} }
       if (sig === c.sig) return; c.sig = sig;
       c.el.classList.toggle('note', g.t === 'note'); c.el.classList.toggle('poolcard', g.t === 'pool');
       c.buildHead(g, view);
@@ -4591,6 +4620,7 @@ var POOL = (function () {
       }
       c.el.classList.toggle('pview', c.kind === 'pool');   /* the Pool screen has its own header, so the plain card header is hidden */
       c.buildFoot(g, view); spectateUpdate(c, g, view);
+      c.el.classList.toggle('mpg', !!g.mp);
     };
     c.buildHead = function (g, view) {
       c.head.innerHTML = '';
@@ -4727,7 +4757,7 @@ var POOL = (function () {
       const row = gh('div', 'rpsrow'), picked = pi >= 0 && g.pk[pi];
       ['r', 'p', 's'].forEach(k => {
         const bt = gh('button', 'rpsb'); bt.type = 'button'; bt.append(RPS_E[k], gh('small', null, RPS_N[k])); bt.disabled = pi < 0 || !!picked;
-        bt.addEventListener('click', ev => { ev.stopPropagation(); gameAct(c, 'pick', { c: k }); }); row.append(bt);
+        bt.addEventListener('click', ev => { ev.stopPropagation(); gameAct(c, 'pick', { c: k }, g1 => { if (pi >= 0 && Array.isArray(g1.pk)) g1.pk[pi] = 1; }); }); row.append(bt);
       });
       gb.append(row);
       const other = pi >= 0 ? g.pk[1 - pi] : 0;
@@ -5634,11 +5664,123 @@ var POOL = (function () {
   }
 
   /* ----- Go Fish ----- */
-  const FISH = [['#ff9a3c', '#ffbe55', 14, 0, 9, 0], ['#5fe0c8', '#9ff0de', 12, 4, 13, -3], ['#ff7aa8', '#ffb0cc', 18, 2, 11, -6], ['#ffd84a', '#fff08a', 10, 6, 15, -9]];
-  function fishEl(f, i) {
-    const w = gh('div', 'gfish'); w.style.top = f[2] + '%'; w.style.setProperty('--dur', f[4] + 's'); w.style.setProperty('--dly', f[5] + 's');
-    w.innerHTML = '<svg viewBox="0 0 40 20"><path d="M2 10C8 1 22 1 30 10C22 19 8 19 2 10Z" fill="' + f[0] + '"/><path class="ft" d="M28 10L39 2L36 10L39 18Z" fill="' + f[1] + '"/><circle cx="9" cy="8.4" r="1.5" fill="#10243a"/></svg>';
-    return w;
+  /** The pond. Nine fish that really swim: each body bends in a wave from head to tail, the tail fin and side fins move with it,
+      and every fish steers toward a random spot, glides, pauses and picks another. Drawn as one SVG about 30 times a second. */
+  function gfPond() {
+    const NF = document.documentElement.classList.contains('mobile') ? 6 : 9;
+    
+    let seed=(Math.random()*4294967296)>>>0;const R=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+    const CX=500,CY=262,RX=440,RY=196;
+    const SPEC=[
+     {n:'gold',c:'#ff8a2a',d:'#d85a10',l:'#ffc27a',f:'#ff6a1a',bands:[],tail:1.0,L:100},
+     {n:'clown',c:'#ff7a1c',d:'#c24a08',l:'#ffb070',f:'#ff7a1c',bands:[[.2,.3],[.5,.6],[.78,.84]],tail:.7,L:84},
+     {n:'tang',c:'#2f7de0',d:'#1a4aa8',l:'#7fb8ff',f:'#ffd23a',bands:[[.42,.5]],tail:.8,L:100},
+     {n:'yellow',c:'#ffd23a',d:'#d9a010',l:'#fff0a0',f:'#ffb61e',bands:[],tail:.7,L:78},
+     {n:'pink',c:'#ff7fa8',d:'#d6477a',l:'#ffc2d6',f:'#ff5b92',bands:[],tail:1.0,L:92},
+     {n:'teal',c:'#3fd0b8',d:'#1c9a8a',l:'#9af0e0',f:'#2ab8a2',bands:[[.55,.62]],tail:.8,L:96},
+     {n:'violet',c:'#a67aff',d:'#6c42d0',l:'#d4bcff',f:'#8a5aff',bands:[],tail:.9,L:74},
+     {n:'gold',c:'#ffb02a',d:'#e08410',l:'#ffe08a',f:'#ff9a1a',bands:[[.3,.38]],tail:1.0,L:70},
+     {n:'tang',c:'#35a6e8',d:'#1c6eb0',l:'#98dcff',f:'#ffe14a',bands:[],tail:.8,L:64},
+     {n:'clown',c:'#ff6a3c',d:'#b83a14',l:'#ffa888',f:'#ff6a3c',bands:[[.22,.3],[.6,.66]],tail:.7,L:60}];
+    const inPond=(x,y,k)=>((x-CX)/(RX*k))**2+((y-CY)/(RY*k))**2<1;
+    const pick=()=>{for(;;){const x=CX+(R()*2-1)*RX*.85,y=CY+(R()*2-1)*RY*.85;if(inPond(x,y,.86)&&!(Math.abs(x-CX)<150&&Math.abs(y-CY)<125))return[x,y]}};
+    const pickFar=(self)=>{let best=null,bs=-1;for(let k=0;k<16;k++){const c=pick();let m=1e9;for(const g of fish){if(g===self)continue;m=Math.min(m,Math.hypot(c[0]-g.x,c[1]-g.y),Math.hypot(c[0]-g.tx,c[1]-g.ty))}
+     if(self)m=Math.min(m,Math.hypot(c[0]-self.x,c[1]-self.y)*1.2); if(m>bs){bs=m;best=c}}return best};
+    const fish=SPEC.slice(0,NF).map((sp,i)=>{const [x,y]=pick();const t=pick();return{sp,x,y,th:R()*6.28,v:20,tx:t[0],ty:t[1],ph:R()*6.28,gl:R()*6.28,pause:0,turn:0,spd:.8+R()*.5,z:i}});
+    function step(dt,T){for(const f of fish){
+      let dx=f.tx-f.x,dy=f.ty-f.y,d=Math.hypot(dx,dy);
+      if(d<40){const t=pickFar(f);f.tx=t[0];f.ty=t[1];if(R()<.3)f.pause=.8+R()*1.4}
+      // separation + keep in pond
+      let ax=0,ay=0;for(const g of fish){if(g===f)continue;const ex=f.x-g.x,ey=f.y-g.y,e=Math.hypot(ex,ey);const m=(f.sp.L+g.sp.L)*.8;if(e<m&&e>1){ax+=ex/e*(m-e)/m*1.6;ay+=ey/e*(m-e)/m*1.6}}
+      const ox=(f.x-CX)/RX,oy=(f.y-CY)/RY,oo=ox*ox+oy*oy;if(oo>.62){ax-=ox*(oo-.62)*14;ay-=oy*(oo-.62)*14}
+      if(Math.abs(f.x-CX)<110&&Math.abs(f.y-CY)<100){ax+=Math.sign(f.x-CX||1)*.25;ay+=Math.sign(f.y-CY||1)*.25}
+      const want=Math.atan2(dy+ay*70,dx+ax*70);
+      let da=want-f.th;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+      const maxT=1.9*dt; const tr=Math.max(-maxT,Math.min(maxT,da*3*dt*1.0));
+      f.th+=tr; f.turn=f.turn*.9+(tr/dt)*.1;
+      f.gl+=dt*(0.7+f.spd*.5);
+      const burst=.5+.5*Math.sin(f.gl);
+      let v=f.sp.L*(f.pause>0?0.15:(.28+.55*burst))*f.spd; if(f.pause>0)f.pause-=dt;
+      if(Math.abs(da)>1.2)v*=.55;
+      f.v+=(v-f.v)*Math.min(1,dt*3);
+      f.x+=Math.cos(f.th)*f.v*dt;f.y+=Math.sin(f.th)*f.v*dt;{const qx=(f.x-CX)/(RX*.9),qy=(f.y-CY)/(RY*.84),qq=Math.hypot(qx,qy);if(qq>1){f.x=CX+(f.x-CX)/qq;f.y=CY+(f.y-CY)/qq}}
+      f.ph+=dt*(5+f.v/f.sp.L*9);
+    }}
+    function body(f){const L=f.sp.L,N=16,pts=[];const sw=Math.min(1,f.v/(L*.6));const a=.02+.04*sw;
+      for(let i=0;i<=N;i++){const s=i/N;const lat=a*L*(.1+.9*Math.pow(s,1.5))*Math.sin(2*Math.PI*.85*s-f.ph)+(-f.turn*.05)*L*s*s*.9;pts.push([-s*L*.9,lat])}
+      // tangent frames
+      const fr=pts.map((p,i)=>{const q=pts[Math.min(N,i+1)],o=pts[Math.max(0,i-1)];let tx=q[0]-o[0],ty=q[1]-o[1];const l=Math.hypot(tx,ty)||1;return{x:p[0],y:p[1],tx:tx/l,ty:ty/l,nx:-ty/l,ny:tx/l}});
+      return fr}
+    const wprof=(s,L)=>{const k=s<.3?(1-((s-.3)/.3)**2):(1-((s-.3)/.7)**2);return L*.15*Math.pow(Math.max(0,k),.62)+L*.028}
+    const P=(f,x,y)=>{const c=Math.cos(f.th),s=Math.sin(f.th);return[f.x+x*c-y*s,f.y+x*s+y*c]};
+    const pt=(f,x,y)=>{const q=P(f,x,y);return q[0].toFixed(1)+','+q[1].toFixed(1)};
+    function drawFish(f,T){const sp=f.sp,L=sp.L,fr=body(f),N=fr.length-1;
+      const top=[],bot=[];for(let i=0;i<=N;i++){const s=i/N,w=wprof(s,L),F=fr[i];top.push(pt(f,F.x+F.nx*w,F.y+F.ny*w));bot.push(pt(f,F.x-F.nx*w,F.y-F.ny*w))}
+      const outline='M'+top.join(' L')+' L'+bot.slice().reverse().join(' L')+'Z';
+      let g='';
+      // tail fin
+      const E=fr[N],al=Math.atan2(E.ty,E.tx),lag=(Math.sin(f.ph-1.3))*.16;
+      const tl=L*.34*sp.tail,tw=L*.24*sp.tail;
+      const tp=(x,y)=>{const c=Math.cos(al+lag),s=Math.sin(al+lag);return pt(f,E.x+x*c-y*s,E.y+x*s+y*c)};
+      g+='<path d="M'+tp(-2,-L*.025)+' C'+tp(tl*.35,-tw*.55)+' '+tp(tl*.85,-tw*1.05)+' '+tp(tl*1.05,-tw*.9)+' Q'+tp(tl*.62,0)+' '+tp(tl*1.05,tw*.9)+' C'+tp(tl*.85,tw*1.05)+' '+tp(tl*.35,tw*.55)+' '+tp(-2,L*.025)+'Z" fill="'+sp.f+'" opacity=".82" stroke="'+sp.d+'" stroke-width=".8"/>';
+      for(let k=-2;k<=2;k++)g+='<path d="M'+tp(2,0)+' L'+tp(tl*.95,k*tw*.34)+'" stroke="'+sp.d+'" stroke-width=".6" opacity=".35"/>';
+      // dorsal + anal fin
+      const fin=(s0,s1,side,h)=>{const a=[],b=[];for(let i=0;i<=6;i++){const s=s0+(s1-s0)*i/6,ii=Math.round(s*N),F=fr[ii],w=wprof(s,L);const hh=h*Math.sin(Math.PI*i/6)*(1+.15*Math.sin(f.ph*1.3+i));a.push(pt(f,F.x+side*F.nx*(w-1),F.y+side*F.ny*(w-1)));b.push(pt(f,F.x+side*F.nx*(w+hh),F.y+side*F.ny*(w+hh)))}
+       return'<path d="M'+a.join(' L')+' L'+b.slice().reverse().join(' L')+'Z" fill="'+sp.f+'" opacity=".8" stroke="'+sp.d+'" stroke-width=".7"/>'};
+      g+=fin(.3,.66,1,L*.13)+fin(.62,.8,-1,L*.08);
+      // body
+      g+='<path d="'+outline+'" fill="'+sp.c+'" stroke="'+sp.d+'" stroke-width="1.2" stroke-linejoin="round"/>';
+      // bands
+      for(const [a0,a1] of sp.bands){const i0=Math.round(a0*N),i1=Math.round(a1*N);const t=[],b=[];for(let i=i0;i<=i1;i++){const s=i/N,w=wprof(s,L),F=fr[i];t.push(pt(f,F.x+F.nx*w,F.y+F.ny*w));b.push(pt(f,F.x-F.nx*w,F.y-F.ny*w))}
+        g+='<path d="M'+t.join(' L')+' L'+b.reverse().join(' L')+'Z" fill="#fff" opacity=".88" stroke="#222" stroke-width="1"/>'}
+      // belly + back shading
+      const bl=[],bk=[];for(let i=2;i<=N-3;i++){const s=i/N,w=wprof(s,L),F=fr[i];bl.push(pt(f,F.x-F.nx*w*.98,F.y-F.ny*w*.98));bk.push(pt(f,F.x-F.nx*w*.35,F.y-F.ny*w*.35))}
+      g+='<path d="M'+bl.join(' L')+' L'+bk.slice().reverse().join(' L')+'Z" fill="'+sp.l+'" opacity=".55"/>';
+      const tk=[],tm=[];for(let i=2;i<=N-3;i++){const s=i/N,w=wprof(s,L),F=fr[i];tk.push(pt(f,F.x+F.nx*w*.98,F.y+F.ny*w*.98));tm.push(pt(f,F.x+F.nx*w*.4,F.y+F.ny*w*.4))}
+      g+='<path d="M'+tk.join(' L')+' L'+tm.slice().reverse().join(' L')+'Z" fill="'+sp.d+'" opacity=".38"/>';
+      // scale sheen
+      for(let i=3;i<N-4;i+=2){const s=i/N,w=wprof(s,L),F=fr[i];const a=pt(f,F.x+F.nx*w*.2,F.y+F.ny*w*.2),b=pt(f,F.x-F.nx*w*.05,F.y-F.ny*w*.05);g+='<path d="M'+a+' Q'+pt(f,F.x+F.tx*-3,F.y)+' '+b+'" stroke="#fff" stroke-width=".7" fill="none" opacity=".22"/>'}
+      // gill
+      {const F=fr[Math.round(.2*N)],w=wprof(.2,L);g+='<path d="M'+pt(f,F.x+F.nx*w*.8,F.y+F.ny*w*.8)+' Q'+pt(f,F.x+F.tx*-L*.05,F.y+F.ty*-L*.05)+' '+pt(f,F.x-F.nx*w*.7,F.y-F.ny*w*.7)+'" stroke="'+sp.d+'" stroke-width="1.1" fill="none" opacity=".7"/>'}
+      // pectoral fin
+      {const F=fr[Math.round(.26*N)],w=wprof(.26,L),fl=Math.sin(f.ph*1.6)*.5;const bx=F.x-F.nx*w*.55,by=F.y-F.ny*w*.55;const q=(x,y)=>{const c=Math.cos(fl),s=Math.sin(fl);return pt(f,bx+(x*c-y*s)*-1,by+(x*s+y*c)+0)};
+       g+='<path d="M'+pt(f,bx,by)+' Q'+q(L*.1,L*.1)+' '+q(L*.2,L*.15)+' Q'+q(L*.14,L*.02)+' '+pt(f,bx,by)+'Z" fill="'+sp.f+'" opacity=".85" stroke="'+sp.d+'" stroke-width=".7"/>'}
+      // eye
+      {const F=fr[Math.round(.07*N)],w=wprof(.07,L);const ex=F.x+F.nx*w*.2+F.tx*-0,ey=F.y+F.ny*w*.2;const e=P(f,ex-L*.01,ey);const r=L*.05;
+       g+='<circle cx="'+e[0].toFixed(1)+'" cy="'+e[1].toFixed(1)+'" r="'+(r*1.25).toFixed(1)+'" fill="#fff" stroke="#0004" stroke-width=".6"/><circle cx="'+(e[0]+Math.cos(f.th)*r*.35).toFixed(1)+'" cy="'+(e[1]+Math.sin(f.th)*r*.35).toFixed(1)+'" r="'+(r*.75).toFixed(1)+'" fill="#10131a"/><circle cx="'+(e[0]+r*.1).toFixed(1)+'" cy="'+(e[1]-r*.35).toFixed(1)+'" r="'+(r*.28).toFixed(1)+'" fill="#fff"/>'}
+      // mouth
+      {const F=fr[0];const m=P(f,F.x+L*.012,F.y);g+='<circle cx="'+m[0].toFixed(1)+'" cy="'+m[1].toFixed(1)+'" r="1.6" fill="'+sp.d+'"/>'}
+      // shadow
+      const sh=P(f,-L*.3,L*.5);
+      return'<ellipse cx="'+(sh[0]+8).toFixed(1)+'" cy="'+(sh[1]+16).toFixed(1)+'" rx="'+(L*.4).toFixed(1)+'" ry="'+(L*.08).toFixed(1)+'" fill="#021018" opacity=".28"/>'+g}
+    
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 1000 524'); svg.setAttribute('class', 'gfsvg'); svg.setAttribute('aria-hidden', 'true');
+    const box = gh('div', 'gfpondbox'); box.append(svg);
+    function markup(T) {
+      let o='<defs><radialGradient id=gfpg cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#2a8ac4"/><stop offset=".6" stop-color="#0f5a92"/><stop offset="1" stop-color="#083a66"/></radialGradient><clipPath id=gfpc><ellipse cx="'+CX+'" cy="'+CY+'" rx="'+RX+'" ry="'+RY+'"/></clipPath><radialGradient id=gfcg cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bfeaff" stop-opacity=".35"/><stop offset="1" stop-color="#bfeaff" stop-opacity="0"/></radialGradient></defs>';
+      o+='<ellipse cx="'+CX+'" cy="'+CY+'" rx="'+(RX+12)+'" ry="'+(RY+12)+'" fill="#0c4a7a" opacity=".7"/><ellipse cx="'+CX+'" cy="'+CY+'" rx="'+RX+'" ry="'+RY+'" fill="url(#gfpg)" stroke="#5fb0e8" stroke-width="3"/><g clip-path="url(#gfpc)">';
+  for(let i=0;i<9;i++){const x=CX+Math.sin(T*.35+i*1.7)*RX*.7,y=CY+Math.cos(T*.28+i*2.3)*RY*.6;o+='<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="'+(70+i*8)+'" ry="'+(26+i*3)+'" fill="url(#cg)"/>'}
+  const order=fish.slice().sort((a,b)=>a.y-b.y);for(const f of order)o+=drawFish(f,T);
+  for(let i=0;i<14;i++){const bx=CX-380+((i*97)%760),by=CY+170-((T*22+i*53)%330);o+='<circle cx="'+(bx+Math.sin(T+i)*5).toFixed(0)+'" cy="'+by.toFixed(0)+'" r="'+(2+i%3)+'" fill="none" stroke="#cfeaff" stroke-width="1" opacity=".5"/>'}
+  o+='</g>';
+      return o;
+    }
+    let sim = 0, T = 0, prev = 0, lastDraw = 0, gone = 0, still = false;
+    const animOn = () => document.body.classList.contains('anim-all');
+    const adv = t => { while (sim < t - 1e-6) { step(1 / 60, sim); sim += 1 / 60; } };
+    adv(3); svg.innerHTML = markup(3);   /* start with the fish already spread out */
+    function loop(ts) {
+      if (!box.isConnected) { if (++gone > 60) return; } else gone = 0;   /* the pond is rebuilt in place on every update, so only a long absence stops it */
+      requestAnimationFrame(loop);
+      if (!box.isConnected || document.hidden || !box.offsetParent) { prev = ts; return; }   /* a pond nobody can see (another tab, or hidden behind the lobby) does no drawing */
+      if (!animOn()) { if (!still) { still = true; } return; }
+      still = false;
+      const dt = Math.min(0.1, Math.max(0, (ts - (prev || ts)) / 1000)); prev = ts; T += dt;
+      if (ts - lastDraw < 30) return; lastDraw = ts;
+      adv(3 + T); svg.innerHTML = markup(3 + T);
+    }
+    requestAnimationFrame(loop);
+    return box;
   }
   RENDER.gofish = function (gb, g, c) {
     if (c && c.el) c.el.classList.add('th-gf');
@@ -5653,8 +5795,8 @@ var POOL = (function () {
       o.append(fan, pl); opps.append(o);
     });
     if (opps.childNodes.length) gb.append(opps);
-    const pond = gh('div', 'gfpondbox'); pond.append(gh('i', 'gfrip a'), gh('i', 'gfrip b'));
-    FISH.forEach((f, i) => pond.append(fishEl(f, i)));
+    if (!c.gfPond) c.gfPond = gfPond();   /* the same pond is put back on every update, so the fish keep swimming instead of starting over */
+    const pond = c.gfPond; pond.querySelectorAll('.gfdeck').forEach(x => x.remove());
     const deck = gh('div', 'gfdeck'); deck.append(gh('div', 'pc back', ''), gh('small', null, 'POND · ' + g.sk)); pond.append(deck);
     gb.append(pond);
     const all = []; g.p.forEach((p, i) => g.bk[i].forEach(r => all.push(r)));
@@ -5998,6 +6140,8 @@ var POOL = (function () {
     if (!preview) {
       if (uid === me.uid) { const b = el('button', 'Edit profile', 'btn'); b.type = 'button'; b.addEventListener('click', () => { closeProfile(); openProfEdit(); }); act.append(b); }
       else if (me.admin && p.role !== 'bot') { const b = el('button', 'Manage…', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => userMenu(b, uid, p.display, userInfo(uid, null))); act.append(b); }
+      if (uid !== me.uid && p.role !== 'bot' && acct) { const b = el('button', 'Send coins', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => { closeProfile(); coinSend(uid, p.display); }); act.append(b); }
+      if (me.owner && p.role !== 'bot') { const b = el('button', 'Coins…', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => { closeProfile(); coinOwner(uid, p.display); }); act.append(b); }
       if (me.owner && p.role !== 'bot') { const b = el('button', 'Badges…', 'btn ghost'); b.type = 'button'; b.addEventListener('click', () => ownerBadges(uid, p)); act.append(b); }
     }
     if (act.children.length) body.append(act);
@@ -8108,8 +8252,9 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const w = LB.wallet; if (!w) return;
     const pop = el('div', null, 'lbpop'); pop.id = 'lbPop';
     pop.append(el('div', 'Your coins', 'lbph'), el('div', fmtN(w.c) + ' 🪙', 'lbpbig'));
-    if (w.bonus) { const b = el('button', 'Claim daily bonus (+' + w.daily + ')', 'gbtn pri'); b.type = 'button'; b.addEventListener('click', () => { b.disabled = true; api('dailyBonus', {}).then(r => { if (r && r.ok) { LB.wallet = r.wallet; toast('+' + r.amount + ' coins'); } else toast('Already claimed today.'); pop.remove(); lbRenderBar(); lbRender(); }); }); pop.append(b); }
+    if (w.bonus) { const b = el('button', 'Claim daily bonus (+' + w.daily + (w.streak > 1 ? ' · day ' + w.streak : '') + ')', 'gbtn pri'); b.type = 'button'; b.addEventListener('click', () => { b.disabled = true; api('dailyBonus', {}).then(r => { if (r && r.ok) { LB.wallet = r.wallet; toast('+' + r.amount + ' coins'); } else toast('Already claimed today.'); pop.remove(); lbRenderBar(); lbRender(); }); }); pop.append(b); }
     lbXpTrade(pop, () => { pop.remove(); lbRenderBar(); });
+    try { coinHistoryInto(pop); } catch (e) {}
     const bar = lbBar.getBoundingClientRect(); pop.style.top = (bar.bottom + 6) + 'px';
     document.body.append(pop);
     setTimeout(() => { const close = ev => { if (!pop.contains(ev.target) && !anchor.contains(ev.target)) { pop.remove(); document.removeEventListener('mousedown', close); } }; document.addEventListener('mousedown', close); }, 0);
@@ -8354,19 +8499,24 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const card = makeCard(m), wrap = el('div', null, 'lbplay');
     const top = el('div', null, 'lbptop'), back = el('button', '← Back to lobby', 'gbtn sm'); back.type = 'button'; back.addEventListener('click', () => { lbClosePlay(); });
     const g0 = gameOf(m); top.append(back, el('span', (GAME_ICON[g0 && g0.t] || '🎮') + ' ' + ((g0 && GAME_NAME[g0.t]) || 'Game'), 'lbptitle'), el('span', null, 'grow'));
-    const hint = el('small', 'Live game · updates every second or so'); top.append(hint);
-    const fsb = el('button', '⛶ Fullscreen', 'gbtn sm lbfsb'); fsb.type = 'button'; fsb.title = 'Fill the whole screen (Esc to leave)'; fsb.addEventListener('click', () => lbToggleFull()); top.append(fsb);
+    const fr = (g0 && g0.t !== 'pool' && g0.t !== 'note' && RENDER[g0.t]) ? frMake(card, g0) : null;   /* every game except Pool gets the framed screen: tags and pills on top, panels on the right */
+    const fsb = el('button', '⛶ Fullscreen', 'gbtn sm lbfsb'); fsb.type = 'button'; fsb.title = 'Fill the whole screen (Esc to leave)'; fsb.addEventListener('click', () => lbToggleFull());
+    if (fr) { top.insertBefore(fr.tags, top.lastChild); top.append(fr.pills, fsb); wrap.classList.add('lbframed'); card.el.classList.add('fr'); }
+    else { const hint = el('small', 'Live game · updates every second or so'); top.append(hint, fsb); }
     wrap.append(top);
     const stage = el('div', null, 'lbstage g-' + (g0 ? g0.t : '')), fit = el('div', null, 'lbfit'), fin = el('div', null, 'lbfit-in' + (g0 && g0.t === 'pool' ? ' wide' : '')); fin.append(card.el); fit.append(fin); stage.append(fit);
     const chat = m.to ? null : lbTableChat(m);   /* practice and solo tables are private to one person, so they get no chat */
     const isPool = !!(g0 && g0.t === 'pool');
-    const cols = el('div', null, 'lbplaycols' + (chat || isPool ? '' : ' single') + (isPool ? ' pool2' : '')); cols.append(stage);
-    if (isPool) {   /* Pool has a right-hand column: the Potted, Shot log and How to shoot panels, then the table chat below them */
+    const cols = el('div', null, 'lbplaycols' + (chat || isPool || fr ? '' : ' single') + (isPool || fr ? ' pool2' : '')); cols.append(stage);
+    if (fr) {   /* the panels first, then the table chat underneath */
+      const right = el('div', null, 'lbright'); right.append(fr.panels); if (chat) right.append(chat.el); cols.append(right);
+      card.onUpdate = (g, view) => fr.update(g, view);
+    } else if (isPool) {   /* Pool has a right-hand column: the Potted, Shot log and How to shoot panels, then the table chat below them */
       const right = el('div', null, 'lbright'); if (chat) right.append(chat.el); cols.append(right);
       card.onPool = pv => { try { right.insertBefore(pv.side, right.firstChild); } catch (e) {} };
     } else if (chat) cols.append(chat.el);
     wrap.append(cols);
-    card.update(m); LB.play = { id: id, card: card, wrap: wrap, chat: chat, stage: stage, fit: fit, fin: fin, scale: 1, full: false };
+    card.update(m); LB.play = { id: id, card: card, wrap: wrap, chat: chat, fr: fr, stage: stage, fit: fit, fin: fin, scale: 1, full: false };
     lbRoot.innerHTML = ''; lbRoot.append(wrap); lbRoot.scrollTop = 0; heat(25000);
     requestAnimationFrame(() => lbFit(true)); setTimeout(() => lbFit(true), 400);
   }
@@ -8400,9 +8550,11 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   document.addEventListener('fullscreenchange', () => { const p = LB.play; if (p && p.full && !document.fullscreenElement) { p.full = false; p.wrap.classList.remove('lbfull'); document.body.classList.remove('lbfullon'); const b = p.wrap.querySelector('.lbfsb'); if (b) b.textContent = '⛶ Fullscreen'; } setTimeout(() => lbFit(true), 60); });
   window.addEventListener('resize', () => { clearTimeout(lbFit.t); lbFit.t = setTimeout(() => lbFit(true), 120); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && LB.play && LB.play.full) lbToggleFull(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && LB.solo && LB.solo.wrap && LB.solo.wrap.__setFull && LB.solo.wrap.classList.contains('lbfull')) LB.solo.wrap.__setFull(false); });
+  document.addEventListener('fullscreenchange', () => { const w = LB.solo && LB.solo.wrap; if (w && w.__setFull && w.classList.contains('lbfull') && !document.fullscreenElement) w.__setFull(false); });
   function lbClosePlay(quiet) {
     if (!LB.play) return;
-    const p = LB.play; LB.play = null; try { if (p.card.pool) p.card.pool.destroy(); } catch (e) {} try { if (p.chat) p.chat.stop(); } catch (e) {}
+    const p = LB.play; LB.play = null; try { if (p.card.pool) p.card.pool.destroy(); } catch (e) {} try { if (p.chat) p.chat.stop(); } catch (e) {} try { if (p.fr) p.fr.stop(); } catch (e) {}
     document.body.classList.remove('lbfullon'); try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
     if (!quiet) { LB.sig = ''; lbRender(); lbRefreshWallet(); }
   }
@@ -8413,13 +8565,21 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const make = SOLO[k]; if (!make) { toast('That game is not available yet.'); return; }
     const wrap = el('div', null, 'lbplay solo'), top = el('div', null, 'lbptop'), back = el('button', '← Back to lobby', 'gbtn sm'); back.type = 'button'; back.addEventListener('click', () => lbCloseSolo());
     top.append(back, el('span', (LG_BY[k] ? LG_BY[k].n : 'Game'), 'lbptitle'), el('span', null, 'grow'));
-    const stage = el('div', null, 'lbstage s-' + k); wrap.append(top, stage);
+    const stage = el('div', null, 'lbstage s-' + k);
+    if (FR_HOW[k]) {   /* Wordle, 2048, Minesweeper and Sudoku get the same frame: a header and a how-to panel beside the game */
+      const sf = frSoloMake(k), fsb = el('button', '⛶ Fullscreen', 'gbtn sm lbfsb'); fsb.type = 'button';
+      let full = false; const setFull = on => { full = on; wrap.classList.toggle('lbfull', on); document.body.classList.toggle('lbfullon', on); fsb.textContent = on ? '⤢ Exit fullscreen' : '⛶ Fullscreen'; try { if (on && wrap.requestFullscreen && !document.fullscreenElement) wrap.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {} };
+      fsb.addEventListener('click', () => setFull(!full)); wrap.__setFull = setFull;
+      top.insertBefore(sf.tags, top.lastChild); top.append(fsb); wrap.classList.add('lbframed');
+      const cols = el('div', null, 'lbplaycols pool2'), right = el('div', null, 'lbright'); right.append(sf.panels); cols.append(stage, right); wrap.append(top, cols);
+    } else wrap.append(top, stage);
     lbRoot.innerHTML = ''; lbRoot.append(wrap); lbRoot.scrollTop = 0;
     LB.solo = { k: k, wrap: wrap, inst: make(stage, { api: api, toast: toast, cfg: LB.cfg, refresh: lbRefreshWallet, me: me }) };
   }
   function lbCloseSolo(quiet) {
     if (!LB.solo) return;
     const s = LB.solo; LB.solo = null; try { if (s.inst && s.inst.destroy) s.inst.destroy(); } catch (e) {}
+    document.body.classList.remove('lbfullon'); try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
     if (!quiet) { LB.sig = ''; lbLoad(true); lbRender(); }
   }
 
@@ -8664,6 +8824,8 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       numRow(ec, 'Coins per 1 XP', () => cfg.perXp, v => cfg.perXp = v, 1, 1000); numRow(ec, 'Most XP a person can buy per day', () => cfg.xpCap, v => cfg.xpCap = v, 0, 500);
       numRow(ec, 'Blackjack minimum bet', () => cfg.bjMin, v => cfg.bjMin = v, 1, 1000); numRow(ec, 'Blackjack maximum bet', () => cfg.bjMax, v => cfg.bjMax = v, 1, 5000);
       numRow(ec, 'Table blackjack maximum bet', () => cfg.bjmMax, v => cfg.bjmMax = v, 1, 20000); numRow(ec, 'Daily blackjack winnings limit (0 = none)', () => cfg.bjCap, v => cfg.bjCap = v, 0, 1000000);
+      numRow(ec, 'Daily bonus: extra coins per full week of streak', () => cfg.dailyStep, v => cfg.dailyStep = v, 0, 1000); numRow(ec, 'Daily bonus: most it can ever pay', () => cfg.dailyCap, v => cfg.dailyCap = v, 0, 100000);
+      numRow(ec, 'Coin sending: percent that goes to the owner', () => cfg.sendFee, v => cfg.sendFee = v, 0, 50); numRow(ec, 'Coin sending: minimum', () => cfg.sendMin, v => cfg.sendMin = v, 1, 100000); numRow(ec, 'Coin sending: most one person can send per day (0 = off)', () => cfg.sendDay, v => cfg.sendDay = v, 0, 1000000);
       chkRow(ec, "Show the other player's Pool cue while they aim (turn off if the site feels slow)", () => cfg.poolLive !== false, v => cfg.poolLive = v);
       const shp = sec('Shop prices and sales', 'Leave a price blank to use the normal one. A sale is a percentage off.');
       const st = el('div', null, 'lbpay shop'); ['Item', 'Price', 'Sale %'].forEach(h => st.append(el('b', h)));
@@ -9436,6 +9598,283 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
 
 })();
 /*POOLART_END*/
+/*COINSJS_BEGIN*/
+  /* ============================================================== coins: sending, owner top-ups, history and the login bonus */
+  const CN_ERR = { off: 'Sending coins is switched off right now.', min: 'That is below the minimum.', limit: "You have reached today's sending limit.", poor: "You don't have that many coins.", bad: 'Could not send that.', busy: 'The server was busy. Try again.', forbidden: 'Only the owner can do that.', auth: 'Log in first.', claimed: 'Already claimed today.' };
+  const cnN = n => Number(n || 0).toLocaleString();
+  function cnClose() { const o = document.getElementById('cnModal'); if (o) o.remove(); }
+  function cnModal(title) {
+    cnClose(); const m = el('div', null, 'modal open'); m.id = 'cnModal';
+    const c = el('div', null, 'card cncard'); m.append(c); c.append(el('h2', title));
+    m.addEventListener('mousedown', e => { if (e.target === m) cnClose(); });
+    document.body.append(m); return c;
+  }
+  function cnWallet(coins) { try { if (LB && LB.wallet && coins !== undefined) { LB.wallet.c = coins; lbRenderBar(); } } catch (e) {} }
+  function cnWhen(ts) {
+    const s = Math.max(0, (Date.now() - ts) / 1000);
+    if (s < 90) return 'now'; if (s < 3600) return Math.round(s / 60) + 'm'; if (s < 86400) return Math.round(s / 3600) + 'h'; return Math.round(s / 86400) + 'd';
+  }
+  const CN_KIND = {
+    g: () => 'Won a game', d: () => 'Daily bonus', w: () => 'Solved the Wordle', b: () => 'Shop purchase', x: () => 'Bought XP',
+    j: r => r.a >= 0 ? 'Blackjack win' : 'Blackjack loss', s: r => 'Sent to ' + (r.n || 'someone'), r: r => 'Received from ' + (r.n || 'someone'),
+    f: r => 'Sending fee from ' + (r.n || 'someone'), o: r => r.a >= 0 ? 'Added by the owner' : 'Taken by the owner'
+  };
+  /** Sends coins to another person. */
+  function coinSend(uid, name) {
+    const c = cnModal('Send coins to ' + name), note = el('p', 'Loading…', 'cnnote'); c.append(note);
+    api('lobby', {}).then(r => {
+      if (!r || !r.ok) { note.textContent = 'Could not load your wallet.'; return; }
+      const cfg = r.cfg, w = r.wallet, fee = me.owner ? 0 : cfg.sendFee, left = Math.max(0, cfg.sendDay - (w.sd || 0));
+      note.textContent = 'You have ' + cnN(w.c) + ' coins. ' + (fee ? fee + '% of what you send goes to the owner. ' : '') + 'Minimum ' + cnN(cfg.sendMin) + (me.owner ? '.' : ', and you can send ' + cnN(left) + ' more today.');
+      const f = el('div', null, 'field col'), inp = el('input'); inp.type = 'number'; inp.min = String(cfg.sendMin); inp.value = String(Math.min(Math.max(cfg.sendMin, 50), Math.max(cfg.sendMin, w.c))); f.append(el('label', 'How many coins?'), inp);
+      const prev = el('small', '', 'hint'), err = el('small', '', 'cnerr');
+      const calc = () => { const n = Math.max(0, Math.floor(Number(inp.value) || 0)), fe = Math.floor(n * fee / 100); prev.textContent = n ? name + ' gets ' + cnN(n - fe) + (fe ? ' (fee ' + cnN(fe) + ')' : '') + '.' : ''; };
+      inp.addEventListener('input', calc); calc();
+      const row = el('div', null, 'cnrow'), go = el('button', 'Send', 'btn'), no = el('button', 'Cancel', 'btn ghost'); go.type = no.type = 'button';
+      no.addEventListener('click', cnClose);
+      go.addEventListener('click', () => {
+        const n = Math.floor(Number(inp.value) || 0); if (n < 1) { err.textContent = 'Enter an amount.'; return; }
+        go.disabled = true; err.textContent = '';
+        api('sendCoins', { to: uid, amount: n }).then(x => {
+          if (x && x.ok) { cnClose(); cnWallet(x.coins); toast('Sent ' + cnN(x.sent) + ' coins to ' + name + (x.fee ? ' (fee ' + cnN(x.fee) + ')' : '')); return; }
+          go.disabled = false;
+          err.textContent = x && x.error === 'new' ? 'New accounts can send coins after a day. Try again in ' + Math.max(1, Math.ceil((x.wait || 0) / 3600000)) + ' hour(s).'
+            : x && x.error === 'min' ? 'The minimum is ' + cnN(x.min) + ' coins.' : x && x.error === 'limit' ? "That is over today's limit. You can send " + cnN(x.left || 0) + ' more today.' : (CN_ERR[x && x.error] || 'Could not send that.');
+        }).catch(() => { go.disabled = false; err.textContent = 'Could not reach the server.'; });
+      });
+      row.append(go, no); c.append(f, prev, err, row); inp.focus(); inp.select();
+    }).catch(() => { note.textContent = 'Could not reach the server.'; });
+  }
+  /** Owner only: add or take coins. */
+  function coinOwner(uid, name) {
+    const c = cnModal('Coins for ' + name); c.append(el('p', 'Add coins to their wallet or take some away. It is written to the moderation log with your reason.', 'cnnote'));
+    const f = el('div', null, 'field col'), inp = el('input'); inp.type = 'number'; inp.min = '1'; inp.max = '1000000'; inp.value = '100'; f.append(el('label', 'How many coins?'), inp);
+    const g = el('div', null, 'field col'), why = el('input'); why.type = 'text'; why.maxLength = 80; why.placeholder = 'e.g. event prize'; g.append(el('label', 'Reason (optional)'), why);
+    const err = el('small', '', 'cnerr'), row = el('div', null, 'cnrow');
+    const add = el('button', 'Add coins', 'btn'), take = el('button', 'Take coins', 'btn ghost danger'), no = el('button', 'Cancel', 'btn ghost'); add.type = take.type = no.type = 'button';
+    const run = mode => {
+      const n = Math.floor(Number(inp.value) || 0); if (n < 1) { err.textContent = 'Enter an amount.'; return; }
+      add.disabled = take.disabled = true; err.textContent = '';
+      api('ownerCoins', { uid: uid, amount: n, mode: mode, reason: why.value.trim() }).then(x => {
+        if (x && x.ok) { cnClose(); toast((x.delta >= 0 ? 'Added ' : 'Took ') + cnN(Math.abs(x.delta)) + ' coins ' + (x.delta >= 0 ? 'to ' : 'from ') + name + '. They now have ' + cnN(x.coins) + '.'); return; }
+        add.disabled = take.disabled = false; err.textContent = CN_ERR[x && x.error] || 'Could not do that.';
+      }).catch(() => { add.disabled = take.disabled = false; err.textContent = 'Could not reach the server.'; });
+    };
+    add.addEventListener('click', () => run('add')); take.addEventListener('click', () => run('take')); no.addEventListener('click', cnClose);
+    row.append(add, take, no); c.append(f, g, err, row); inp.focus(); inp.select();
+  }
+  /** The last ten coin changes, drawn into a panel. */
+  function coinHistoryInto(parent) {
+    const box = el('div', null, 'cnhist'); box.append(el('div', 'Recent coins', 'lbph'), el('div', 'Loading…', 'lbsm')); parent.append(box);
+    api('coinHistory', {}).then(r => {
+      box.innerHTML = ''; box.append(el('div', 'Recent coins', 'lbph'));
+      if (!r || !r.ok) { box.append(el('div', 'Could not load your history.', 'lbsm')); return; }
+      if (!r.rows.length) { box.append(el('div', 'Nothing yet. Win a game or claim your daily bonus.', 'lbsm')); return; }
+      r.rows.forEach(x => {
+        const row = el('div', null, 'cnrowh'), f = CN_KIND[x.k];
+        row.append(el('span', f ? f(x) : 'Coins', 'cnwhat'), el('b', (x.a >= 0 ? '+' : '−') + cnN(Math.abs(x.a)), x.a >= 0 ? 'cnpos' : 'cnneg'), el('i', cnWhen(x.t), 'cnwhen'));
+        box.append(row);
+      });
+    }).catch(() => { box.innerHTML = ''; box.append(el('div', 'Could not load your history.', 'lbsm')); });
+  }
+  /** The once-a-day login pop-up that offers the daily bonus. */
+  function coinBonusPrompt(r) {
+    const w = r.wallet, cfg = r.cfg;
+    const c = cnModal('Daily bonus');
+    c.append(el('div', '🪙 +' + cnN(w.daily), 'cnbig'), el('p', w.streak > 1 ? 'Day ' + w.streak + ' of your streak.' : 'Start a streak: log in every day to earn more.', 'cnnote'));
+    if (cfg.dailyStep > 0) c.append(el('small', 'The reward goes up by ' + cnN(cfg.dailyStep) + ' for every full week of your streak, up to ' + cnN(cfg.dailyCap) + '. Miss a day and it starts again.', 'hint'));
+    const row = el('div', null, 'cnrow'), go = el('button', 'Claim', 'btn'), no = el('button', 'Later', 'btn ghost'); go.type = no.type = 'button';
+    no.addEventListener('click', () => { cnClose(); store.set('bonusSeen', r.day); });
+    go.addEventListener('click', () => {
+      go.disabled = true;
+      api('dailyBonus', {}).then(x => {
+        cnClose(); store.set('bonusSeen', r.day);
+        if (x && x.ok) { try { if (LB) { LB.wallet = x.wallet; lbRenderBar(); } } catch (e) {} toast('+' + cnN(x.amount) + ' coins' + (x.streak > 1 ? ' · day ' + x.streak + ' streak' : '')); }
+        else toast(CN_ERR[x && x.error] || 'Already claimed today.');
+      }).catch(() => { go.disabled = false; });
+    });
+    row.append(go, no); c.append(row);
+  }
+  function coinBoot() {
+    if (!acct) return;
+    api('lobby', {}).then(r => {
+      if (!r || !r.ok || !r.wallet || !r.wallet.bonus) return;
+      if (store.get('bonusSeen', 0) >= r.day) return;
+      if (document.getElementById('cnModal')) return;
+      coinBonusPrompt(r);
+    }).catch(() => {});
+  }
+  { let tries = 0; const t = setInterval(() => { tries++; if (typeof loaded !== 'undefined' && loaded && acct) { clearInterval(t); setTimeout(coinBoot, 2500); } else if (tries > 60) clearInterval(t); }, 700); }
+/*COINSJS_END*/
+/*FRAMEJS_BEGIN*/
+  /* ============================================================== framed game screens
+     Every game except Pool gets the same frame as Pool: a header with tags and pills, the game in the middle, and a
+     right-hand column of panels (move log, scores, how to play) with the table chat underneath. Everything shown is
+     read from the game itself, so a panel only appears when the game really has the data. */
+  const FR_DOT = { c4: ['#ed4245', '#f6c933'], ttt: ['#35e1ff', '#ff3fa4'], ck: ['#e5484d', '#9aa0aa'], bs: ['#4fc3f7', '#ffb74d'], rps: ['#4fc3f7', '#ffb74d'], hang: ['#4fc3f7', '#ffb74d'] };
+  const FR_HOW = {
+    c4: 'Click a column to drop a disc. First to connect <b>four</b> in a row, a column or a diagonal wins.',
+    ttt: 'Take turns marking a square. Three in a row, a column or a diagonal wins.',
+    ck: 'Pieces move diagonally. <b>Captures are required</b>, and a piece that reaches the far row becomes a king.',
+    bs: 'Place your fleet, then take turns firing at the other board. <b>Sink every ship</b> to win.',
+    rps: 'Both players pick in secret. Rock beats scissors, scissors beat paper, paper beats rock.',
+    hang: 'Guess letters one at a time. Too many wrong guesses and the drawing is finished.',
+    bj: 'Get closer to <b>21</b> than the dealer without going over. The dealer draws until 17.',
+    bjm: 'Everyone at the table plays the same dealer. Place a bet, then hit or stand. Beat the dealer to win.',
+    uno: 'Match the top card by colour or value. <b>Say UNO</b> when you have one card left.',
+    gofish: 'Ask another player for a rank you hold. If they have it you take the cards; if not, <b>go fish</b>. Collect books of four.',
+    trivia: 'Five quick questions. Pick an answer; you have a 50/50 and a skip, once each.',
+    guess: 'Guess the secret number. After each guess you are told higher or lower.',
+    wd: 'Guess the five-letter word in six tries. <b>Green</b> is right, <b>yellow</b> is in the word, grey is not.',
+    g2048: 'Slide the tiles with the arrow keys. Equal tiles merge. Reach <b>2048</b>.',
+    mines: 'Reveal squares without hitting a mine. Numbers show how many mines touch a square.',
+    sudoku: 'Fill every row, column and box with the numbers 1 to 9, using each only once.'
+  };
+  const frAgo = t => { const s = Math.max(0, Math.round(Date.now() / 1000 - t)); return s < 15 ? 'now' : s < 90 ? s + 's' : s < 5400 ? Math.round(s / 60) + 'm' : Math.round(s / 3600) + 'h'; };
+  const frSq = (r, k) => 'ABCDEFGH'.charAt(k) + (8 - r);
+  function frPanel(title, right) { const pn = gh('section', 'ppn'), h = gh('h4', null, title); if (right !== undefined && right !== null && right !== '') h.append(gh('span', null, String(right))); pn.append(h); return pn; }
+  function frRow(color, text, when) {
+    const r = gh('div', 'plr'), d = gh('i', 'frd'); if (color) d.style.background = color;
+    const t = gh('span', 'plt', text); r.append(d, t); if (when) r.append(gh('em', null, when)); return r;
+  }
+  const frWho = (g, i) => (g.p[i] && g.p[i].u === me.uid) ? 'You' : (g.p[i] ? g.p[i].n : 'Someone');
+  function frMoveText(g, h) {
+    const w = frWho(g, h.p), a = h.a;
+    switch (h.k) {
+      case 'drop': return w + ' dropped in column ' + ((a | 0) + 1);
+      case 'move': return Array.isArray(a) ? w + ' moved ' + frSq(a[0], a[1]) + ' to ' + frSq(a[2], a[3]) : w + ' marked square ' + ((a | 0) + 1);
+      case 'fire': return Array.isArray(a) ? w + ' fired at ' + String.fromCharCode(65 + (a[1] | 0)) + ((a[0] | 0) + 1) : w + ' fired';
+      case 'guess': return w + ' guessed ' + (a === null || a === undefined ? '' : a);
+      case 'hit': return w + ' hit';
+      case 'stand': return w + ' stood';
+      case 'double': return w + ' doubled down';
+      default: return w + ' ' + h.k;
+    }
+  }
+  function frLog(g, title, empty) {
+    const pn = frPanel(title, (g.ml && g.ml.length) ? 'Last ' + Math.min(5, g.ml.length) : ''), box = gh('div', 'plog');
+    const rows = (g.ml || []).slice(-5).reverse();
+    if (!rows.length) box.append(gh('span', 'pnone', empty || 'No moves yet.'));
+    const cols = FR_DOT[g.t] || ['#4fc3f7', '#ffb74d'];
+    rows.forEach(h => box.append(frRow(cols[h.p] || cols[0], frMoveText(g, h), frAgo(h.t))));
+    pn.append(box); return pn;
+  }
+  /** Lines from a table game's own text log (Uno, Go Fish, Blackjack table). */
+  function frTextLog(g, title, empty) {
+    const rows = (g.lg || []).filter(x => typeof x === 'string').slice(-5).reverse();
+    const pn = frPanel(title, rows.length ? 'Last ' + rows.length : ''), box = gh('div', 'plog');
+    if (!rows.length) box.append(gh('span', 'pnone', empty || 'Nothing yet.'));
+    rows.forEach(t => box.append(frRow('', t)));
+    pn.append(box); return pn;
+  }
+  function frHow(t) { const pn = frPanel('How to play'), p = gh('p', 'phow'); p.innerHTML = FR_HOW[t] || ''; pn.append(p); return pn; }
+  function frCount(s, ch) { let n = 0; for (let i = 0; i < s.length; i++) if (s.charAt(i) === ch) n++; return n; }
+  function frPanelsFor(g, view) {
+    const out = [], t = g.t;
+    if (view !== 'game') { out.push(frHow(t)); return out; }
+    if (t === 'c4' || t === 'ttt') out.push(frLog(g, 'Moves', 'Waiting for the first move.'));
+    if (t === 'ck') {
+      const b = g.b.join(''), rp = frCount(b.toLowerCase(), 'r'), bp = frCount(b.toLowerCase(), 'b');
+      const pn = frPanel('Pieces left'); const box = gh('div', 'plog');
+      box.append(frRow('#e5484d', frWho(g, 0) + ': ' + rp + ' of 12'), frRow('#9aa0aa', frWho(g, 1) + ': ' + bp + ' of 12')); pn.append(box); out.push(pn);
+      out.push(frLog(g, 'Move log', 'Waiting for the first move.'));
+    }
+    if (t === 'bs') {
+      const pn = frPanel('Accuracy'), box = gh('div', 'plog');
+      [0, 1].forEach(i => {
+        const sh = (g.b && typeof g.b[1 - i] === 'string') ? g.b[1 - i] : '', fired = sh.length - frCount(sh, '.'), hit = frCount(sh, 'h') + frCount(sh, 's');
+        box.append(frRow(FR_DOT.bs[i], frWho(g, i) + ': ' + hit + ' hit' + (hit === 1 ? '' : 's') + ' from ' + fired + ' shot' + (fired === 1 ? '' : 's')));
+      });
+      pn.append(box); out.push(pn); out.push(frLog(g, 'Shot log', 'No shots fired yet.'));
+    }
+    if (t === 'rps') {
+      const pn = frPanel('Series', g.need ? 'First to ' + g.need : ''), box = gh('div', 'plog');
+      [0, 1].forEach(i => box.append(frRow(FR_DOT.rps[i], frWho(g, i) + ': ' + (g.sc ? g.sc[i] : 0))));
+      box.append(gh('span', 'pnone', 'Round ' + (g.rd || 1))); pn.append(box); out.push(pn);
+    }
+    if (t === 'hang' && typeof g.gu === 'string') {
+      const pn = frPanel('Letters used', g.gu.length ? g.gu.length + '' : ''), box = gh('div', 'frletters');
+      if (!g.gu.length) box.append(gh('span', 'pnone', 'No letters yet.'));
+      g.gu.split('').forEach(L => { const good = g.mask && g.mask.indexOf(L) >= 0; box.append(gh('b', good ? 'ok' : 'no', L)); });
+      pn.append(box); out.push(pn);
+    }
+    if (t === 'bj') {
+      const pn = frPanel('This hand'), box = gh('div', 'plog');
+      box.append(frRow('#f6c933', 'Bet: ' + (g.bet ? fmtN(g.bet) : 'free play')));
+      if (LB && LB.wallet && typeof LB.wallet.c === 'number') box.append(frRow('#3ba55d', 'Your coins: ' + fmtN(LB.wallet.c)));
+      pn.append(box); out.push(pn);
+    }
+    if (t === 'bjm') {
+      const pn = frPanel('Seats and bets', g.rd ? 'Round ' + g.rd : ''), box = gh('div', 'plog');
+      g.p.forEach((p, i) => box.append(frRow(g.turn === i && g.st === 'play' ? '#f6c933' : '#6b7280', frWho(g, i) + (g.bt && g.bt[i] ? ' · bet ' + fmtN(g.bt[i]) : ''))));
+      pn.append(box); out.push(pn); out.push(frTextLog(g, 'Round log'));
+    }
+    if (t === 'uno') {
+      const pn = frPanel('Turn order', g.dir === -1 ? 'Reversed' : ''), box = gh('div', 'plog');
+      g.p.forEach((p, i) => { const n = g.hc ? g.hc[i] : undefined; box.append(frRow(g.turn === i ? '#f6c933' : '#6b7280', frWho(g, i) + (n !== undefined ? ' · ' + n + (n === 1 ? ' card' : ' cards') : ''))); });
+      pn.append(box); out.push(pn);
+      const rules = (typeof UNO_RULES !== 'undefined' ? UNO_RULES : []).filter(r => g[r.k]);
+      const rp = frPanel('House rules'), chips = gh('div', 'frchips');
+      if (!rules.length) chips.append(gh('span', 'pnone', 'Standard rules.'));
+      rules.forEach(r => chips.append(gh('span', 'ppill sp', r.t)));
+      rp.append(chips); out.push(rp); out.push(frTextLog(g, 'Play log'));
+    }
+    if (t === 'gofish') {
+      const pn = frPanel('Books'), box = gh('div', 'plog');
+      g.p.forEach((p, i) => { const n = g.bk && g.bk[i] ? g.bk[i].length : 0; box.append(frRow(g.turn === i ? '#f6c933' : '#6b7280', frWho(g, i) + ': ' + n + (n === 1 ? ' book' : ' books'))); });
+      pn.append(box); out.push(pn); out.push(frTextLog(g, 'Ask log'));
+    }
+    if (t === 'trivia') {
+      const pn = frPanel('Progress', 'Question ' + (g.n || 1) + ' of ' + (g.of || 5)), box = gh('div', 'plog');
+      box.append(frRow('#3ba55d', 'Correct so far: ' + (g.sc || 0)));
+      if (g.ll) box.append(frRow('#f6c933', 'Lifelines left: ' + [g.ll.f ? '50/50' : '', g.ll.s ? 'Skip' : ''].filter(Boolean).join(' and ') || 'none'));
+      pn.append(box); out.push(pn);
+    }
+    if (t === 'guess') {
+      const pn = frPanel('Range', 'Guess ' + ((g.tr || 0) + (g.st === 'play' ? 1 : 0)) + ' of ' + (g.max || 7)), box = gh('div', 'plog');
+      box.append(frRow('#4fc3f7', 'Between ' + g.lo + ' and ' + g.hi));
+      (g.h || []).slice(-4).reverse().forEach(x => box.append(frRow('', Array.isArray(x) ? x.join(' · ') : String(x))));
+      pn.append(box); out.push(pn);
+    }
+    out.push(frHow(t)); return out;
+  }
+  function frStatus(g, view) {
+    if (view === 'invite') return ['Invite', ''];
+    if (view === 'open') return ['Open table', ''];
+    if (view !== 'game' || g.st === 'cancelled' || g.st === 'declined' || g.st === 'expired') return ['Closed', 'sp'];
+    if (g.st === 'done') return ['Finished', 'sp'];
+    const pi = myIdx(g);
+    if (g.turn === undefined || g.p.length < 2 && !g.mp) return ['Playing', ''];
+    if (pi < 0) return [(g.p[g.turn] ? g.p[g.turn].n : 'Someone') + "'s turn", ''];
+    return pi === g.turn ? ['Your turn', ''] : ['Waiting', 'sp'];
+  }
+  function frWatchers(g) { const sp = g.sp || {}, now = Date.now(); let n = 0; Object.keys(sp).forEach(k => { if (now - sp[k] < 45000) n++; }); return n; }
+  /** Builds the header tags, header pills and the right-hand panels for one game card. */
+  function frMake(card, g0) {
+    const tags = gh('span', 'frtags'), pills = gh('span', 'frpills'), panels = gh('div', 'frpanels');
+    let last = '';
+    const update = (g, view) => {
+      if (!g) return;
+      const solo = isSolo(g), key = JSON.stringify([g.ml, g.lg, g.b, g.sc, g.turn, g.st, g.p.map(p => p.u), g.bk, g.hc, g.gu, g.n, g.tr, g.bt, g.dir, g.sp ? frWatchers(g) : 0, view]) + me.uid;
+      if (key === last) return; last = key;
+      tags.innerHTML = ''; pills.innerHTML = '';
+      tags.append(gh('span', 'ptag' + (g.rk ? ' rk' : ''), g.rk ? 'Ranked' : solo ? 'Solo' : g.mp ? g.p.length + ' players' : 'Casual'));
+      const st = frStatus(g, view); pills.append(gh('span', 'ppill' + (st[1] ? ' ' + st[1] : ''), st[0]));
+      if (!solo) { const n = frWatchers(g); pills.append(gh('span', 'ppill sp' + (n ? '' : ' none'), n + (n === 1 ? ' spectator' : ' spectators'))); }
+      panels.innerHTML = ''; frPanelsFor(g, view).forEach(p => panels.append(p));
+    };
+    update(g0, 'game');
+    const tm = setInterval(() => { if (!panels.isConnected) { clearInterval(tm); return; } last = ''; if (card.g) update(card.g, card.kind || 'game'); }, 6000);
+    return { tags: tags, pills: pills, panels: panels, update: update, stop: () => clearInterval(tm) };
+  }
+  /** The solo games (Wordle, 2048, Minesweeper, Sudoku) run in the page, so their frame only has the header and a how-to panel. */
+  function frSoloMake(k) {
+    const tags = gh('span', 'frtags'), panels = gh('div', 'frpanels'), pills = gh('span', 'frpills');
+    tags.append(gh('span', 'ptag', 'Solo'));
+    panels.append(frHow(k));
+    return { tags: tags, pills: pills, panels: panels };
+  }
+/*FRAMEJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -9640,11 +10079,13 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       l.href = c.toDataURL('image/png');
     } catch (e) {}
   }
+  var turnsWaiting = 0;
+  function gamesChannelId() { const g = channels.filter(c => c.games)[0]; return g ? g.id : ''; }
   function updateTitle() {
-    const away = document.hidden || !document.hasFocus();
-    if (unread > 0 && away) {
+    const away = document.hidden || !document.hasFocus(), myTurn = turnsWaiting > 0 && S.turnAlert !== false;
+    if ((unread > 0 || myTurn) && away) {
       setFavicon(true);
-      if (!flashTimer) { let on = false; flashTimer = setInterval(() => { on = !on; document.title = on ? '(' + unread + ') New message' : '(' + unread + ') ' + baseTitle; }, 1000); }
+      if (!flashTimer) { let on = false; flashTimer = setInterval(() => { on = !on; const t = (turnsWaiting > 0 && S.turnAlert !== false) ? 'Your turn!' : '(' + unread + ') New message'; document.title = on ? t : ((unread > 0 ? '(' + unread + ') ' : '') + baseTitle); }, 1000); }
     } else { clearInterval(flashTimer); flashTimer = null; document.title = baseTitle; setFavicon(false); }
   }
   function markSeen() {
@@ -9762,6 +10203,14 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       });
     }
     unreadCounts = nextCounts;
+    {
+      const nt = Number(r.turns) || 0;
+      if (!first && nt > turnsWaiting && S.turnAlert !== false) {
+        if (away) { ding = true; desktopNotify({ name: 'Your turn', text: 'A game is waiting for your move.' }); }
+        else if (S.sound && channel !== gamesChannelId()) ping();
+      }
+      if (nt !== turnsWaiting) { turnsWaiting = nt; chSig = ''; renderChannels(); updateTitle(); }
+    }
     if (ding && S.sound) ping();
     if (ding) updateTitle();
 
@@ -9866,8 +10315,18 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-18-b';
+  const BUILD = '2026-12-18-c';
   const CHANGELOG = [
+    { id: '2026-12-18-c', ts: '2026-12-18T16:00:00-05:00', title: 'Coins, streaks and a new look for every game', items: [
+      'Send coins to anyone from their profile. 5% goes to the owner as a fee, and new accounts wait a day before sending.',
+      'The owner can add or take coins from anyone, and every change is written to the moderation log.',
+      'Your wallet now shows a history of what you earned, spent, sent and received.',
+      'Daily login bonus: a pop-up when you log in, and the reward grows by 10 coins for each full week of your streak, up to 150.',
+      'Turn alerts: when it is your move in a game, the tab title flashes and a sound plays, and the Games channel shows a Your turn badge. There is a switch in Settings.',
+      'Every game now has the same framed screen as Pool: tags and a status pill on top, move logs and scores on the right, and table chat underneath.',
+      'Solo games (Wordle, 2048, Minesweeper, Sudoku) get the frame and a working Fullscreen button too.',
+      'Go Fish: the fish now swim around the pond for real, head first, with bending bodies and moving tails.',
+      'Rock Paper Scissors shows your pick the moment you click.' ] },
     { id: '2026-12-18-b', ts: '2026-12-18T14:00:00-05:00', title: 'Pool screen fixes', items: [
       'Pool: the Your shot / Aiming at label on the table is gone.',
       'Pool: your avatar frame effect no longer spills over the player cards, so the avatar shows clean.',
