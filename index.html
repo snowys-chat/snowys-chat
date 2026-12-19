@@ -6527,7 +6527,7 @@ var POOL = (function () {
       lbCheck.disabled = true; lbMsg.textContent = 'Checking…';
       api('listening', { test: 1, name: lbIn.value.trim() }).then(r => {
         lbCheck.disabled = false;
-        lbMsg.textContent = !r || !r.ok ? 'Could not check right now.' : r.state === 'playing' ? 'Working. Playing now: ' + r.t + (r.a ? ' by ' + r.a : '') + '.' : r.state === 'idle' ? 'Connected. Nothing is playing right now, or ListenBrainz has not heard it yet.' : r.state === 'nouser' ? 'ListenBrainz has no user with that name.' : 'Could not reach ListenBrainz. Try again in a minute.';
+        lbMsg.textContent = !r || !r.ok ? 'Could not check right now.' : r.state === 'playing' ? 'Working. Playing now: ' + r.t + (r.a ? ' by ' + r.a : '') + '.' : r.state === 'idle' ? 'Connected. Nothing is playing right now, or ListenBrainz has not heard it yet.' : r.state === 'nouser' ? 'ListenBrainz has no user with that name.' : 'Could not reach ListenBrainz' + (r.why ? ' (' + r.why + ')' : '') + '. Try again in a minute.';
       }).catch(() => { lbCheck.disabled = false; lbMsg.textContent = 'Could not check right now.'; });
     });
 
