@@ -29,12 +29,13 @@
 <!-- DROP2F_PATCHED -->
 <!-- DROP2G_PATCHED -->
 <!-- DROP2H_PATCHED -->
+<!-- CHESS1_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-h">
+  <meta name="build" content="2026-12-19-i">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3165,6 +3166,156 @@
     @keyframes pkchip { from { transform: scale(.6); opacity: 0; } }
     .pkchip.t0 { background: #3a1519; color: #ff9a95; } .pkchip.t1 { background: #3b2416; color: #ffc08a; } .pkchip.t3 { background: #12342b; color: #8ff0c8; } .pkchip.t4 { background: #3a2c0c; color: #ffe08a; } .pkchip.t5 { background: #4a3608; color: #fff4c2; box-shadow: 0 0 10px rgba(255, 210, 74, .5); }
 /*PLINKOCSS_END*/
+/*CHESSCSS_BEGIN*/
+    /* ---- chess */
+    .chs { --cbg:#121316; --cp1:#1a1b1f; --cp2:#212328; --cln:rgba(255,255,255,.085); --ctx:#e6e8eb; --cmu:#a2a8b1; --cdim:#7a808a; --cgr:#7fb347; --cgr2:#5b8a2c; max-width: 1180px; margin: 0 auto; color: var(--ctx); font-family: inherit; }
+    .chs *, .chs *::before, .chs *::after { box-sizing: border-box; }
+    .chs-empty { padding: 40px; text-align: center; color: var(--cmu); }
+    .chs-eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8d939d; font-weight: 800; margin: 0 0 12px; }
+    .chs-h2 { margin: 0 0 14px; font-size: 26px; letter-spacing: -.02em; color: #fff; font-weight: 800; }
+    .chs-sub { color: var(--cmu); margin: -4px 0 20px; max-width: 560px; line-height: 1.45; }
+    .chs-card { background: linear-gradient(180deg,#25272c,#212328); border: 1px solid var(--cln); border-radius: 16px; padding: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 10px 28px rgba(0,0,0,.22); }
+    .chs-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 11px; background: rgba(255,255,255,.07); border: 1px solid var(--cln); color: #fff; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .chs-btn:hover:not(:disabled) { background: rgba(255,255,255,.12); }
+    .chs-btn:disabled { opacity: .4; cursor: default; }
+    .chs-btn.g { background: linear-gradient(180deg,#8cc152,#74a63e); border-color: rgba(255,255,255,.12); box-shadow: 0 3px 0 #4f7926, 0 8px 18px rgba(127,179,71,.2); }
+    .chs-btn.g:hover:not(:disabled) { background: linear-gradient(180deg,#98cc5d,#7db145); }
+    .chs-btn.r { background: rgba(225,80,75,.1); border-color: rgba(225,80,75,.25); color: #ff9d99; }
+    .chs-btn.warn { background: rgba(214,60,55,.14); border-color: rgba(214,60,55,.35); color: #ffb1ae; }
+    .chs-btn.own { background: rgba(160,110,255,.12); border-color: rgba(160,110,255,.3); color: #cdb4ff; }
+    .chs-btn.on { background: rgba(127,179,71,.2); border-color: rgba(127,179,71,.45); }
+    .chs-btn.xl { height: 54px; font-size: 17px; border-radius: 14px; width: 100%; margin-top: 18px; }
+    .chs-btn.sm { height: 32px; padding: 0 12px; font-size: 12px; }
+    .chsic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .chs-assess { max-width: 760px; margin: 18px auto 0; }
+    .chs-startgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .chs-start { text-align: left; background: linear-gradient(180deg,#25272c,#212328); border: 1px solid var(--cln); border-radius: 16px; padding: 16px; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: transform .15s, border-color .15s; }
+    .chs-start:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(127,179,71,.5); }
+    .chs-start b { font-size: 34px; letter-spacing: -.02em; color: #fff; }
+    .chs-start .n { font-weight: 800; color: #d4ecb9; }
+    .chs-start small { color: var(--cmu); line-height: 1.35; }
+    .chs-start.rec { border-color: rgba(127,179,71,.35); }
+    .chs-home { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 20px; align-items: start; }
+    .chs-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .chs-lvhead { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+    .chs-big { font-weight: 800; font-size: 52px; line-height: 1; letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; }
+    .chs-lvname { color: var(--cmu); font-weight: 700; }
+    .chs-track { position: relative; padding: 14px 0 46px; }
+    .chs-range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 4px; outline: none; background: linear-gradient(90deg,#7fb347 var(--p,30%),#40434a var(--p,30%)); margin: 0; display: block; }
+    .chs-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.5); cursor: pointer; border: 0; }
+    .chs-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.5); cursor: pointer; border: 0; }
+    .chs-range.small { height: 6px; width: 140px; }
+    .chs-floor { position: absolute; top: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+    .chs-floor i { width: 2px; height: 10px; background: rgba(255,255,255,.35); }
+    .chs-floor span { font-size: 10px; color: var(--cdim); font-weight: 700; white-space: nowrap; }
+    .chs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .chs-chip { padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--cln); color: var(--cmu); font: inherit; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .chs-chip small { opacity: .7; margin-left: 3px; }
+    .chs-chip.a { background: rgba(127,179,71,.16); border-color: rgba(127,179,71,.45); color: #dcf0c6; }
+    .chs-foot { font-size: 11px; color: var(--cdim); margin-top: 8px; line-height: 1.4; }
+    .chs-lbl { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8d939d; font-weight: 800; margin: 20px 0 8px; }
+    .chs-seg { display: flex; background: rgba(0,0,0,.28); border: 1px solid var(--cln); border-radius: 12px; padding: 4px; gap: 4px; }
+    .chs-seg button { flex: 1; padding: 9px 0; border-radius: 9px; background: none; border: 0; color: var(--cmu); font: inherit; font-weight: 700; cursor: pointer; }
+    .chs-seg button.a { background: rgba(255,255,255,.1); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.08) inset; }
+    .chs-opts { display: flex; flex-direction: column; }
+    .chs-sw { display: flex; align-items: center; gap: 12px; padding: 9px 0; cursor: pointer; border-top: 1px solid var(--cln); }
+    .chs-opts .chs-sw:first-child { border-top: 0; }
+    .chs-sw .t { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .chs-sw b { font-size: 14px; color: #fff; font-weight: 700; }
+    .chs-sw small { color: var(--cdim); font-size: 12px; }
+    .chs .chs-swt { width: 44px; height: 26px; border-radius: 13px; background: #464a52; position: relative; flex: none; transition: background .18s; }
+    .chs .chs-swt::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); transition: left .18s; }
+    .chs .chs-swt.on { background: var(--cgr); } .chs .chs-swt.on::after { left: 21px; }
+    .chs-vol { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 2px; color: var(--cmu); font-weight: 700; font-size: 13px; border-top: 1px solid var(--cln); }
+    .chs-ratrow { display: flex; align-items: center; gap: 18px; }
+    .chs-rsub { color: var(--cdim); font-size: 12px; line-height: 1.4; }
+    .chs-rec { display: flex; gap: 18px; margin-top: 14px; color: var(--cmu); font-size: 13px; flex-wrap: wrap; } .chs-rec b { color: #fff; font-size: 15px; }
+    .chs-none { color: var(--cdim); font-size: 13px; line-height: 1.45; }
+    .chs-grow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--cln); }
+    .chs-eyebrow + .chs-grow { border-top: 0; }
+    .chs-grow .m { flex: 1; display: flex; flex-direction: column; min-width: 0; } .chs-grow .m b { font-size: 14px; color: #fff; } .chs-grow .m small { color: var(--cdim); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chs-res { width: 52px; text-align: center; font-size: 12px; font-weight: 800; padding: 4px 0; border-radius: 7px; background: rgba(255,255,255,.07); }
+    .chs-res.won { background: rgba(127,179,71,.2); color: #cfeaa9; } .chs-res.lost { background: rgba(225,80,75,.16); color: #ffb1ae; }
+    .chs-x { background: none; border: 0; color: var(--cdim); cursor: pointer; padding: 6px; border-radius: 8px; } .chs-x:hover { color: #ff9d99; background: rgba(255,255,255,.06); }
+    .chs-orow { display: flex; gap: 8px; } .chs-orow input { flex: 1; min-width: 0; height: 42px; border-radius: 11px; border: 1px solid var(--cln); background: rgba(0,0,0,.28); color: #fff; padding: 0 12px; font: inherit; }
+    /* the board */
+    .chs-play { display: grid; grid-template-columns: minmax(320px, min(calc(100vh - 150px), 720px)) minmax(300px, 420px); gap: 22px; justify-content: center; align-items: start; }
+    .chs-pcol { min-width: 0; }
+    .chs-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .chs-pbar { display: flex; align-items: center; gap: 12px; height: 54px; padding-left: 32px; }
+    .chs-av { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 17px; flex: none; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.25); }
+    .chs-pbar .chs-pn { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; } .chs-pbar b { color: #fff; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .chs .chs-rt { font-style: normal; font-size: 12px; font-weight: 700; color: #d6d9de; background: rgba(255,255,255,.07); border-radius: 6px; padding: 2px 8px; }
+    .chs .chs-cap { display: flex; align-items: center; height: 20px; } .chs .chs-cap img { width: 19px; height: 19px; margin-right: -8px; opacity: .95; } .chs .chs-cap span { margin-left: 14px; font-size: 12px; color: var(--cmu); font-weight: 700; }
+    .chs-acc { margin-left: auto; text-align: right; display: flex; flex-direction: column; } .chs-acc small { color: var(--cdim); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; } .chs-acc b { color: #fff; font-size: 18px; justify-content: flex-end; }
+    .chs-brow { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; }
+    .chs-brow.noeval { grid-template-columns: minmax(0,1fr); } .chs-brow.noeval .chs-eval { display: none; }
+    .chs-pbar { padding-left: 0; } .chs-brow:not(.noeval) ~ .chs-pbar, .chs-pcol > .chs-pbar { padding-left: 0; }
+    .chs-eval { border-radius: 6px; background: #2e2c2b; position: relative; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
+    .chs-eval .wh { position: absolute; left: 0; right: 0; bottom: 0; background: #f2f2f2; height: 50%; transition: height .5s cubic-bezier(.2,.8,.3,1); }
+    .chs-eval.flip .wh { bottom: auto; top: 0; }
+    .chs-eval .tx { position: absolute; left: 0; right: 0; font-weight: 800; font-size: 10px; line-height: 1; text-align: center; font-style: normal; }
+    .chs-eval .tx.lo { bottom: 4px; color: #333; } .chs-eval .tx.hi { top: 4px; color: #eee; }
+    .chs-eval.flip .tx.lo { bottom: auto; top: 4px; } .chs-eval.flip .tx.hi { top: auto; bottom: 4px; }
+    .chs-board { position: relative; width: 100%; aspect-ratio: 1 / 1; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: none; border-radius: 6px; box-shadow: 0 0 0 6px #2b2d33, 0 0 0 7px rgba(255,255,255,.07), 0 22px 44px rgba(0,0,0,.5); margin: 6px 0; cursor: pointer; }
+    .chs-sqs { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); border-radius: 6px; overflow: hidden; z-index: 0; }
+    .chs-sq { position: relative; } .chs-sq.l { background: #ebecd0; } .chs-sq.d { background: #739552; }
+    .chs-co { position: absolute; font-weight: 700; font-size: clamp(9px, 1.5vw, 12px); line-height: 1; } .chs-sq.d .chs-co { color: #ebecd0; } .chs-sq.l .chs-co { color: #739552; } .chs-co.l { left: 4%; top: 4%; } .chs-co.b { right: 5%; bottom: 3%; }
+    .chs-hl, .chs-pcs, .chs-fx, .chs-bdl, .chs-arrows { position: absolute; inset: 0; pointer-events: none; }
+    .chs-hl { z-index: 1; } .chs-pcs { z-index: 2; } .chs-arrows { z-index: 3; width: 100%; height: 100%; } .chs-bdl { z-index: 6; } .chs-fx { z-index: auto; }
+    .chs-h { position: absolute; width: 12.5%; height: 12.5%; }
+    .chs-h.last { background: rgba(255,235,80,.42); } .chs-h.sel { background: rgba(255,235,80,.58); }
+    .chs-h.check { background: radial-gradient(circle, rgba(255,0,0,.8) 0, rgba(231,0,0,.55) 30%, rgba(169,0,0,0) 72%); }
+    .chs-h.pre { background: rgba(214,60,55,.52); }
+    .chs-h.chs-dt i { position: absolute; left: 34%; top: 34%; width: 32%; height: 32%; border-radius: 50%; background: rgba(0,0,0,.17); }
+    .chs-h.chs-rng i { position: absolute; inset: 0; border-radius: 50%; border: 6px solid rgba(0,0,0,.17); background: none; }
+    .chs-pc { position: absolute; width: 12.5%; height: 12.5%; filter: drop-shadow(0 2px 1.5px rgba(0,0,0,.28)); pointer-events: none; -webkit-user-drag: none; }
+    .chs-pc.anim { transition: left .17s cubic-bezier(.3,.8,.3,1), top .17s cubic-bezier(.3,.8,.3,1); }
+    .chs-pc.drag { position: fixed; z-index: 99999; width: auto; height: auto; transform: scale(1.12); filter: drop-shadow(0 8px 6px rgba(0,0,0,.35)); }
+    .chs-bd, .chbadge { border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; color: #fff; font-weight: 900; letter-spacing: -.04em; background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 62%); box-shadow: 0 3px 8px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.15); }
+    .chs-bd { position: absolute; width: 5.9%; min-width: 22px; aspect-ratio: 1; font-size: clamp(9px, 1.5vw, 14px); border-width: 2px; z-index: 6; } .chs-bd span, .chbadge span { text-shadow: 0 1px 1px rgba(0,0,0,.25); }
+    .chbadge { position: absolute; z-index: 6; }
+    .fxglow { position: absolute; z-index: 1; background: color-mix(in srgb, #1baca6 38%, transparent); box-shadow: inset 0 0 0 3px #1baca6, 0 0 26px 8px color-mix(in srgb, #1baca6 55%, transparent); }
+    .fxbloom { position: absolute; z-index: 4; border-radius: 50%; background: radial-gradient(circle, rgba(127,240,232,.8), rgba(27,172,166,.28) 45%, rgba(27,172,166,0) 70%); }
+    .fxring { position: absolute; z-index: 4; border-radius: 50%; box-sizing: border-box; }
+    .fxflash { position: absolute; z-index: 4; background: #fff; }
+    .fxspark { position: absolute; z-index: 7; pointer-events: none; filter: drop-shadow(0 0 4px #7ff0e8); }
+    .chs-prom { position: absolute; z-index: 20; width: 12.5%; height: 37.5%; display: flex; flex-direction: column; background: #fff; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.5); overflow: hidden; }
+    .chs-prom button { flex: 1; background: #f0f0f0; border: 0; padding: 0; cursor: pointer; } .chs-prom button:hover { background: #cde6a9; } .chs-prom img { width: 100%; height: 100%; display: block; }
+    .chs-banner { display: none; border-radius: 14px; padding: 13px 15px; background: rgba(255,255,255,.06); border: 1px solid var(--cln); font-size: 13px; line-height: 1.4; color: #d6d9de; }
+    .chs-banner b { display: block; color: #fff; font-size: 15px; margin-bottom: 2px; }
+    .chs-banner.win { background: rgba(127,179,71,.14); border-color: rgba(127,179,71,.4); } .chs-banner.lose { background: rgba(225,80,75,.12); border-color: rgba(225,80,75,.3); }
+    .chs-banner.hint { background: rgba(127,179,71,.1); border-color: rgba(127,179,71,.3); }
+    .chs-banner.bril { padding: 0; background: none; border: 0; }
+    .chs-bril { display: flex; align-items: center; gap: 14px; border-radius: 14px; padding: 13px 15px; background: linear-gradient(90deg, rgba(27,172,166,.24), rgba(27,172,166,.06) 70%); border: 1px solid rgba(27,172,166,.5); box-shadow: 0 10px 28px rgba(27,172,166,.14); opacity: 0; }
+    .chs-bril .b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 17px; color: #fff; background: radial-gradient(circle at 35% 28%, #5fe0d9, #1baca6 62%); border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.4); flex: none; }
+    .chs-bril .t { display: flex; flex-direction: column; } .chs-bril b { color: #fff; font-size: 16px; } .chs-bril small { color: #bfeeea; font-size: 12px; }
+    .chs-mv { padding: 14px; } .chs-mvh { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8d939d; } .chs-mvh .st { color: var(--cgr); text-transform: none; letter-spacing: 0; }
+    .chs-moves { display: grid; grid-template-columns: 34px 1fr 1fr; row-gap: 2px; font-size: 14px; font-weight: 600; max-height: 260px; overflow-y: auto; align-content: start; }
+    .chs-moves .n { color: var(--cdim); padding: 5px 0 5px 6px; } .chs-moves .m { padding: 5px 8px; border-radius: 6px; display: flex; align-items: center; gap: 7px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: default; }
+    .chs-moves button.m { cursor: pointer; } .chs-moves .m.cur { background: rgba(127,179,71,.16); box-shadow: inset 0 0 0 1px rgba(127,179,71,.3); color: #fff; }
+    .chs-ico { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-weight: 800; font-size: 10px; line-height: 1; font-style: normal; background: var(--c); flex: none; box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); } .chs-ico.big { width: 26px; height: 26px; font-size: 13px; }
+    .chs-ctl { display: flex; flex-wrap: wrap; gap: 8px; } .chs-ctl .chs-btn { flex: 1 1 auto; }
+    .chs-lines { padding: 14px; } .chs-line { display: flex; gap: 10px; padding: 5px 0; font-size: 13px; color: #cfd2d6; } .chs-line b { width: 46px; flex: none; font-variant-numeric: tabular-nums; } .chs-line b.pos { color: #b6e07f; } .chs-line b.neg { color: #ff9d99; } .chs-line span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chs-rctl { display: flex; gap: 8px; justify-content: center; margin: 8px 0; } .chs-rb { width: 54px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid var(--cln); color: #fff; cursor: pointer; display: grid; place-items: center; } .chs-rb:hover { background: rgba(255,255,255,.13); }
+    .chs-mnote { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--cln); min-height: 52px; font-size: 14px; color: #d6d9de; } .chs-mnote .t { flex: 1; } .chs-mnote b { color: #fff; } .chs-mnote .sc { font-weight: 800; color: #fff; background: rgba(255,255,255,.08); border-radius: 7px; padding: 3px 8px; font-size: 13px; }
+    .chs-rtitle { display: flex; flex-direction: column; margin-bottom: 14px; } .chs-rtitle b { font-size: 22px; color: #fff; } .chs-rtitle span { color: var(--cdim); font-size: 12px; }
+    .chs-rings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .chs-ring { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,.2); border: 1px solid var(--cln); border-radius: 14px; padding: 12px; }
+    .chs-ring .rg { position: relative; width: 74px; height: 74px; flex: none; } .chs-ring .rg b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; color: #fff; font-variant-numeric: tabular-nums; }
+    .chs-ring .lb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--cmu); font-weight: 700; } .sw2 { width: 11px; height: 11px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,.25); }
+    .chs-graph { cursor: pointer; touch-action: none; } .chs-graph svg { width: 100%; height: 150px; display: block; }
+    .chs-chips2 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .chs-kchip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 9px; background: rgba(255,255,255,.05); border: 1px solid var(--cln); color: #d6d9de; font: inherit; font-weight: 700; font-size: 12px; cursor: pointer; } .chs-kchip:hover { background: rgba(255,255,255,.1); }
+    .chs-tbl { display: grid; grid-template-columns: 1fr 28px 112px 1fr; align-items: center; row-gap: 6px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .chs-tbl .cw { text-align: right; color: #fff; } .chs-tbl .cb { text-align: left; color: #fff; } .chs-tbl .z { color: var(--cdim); opacity: .55; } .chs-tbl .ci { display: grid; place-items: center; } .chs-tbl .cl { color: var(--cmu); padding-left: 8px; }
+    .chs-prog { display: flex; flex-direction: column; gap: 10px; color: var(--cmu); font-size: 13px; font-weight: 700; } .chs-prog div { height: 8px; border-radius: 4px; background: #40434a; overflow: hidden; } .chs-prog i { display: block; height: 100%; width: 3%; background: linear-gradient(90deg,#5a8a2d,#81b64c); border-radius: 4px; transition: width .25s; }
+    html.mobile .chs-home { grid-template-columns: 1fr; }
+    html.mobile .chs-play { grid-template-columns: minmax(0,1fr); gap: 14px; }
+    html.mobile .chs-big { font-size: 42px; }
+    html.mobile .chs-moves { max-height: 190px; }
+    html.mobile .chs-rings { grid-template-columns: 1fr; }
+    @media (max-width: 1100px) { .chs-play { grid-template-columns: minmax(0,1fr); max-width: 720px; margin: 0 auto; } .chs-home { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .chs-pc.anim { transition: none; } .chs-eval .wh { transition: none; } }
+/*CHESSCSS_END*/
   </style>
 </head>
 <body>
@@ -8535,7 +8686,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     lbBar.innerHTML = '';
     lbBar.append(el('div', 'Games', 'lbtitle'));
     const tabs = el('div', null, 'lbtabs');
-    const list = [['lobby', 'Lobby'], ['matches', 'My matches'], ['boards', 'Leaderboards'], ['shop', 'Shop']];
+    const list = [['lobby', 'Lobby'], ['chess', 'Chess'], ['matches', 'My matches'], ['boards', 'Leaderboards'], ['shop', 'Shop']];
     if (LB.owner) list.push(['settings', 'Game settings']);
     list.forEach(a => { const b = el('button', a[1], 'lbtab' + (LB.tab === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => lbTab(a[0])); tabs.append(b); });
     lbBar.append(tabs, el('span', null, 'grow'));
@@ -8582,6 +8733,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   }
   function lbRender() {
     if (LB.play || LB.solo) return;
+    if (LB.tab === 'chess') { lbChess(); return; }
     const sig = lbSig(); if (sig === LB.sig && LB.tab !== 'boards') return; LB.sig = sig;
     const st = lbRoot.scrollTop; lbRoot.innerHTML = '';
     if (!LB.cfg) { lbRoot.append(el('div', 'Loading the lobby…', 'lbempty')); return; }
@@ -11157,6 +11309,1470 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   };
   FR_HOW.plinko = 'Pick a bet and a risk level, then press <b>Drop</b> (or Space) as many times as you like. The ball bounces down the pegs into a slot, and that slot\'s number is what your bet is multiplied by. <b>Low</b> risk pays steadily, <b>High</b> pays almost nothing in the middle and a lot at the edges.';
 /*PLINKOJS_END*/
+/*CHESSRULESJS_BEGIN*/
+/* ===================================================================== CHESS RULES
+ * A small, complete chess rules engine: legal moves (castling, en passant, promotion), check, mate, stalemate, the draw rules,
+ * SAN and UCI move text, FEN and PGN. Squares are 0..63 with a1 = 0, b1 = 1 ... h8 = 63. Pieces are letters: upper case white,
+ * lower case black. Checked against the standard "perft" counts (see the tests), so the numbers of legal moves match the
+ * published figures for the hard positions (castling, en passant, promotion, pins). */
+const ChessRules = (function () {
+  'use strict';
+  const FILES = 'abcdefgh', START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const sqName = s => FILES[s & 7] + ((s >> 3) + 1);
+  const sqOf = n => (FILES.indexOf(n[0]) | 0) + 8 * ((+n[1] - 1) | 0);
+  const isW = p => p >= 'A' && p <= 'Z';
+  const KN = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
+  const KG = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  const BD = [[1, 1], [-1, 1], [-1, -1], [1, -1]], RD = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  /* castling right bits: 1 white king side, 2 white queen side, 4 black king side, 8 black queen side */
+  const CR = { K: 1, Q: 2, k: 4, q: 8 };
+
+  function Pos() { this.b = new Array(64).fill(''); this.turn = 'w'; this.cr = 0; this.ep = -1; this.half = 0; this.full = 1; this.hist = []; this.keys = []; }
+
+  Pos.prototype.clone = function () {
+    const p = new Pos(); p.b = this.b.slice(); p.turn = this.turn; p.cr = this.cr; p.ep = this.ep; p.half = this.half; p.full = this.full;
+    p.hist = this.hist.slice(); p.keys = this.keys.slice(); return p;
+  };
+
+  function fromFen(fen) {
+    const p = new Pos(), f = String(fen || START_FEN).trim().split(/\s+/);
+    const rows = f[0].split('/'); if (rows.length !== 8) throw new Error('bad fen');
+    for (let r = 0; r < 8; r++) {
+      let file = 0;
+      for (const ch of rows[r]) {
+        if (/[1-8]/.test(ch)) file += +ch; else if (/[pnbrqkPNBRQK]/.test(ch)) { p.b[(7 - r) * 8 + file] = ch; file++; } else throw new Error('bad fen');
+      }
+      if (file !== 8) throw new Error('bad fen');
+    }
+    p.turn = f[1] === 'b' ? 'b' : 'w';
+    p.cr = 0; if (f[2] && f[2] !== '-') for (const c of f[2]) p.cr |= CR[c] || 0;
+    p.ep = f[3] && f[3] !== '-' ? sqOf(f[3]) : -1;
+    p.half = +f[4] || 0; p.full = +f[5] || 1;
+    p.keys = [p.key()];
+    return p;
+  }
+
+  Pos.prototype.fen = function () {
+    let s = '';
+    for (let r = 7; r >= 0; r--) {
+      let e = 0;
+      for (let f = 0; f < 8; f++) { const c = this.b[r * 8 + f]; if (!c) e++; else { if (e) { s += e; e = 0; } s += c; } }
+      if (e) s += e; if (r) s += '/';
+    }
+    let c = ''; for (const k of 'KQkq') if (this.cr & CR[k]) c += k;
+    return s + ' ' + this.turn + ' ' + (c || '-') + ' ' + (this.ep >= 0 ? sqName(this.ep) : '-') + ' ' + this.half + ' ' + this.full;
+  };
+  /** Position key for repetition: the placement, side to move, castling rights and an en passant square only if it can really be used. */
+  Pos.prototype.key = function () {
+    let ep = '-';
+    if (this.ep >= 0) {
+      const pawn = this.turn === 'w' ? 'P' : 'p', r = this.ep >> 3, f = this.ep & 7, base = this.turn === 'w' ? r - 1 : r + 1;
+      let can = false;
+      for (const df of [-1, 1]) { const ff = f + df; if (ff >= 0 && ff < 8 && this.b[base * 8 + ff] === pawn) { can = true; } }
+      if (can) { const ml = this.moves().some(m => m.ep); if (ml) ep = sqName(this.ep); }
+    }
+    return this.fen().split(' ').slice(0, 3).join(' ') + ' ' + ep;
+  };
+
+  Pos.prototype.attacked = function (sq, by) {            // is square sq attacked by side `by` ('w' or 'b')?
+    const b = this.b, f = sq & 7, r = sq >> 3, W = by === 'w';
+    const pr = W ? r - 1 : r + 1; // a white pawn attacks upward, so it stands one rank below
+    if (pr >= 0 && pr < 8) for (const df of [-1, 1]) { const ff = f + df; if (ff >= 0 && ff < 8 && b[pr * 8 + ff] === (W ? 'P' : 'p')) return true; }
+    const kn = W ? 'N' : 'n', kg = W ? 'K' : 'k';
+    for (const d of KN) { const ff = f + d[0], rr = r + d[1]; if (ff >= 0 && ff < 8 && rr >= 0 && rr < 8 && b[rr * 8 + ff] === kn) return true; }
+    for (const d of KG) { const ff = f + d[0], rr = r + d[1]; if (ff >= 0 && ff < 8 && rr >= 0 && rr < 8 && b[rr * 8 + ff] === kg) return true; }
+    const bq = W ? 'BQ' : 'bq', rq = W ? 'RQ' : 'rq';
+    for (const d of BD) { let ff = f + d[0], rr = r + d[1]; while (ff >= 0 && ff < 8 && rr >= 0 && rr < 8) { const c = b[rr * 8 + ff]; if (c) { if (bq.indexOf(c) >= 0) return true; break; } ff += d[0]; rr += d[1]; } }
+    for (const d of RD) { let ff = f + d[0], rr = r + d[1]; while (ff >= 0 && ff < 8 && rr >= 0 && rr < 8) { const c = b[rr * 8 + ff]; if (c) { if (rq.indexOf(c) >= 0) return true; break; } ff += d[0]; rr += d[1]; } }
+    return false;
+  };
+  Pos.prototype.kingSq = function (side) { const k = side === 'w' ? 'K' : 'k'; for (let i = 0; i < 64; i++) if (this.b[i] === k) return i; return -1; };
+  Pos.prototype.inCheck = function (side) { side = side || this.turn; const k = this.kingSq(side); return k >= 0 && this.attacked(k, side === 'w' ? 'b' : 'w'); };
+
+  /** Pseudo legal moves (may leave the own king in check). Each move: { from, to, piece, cap, promo, ep, castle, dbl } */
+  Pos.prototype.pseudo = function () {
+    const b = this.b, W = this.turn === 'w', out = [];
+    const mine = c => c && (isW(c) === W), theirs = c => c && (isW(c) !== W);
+    for (let s = 0; s < 64; s++) {
+      const c = b[s]; if (!mine(c)) continue;
+      const t = c.toUpperCase(), f = s & 7, r = s >> 3;
+      if (t === 'P') {
+        const dir = W ? 1 : -1, start = W ? 1 : 6, last = W ? 7 : 0, r1 = r + dir;
+        if (r1 < 0 || r1 > 7) continue;
+        const add = (to, cap, ep) => {
+          if ((to >> 3) === last) for (const pr of 'qrbn') out.push({ from: s, to: to, piece: c, cap: cap || '', promo: pr, ep: !!ep });
+          else out.push({ from: s, to: to, piece: c, cap: cap || '', promo: '', ep: !!ep });
+        };
+        if (!b[r1 * 8 + f]) {
+          add(r1 * 8 + f);
+          if (r === start && !b[(r + 2 * dir) * 8 + f]) out.push({ from: s, to: (r + 2 * dir) * 8 + f, piece: c, cap: '', promo: '', dbl: true });
+        }
+        for (const df of [-1, 1]) {
+          const ff = f + df; if (ff < 0 || ff > 7) continue;
+          const to = r1 * 8 + ff;
+          if (theirs(b[to])) add(to, b[to]);
+          else if (to === this.ep && !b[to]) add(to, W ? 'p' : 'P', true);
+        }
+      } else if (t === 'N' || t === 'K') {
+        for (const d of (t === 'N' ? KN : KG)) {
+          const ff = f + d[0], rr = r + d[1]; if (ff < 0 || ff > 7 || rr < 0 || rr > 7) continue;
+          const to = rr * 8 + ff; if (!mine(b[to])) out.push({ from: s, to: to, piece: c, cap: b[to] || '', promo: '' });
+        }
+        if (t === 'K') {
+          const home = W ? 4 : 60, enemy = W ? 'b' : 'w';
+          if (s === home && !this.inCheck()) {
+            const ks = W ? CR.K : CR.k, qs = W ? CR.Q : CR.q, rook = W ? 'R' : 'r';
+            if ((this.cr & ks) && b[home + 3] === rook && !b[home + 1] && !b[home + 2] && !this.attacked(home + 1, enemy) && !this.attacked(home + 2, enemy))
+              out.push({ from: s, to: home + 2, piece: c, cap: '', promo: '', castle: 'k' });
+            if ((this.cr & qs) && b[home - 4] === rook && !b[home - 1] && !b[home - 2] && !b[home - 3] && !this.attacked(home - 1, enemy) && !this.attacked(home - 2, enemy))
+              out.push({ from: s, to: home - 2, piece: c, cap: '', promo: '', castle: 'q' });
+          }
+        }
+      } else {
+        const dirs = t === 'B' ? BD : t === 'R' ? RD : BD.concat(RD);
+        for (const d of dirs) {
+          let ff = f + d[0], rr = r + d[1];
+          while (ff >= 0 && ff < 8 && rr >= 0 && rr < 8) {
+            const to = rr * 8 + ff;
+            if (b[to]) { if (theirs(b[to])) out.push({ from: s, to: to, piece: c, cap: b[to], promo: '' }); break; }
+            out.push({ from: s, to: to, piece: c, cap: '', promo: '' });
+            ff += d[0]; rr += d[1];
+          }
+        }
+      }
+    }
+    return out;
+  };
+
+  /** Plays a move on the board without any bookkeeping beyond the state, returns what is needed to take it back. */
+  Pos.prototype.make = function (m) {
+    const b = this.b, u = { cr: this.cr, ep: this.ep, half: this.half, full: this.full, cap: '', capSq: -1 };
+    const piece = b[m.from], W = this.turn === 'w';
+    b[m.from] = '';
+    if (m.ep) { const cs = m.to + (W ? -8 : 8); u.cap = b[cs]; u.capSq = cs; b[cs] = ''; }
+    else if (b[m.to]) { u.cap = b[m.to]; u.capSq = m.to; }
+    b[m.to] = m.promo ? (W ? m.promo.toUpperCase() : m.promo) : piece;
+    if (m.castle) {
+      const home = W ? 0 : 56;
+      if (m.castle === 'k') { b[home + 5] = b[home + 7]; b[home + 7] = ''; } else { b[home + 3] = b[home]; b[home] = ''; }
+    }
+    // castling rights
+    if (piece === 'K') this.cr &= ~3; else if (piece === 'k') this.cr &= ~12;
+    for (const [sq, bit] of [[0, 2], [7, 1], [56, 8], [63, 4]]) if (m.from === sq || m.to === sq) this.cr &= ~bit;
+    this.ep = m.dbl ? (m.from + m.to) / 2 : -1;
+    if (piece.toUpperCase() === 'P' || u.cap) this.half = 0; else this.half++;
+    if (!W) this.full++;
+    this.turn = W ? 'b' : 'w';
+    return u;
+  };
+  Pos.prototype.unmake = function (m, u) {
+    const b = this.b; this.turn = this.turn === 'w' ? 'b' : 'w'; const W = this.turn === 'w';
+    const piece = m.promo ? (W ? 'P' : 'p') : b[m.to];
+    if (m.castle) {
+      const home = W ? 0 : 56;
+      if (m.castle === 'k') { b[home + 7] = b[home + 5]; b[home + 5] = ''; } else { b[home] = b[home + 3]; b[home + 3] = ''; }
+    }
+    b[m.from] = piece; b[m.to] = '';
+    if (u.capSq >= 0) b[u.capSq] = u.cap;
+    this.cr = u.cr; this.ep = u.ep; this.half = u.half; this.full = u.full;
+  };
+
+  /** All legal moves for the side to move. */
+  Pos.prototype.moves = function () {
+    const out = [], side = this.turn, enemy = side === 'w' ? 'b' : 'w';
+    for (const m of this.pseudo()) {
+      const u = this.make(m);
+      const k = this.kingSq(side);
+      const bad = k >= 0 && this.attacked(k, enemy);
+      this.unmake(m, u);
+      if (!bad) out.push(m);
+    }
+    return out;
+  };
+
+  Pos.prototype.uci = function (m) { return sqName(m.from) + sqName(m.to) + (m.promo || ''); };
+  /** Finds the legal move that matches e2e4 / e7e8q text. Returns null if there is none. */
+  Pos.prototype.fromUci = function (t) {
+    t = String(t || ''); if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(t)) return null;
+    const from = sqOf(t.slice(0, 2)), to = sqOf(t.slice(2, 4)), pr = t[4] || '';
+    return this.moves().find(m => m.from === from && m.to === to && (m.promo || '') === pr) || null;
+  };
+
+  Pos.prototype.san = function (m, legal) {
+    legal = legal || this.moves();
+    const t = m.piece.toUpperCase();
+    let s;
+    if (m.castle) s = m.castle === 'k' ? 'O-O' : 'O-O-O';
+    else {
+      const to = sqName(m.to), cap = m.cap ? 'x' : '';
+      if (t === 'P') s = (cap ? FILES[m.from & 7] : '') + cap + to + (m.promo ? '=' + m.promo.toUpperCase() : '');
+      else {
+        const same = legal.filter(o => o.piece === m.piece && o.to === m.to && o.from !== m.from);
+        let dis = '';
+        if (same.length) {
+          const sf = same.some(o => (o.from & 7) === (m.from & 7)), sr = same.some(o => (o.from >> 3) === (m.from >> 3));
+          if (!sf) dis = FILES[m.from & 7]; else if (!sr) dis = String((m.from >> 3) + 1); else dis = sqName(m.from);
+        }
+        s = t + dis + cap + to;
+      }
+    }
+    const u = this.make(m); const check = this.inCheck(); const any = check ? this.moves().length > 0 : true; this.unmake(m, u);
+    return s + (check ? (any ? '+' : '#') : '');
+  };
+  Pos.prototype.fromSan = function (t) {
+    const want = String(t || '').replace(/[+#?!]+$/g, '').replace(/0/g, 'O').replace('e.p.', '').trim();
+    const legal = this.moves();
+    for (const m of legal) { if (this.san(m, legal).replace(/[+#]$/, '') === want) return m; }
+    // forgiving: no capture mark or promotion without '='
+    const w2 = want.replace('x', '').replace(/=/, '');
+    for (const m of legal) { if (this.san(m, legal).replace(/[+#]$/, '').replace('x', '').replace(/=/, '') === w2) return m; }
+    return null;
+  };
+
+  /** Plays a legal move, remembering it so it can be taken back. */
+  Pos.prototype.play = function (m) {
+    const u = this.make(m); this.hist.push({ m: m, u: u });
+    this.keys.push(this.key());
+    return this;
+  };
+  Pos.prototype.undo = function () {
+    const h = this.hist.pop(); if (!h) return null;
+    this.keys.pop(); this.unmake(h.m, h.u); return h.m;
+  };
+
+  Pos.prototype.insufficient = function () {
+    const pcs = []; let bishopsSq = [];
+    for (let i = 0; i < 64; i++) { const c = this.b[i]; if (c && c.toUpperCase() !== 'K') { pcs.push(c.toUpperCase()); if (c.toUpperCase() === 'B') bishopsSq.push(((i & 7) + (i >> 3)) & 1); } }
+    if (!pcs.length) return true;
+    if (pcs.length === 1 && (pcs[0] === 'B' || pcs[0] === 'N')) return true;
+    if (pcs.every(p => p === 'B') && bishopsSq.every(x => x === bishopsSq[0])) return true;   // bishops that all run on one colour
+    return false;
+  };
+  Pos.prototype.repeats = function () { const k = this.keys[this.keys.length - 1]; let n = 0; for (const x of this.keys) if (x === k) n++; return n; };
+  /** { over, result: '1-0' | '0-1' | '1/2-1/2' | '*', why: 'checkmate' | 'stalemate' | 'insufficient' | 'fifty' | 'threefold' } */
+  Pos.prototype.status = function () {
+    const ms = this.moves();
+    if (!ms.length) return this.inCheck() ? { over: true, result: this.turn === 'w' ? '0-1' : '1-0', why: 'checkmate' } : { over: true, result: '1/2-1/2', why: 'stalemate' };
+    if (this.insufficient()) return { over: true, result: '1/2-1/2', why: 'insufficient' };
+    if (this.half >= 100) return { over: true, result: '1/2-1/2', why: 'fifty' };
+    if (this.repeats() >= 3) return { over: true, result: '1/2-1/2', why: 'threefold' };
+    return { over: false, result: '*', why: '' };
+  };
+
+  function perft(pos, depth) {
+    if (depth === 0) return 1;
+    const ms = pos.moves(); if (depth === 1) return ms.length;
+    let n = 0; for (const m of ms) { const u = pos.make(m); n += perft(pos, depth - 1); pos.unmake(m, u); } return n;
+  }
+
+  /** Builds a PGN movetext from a list of UCI moves, starting from a FEN (or the normal start). Returns { sans, fens } (fens[i] is the position after move i; fens[-1] via startFen). */
+  function replay(ucis, startFen) {
+    const p = fromFen(startFen || START_FEN), sans = [], fens = [p.fen()], moves = [];
+    for (const u of ucis) {
+      const m = p.fromUci(u); if (!m) break;
+      sans.push(p.san(m)); p.play(m); fens.push(p.fen()); moves.push(u);
+    }
+    return { sans: sans, fens: fens, ucis: moves, pos: p };
+  }
+  function pgnText(sans, o) {
+    o = o || {}; let s = '';
+    if (o.tags) for (const k in o.tags) s += '[' + k + ' "' + String(o.tags[k]).replace(/"/g, "'") + '"]\n';
+    if (s) s += '\n';
+    let body = ''; sans.forEach((x, i) => { body += (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + x + ' '; });
+    return s + body + (o.result || '*');
+  }
+  return { Pos: Pos, fromFen: fromFen, START_FEN: START_FEN, sqName: sqName, sqOf: sqOf, perft: perft, replay: replay, pgnText: pgnText, isWhite: isW };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = ChessRules;
+/*CHESSRULESJS_END*/
+/*CHESSCOREJS_BEGIN*/
+/* ===================================================================== CHESS ENGINE LAYER + GAME REVIEW
+ * ChessCore talks to Stockfish (a web worker running WebAssembly), plays at a chosen strength, analyses positions, and turns an
+ * analysed game into move ratings (Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake, Blunder), accuracy scores
+ * and opening names. It needs ChessRules (chess_rules.js) and runs in the browser (and in the tests, in a headless browser). */
+const ChessCore = (function () {
+  'use strict';
+  const R = ChessRules;
+  const FILES = { lite: 'stockfish-17.1-lite-single-03e3232.js', full: 'stockfish-17.1-single-a496a04.js' };
+  let BASE = 'chess/stockfish/';
+  const UCI_MIN = 1320, UCI_MAX = 3190;
+
+  /* ---------------------------------------------------------------- engine wrapper */
+  function Engine(kind, base) {
+    this.kind = kind || 'lite'; this.base = base || BASE; this.w = null; this.ok = null; this.listener = null; this.multipv = 1; this.opts = {}; this.chain = Promise.resolve(); this.cur = null; this.dead = false;
+  }
+  Engine.prototype.start = function () {
+    if (this.ok) return this.ok;
+    const self = this;
+    this.ok = new Promise(function (res, rej) {
+      let w; try { w = new Worker(self.base + FILES[self.kind]); } catch (e) { rej(e); return; }
+      self.w = w; let stage = 0;
+      const to = setTimeout(function () { rej(new Error('engine timeout')); }, 60000);
+      w.onerror = function (e) { clearTimeout(to); self.dead = true; rej(new Error('engine error')); if (self.cur) self.cur.fail(new Error('engine error')); };
+      w.onmessage = function (e) {
+        const l = String(e.data);
+        if (stage === 0 && l === 'uciok') { stage = 1; w.postMessage('setoption name Hash value 32'); w.postMessage('isready'); return; }
+        if (stage === 1 && l === 'readyok') { stage = 2; clearTimeout(to); res(self); return; }
+        if (self.listener) self.listener(l);
+      };
+      w.postMessage('uci');
+    });
+    return this.ok;
+  };
+  Engine.prototype.send = function (c) { if (this.w) this.w.postMessage(c); };
+  Engine.prototype.setOpt = function (name, value) {
+    if (this.opts[name] === value) return; this.opts[name] = value;
+    this.send('setoption name ' + name + ' value ' + value);
+  };
+  /** Stops whatever is running (its promise still resolves, with the best it had so far). */
+  Engine.prototype.stop = function () { if (this.cur) { this.cur.stopped = true; this.send('stop'); } };
+  Engine.prototype.destroy = function () { this.dead = true; try { if (this.w) this.w.terminate(); } catch (e) {} this.w = null; };
+
+  /** Runs one search. o: { fen, moves:[uci], go: 'depth 12' | 'movetime 300' | 'infinite', multipv, onInfo(lines, depth) }.
+      Resolves { best, ponder, lines: [{ mpv, cp, mate, depth, pv:[uci] }] sorted by mpv; scores are for the side to move }. */
+  Engine.prototype.search = function (o) {
+    const self = this;
+    const run = function () {
+      return self.start().then(function () {
+        return new Promise(function (resolve, reject) {
+          if (self.dead) { reject(new Error('engine stopped')); return; }
+          const lines = {}, job = { stopped: false, fail: reject };
+          self.cur = job;
+          let depthMax = 0;
+          self.listener = function (l) {
+            if (l.indexOf('info') === 0 && l.indexOf(' pv ') > 0 && l.indexOf('score') > 0 && l.indexOf('lowerbound') < 0 && l.indexOf('upperbound') < 0) {
+              const m = /depth (\d+).* multipv (\d+) score (cp|mate) (-?\d+).* pv (.+)$/.exec(l) || /depth (\d+).* score (cp|mate) (-?\d+).* pv (.+)$/.exec(l);
+              if (!m) return;
+              let d, mp, kind, val, pv;
+              if (m.length === 6) { d = +m[1]; mp = +m[2]; kind = m[3]; val = +m[4]; pv = m[5]; } else { d = +m[1]; mp = 1; kind = m[2]; val = +m[3]; pv = m[4]; }
+              lines[mp] = { mpv: mp, depth: d, cp: kind === 'cp' ? val : null, mate: kind === 'mate' ? val : null, pv: pv.split(' ') };
+              if (d > depthMax) depthMax = d;
+              if (o.onInfo) { try { o.onInfo(Object.keys(lines).map(function (k) { return lines[k]; }).sort(function (a, b) { return a.mpv - b.mpv; }), depthMax); } catch (e) {} }
+            } else if (l.indexOf('bestmove') === 0) {
+              const p = l.split(' '); self.listener = null; self.cur = null;
+              resolve({ best: p[1] === '(none)' ? null : p[1], ponder: p[3] || null, lines: Object.keys(lines).map(function (k) { return lines[k]; }).sort(function (a, b) { return a.mpv - b.mpv; }), depth: depthMax, stopped: job.stopped });
+            }
+          };
+          self.setOpt('MultiPV', Math.max(1, o.multipv || 1));
+          if (o.limit !== undefined) { self.setOpt('UCI_LimitStrength', o.limit ? 'true' : 'false'); }
+          if (o.elo) self.setOpt('UCI_Elo', o.elo);
+          self.send('position fen ' + o.fen + (o.moves && o.moves.length ? ' moves ' + o.moves.join(' ') : ''));
+          self.send('go ' + (o.go || 'depth 10'));
+        });
+      });
+    };
+    const p = self.chain.then(run, run);
+    self.chain = p.catch(function () {});
+    return p;
+  };
+
+  /* ---------------------------------------------------------------- scores */
+  /** Chance of winning from a centipawn score, 0 to 100 (the curve lichess uses). */
+  function winPct(cp) { return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1); }
+  /** A line's score as win chance for the side to move. */
+  function lineWin(l) { if (!l) return 50; if (l.mate !== null && l.mate !== undefined) return l.mate > 0 ? 100 : 0; return winPct(l.cp); }
+  /** Text for a score from White's point of view ("+1.4", "-0.3", "M3"). */
+  function scoreText(l, turn) {
+    if (!l) return '';
+    const sgn = turn === 'w' ? 1 : -1;
+    if (l.mate !== null && l.mate !== undefined) { const m = l.mate * sgn; return (m > 0 ? 'M' : '-M') + Math.abs(m); }
+    const v = (l.cp * sgn) / 100; return (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(1);
+  }
+
+  /* ---------------------------------------------------------------- playing at a chosen strength */
+  /* Below Stockfish's own floor (1320) the computer plays full-depth-limited moves and then picks among its candidate moves with
+     a taste for mistakes. The table gives (search depth, candidate moves, temperature in win-chance points, chance of a pure slip)
+     at a few levels; everything in between is blended. These numbers were set by playing each level against Stockfish at 1320 and
+     are approximate. */
+  let LOW = [
+    [200, 1, 8, 28, 0.5, 0.7], [300, 1, 8, 25.5, 0.4, 0.52], [400, 1, 8, 24.5, 0.4, 0.46], [500, 1, 8, 23.4, 0.39, 0.38], [600, 1, 6, 18.2, 0.31, 0.27],
+    [800, 2, 6, 15.1, 0.274, 0.178], [1000, 3, 5, 13, 0.28, 0.04], [1200, 3, 5, 9.5, 0.17, 0], [1320, 3, 5, 8, 0.13, 0]
+  ];
+  function lowParams(L) {
+    L = Math.max(200, Math.min(1320, L));
+    for (let i = 0; i < LOW.length - 1; i++) {
+      const a = LOW[i], b = LOW[i + 1];
+      if (L >= a[0] && L <= b[0]) {
+        const t = (L - a[0]) / (b[0] - a[0]), mix = k => a[k] + (b[k] - a[k]) * t;
+        return { depth: Math.max(1, Math.round(mix(1))), k: Math.max(2, Math.round(mix(2))), temp: mix(3), slip: mix(4), rand: mix(5) };
+      }
+    }
+    const z = LOW[LOW.length - 1]; return { depth: z[1], k: z[2], temp: z[3], slip: z[4], rand: z[5] };
+  }
+  function setLow(t) { LOW = t; }
+  function rnd() { return Math.random(); }
+  /** Chooses one move from the engine's ranked candidates the way a weaker player might. */
+  function chooseWeak(lines, p) {
+    const c = lines.filter(function (l) { return l.pv && l.pv.length; });
+    if (!c.length) return null;
+    const top = lineWin(c[0]);
+    if (c.length === 1) return c[0].pv[0];
+    // never pass up a forced mate for a slip at the weakest levels' top end, and never throw away a won game with a "slip" unless the level is very low
+    if (rnd() < p.slip) {
+      const pool = c.filter(function (l) { return lineWin(l) >= top - 55 || p.slip > 0.25; });
+      return (pool.length ? pool : c)[Math.floor(rnd() * (pool.length ? pool.length : c.length))].pv[0];
+    }
+    const w = c.map(function (l) { return Math.exp(-(top - lineWin(l)) / Math.max(0.5, p.temp)); });
+    let sum = 0; w.forEach(function (x) { sum += x; });
+    let r = rnd() * sum;
+    for (let i = 0; i < c.length; i++) { r -= w[i]; if (r <= 0) return c[i].pv[0]; }
+    return c[0].pv[0];
+  }
+  /** The computer's move. level is an Elo number from 200 to 3190. Returns { move: 'e2e4', lines } (lines come from the search, for hints). */
+  function playMove(eng, fen, moves, level, o) {
+    o = o || {};
+    level = Math.max(200, Math.min(UCI_MAX, Math.round(level)));
+    if (level < UCI_MIN) {
+      const p = lowParams(level);
+      if (p.rand > 0 && rnd() < p.rand) { const ps = R.fromFen(fen); moves.forEach(function (u) { const mm = ps.fromUci(u); if (mm) ps.play(mm); }); const ls = ps.moves(); if (ls.length) { const pick = ls[Math.floor(rnd() * ls.length)]; return Promise.resolve({ move: ps.uci(pick), lines: [] }); } }
+      return eng.search({ fen: fen, moves: moves, go: 'depth ' + p.depth, multipv: p.k, limit: false }).then(function (r) {
+        return { move: chooseWeak(r.lines, p) || r.best, lines: r.lines };
+      });
+    }
+    const maxed = level >= 3150;
+    const ms = o.ms || Math.round(350 + Math.min(1, (level - UCI_MIN) / 1870) * 900);
+    return eng.search({ fen: fen, moves: moves, go: 'movetime ' + ms, multipv: 1, limit: !maxed, elo: maxed ? undefined : level }).then(function (r) { return { move: r.best, lines: r.lines }; });
+  }
+
+  /* ---------------------------------------------------------------- analysis of a whole game */
+  const PIECE_VAL = { p: 1, n: 3, b: 3.15, r: 5, q: 9, k: 0 };
+  function material(pos) { let w = 0, b = 0; pos.b.forEach(function (c) { if (!c) return; const v = PIECE_VAL[c.toLowerCase()]; if (c === c.toUpperCase()) w += v; else b += v; }); return { w: w, b: b }; }
+
+  /** Analyses every position of a game. ucis: the moves. Calls onProgress(done, total). Resolves { fens, evals:[{lines, depth, turn}] } where evals[i] is the position before move i (and the last is the final position). */
+  function analyseGame(eng, ucis, o, onProgress) {
+    o = o || {};
+    const rep = R.replay(ucis, o.startFen), fens = rep.fens, evals = new Array(fens.length), total = fens.length;
+    let i = 0, cancelled = false;
+    const go = o.go || 'depth 12';
+    const job = { cancel: function () { cancelled = true; eng.stop(); } };
+    const p = new Promise(function (resolve, reject) {
+      (function next() {
+        if (cancelled) { reject(new Error('cancelled')); return; }
+        if (i >= total) { resolve({ fens: fens, evals: evals, ucis: rep.ucis, sans: rep.sans }); return; }
+        const pos = R.fromFen(fens[i]), st = pos.status();
+        if (st.over) { evals[i] = { lines: [], depth: 0, turn: pos.turn, over: st }; i++; if (onProgress) onProgress(i, total); next(); return; }
+        const cap = o.maxMs ? setTimeout(function () { eng.stop(); }, o.maxMs) : 0;
+        eng.search({ fen: fens[i], go: go, multipv: o.multipv || 3, limit: false }).then(function (r) {
+          clearTimeout(cap);
+          if (cancelled) { reject(new Error('cancelled')); return; }
+          evals[i] = { lines: r.lines, depth: r.depth, turn: pos.turn }; i++; if (onProgress) onProgress(i, total); next();
+        }).catch(function (e) { clearTimeout(cap); reject(e); });
+      })();
+    });
+    p.cancel = job.cancel;
+    return p;
+  }
+
+  /* ---------------------------------------------------------------- move labels */
+  const LABELS = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inacc', 'mistake', 'blunder'];
+  let OPEN = null;
+  function setOpenings(d) { OPEN = d || null; }
+  const posKey = fen => fen.split(' ').slice(0, 3).join(' ');
+  function openingAt(fen) { if (!OPEN) return null; const v = OPEN[posKey(fen)]; if (!v) return null; const i = v.indexOf('|'); return { eco: v.slice(0, i), name: v.slice(i + 1) }; }
+  function openingOf(fens) { let last = null; for (let i = 0; i < fens.length; i++) { const o = openingAt(fens[i]); if (o) last = o; } return last; }
+
+  /** Turns analysed positions into a rating per move plus game totals. Returns { moves:[{ san, uci, side, label, loss, acc, best, cp... }], acc:{ w, b }, counts:{ w:{}, b:{} }, graph:[white win % per position], opening }. */
+  function classify(an) {
+    const fens = an.fens, ev = an.evals, n = an.ucis.length, moves = [], graph = [];
+    for (let i = 0; i < fens.length; i++) {
+      const e = ev[i]; let wp = 50;
+      if (e && e.over) wp = e.over.result === '1-0' ? 100 : e.over.result === '0-1' ? 0 : 50;
+      else if (e && e.lines.length) { const s = lineWin(e.lines[0]); wp = e.turn === 'w' ? s : 100 - s; }
+      graph.push(wp);
+    }
+    for (let i = 0; i < n; i++) moves.push(rateAt(an, i));
+    return summarise(moves, graph, fens);
+  }
+  /** Rates one move of an analysed game: an = { fens, evals, ucis, sans } (evals[i] and evals[i+1] must be filled in). */
+  function rateAt(an, i) {
+    const fens = an.fens, ev = an.evals, __x = 0;
+    {
+      const before = ev[i], after = ev[i + 1], pos = R.fromFen(fens[i]), side = pos.turn, uci = an.ucis[i], m = pos.fromUci(uci);
+      const out = { i: i, san: an.sans[i], uci: uci, side: side, label: 'good', loss: 0, acc: 100, mate: null };
+      // win chance for the mover before the move (best line) and after it (from the next position's best line)
+      const bestL = before && before.lines[0], wpBest = bestL ? lineWin(bestL) : 50;
+      let wpAfter;
+      if (after && after.over) wpAfter = after.over.result === '1/2-1/2' ? 50 : ((after.over.result === '1-0') === (side === 'w') ? 100 : 0);
+      else if (after && after.lines.length) wpAfter = 100 - lineWin(after.lines[0]);
+      else wpAfter = wpBest;
+      const isBest = bestL && bestL.pv[0] === uci;
+      // when the played move is one of the top lines, its own value is known directly (more exact than the next position's search)
+      let wpPlayed = wpAfter;
+      if (before) { const own = before.lines.find(function (l) { return l.pv[0] === uci; }); if (own && !(after && after.over)) wpPlayed = Math.min(wpAfter + 3, Math.max(lineWin(own), wpAfter - 3)); if (own && isBest) wpPlayed = wpBest; }
+      const loss = Math.max(0, wpBest - wpPlayed);
+      out.loss = loss; out.best = bestL ? bestL.pv[0] : null; out.wpBefore = wpBest; out.wpAfter = wpPlayed;
+      out.acc = Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * loss) - 3.1669));
+      if (bestL && bestL.mate) out.mate = bestL.mate;
+      const book = !!openingAt(fens[i + 1]) && i < 24;
+      let label;
+      if (isBest || loss < 0.5) label = 'best';
+      else if (loss <= 2) label = 'excellent';
+      else if (loss <= 5) label = 'good';
+      else if (loss <= 10) label = 'inacc';
+      else if (loss <= 20) label = 'mistake';
+      else label = 'blunder';
+      // book moves are never criticised
+      if (book && loss <= 10) label = 'book';
+      // great: the only move that keeps the position (the next best line is clearly worse), not an obvious recapture
+      if (!book && (label === 'best') && before && before.lines.length > 1) {
+        const second = lineWin(before.lines[1]), gap = wpBest - second;
+        const prevCap = i > 0 && R.fromFen(fens[i - 1]).fromUci(an.ucis[i - 1]) ? R.fromFen(fens[i - 1]).fromUci(an.ucis[i - 1]) : null;
+        const recapture = prevCap && prevCap.cap && m && m.cap && prevCap.to === m.to;
+        if (gap >= 12 && wpBest < 96 && wpBest > 8 && !recapture) label = 'great';
+      }
+      // brilliant: a good move that gives up material (a piece or more) and still holds or wins
+      if ((isBest || loss <= 2) && m && !(after && after.over && after.over.why !== 'checkmate')) {
+        const m0 = material(pos), q = pos.clone(); q.play(m);
+        const replyU = after && after.lines[0] && after.lines[0].pv[0], rm = replyU ? q.fromUci(replyU) : null;
+        let q2 = q; if (rm) { q2 = q.clone(); q2.play(rm); }
+        const m1 = material(q2), mine0 = side === 'w' ? m0.w - m0.b : m0.b - m0.w, mine1 = side === 'w' ? m1.w - m1.b : m1.b - m1.w;
+        const gave = mine0 - mine1;                         // material the mover is down after the move and the best reply
+        const matedIn = bestL && bestL.mate && bestL.mate > 0 && bestL.mate <= 3;
+        const mover = side === 'w' ? m0.w : m0.b, kept = side === 'w' ? m1.w : m1.b;
+        const second = before && before.lines[1] ? lineWin(before.lines[1]) : 0;
+        const notObvious = !(m && m.cap && PIECE_VAL[m.cap.toLowerCase()] >= PIECE_VAL[m.piece.toLowerCase()] - 0.01);
+        if (gave >= 2.5 && mover - kept >= 2.5 && notObvious && wpPlayed >= 48 && (wpBest < 93 || (matedIn && wpBest - second >= 0) || wpBest - second >= 8)) label = 'brilliant';
+      }
+      out.label = label; return out;
+    }
+  }
+  function summarise(moves, graph, fens) {
+    // accuracy per side: mean of the volatility-weighted mean and the harmonic mean (like lichess)
+    const acc = { w: 100, b: 100 }, counts = { w: {}, b: {} };
+    ['w', 'b'].forEach(function (s) {
+      const mine = moves.filter(function (x) { return x.side === s; });
+      mine.forEach(function (x) { counts[s][x.label] = (counts[s][x.label] || 0) + 1; });
+      if (!mine.length) return;
+      const arith = mine.reduce(function (a, x) { return a + x.acc; }, 0) / mine.length;
+      const harm = mine.length / mine.reduce(function (a, x) { return a + 1 / Math.max(1, x.acc); }, 0);
+      acc[s] = Math.round(((arith + harm) / 2) * 10) / 10;
+    });
+    return { moves: moves, acc: acc, counts: counts, graph: graph, opening: openingOf(fens) };
+  }
+
+  /** A short sentence for a hint: why this move. lines are the engine's lines for the side to move. */
+  function explain(pos, uci, lines) {
+    const m = pos.fromUci(uci); if (!m) return '';
+    const l = lines && lines[0], san = pos.san(m);
+    if (l && l.mate > 0 && l.pv[0] === uci) return san + ' forces checkmate in ' + l.mate + (l.mate > 1 ? ' moves.' : ' move.');
+    const q = pos.clone(); q.play(m);
+    if (q.status().why === 'checkmate') return san + ' is checkmate.';
+    const mm = material(pos), q2 = q.clone(); const r = lines && lines[0] && lines[0].pv[1] ? q.fromUci(lines[0].pv[1]) : null; if (r) q2.play(r);
+    const m2 = material(q2), side = pos.turn, d0 = side === 'w' ? mm.w - mm.b : mm.b - mm.w, d1 = side === 'w' ? m2.w - m2.b : m2.b - m2.w;
+    if (d0 - d1 >= 2.5 && l && lineWin(l) >= 45) return san + ' gives up material on purpose, and the follow-up makes it worth it.';
+    if (d1 - d0 >= 2.5) return san + ' wins material.';
+    if (m.castle) return san + ' tucks your king away and brings a rook into play.';
+    if (q.inCheck()) return san + ' gives check and keeps the pressure on.';
+    if (m.cap) return san + ' captures and keeps your position healthy.';
+    return san + ' is the engine\'s top choice here.';
+  }
+
+  return { rateAt: rateAt, Engine: Engine, playMove: playMove, analyseGame: analyseGame, classify: classify, explain: explain, winPct: winPct, lineWin: lineWin, scoreText: scoreText, lowParams: lowParams, setLow: setLow, setOpenings: setOpenings, openingAt: openingAt, openingOf: openingOf, LABELS: LABELS, UCI_MIN: UCI_MIN, UCI_MAX: UCI_MAX, setBase: function (b) { BASE = b; }, material: material };
+})();
+/*CHESSCOREJS_END*/
+/*FXJS_BEGIN*/
+  const FX_BASE = 'chess/';   // where the extra chess files live next to index.html
+  /* ============================================================== animation + sound toolkit (shared)
+     FX.configure({ sound, vol, anim })   turn sound / animation on or off and set the volume (0 to 1)
+     FX.play('move')                      play a sound effect (nothing happens when sound is off or the browser has not allowed audio yet)
+     FX.anim(el, keyframes, options)      like element.animate(), but skipped when animations are off or the device asks for reduced motion
+     FX.enter(el) / FX.pop(el) / FX.shake(el, px) / FX.countTo(el, from, to, ms, format) / FX.spark(layer, x, y, size, delay)
+     FX.brilliant({ layer, x, y, s, toast })   the big "Brilliant move" moment: picture and sound start on the same instant
+     Everything is built with WebAudio and the Web Animations API, so there is nothing to download except the one recorded
+     Brilliant sound (chess/sfx/brilliant.wav), which is loaded the first time chess opens. Other features can use this too. */
+  const FX = (function () {
+    const cfg = { sound: true, vol: 0.8, anim: true };
+    const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+    const animOn = () => cfg.anim !== false && !reduced();
+    const still = { finished: Promise.resolve(), cancel() {}, finish() {}, onfinish: null };
+    function anim(el, kf, o) {
+      if (!el || !el.animate || !animOn()) return still;
+      try { return el.animate(kf, Object.assign({ fill: 'both' }, o || {})); } catch (e) { return still; }
+    }
+
+    /* ---------------- sound */
+    let master = null, bril = null, brilLoading = null;
+    const audioOk = () => { if (!cfg.sound || document.hidden) return false; if (!ac) unlockAudio(); return !!ac && ac.state !== 'closed'; };
+    function out() { if (!master || master.context !== ac) { master = ac.createGain(); master.connect(ac.destination); } master.gain.value = Math.max(0, Math.min(1, cfg.vol)); return master; }
+    const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0003, peak), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
+    function tone(f, t, d, type, peak, f2) {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      env(g, t, 0.006, peak, d); o.connect(g); g.connect(out()); o.start(t); o.stop(t + d + 0.06);
+    }
+    function noise(t, d, peak, freq, q) {
+      const n = Math.max(1, Math.floor(ac.sampleRate * d)), b = ac.createBuffer(1, n, ac.sampleRate), data = b.getChannelData(0);
+      for (let i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1; env(g, t, 0.003, peak, d);
+      s.connect(f); f.connect(g); g.connect(out()); s.start(t); s.stop(t + d + 0.05);
+    }
+    const run = (notes, step, type, peak, t0, len) => notes.forEach((f, i) => { if (f) tone(f, t0 + i * step, (len || 1.7) * step, type || 'triangle', peak || 0.22); });
+    const tap = (t, k) => { noise(t, 0.04, 0.5 * (k || 1), 1100, 1.3); tone(220, t, 0.07, 'sine', 0.3 * (k || 1), 130); };
+    const SFX = {
+      move: t => tap(t, 1),
+      capture: t => { noise(t, 0.06, 0.65, 1500, 0.8); tone(170, t, 0.1, 'sine', 0.5, 85); noise(t + 0.035, 0.03, 0.3, 2200, 2); },
+      castle: t => { tap(t, 0.9); tap(t + 0.11, 1); },
+      check: t => { tap(t, 0.8); run([880, 1175], 0.09, 'triangle', 0.18, t + 0.02, 1.4); },
+      promote: t => { tap(t, 0.8); run([523, 659, 784, 1047], 0.065, 'triangle', 0.2, t + 0.04); },
+      premove: t => tone(1700, t, 0.03, 'square', 0.05),
+      illegal: t => { tone(150, t, 0.14, 'square', 0.1, 110); noise(t, 0.08, 0.15, 400, 1); },
+      start: t => run([392, 523], 0.12, 'sine', 0.2, t, 2.2),
+      win: t => { run([523, 659, 784, 1047], 0.1, 'triangle', 0.24, t); run([262, 392], 0.2, 'sine', 0.16, t); },
+      lose: t => run([392, 330, 262], 0.15, 'sine', 0.22, t),
+      draw: t => run([440, 440], 0.13, 'sine', 0.18, t),
+      great: t => run([988, 1318], 0.08, 'sine', 0.26, t, 2.2),
+      mistake: t => tone(330, t, 0.2, 'triangle', 0.2, 247),
+      blunder: t => { tone(220, t, 0.3, 'sawtooth', 0.14, 110); noise(t, 0.12, 0.2, 320, 1); }
+    };
+    const lastAt = {};
+    function play(name, delay) {
+      try {
+        if (!audioOk() || !SFX[name]) return;
+        const now = performance.now(); if (lastAt[name] && now - lastAt[name] < 20) return; lastAt[name] = now;
+        if (ac.state === 'suspended') { try { const rp = ac.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {} }
+        SFX[name](ac.currentTime + (delay || 0));
+      } catch (e) {}
+    }
+    /** The approved Brilliant sound is a short recording (so it sounds exactly as previewed). */
+    function loadBrilliant() {
+      if (bril || brilLoading) return brilLoading;
+      if (!ac) unlockAudio(); if (!ac) return null;
+      brilLoading = fetch(FX_BASE + 'sfx/brilliant.wav').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(b => new Promise((res, rej) => ac.decodeAudioData(b, res, rej))).then(buf => { bril = buf; return buf; }).catch(() => { brilLoading = null; return null; });
+      return brilLoading;
+    }
+    /** Starts the sound and returns the audio time it began (or 0 when there is none, e.g. sound is off). Falls back to a synthesized chord if the file is missing. */
+    function startBrilliant() {
+      if (!audioOk()) return 0;
+      if (ac.state === 'suspended') { try { const rp = ac.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {} }
+      const t = ac.currentTime + 0.02;
+      if (bril) { const s = ac.createBufferSource(); s.buffer = bril; s.connect(out()); s.start(t); return t; }
+      // no recording yet: a close synthesized version (rise, chord on the hit, sparkles)
+      const h = t + 0.55;
+      tone(260, t, 0.55, 'sawtooth', 0.12, 1800);
+      [293.7, 440, 587.3, 740, 880].forEach(f => tone(f, h, 1.8, 'sine', 0.18));
+      [1175, 1480, 1760, 2217, 2637, 2960].forEach((f, k) => tone(f, h + 0.08 + k * 0.075, 0.9, 'sine', 0.09));
+      return t;
+    }
+
+    /* ---------------- motion helpers */
+    function enter(el, o) { o = o || {}; return anim(el, [{ opacity: 0, transform: 'translateY(' + (o.y === undefined ? 10 : o.y) + 'px) scale(' + (o.scale || 0.985) + ')' }, { opacity: 1, transform: 'none' }], { duration: o.ms || 260, delay: o.delay || 0, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
+    function pop(el, o) { o = o || {}; return anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(' + (o.k || 1.12) + ')', offset: 0.4 }, { transform: 'scale(1)' }], { duration: o.ms || 320, easing: 'ease-out' }); }
+    function shake(el, px) { px = px || 3; return anim(el, [{ transform: 'translate(0,0)' }, { transform: 'translate(' + -px + 'px,' + px * 0.66 + 'px)' }, { transform: 'translate(' + px + 'px,' + -px * 0.66 + 'px)' }, { transform: 'translate(' + -px * 0.66 + 'px,' + px * 0.33 + 'px)' }, { transform: 'translate(0,0)' }], { duration: 260 }); }
+    /** Counts a number up or down inside an element. */
+    function countTo(el, from, to, ms, fmt) {
+      fmt = fmt || (v => String(Math.round(v)));
+      if (!animOn() || from === to) { el.textContent = fmt(to); return; }
+      const t0 = performance.now(); ms = ms || 700;
+      (function step(now) { const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+    }
+    const STAR = n => '<svg viewBox="0 0 24 24" width="' + n + '" height="' + n + '"><path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8Z" fill="#fff"/></svg>';
+    function spark(layer, x, y, size, delay) {
+      const d = document.createElement('div'); d.className = 'fxspark'; d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;opacity:0'; d.innerHTML = STAR(size); layer.appendChild(d);
+      const a = anim(d, [{ opacity: 0, transform: 'scale(0) rotate(0deg)' }, { opacity: 1, transform: 'scale(1.2) rotate(45deg)', offset: 0.4 }, { opacity: 0, transform: 'scale(.2) rotate(90deg)' }], { duration: 640, delay: delay || 0 });
+      setTimeout(() => d.remove(), (delay || 0) + 800);
+      return d;
+    }
+
+    /** The big moment. `layer` is an element covering the board; (x, y) is the top left of the square the piece landed on and s its size in pixels.
+        The sound and every motion start on the same instant. Returns { glow, badge, clear() } for the parts that stay until the next move. */
+    function brilliant(o) {
+      const layer = o.layer, x = o.x, y = o.y, s = o.s, K = s / 72, HIT = 550, made = [];
+      const mk = (cls, css, html) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; if (html) d.innerHTML = html; layer.appendChild(d); made.push(d); return d; };
+      const sq = 'left:' + x + 'px;top:' + y + 'px;width:' + s + 'px;height:' + s + 'px;';
+      const glow = mk('fxglow', sq + 'opacity:0');
+      const bloom = mk('fxbloom', 'left:' + (x - 49 * K) + 'px;top:' + (y - 49 * K) + 'px;width:' + 170 * K + 'px;height:' + 170 * K + 'px;opacity:0');
+      const ringIn = mk('fxring', sq + 'border:' + Math.max(2, 4 * K) + 'px solid #1baca6;opacity:0');
+      const ringOut = mk('fxring', sq + 'border:' + Math.max(2, 5 * K) + 'px solid #7ff0e8;opacity:0');
+      const ringOut2 = mk('fxring', sq + 'border:' + Math.max(2, 3 * K) + 'px solid #5fe3da;opacity:0');
+      const flash = mk('fxflash', sq + 'opacity:0');
+      const badge = mk('chbadge', 'left:' + (x + 43 * K) + 'px;top:' + (y - 9 * K) + 'px;width:' + 34 * K + 'px;height:' + 34 * K + 'px;--c:#1baca6;font-size:' + 15 * K + 'px;opacity:0', '<span>!!</span>');
+      const sparks = [[-14, -10], [62, -18], [78, 40], [-18, 52], [30, -26], [66, 70], [92, 6], [-26, 16]];
+      const t0 = startBrilliant();
+      glow.classList.add('keep'); badge.classList.add('keep');
+      // build-up with the rising sweep
+      anim(ringIn, [{ opacity: 0, transform: 'scale(3)' }, { opacity: 0.95, transform: 'scale(1)' }], { duration: HIT - 120, delay: 120, easing: 'cubic-bezier(.5,0,.9,.6)' });
+      anim(ringIn, [{ opacity: 0.95 }, { opacity: 0 }], { duration: 80, delay: HIT });
+      anim(glow, [{ opacity: 0 }, { opacity: 0.55 }], { duration: HIT - 120, delay: 120 });
+      // the hit on the chord
+      anim(flash, [{ opacity: 0.85 }, { opacity: 0 }], { duration: 380, delay: HIT, easing: 'ease-out' });
+      anim(bloom, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)', offset: 0.18 }, { opacity: 0, transform: 'scale(1.25)' }], { duration: 900, delay: HIT, easing: 'ease-out' });
+      anim(ringOut, [{ opacity: 0.95, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(3.6)' }], { duration: 760, delay: HIT, easing: 'cubic-bezier(.1,.7,.3,1)' });
+      anim(ringOut2, [{ opacity: 0.8, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(2.5)' }], { duration: 760, delay: HIT + 120, easing: 'cubic-bezier(.1,.7,.3,1)' });
+      anim(badge, [{ opacity: 0, transform: 'scale(0) rotate(-30deg)', offset: 0 }, { opacity: 1, transform: 'scale(1.55) rotate(6deg)', offset: 0.55 }, { opacity: 1, transform: 'scale(.95) rotate(-2deg)', offset: 0.8 }, { opacity: 1, transform: 'scale(1) rotate(0)', offset: 1 }], { duration: 560, delay: HIT, easing: 'cubic-bezier(.2,.9,.3,1)' });
+      anim(glow, [{ opacity: 0.55 }, { opacity: 1 }, { opacity: 0.4 }], { duration: 1500, delay: HIT });
+      if (o.board) shake(o.board, 3 * Math.max(0.6, K));
+      sparks.forEach((p, k) => { if (animOn()) spark(layer, x + p[0] * K, y + p[1] * K, 22 * K, HIT + 80 + k * 65); });
+      if (o.piece) anim(o.piece, [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(' + -3 * K + 'px) scale(1.09)', offset: 0.35 }, { transform: 'translateY(0) scale(1)' }], { duration: 420, delay: HIT, easing: 'ease-out' });
+      if (o.toast) anim(o.toast, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: HIT + 60, easing: 'ease-out' });
+      // with animations off the badge and glow simply appear in their final state
+      if (!animOn()) { glow.style.opacity = 0.4; badge.style.opacity = 1; }
+      else { glow.style.opacity = ''; badge.style.opacity = ''; }
+      // one-off parts are removed once they are done
+      made.forEach(d => { if (!d.classList.contains('keep')) setTimeout(() => d.remove(), HIT + 1600); });
+      return { glow: glow, badge: badge, t0: t0, clear() { glow.remove(); badge.remove(); } };
+    }
+
+    return { cfg: cfg, configure(o) { Object.assign(cfg, o || {}); if (master && ac) master.gain.value = Math.max(0, Math.min(1, cfg.vol)); }, animOn: animOn, anim: anim, play: play, preload: loadBrilliant, enter: enter, pop: pop, shake: shake, countTo: countTo, spark: spark, brilliant: brilliant, soundNames: Object.keys(SFX) };
+  })();
+/*FXJS_END*/
+/*CHPIECES_BEGIN*/
+  /* Chess pieces: the "cburnett" set by Colin M.L. Burnett (GPLv2 or later), embedded so there is nothing extra to download. */
+  const CH_SVG = {bB:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggZD0iTTkgMzZjMy40LTEgMTAuMS40IDEzLjUtMiAzLjQgMi40IDEwLjEgMSAxMy41IDIgMCAwIDEuNi41IDMgMi0uNyAxLTEuNiAxLTMgLjUtMy40LTEtMTAuMS41LTEzLjUtMS0zLjQgMS41LTEwLjEgMC0xMy41IDEtMS40LjUtMi4zLjUtMy0uNSAxLjQtMiAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0xNy41IDI2aDEwTTE1IDMwaDE1bS03LjUtMTQuNXY1TTIwIDE4aDUiLz48L2c+PC9zdmc+',bK:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTIyLjUgMTEuNlY2Ii8+PHBhdGggZmlsbD0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0yMi41IDI1czQuNS03LjUgMy0xMC41YzAgMC0xLTIuNS0zLTIuNXMtMyAyLjUtMyAyLjVjLTEuNSAzIDMgMTAuNSAzIDEwLjUiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMTEuNSAzN2EyMi4zIDIyLjMgMCAwIDAgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMHoiLz48cGF0aCBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMjAgOGg1Ii8+PHBhdGggc3Ryb2tlPSIjZWNlY2VjIiBkPSJNMzIgMjkuNXM4LjUtNCA2LTkuN0MzNC4xIDE0IDI1IDE4IDIyLjUgMjQuNnYyLjEtMi4xQzIwIDE4IDkuOSAxNCA3IDE5LjljLTIuNSA1LjYgNC44IDkgNC44IDkiLz48cGF0aCBzdHJva2U9IiNlY2VjZWMiIGQ9Ik0xMS41IDMwYzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMCIvPjwvZz48L3N2Zz4=',bN:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMjIgMTBjMTAuNSAxIDE2LjUgOCAxNiAyOUgxNWMwLTkgMTAtNi41IDgtMjEiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMjQgMThjLjM4IDIuOTEtNS41NSA3LjM3LTggOS0zIDItMi44MiA0LjM0LTUgNC0xLjA0LS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQgMS00LTQgMC0yIDYtMTIgNi0xMnMxLjg5LTEuOSAyLTMuNWMtLjczLTEtLjUtMi0uNS0zIDEtMSAzIDIuNSAzIDIuNWgycy43OC0yIDIuNS0zYzEgMCAxIDMgMSAzIi8+PHBhdGggZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSIjZWNlY2VjIiBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDBtNS40My05Ljc1YS41IDEuNSAzMCAxIDEtLjg2LS41LjUgMS41IDMwIDEgMSAuODYuNSIvPjxwYXRoIGZpbGw9IiNlY2VjZWMiIHN0cm9rZT0ibm9uZSIgZD0ibTI0LjU1IDEwLjQtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNHMtNS43OS02LjY0LTkuMTktNy4xNnoiLz48L2c+PC9zdmc+',bP:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxwYXRoIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTIyLjUgOWE0IDQgMCAwIDAtMy4yMiA2LjM4IDYuNDggNi40OCAwIDAgMC0uODcgMTAuNjVjLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3YTYuNDYgNi40NiAwIDAgMC0uODctMTAuNjVBNC4wMSA0LjAxIDAgMCAwIDIyLjUgOXoiLz48L3N2Zz4=',bQ:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjYiIGN5PSIxMiIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iOSIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjIyLjUiIGN5PSI4IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzkiIGN5PSIxMiIgcj0iMi43NSIvPjwvZz48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMjZjOC41LTEuNSAyMS0xLjUgMjcgMGwyLjUtMTIuNUwzMSAyNWwtLjMtMTQuMS01LjIgMTMuNi0zLTE0LjUtMyAxNC41LTUuMi0xMy42TDE0IDI1IDYuNSAxMy41eiIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjZWNlYyIgZD0iTTExIDI5YTM1IDM1IDEgMCAxIDIzIDBtLTIxLjUgMi41aDIwbS0yMSAzYTM1IDM1IDEgMCAwIDIyIDBtLTIzIDNhMzUgMzUgMSAwIDAgMjQgMCIvPjwvZz48L3N2Zz4=',bR:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMzloMjd2LTNIOXptMy41LTcgMS41LTIuNWgxN2wxLjUgMi41em0tLjUgNHYtNGgyMXY0eiIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMTQgMjkuNXYtMTNoMTd2MTN6Ii8+PHBhdGggc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIGQ9Ik0xNCAxNi41IDExIDE0aDIzbC0zIDIuNXpNMTEgMTRWOWg0djJoNVY5aDV2Mmg1VjloNHY1eiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjZWNlYyIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLXdpZHRoPSIxIiBkPSJNMTIgMzUuNWgyMW0tMjAtNGgxOW0tMTgtMmgxN20tMTctMTNoMTdNMTEgMTRoMjMiLz48L2c+PC9zdmc+',wB:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBmaWxsPSIjZmZmIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggZD0iTTkgMzZjMy4zOS0uOTcgMTAuMTEuNDMgMTMuNS0yIDMuMzkgMi40MyAxMC4xMSAxLjAzIDEzLjUgMiAwIDAgMS42NS41NCAzIDItLjY4Ljk3LTEuNjUuOTktMyAuNS0zLjM5LS45Ny0xMC4xMS40Ni0xMy41LTEtMy4zOSAxLjQ2LTEwLjExLjAzLTEzLjUgMS0xLjM1LjQ5LTIuMzIuNDctMy0uNSAxLjM1LTEuOTQgMy0yIDMtMnoiLz48cGF0aCBkPSJNMTUgMzJjMi41IDIuNSAxMi41IDIuNSAxNSAwIC41LTEuNSAwLTIgMC0yIDAtMi41LTIuNS00LTIuNS00IDUuNS0xLjUgNi0xMS41LTUtMTUuNS0xMSA0LTEwLjUgMTQtNSAxNS41IDAgMC0yLjUgMS41LTIuNSA0IDAgMC0uNS41IDAgMnoiLz48cGF0aCBkPSJNMjUgOGEyLjUgMi41IDAgMSAxLTUgMCAyLjUgMi41IDAgMSAxIDUgMHoiLz48L2c+PHBhdGggc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTE3LjUgMjZoMTBNMTUgMzBoMTVtLTcuNS0xNC41djVNMjAgMThoNSIvPjwvZz48L3N2Zz4=',wK:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTIyLjUgMTEuNjNWNk0yMCA4aDUiLz48cGF0aCBmaWxsPSIjZmZmIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMHoiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiLz48L2c+PC9zdmc+',wN:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjIgMTBjMTAuNSAxIDE2LjUgOCAxNiAyOUgxNWMwLTkgMTAtNi41IDgtMjEiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjQgMThjLjM4IDIuOTEtNS41NSA3LjM3LTggOS0zIDItMi44MiA0LjM0LTUgNC0xLjA0Mi0uOTQgMS40MS0zLjA0IDAtMy0xIDAgLjE5IDEuMjMtMSAyLTEgMC00LjAwMyAxLTQtNCAwLTIgNi0xMiA2LTEyczEuODktMS45IDItMy41Yy0uNzMtLjk5NC0uNS0yLS41LTMgMS0xIDMgMi41IDMgMi41aDJzLjc4LTEuOTkyIDIuNS0zYzEgMCAxIDMgMSAzIi8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTkuNSAyNS41YS41LjUgMCAxIDEtMSAwIC41LjUgMCAxIDEgMSAwbTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjUiLz48L2c+PC9zdmc+',wP:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxwYXRoIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjEuNSIgZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiLz48L3N2Zz4=',wQ:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBkPSJNOCAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDBtMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwTTQxIDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgME0xNiA4LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwTTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwIi8+PHBhdGggc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTR6Ii8+PHBhdGggc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIGQ9Ik05IDI2YzAgMiAxLjUgMiAyLjUgNCAxIDEuNSAxIDEgLjUgMy41LTEuNSAxLTEuNSAyLjUtMS41IDIuNS0xLjUgMS41LjUgMi41LjUgMi41IDYuNSAxIDE2LjUgMSAyMyAwIDAgMCAxLjUtMSAwLTIuNSAwIDAgLjUtMS41LTEtMi41LS41LTIuNS0uNS0yIC41LTMuNSAxLTIgMi41LTIgMi41LTQtOC41LTEuNS0xOC41LTEuNS0yNyAweiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIvPjwvZz48L3N2Zz4=',wR:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMzloMjd2LTNIOXptMy0zdi00aDIxdjR6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIvPjxwYXRoIGQ9Im0zNCAxNC0zIDNIMTRsLTMtMyIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMzEgMTd2MTIuNUgxNFYxNyIvPjxwYXRoIGQ9Im0zMSAyOS41IDEuNSAyLjVoLTIwbDEuNS0yLjUiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMTEgMTRoMjMiLz48L2c+PC9zdmc+'};
+/*CHPIECES_END*/
+/*CHESSUI_BEGIN*/
+  /* ===================================================================== CHESS: the screens
+     Play the computer at any strength from 200 to 3190, with live move ratings, hints, takebacks, premoves and a full game review.
+     Rules: ChessRules.  Engine and ratings: ChessCore.  Sounds and animation: FX.  Everything is saved to the account (record, settings, last 20 games). */
+  const CHS = { loaded: false, loading: false, prof: null, set: null, games: [], starts: [200, 400, 800, 1200, 1600], root: null, view: 'home', g: null, eng: null, engKind: 'lite', openP: null, rev: null, saveT: 0, ready: false };
+  const CHS_DEF = { premove: false, sound: true, anim: true, hints: true, takebacks: true, evalbar: true, rate: true, vol: 0.8, level: 800, color: 'r' };
+  const CHS_LV = [['Newcomer', 200], ['Beginner', 400], ['Casual', 800], ['Learner', 1200], ['Club', 1600], ['Strong', 2200], ['Master', 2800], ['Max', 3190]];
+  const CHS_START = [[200, 'New to chess', 'I am just learning how the pieces move'], [400, 'Beginner', 'I know the rules and play now and then'], [800, 'Intermediate', 'I play regularly and know some tactics'], [1200, 'Advanced', 'I have played a lot and know openings'], [1600, 'Expert', 'I play in tournaments or study the game']];
+  const CHS_LAB = { brilliant: ['#1baca6', '!!', 'Brilliant'], great: ['#5c8bb0', '!', 'Great'], best: ['#81b64c', '★', 'Best'], excellent: ['#96bc4b', '✓', 'Excellent'], good: ['#a3b18a', '✓', 'Good'], book: ['#a88865', 'B', 'Book'], inacc: ['#f7c631', '?!', 'Inaccuracy'], mistake: ['#e58f2a', '?', 'Mistake'], blunder: ['#ca3431', '??', 'Blunder'] };
+  const CHS_ICON = { first: '<path d="M6 5v14M18 6l-8 6 8 6z"/>', prev: '<path d="M15 6l-6 6 6 6"/>', next: '<path d="M9 6l6 6-6 6"/>', last: '<path d="M18 5v14M6 6l8 6-8 6z"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', flip: '<path d="M7 4v14M4 15l3 3 3-3M17 20V6M14 9l3-3 3 3"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+  const chsIc = n => '<svg viewBox="0 0 24 24" class="chsic">' + (CHS_ICON[n] || '') + '</svg>';
+  const chsFiles = 'abcdefgh';
+  const chsSq = (f, r) => chsFiles[f] + (r + 1);
+  const chsSet = () => Object.assign({}, CHS_DEF, CHS.set || {});
+  const chsMobile = () => document.documentElement.classList.contains('mobile');
+  function chsH(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function chsBtn(text, cls, fn, icon) { const b = chsH('button', 'chs-btn ' + (cls || ''), (icon ? chsIc(icon) : '') + '<span>' + text + '</span>'); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; }
+  function chsWhen(t) { const d = new Date(t), n = new Date(), s = Math.floor((n - d) / 864e5); const hm = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); return s <= 0 && d.getDate() === n.getDate() ? 'Today ' + hm : s <= 1 ? 'Yesterday ' + hm : d.toLocaleDateString([], { month: 'short', day: 'numeric' }); }
+  function chsLevelName(L) { let best = null; CHS_LV.forEach(a => { if (!best || Math.abs(a[1] - L) < Math.abs(best[1] - L)) best = a; }); return Math.abs(best[1] - L) <= 60 ? best[0] : 'Level'; }
+  const chsEsc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const chsEloText = L => L + (L < 1320 ? '*' : '');
+
+  /* ---- talking to the account */
+  function chsLoad(force) {
+    if (CHS.loading || (CHS.loaded && !force)) return;
+    CHS.loading = true;
+    api('chessGet', {}).then(r => {
+      CHS.loading = false;
+      if (r && r.ok) { CHS.loaded = true; CHS.prof = r.profile; CHS.set = (r.profile && r.profile.settings) || {}; CHS.games = r.games || []; if (r.starts) CHS.starts = r.starts; chsApplyFx(); if (CHS.view === 'home' || CHS.view === 'assess') chsRender(); }
+      else if (CHS.root) { CHS.root.innerHTML = ''; CHS.root.append(chsH('div', 'chs-empty', 'Could not load chess. Try again in a moment.')); }
+    }).catch(() => { CHS.loading = false; if (CHS.root && !CHS.loaded) { CHS.root.innerHTML = ''; const b = chsBtn('Try again', 'g', () => { chsRender(); chsLoad(true); }); CHS.root.append(chsH('div', 'chs-empty', 'Could not reach the server.'), b); } });
+  }
+  function chsApplyFx() { const s = chsSet(); FX.configure({ sound: s.sound, vol: s.vol, anim: s.anim }); }
+  function chsSaveSet(patch) {
+    CHS.set = Object.assign({}, CHS.set || {}, patch || {}); chsApplyFx();
+    clearTimeout(CHS.saveT);
+    CHS.saveT = setTimeout(() => { api('chessSettings', { settings: CHS.set }).then(r => { if (r && r.ok && r.settings) CHS.set = r.settings; }).catch(() => {}); }, 700);
+  }
+  function chsEngine(kind) {
+    kind = kind || 'lite';
+    if (CHS.eng && CHS.engKind === kind && !CHS.eng.dead) return CHS.eng;
+    if (CHS.eng) CHS.eng.destroy();
+    ChessCore.setBase('chess/stockfish/');
+    CHS.eng = new ChessCore.Engine(kind, 'chess/stockfish/'); CHS.engKind = kind; return CHS.eng;
+  }
+  function chsOpenings() {
+    if (CHS.openP) return CHS.openP;
+    CHS.openP = fetch('chess/openings.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.d) ChessCore.setOpenings(j.d); return j; }).catch(() => null);
+    return CHS.openP;
+  }
+
+  /* ---- mounting inside the lobby */
+  function chsMount() {
+    if (!CHS.root) {
+      CHS.root = chsH('div', 'chs'); CHS.root.id = 'chessRoot';
+      CHS.root.addEventListener('pointerdown', () => { try { unlockAudio(); } catch (e) {} }, { passive: true });
+      CHS.root.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.chs-board')) e.preventDefault(); });
+    }
+    if (CHS.root.parentNode !== lbRoot) { lbRoot.innerHTML = ''; lbRoot.append(CHS.root); }
+    if (!CHS.ready) { CHS.ready = true; chsRender(); chsLoad(); try { FX.preload(); } catch (e) {} chsOpenings(); }
+  }
+  function lbChess() { chsMount(); }
+
+  function chsRender() {
+    const root = CHS.root; if (!root) return;
+    if (!CHS.loaded) { root.innerHTML = ''; root.append(chsH('div', 'chs-empty', 'Loading chess…')); return; }
+    if (CHS.view === 'play' && G) return;                           // a game in progress keeps its own screen
+    if (CHS.view === 'review' && CHS.rev) return;
+    root.innerHTML = ''; if (CHS.view !== 'home' || CHS.homeOnce === false) lbRoot.scrollTop = 0;
+    if (!CHS.prof || !CHS.prof.set) { chsAssess(root); return; }
+    chsHome(root);
+  }
+
+  /* ---- first time: how good are you */
+  function chsAssess(root) {
+    const w = chsH('div', 'chs-assess'); root.append(w);
+    w.append(chsH('div', 'chs-eyebrow', 'Welcome to chess'), chsH('h2', 'chs-h2', 'How good are you?'), chsH('p', 'chs-sub', 'This sets your starting rating. Pick the one that sounds most like you. You can only choose once, so be honest. Your rating moves later as you play other people.'));
+    const grid = chsH('div', 'chs-startgrid'); w.append(grid);
+    const choices = CHS_START.filter(a => CHS.starts.indexOf(a[0]) >= 0);
+    choices.forEach(a => {
+      const c = chsH('button', 'chs-start' + (a[0] === 400 ? ' rec' : ''), '<b>' + a[0] + '</b><span class="n">' + a[1] + '</span><small>' + a[2] + '</small>'); c.type = 'button';
+      c.addEventListener('click', () => {
+        grid.querySelectorAll('button').forEach(x => x.disabled = true);
+        api('chessSetup', { rating: a[0] }).then(r => { if (r && r.ok) { CHS.prof = r.profile; CHS.set = Object.assign({}, CHS.set || {}, { level: Math.max(200, Math.min(1600, a[0])) }); chsSaveSet({ level: CHS.set.level }); toast('Starting rating: ' + a[0]); chsRender(); } else if (r && r.error === 'already' && r.profile) { CHS.prof = r.profile; chsRender(); } else { toast('Could not save that. Try again.'); grid.querySelectorAll('button').forEach(x => x.disabled = false); } }).catch(() => { toast('Could not reach the server.'); grid.querySelectorAll('button').forEach(x => x.disabled = false); });
+      });
+      grid.append(c);
+    });
+    FX.enter(w);
+  }
+
+  /* ---- home: new game on the left, your record and recent games on the right */
+  function chsHome(root) {
+    const s = chsSet(), p = CHS.prof;
+    const wrap = chsH('div', 'chs-home'); root.append(wrap);
+    const left = chsH('div', 'chs-card chs-new'), right = chsH('div', 'chs-col'); wrap.append(left, right);
+    left.append(chsH('div', 'chs-eyebrow', 'Play the computer'), chsH('h2', 'chs-h2', 'New game'));
+    // strength
+    let level = Math.max(200, Math.min(3190, Number(s.level) || 800)), color = s.color || 'r';
+    const bigRow = chsH('div', 'chs-lvhead'); const big = chsH('div', 'chs-big', String(level)), nm = chsH('div', 'chs-lvname');
+    bigRow.append(big, nm); left.append(bigRow);
+    const slider = chsH('input', 'chs-range'); slider.type = 'range'; slider.min = 200; slider.max = 3190; slider.step = 10; slider.value = level;
+    const track = chsH('div', 'chs-track'); track.append(slider);
+    const mark = chsH('div', 'chs-floor', '<i></i><span>Stockfish\'s own floor</span>'); mark.style.left = ((1320 - 200) / (3190 - 200) * 100) + '%'; track.append(mark);
+    left.append(track);
+    const chips = chsH('div', 'chs-chips'); left.append(chips);
+    function paint() {
+      big.textContent = chsEloText(level); nm.textContent = chsLevelName(level) + (level < 1320 ? ' · approximate' : '');
+      chips.innerHTML = ''; CHS_LV.forEach(a => { const c = chsH('button', 'chs-chip' + (Math.abs(a[1] - level) < 10 ? ' a' : ''), a[0] + ' <small>' + chsEloText(a[1]) + '</small>'); c.type = 'button'; c.addEventListener('click', () => { level = a[1]; slider.value = level; paint(); chsSaveSet({ level: level }); }); chips.append(c); });
+      slider.style.setProperty('--p', ((level - 200) / (3190 - 200) * 100) + '%');
+    }
+    slider.addEventListener('input', () => { level = Number(slider.value); paint(); }); slider.addEventListener('change', () => chsSaveSet({ level: level }));
+    paint();
+    left.append(chsH('div', 'chs-foot', '* Levels under 1320 use limited depth and random slips, so they are approximate.'));
+    // colour
+    left.append(chsH('div', 'chs-lbl', 'Play as'));
+    const seg = chsH('div', 'chs-seg'); [['w', 'White'], ['r', 'Random'], ['b', 'Black']].forEach(a => { const d = chsH('button', a[0] === color ? 'a' : '', a[1]); d.type = 'button'; d.addEventListener('click', () => { color = a[0]; seg.querySelectorAll('button').forEach(x => x.classList.remove('a')); d.classList.add('a'); chsSaveSet({ color: color }); }); seg.append(d); }); left.append(seg);
+    // options
+    left.append(chsH('div', 'chs-lbl', 'Options'));
+    const opts = chsH('div', 'chs-opts'); left.append(opts);
+    [['hints', 'Hints', 'Show the best move and the engine\'s lines'], ['takebacks', 'Takebacks', 'Undo your last move'], ['evalbar', 'Evaluation bar', 'Who is ahead, as a bar beside the board'], ['rate', 'Rate my moves as I play', 'Brilliant, Great, Blunder and the rest'], ['premove', 'Premoves', 'Queue moves while the computer thinks']].forEach(a => opts.append(chsSwitch(a[0], a[1], a[2])));
+    const go = chsBtn('Play', 'g xl', () => chsStart(level, color), null); go.classList.add('chs-go'); left.append(go);
+    left.append(chsH('div', 'chs-foot', 'Games against the computer are unrated. They never change your rating and give no coins or XP.'));
+    // right: rating + settings + games
+    const rc = chsH('div', 'chs-card chs-rate'); right.append(rc);
+    rc.append(chsH('div', 'chs-eyebrow', 'Your rating'));
+    const rr = chsH('div', 'chs-ratrow'); const num = chsH('div', 'chs-big', '0'); rr.append(num, chsH('div', 'chs-rsub', 'Rated games with friends are coming next. Your rating stays with your account on any device.')); rc.append(rr);
+    FX.countTo(num, 0, p.rating, 700);
+    rc.append(chsH('div', 'chs-rec', '<span><b>' + p.wins + '</b> won</span><span><b>' + p.losses + '</b> lost</span><span><b>' + p.draws + '</b> drawn</span><span>Peak <b>' + (p.peak || p.rating) + '</b></span>'));
+    const sc = chsH('div', 'chs-card'); right.append(sc); sc.append(chsH('div', 'chs-eyebrow', 'Sound and motion'));
+    const so = chsH('div', 'chs-opts'); sc.append(so);
+    so.append(chsSwitch('sound', 'Sound effects', 'Moves, captures, checks and the Brilliant sound'), chsSwitch('anim', 'Animations', 'Turned off automatically if your device asks for reduced motion'));
+    const vr = chsH('div', 'chs-vol', '<span>Volume</span>'); const vol = chsH('input', 'chs-range small'); vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = Math.round((s.vol === undefined ? 0.8 : s.vol) * 100); vol.style.setProperty('--p', vol.value + '%');
+    vol.addEventListener('input', () => { vol.style.setProperty('--p', vol.value + '%'); FX.configure({ vol: vol.value / 100 }); });
+    vol.addEventListener('change', () => { chsSaveSet({ vol: vol.value / 100 }); FX.play('move'); }); vr.append(vol); so.append(vr);
+    if (typeof LB !== 'undefined' && LB.owner) {
+      const oc = chsH('div', 'chs-card'); right.append(oc); oc.append(chsH('div', 'chs-eyebrow', 'Owner: let a player pick their starting rating again'));
+      const row = chsH('div', 'chs-orow'), inp = chsH('input'); inp.type = 'text'; inp.placeholder = 'Username or display name'; inp.maxLength = 60;
+      const b = chsBtn('Reset', '', () => { const v = inp.value.trim(); if (!v) return; if (!confirm('Let ' + v + ' choose their starting rating again? Their win/loss record stays.')) return; b.disabled = true; api('chessReset', { user: v }).then(r => { b.disabled = false; toast(r && r.ok ? v + ' can choose a starting rating again.' : (r && r.error === 'no_user' ? 'No player with that name.' : r && r.error === 'no_record' ? 'That player has not opened chess yet.' : 'Could not reset that.')); if (r && r.ok) inp.value = ''; }).catch(() => { b.disabled = false; toast('Could not reach the server.'); }); });
+      row.append(inp, b); oc.append(row);
+    }
+    const gc = chsH('div', 'chs-card'); right.append(gc);
+    gc.append(chsH('div', 'chs-eyebrow', 'Recent games'));
+    if (!CHS.games.length) gc.append(chsH('div', 'chs-none', 'Your last 20 games against the computer are saved here so you can review them from any device.'));
+    CHS.games.forEach(gm => gc.append(chsGameRow(gm)));
+    right.append(chsH('div', 'chs-foot chs-credit', 'Engine: Stockfish (GPLv3). Pieces: "cburnett" by Colin M.L. Burnett (GPLv2+). Opening names: lichess chess-openings (CC0).'));
+    FX.enter(wrap, { y: 8 });
+  }
+  function chsSwitch(key, title, sub) {
+    const row = chsH('label', 'chs-sw'), on = chsSet()[key] !== false && !!chsSet()[key];
+    row.innerHTML = '<span class="t"><b>' + title + '</b><small>' + sub + '</small></span><span class="chs-swt' + (on ? ' on' : '') + '"></span>';
+    row.addEventListener('click', e => { e.preventDefault(); const v = !chsSet()[key]; chsSaveSet({ [key]: v }); row.querySelector('.chs-swt').classList.toggle('on', v); if (typeof G !== 'undefined' && G) chsAfterSettingChange(key); });
+    return row;
+  }
+  function chsGameRow(gm) {
+    const r = chsH('div', 'chs-grow');
+    const mine = gm.color === 'w' ? '1-0' : '0-1', res = gm.result === mine ? 'Won' : gm.result === '1/2-1/2' ? 'Drawn' : gm.result === '*' ? 'Left' : 'Lost';
+    r.innerHTML = '<span class="chs-res ' + res.toLowerCase() + '">' + res + '</span><span class="m"><b>vs computer ' + chsEloText(gm.level) + '</b><small>' + (gm.opening ? chsEsc(gm.opening) + ' · ' : '') + Math.ceil(gm.plies / 2) + ' moves · ' + chsWhen(gm.time) + '</small></span>';
+    const rv = chsBtn('Review', '', () => { rv.disabled = true; api('chessGetGame', { id: gm.id }).then(x => { if (x && x.ok) chsReviewOpen({ id: x.game.id, moves: x.game.moves.split(' ').filter(String), color: x.game.color, level: x.game.level, result: x.game.result, time: x.game.time, vsComputer: true }); else { toast('Could not open that game.'); rv.disabled = false; } }).catch(() => { toast('Could not reach the server.'); rv.disabled = false; }); });
+    rv.classList.add('sm');
+    const del = chsH('button', 'chs-x', chsIc('trash')); del.type = 'button'; del.title = 'Delete this game';
+    del.addEventListener('click', () => { if (!confirm('Delete this saved game?')) return; api('chessDeleteGame', { id: gm.id }).then(x => { if (x && x.ok) { CHS.games = x.games || []; chsRender(); } }).catch(() => {}); });
+    r.append(rv, del); return r;
+  }
+
+
+  /* ---- the board: squares, pieces, highlights, arrows and badges (shared by playing and reviewing) */
+  function chsPieceSrc(c) { return CH_SVG[(c === c.toUpperCase() ? 'w' : 'b') + c.toUpperCase()]; }
+  function chsMakeBoard(o) {
+    o = o || {};
+    const B = { flipped: !!o.flipped, pcs: new Map(), hlList: [], dotList: [], arrowList: [], bd: null, fenNow: '' };
+    const el = chsH('div', 'chs-board'), sqs = chsH('div', 'chs-sqs'), hl = chsH('div', 'chs-hl'), pl = chsH('div', 'chs-pcs'), ar = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), fx = chsH('div', 'chs-fx'), bdl = chsH('div', 'chs-bdl');
+    ar.setAttribute('viewBox', '0 0 800 800'); ar.setAttribute('class', 'chs-arrows');
+    el.append(sqs, hl, pl, ar, bdl, fx);
+    B.el = el; B.fx = fx; B.pl = pl;
+    const col = i => B.flipped ? 7 - (i & 7) : (i & 7), row = i => B.flipped ? (i >> 3) : 7 - (i >> 3);
+    B.col = col; B.row = row;
+    B.pct = i => ({ x: col(i) * 12.5, y: row(i) * 12.5 });
+    B.sqAt = (cx, cy) => { const r = el.getBoundingClientRect(); const c = Math.floor((cx - r.left) / r.width * 8), rr = Math.floor((cy - r.top) / r.height * 8); if (c < 0 || c > 7 || rr < 0 || rr > 7) return -1; const f = B.flipped ? 7 - c : c, rk = B.flipped ? rr : 7 - rr; return rk * 8 + f; };
+    B.px = i => { const w = el.clientWidth / 8; return { x: col(i) * w, y: row(i) * w, s: w }; };
+    function drawSquares() {
+      sqs.innerHTML = '';
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        const f = B.flipped ? 7 - c : c, rk = B.flipped ? r : 7 - r, d = (f + rk) % 2 === 0;
+        const s = chsH('div', 'chs-sq ' + (d ? 'd' : 'l'));
+        if (c === 0) s.append(chsH('span', 'chs-co l', String(rk + 1)));
+        if (r === 7) s.append(chsH('span', 'chs-co b', chsFiles[f]));
+        sqs.append(s);
+      }
+    }
+    function place(img, i) { const p = B.pct(i); img.style.left = p.x + '%'; img.style.top = p.y + '%'; }
+    B.flip = function (v) { B.flipped = v === undefined ? !B.flipped : !!v; drawSquares(); B.pcs.forEach((o, i) => { o.el.classList.remove('anim'); place(o.el, i); }); B.drawHl(); B.drawArrows(); B.placeBadge(); };
+    function addPiece(i, c) {
+      const img = chsH('img', 'chs-pc'); img.draggable = false; img.src = chsPieceSrc(c); img.alt = ''; place(img, i); pl.append(img); B.pcs.set(i, { el: img, ch: c }); return img;
+    }
+    /** Shows a position without any motion. */
+    B.setFen = function (fen) {
+      B.fenNow = fen; const b = ChessRules.fromFen(fen).b;
+      B.pcs.forEach(o => o.el.remove()); B.pcs.clear();
+      for (let i = 0; i < 64; i++) if (b[i]) addPiece(i, b[i]);
+    };
+    /** Makes sure the pieces match a position, touching only what differs (used after animated moves). */
+    B.sync = function (fen) {
+      const b = ChessRules.fromFen(fen).b; B.fenNow = fen;
+      for (let i = 0; i < 64; i++) { const have = B.pcs.get(i); if (have && have.ch !== b[i]) { have.el.remove(); B.pcs.delete(i); } }
+      for (let i = 0; i < 64; i++) if (b[i] && !B.pcs.has(i)) addPiece(i, b[i]);
+      B.pcs.forEach((o, i) => { if (!o.el.classList.contains('drag')) place(o.el, i); });
+    };
+    /** Animates a move object ({from,to,piece,cap,promo,ep,castle}) that was just played; `after` is the position after it. */
+    B.move = function (m, after, animate) {
+      const mover = B.pcs.get(m.from);
+      if (!mover) { B.setFen(after); return null; }
+      const cs = m.ep ? (m.to + (m.piece === 'P' ? -8 : 8)) : m.to;
+      const gone = B.pcs.get(cs); if (gone && cs !== m.from) { gone.el.remove(); B.pcs.delete(cs); }
+      B.pcs.delete(m.from); B.pcs.set(m.to, mover);
+      mover.el.classList.toggle('anim', !!animate && FX.animOn()); mover.el.style.zIndex = 3; place(mover.el, m.to);
+      if (m.promo) { const np = m.piece === m.piece.toUpperCase() ? m.promo.toUpperCase() : m.promo; mover.ch = np; mover.el.src = chsPieceSrc(np); }
+      if (m.castle) {
+        const rank = m.from >> 3, kingSide = (m.to & 7) === 6, rf = rank * 8 + (kingSide ? 7 : 0), rt = rank * 8 + (kingSide ? 5 : 3), rk = B.pcs.get(rf);
+        if (rk) { B.pcs.delete(rf); B.pcs.set(rt, rk); rk.el.classList.toggle('anim', !!animate && FX.animOn()); place(rk.el, rt); }
+      }
+      setTimeout(() => { mover.el.style.zIndex = ''; B.sync(after); B.pcs.forEach(o => o.el.classList.remove('anim')); }, animate && FX.animOn() ? 190 : 0);
+      B.fenNow = after; return mover.el;
+    };
+    /** Squares to colour: [{ sq, cls }] (cls: last, sel, check, pre). */
+    B.setHl = function (list) { B.hlList = list || []; B.drawHl(); };
+    B.drawHl = function () {
+      hl.innerHTML = '';
+      B.hlList.forEach(h => { const d = chsH('div', 'chs-h ' + h.cls); const p = B.pct(h.sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; hl.append(d); });
+      B.dotList.forEach(h => { const d = chsH('div', 'chs-h ' + (h.cap ? 'chs-rng' : 'chs-dt')); const p = B.pct(h.sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; d.innerHTML = '<i></i>'; hl.append(d); });
+    };
+    B.setDots = function (list) { B.dotList = list || []; B.drawHl(); };
+    /** Arrows: [{ from, to, color }] */
+    B.setArrows = function (list) { B.arrowList = list || []; B.drawArrows(); };
+    B.drawArrows = function () {
+      let h = '';
+      B.arrowList.forEach(a => {
+        const x1 = col(a.from) * 100 + 50, y1 = row(a.from) * 100 + 50, x2 = col(a.to) * 100 + 50, y2 = row(a.to) * 100 + 50, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hd = 34, w = 11;
+        const ex = x2 - ux * hd, ey = y2 - uy * hd, sx = x1 + ux * 16, sy = y1 + uy * 16, nx = -uy, ny = ux;
+        h += '<g fill="' + a.color + '" opacity=".88"><polygon points="' + (sx + nx * w) + ',' + (sy + ny * w) + ' ' + (ex + nx * w) + ',' + (ey + ny * w) + ' ' + (ex + nx * 24) + ',' + (ey + ny * 24) + ' ' + x2 + ',' + y2 + ' ' + (ex - nx * 24) + ',' + (ey - ny * 24) + ' ' + (ex - nx * w) + ',' + (ey - ny * w) + ' ' + (sx - nx * w) + ',' + (sy - ny * w) + '"/></g>';
+      });
+      ar.innerHTML = h;
+    };
+    /** One rating badge on a square (label key from CHS_LAB), or none. Stays until replaced or cleared. */
+    B.setBadge = function (sq, label, pop) {
+      bdl.innerHTML = ''; B.bd = null;
+      if (sq === null || sq === undefined || !label) return null;
+      const L = CHS_LAB[label], d = chsH('div', 'chs-bd', '<span>' + L[1] + '</span>'); d.style.setProperty('--c', L[0]); d.dataset.sq = sq; bdl.append(d); B.bd = { el: d, sq: sq }; B.placeBadge();
+      if (pop) FX.anim(d, [{ transform: 'scale(0) rotate(-25deg)' }, { transform: 'scale(1.25) rotate(4deg)', offset: 0.6 }, { transform: 'scale(1) rotate(0)' }], { duration: 360, easing: 'cubic-bezier(.2,1.5,.4,1)' });
+      return d;
+    };
+    B.placeBadge = function () { if (!B.bd) return; const p = B.pct(B.bd.sq); B.bd.el.style.left = (p.x + 12.5 * 0.58) + '%'; B.bd.el.style.top = (p.y - 12.5 * 0.1) + '%'; };
+    B.clearFx = function () { fx.innerHTML = ''; };
+    drawSquares();
+    return B;
+  }
+
+  /* ---- playing against the computer */
+  let G = null;          // the game in progress
+  const chsSleep = ms => new Promise(r => setTimeout(r, ms));
+  const chsMyTurn = () => !!G && !G.over && G.pos.turn === G.me && !G.busy;
+
+  function chsStart(level, color) {
+    const R = ChessRules, me_ = color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
+    chsApplyFx(); FX.preload();
+    G = { me: me_, level: level, pos: R.fromFen(R.START_FEN), fens: [R.START_FEN], ucis: [], sans: [], ev: [], ratings: {}, premoves: [], sel: -1, targets: [], busy: false, over: null, token: 1, bg: null, bgP: null, hint: null, saved: false, last: null, openName: '', brilliantUntil: 0, startedAt: Date.now(), cheat: false, pendingProm: null };
+    CHS.view = 'play'; chsBuildPlay(); chsOpenings().then(() => chsUpdateOpening());
+    G.loading = true; chsStatus('Loading the chess engine…');
+    chsEngine('lite').start().then(() => { G.loading = false; FX.play('start'); chsStatus(''); chsAfterMove(true); }).catch(() => { chsStatus('The chess engine could not load. Check that the chess folder was uploaded next to index.html.'); });
+  }
+  function chsLeave() { if (G) { G.token++; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} } G = null; CHS.view = 'home'; chsRender(); }
+
+  function chsBuildPlay() {
+    const s = chsSet(), root = CHS.root; root.innerHTML = ''; lbRoot.scrollTop = 0;
+    const w = chsH('div', 'chs-play'); root.append(w); G.dom = { w: w };
+    const col = chsH('div', 'chs-pcol'); const side = chsH('div', 'chs-side'); w.append(col, side);
+    const top = chsH('div', 'chs-pbar'), bot = chsH('div', 'chs-pbar');
+    const myName = (typeof me !== 'undefined' && (me.display || me.name)) || 'You';
+    const av = (txt, c) => '<span class="chs-av" style="background:' + c + '">' + txt + '</span>';
+    top.innerHTML = av('🖥', '#4a4f5c') + '<span class="chs-pn"><b>Computer <em class="chs-rt">' + chsEloText(G.level) + '</em></b><span class="chs-cap"></span></span>';
+    bot.innerHTML = av(String(myName).slice(0, 1).toUpperCase(), '#5b6cbf') + '<span class="chs-pn"><b>' + String(myName).replace(/[<>&]/g, '') + '</b><span class="chs-cap"></span></span>';
+    G.dom.topCap = top.querySelector('.chs-cap'); G.dom.botCap = bot.querySelector('.chs-cap');
+    const brow = chsH('div', 'chs-brow'), ev = chsH('div', 'chs-eval', '<div class="wh"></div><b class="tx"></b>'), B = chsMakeBoard({ flipped: G.me === 'b' });
+    G.B = B; G.dom.ev = ev; brow.append(ev, B.el); if (!s.evalbar) brow.classList.add('noeval');
+    col.append(top, brow, bot);
+    B.setFen(G.fens[0]); chsBindBoard(B);
+    // side panel
+    const mc = chsH('div', 'chs-card chs-mv'), hd = chsH('div', 'chs-mvh', '<span class="op">Opening</span><span class="st"></span>'), mlist = chsH('div', 'chs-moves');
+    mc.append(hd, mlist); G.dom.op = hd.querySelector('.op'); G.dom.st = hd.querySelector('.st'); G.dom.moves = mlist;
+    const ban = chsH('div', 'chs-banner'); G.dom.banner = ban;
+    const ctl = chsH('div', 'chs-ctl'); G.dom.ctl = ctl;
+    const lines = chsH('div', 'chs-card chs-lines'); G.dom.lines = lines;
+    side.append(ban, mc, ctl, lines);
+    chsDrawCtl(); chsDrawLines(); chsDrawMoves(); chsDrawCaps(); FX.enter(w, { y: 6 });
+  }
+  function chsDrawCtl() {
+    const s = chsSet(), c = G.dom.ctl; c.innerHTML = '';
+    if (G.over) {
+      c.append(chsBtn('Review game', 'g', () => chsReviewFromGame(), 'eye'), chsBtn('Rematch', '', () => chsStart(G.level, G.me === 'w' ? 'b' : 'w'), 'undo'), chsBtn('New game', '', () => chsLeave(), 'plus'));
+      return;
+    }
+    if (s.hints || G.cheatOn) { const h = chsBtn('Hint', '', () => chsHint(), 'bulb'); h.classList.add('hint'); c.append(h); G.dom.hintBtn = h; }
+    if (s.takebacks) { const t = chsBtn('Takeback', '', () => chsTakeback(), 'undo'); G.dom.tbBtn = t; c.append(t); }
+    c.append(chsBtn('Flip', '', () => { G.B.flip(); chsDrawHl(); }, 'flip'));
+    if (typeof LB !== 'undefined' && LB.owner) { const k = chsBtn('Best move', 'own', () => chsCheat(), 'cpu'); k.title = 'Owner only'; c.append(k); }
+    const pm = chsBtn('Cancel premoves', 'warn', () => chsClearPremoves(), 'x'); pm.style.display = G.premoves.length ? '' : 'none'; G.dom.pmBtn = pm; c.append(pm);
+    c.append(chsBtn('Resign', 'r', () => { if (G.busy && !G.loading) { if (!confirm('Resign this game?')) return; } else if (!confirm('Resign this game?')) return; chsEnd({ over: true, result: G.me === 'w' ? '0-1' : '1-0', why: 'resign' }); }, 'flag'));
+    chsUpdateCtl();
+  }
+  function chsUpdateCtl() {
+    if (!G || G.over) return;
+    if (G.dom.tbBtn) G.dom.tbBtn.disabled = !(chsMyTurn() && G.ucis.length >= (G.me === 'w' ? 2 : 3));
+    if (G.dom.hintBtn) G.dom.hintBtn.disabled = !chsMyTurn();
+    if (G.dom.pmBtn) G.dom.pmBtn.style.display = G.premoves.length ? '' : 'none';
+  }
+  function chsAfterSettingChange(key) {
+    if (!G) return; const s = chsSet();
+    if (key === 'evalbar') G.dom.w.querySelector('.chs-brow').classList.toggle('noeval', !s.evalbar);
+    if (key === 'premove' && !s.premove) chsClearPremoves();
+    chsDrawCtl(); chsDrawLines(); chsEvalBar();
+    if (!G.bg && chsMyTurn()) chsBg();
+  }
+  function chsStatus(t) { if (G && G.dom && G.dom.st) G.dom.st.textContent = t || ''; }
+  function chsBanner(html, cls) {
+    const b = G.dom.banner; b.className = 'chs-banner' + (cls ? ' ' + cls : ''); b.innerHTML = html || ''; b.style.display = html ? 'block' : 'none';
+    if (html) FX.enter(b, { y: 8, ms: 240 });
+  }
+
+  /* ---- the moves list, opening name and captured pieces */
+  function chsDrawMoves() {
+    const m = G.dom.moves; m.innerHTML = '';
+    for (let i = 0; i < G.sans.length; i++) {
+      if (i % 2 === 0) m.append(chsH('div', 'n', String(i / 2 + 1)));
+      const r = G.ratings[i], c = chsH('div', 'm' + (i === G.sans.length - 1 ? ' cur' : ''));
+      if (r && CHS_LAB[r.label]) { const L = CHS_LAB[r.label]; c.innerHTML = '<i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i>'; }
+      c.append(document.createTextNode(G.sans[i])); m.append(c);
+    }
+    if (G.sans.length % 2 === 1) m.append(chsH('div', 'm'));
+    m.scrollTop = m.scrollHeight;
+  }
+  function chsUpdateOpening() {
+    if (!G) return; const o = ChessCore.openingOf(G.fens); G.openName = o ? o.eco + ' · ' + o.name : '';
+    if (G.dom && G.dom.op) G.dom.op.textContent = G.openName || (G.ucis.length ? 'Out of the book' : 'Opening');
+  }
+  function chsDrawCaps() {
+    const have = { w: { P: 0, N: 0, B: 0, R: 0, Q: 0 }, b: { P: 0, N: 0, B: 0, R: 0, Q: 0 } }, full = { P: 8, N: 2, B: 2, R: 2, Q: 1 }, val = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
+    G.pos.b.forEach(c => { if (c && c.toUpperCase() !== 'K') have[c === c.toUpperCase() ? 'w' : 'b'][c.toUpperCase()]++; });
+    const lost = { w: [], b: [] }; let score = { w: 0, b: 0 };
+    ['w', 'b'].forEach(s => 'QRBNP'.split('').forEach(p => { for (let k = have[s][p]; k < full[p]; k++) { lost[s].push(p); score[s === 'w' ? 'b' : 'w'] += val[p]; } }));
+    const draw = (cap, side) => { cap.innerHTML = ''; const opp = side === 'w' ? 'b' : 'w'; lost[opp].forEach(p => { const im = chsH('img'); im.src = CH_SVG[opp + p]; cap.append(im); }); const d = score[side] - score[opp]; if (d > 0) cap.append(chsH('span', null, '+' + d)); };
+    draw(G.dom.botCap, G.me); draw(G.dom.topCap, G.me === 'w' ? 'b' : 'w');
+  }
+
+  /* ---- highlights, arrows */
+  function chsDrawHl() {
+    if (!G) return; const list = [];
+    if (G.last) { list.push({ sq: G.last.from, cls: 'last' }, { sq: G.last.to, cls: 'last' }); }
+    if (G.sel >= 0) list.push({ sq: G.sel, cls: 'sel' });
+    if (G.pos.inCheck()) { const k = G.pos.kingSq(G.pos.turn); if (k >= 0) list.push({ sq: k, cls: 'check' }); }
+    G.premoves.forEach(p => list.push({ sq: p.from, cls: 'pre' }, { sq: p.to, cls: 'pre' }));
+    G.B.setHl(list);
+    G.B.setDots(G.targets.map(t => ({ sq: t.to, cap: !!t.cap })));
+    const arr = []; G.premoves.forEach(p => arr.push({ from: p.from, to: p.to, color: '#d94b45' }));
+    if (G.hint) arr.push({ from: G.hint.from, to: G.hint.to, color: '#81b64c' });
+    G.B.setArrows(arr);
+  }
+  function chsEvalBar() {
+    if (!G) return; const ev = G.dom.ev, show = chsSet().evalbar; if (!show) return;
+    const cur = G.bg && G.bg.lines && G.bg.lines[0]; let wp = 50, tx = '0.0';
+    if (G.over) { wp = G.over.result === '1-0' ? 100 : G.over.result === '0-1' ? 0 : 50; tx = G.over.result === '1/2-1/2' ? '0.0' : (wp === 100 ? '1-0' : '0-1'); }
+    else if (cur) { const s = ChessCore.lineWin(cur); wp = G.bg.turn === 'w' ? s : 100 - s; tx = ChessCore.scoreText(cur, G.bg.turn).replace('-', '−'); }
+    else if (G.lastEv !== undefined) { wp = G.lastEv.wp; tx = G.lastEv.tx; }
+    G.lastEv = { wp: wp, tx: tx };
+    const flipped = G.B.flipped; ev.classList.toggle('flip', flipped);
+    ev.querySelector('.wh').style.height = wp + '%'; const t = ev.querySelector('.tx'); t.textContent = tx.replace('+', ''); t.className = 'tx ' + (wp >= 50 ? 'lo' : 'hi');
+  }
+  function chsDrawLines() {
+    const c = G.dom.lines, s = chsSet(); c.innerHTML = '';
+    if (!(s.hints || G.cheatOn) || G.over) { c.style.display = 'none'; return; }
+    c.style.display = ''; c.append(chsH('div', 'chs-eyebrow', 'Engine lines'));
+    const bg = G.bg;
+    if (!bg || !bg.lines || !bg.lines.length) { c.append(chsH('div', 'chs-none', chsMyTurn() ? 'Thinking about your position…' : 'Waiting for your turn.')); return; }
+    const pos = ChessRules.fromFen(bg.fen);
+    bg.lines.forEach(l => {
+      const q = pos.clone(), sans = []; for (let i = 0; i < Math.min(6, l.pv.length); i++) { const m = q.fromUci(l.pv[i]); if (!m) break; sans.push((q.turn === 'w' ? Math.floor((q.full)) + '. ' : (i === 0 ? q.full + '… ' : '')) + q.san(m)); q.play(m); }
+      const sc = ChessCore.scoreText(l, bg.turn).replace('-', '−'), wpv = ChessCore.lineWin(l), good = bg.turn === G.me ? wpv : 100 - wpv;
+      const r = chsH('div', 'chs-line'); r.innerHTML = '<b class="' + (good >= 50 ? 'pos' : 'neg') + '">' + sc + '</b><span>' + sans.join(' ') + '</span>'; c.append(r);
+    });
+    c.append(chsH('div', 'chs-foot', 'Depth ' + bg.depth + (bg.live ? ' · thinking' : '')));
+  }
+
+  /* ---- analysis of the position you are looking at (hints, evaluation bar, move ratings) */
+  function chsWantsBg() { const s = chsSet(); return s.hints || s.evalbar || s.rate || G.cheatOn || (typeof LB !== 'undefined' && LB.owner); }
+  function chsBg() {
+    if (!G || G.over || !chsWantsBg()) return Promise.resolve(null);
+    const tok = G.token, fen = G.pos.fen(), idx = G.ucis.length, turn = G.pos.turn;
+    if (G.bg && G.bg.fen === fen && !G.bg.live) return Promise.resolve(G.bg);
+    G.bg = { fen: fen, lines: [], depth: 0, turn: turn, live: true, idx: idx };
+    const eng = chsEngine();
+    G.bgP = eng.search({ fen: fen, go: 'depth 16', multipv: 3, limit: false, onInfo: (lines, d) => { if (!G || tok !== G.token || !G.bg || G.bg.fen !== fen) return; G.bg.lines = lines; G.bg.depth = d; chsEvalBar(); chsDrawLines(); } }).then(r => {
+      if (!G || tok !== G.token) return null;
+      G.bg = { fen: fen, lines: r.lines, depth: r.depth, turn: turn, live: false, idx: idx }; G.ev[idx] = { lines: r.lines, depth: r.depth, turn: turn };
+      chsEvalBar(); chsDrawLines(); return G.bg;
+    }).catch(() => null);
+    return G.bgP;
+  }
+  function chsHint() {
+    if (!chsMyTurn()) return;
+    if (G.hint) { G.hint = null; chsBanner(''); chsDrawHl(); return; }
+    const go = () => { const l = G.bg && G.bg.lines && G.bg.lines[0]; if (!l) { chsBanner('<b>Still thinking…</b> try again in a second.'); return; } const u = l.pv[0], m = G.pos.fromUci(u); if (!m) return; G.hint = { from: m.from, to: m.to }; chsDrawHl(); chsBanner('<b>Hint</b><span>' + ChessCore.explain(G.pos, u, G.bg.lines) + '</span>', 'hint'); };
+    if (G.bg && G.bg.lines && G.bg.lines.length) go(); else { chsBg(); chsBanner('<b>Looking for a good move…</b>'); setTimeout(go, 900); }
+  }
+  function chsCheat() { G.cheatOn = true; chsDrawLines(); if (!G.bg || !G.bg.lines.length) chsBg(); chsHint(); }
+
+  /* ---- input: tap, tap-tap, drag, premoves */
+  function chsBindBoard(B) {
+    let drag = null;
+    B.el.addEventListener('pointerdown', e => {
+      if (!G || G.over || G.loading || e.button === 2) { if (e.button === 2) chsClearPremoves(); return; }
+      if (G.pendingProm) { chsCancelProm(); return; }
+      const sq = B.sqAt(e.clientX, e.clientY); if (sq < 0) return;
+      const mine = chsMyTurn(), pre = !mine && chsSet().premove && G.pos.turn !== G.me && !G.over;
+      if (!mine && !pre) return;
+      const view = mine ? G.pos : chsProj();
+      if (G.sel >= 0 && G.targets.some(t => t.to === sq)) { chsTryMove(G.sel, sq, view, mine); return; }
+      const c = view.b[sq];
+      if (c && ((c === c.toUpperCase()) === (G.me === 'w'))) {
+        G.sel = sq; G.targets = chsTargets(view, sq); G.hint = null; chsDrawHl();
+        const pc = B.pcs.get(sq); if (pc && !pre) { /* drag only from the live position */ }
+        if (pc) { drag = { sq: sq, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, el: pc.el, view: view, mine: mine }; try { B.el.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }
+      } else { G.sel = -1; G.targets = []; chsDrawHl(); }
+    });
+    B.el.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
+      if (!drag.moved) { drag.moved = true; const g = drag.el.cloneNode(); g.className = 'chs-pc drag'; g.style.width = (B.el.clientWidth / 8) + 'px'; document.body.append(g); drag.ghost = g; drag.el.style.opacity = '.3'; }
+      const w = B.el.clientWidth / 8; drag.ghost.style.left = (e.clientX - w / 2) + 'px'; drag.ghost.style.top = (e.clientY - w / 2) + 'px';
+    });
+    const end = e => {
+      if (!drag) return; const d = drag; drag = null;
+      if (d.ghost) { d.ghost.remove(); d.el.style.opacity = ''; }
+      if (!d.moved) return;
+      const sq = B.sqAt(e.clientX, e.clientY);
+      if (sq >= 0 && sq !== d.sq && G && G.targets.some(t => t.to === sq)) chsTryMove(d.sq, sq, d.view, d.mine);
+      else { if (sq !== d.sq) { G.sel = -1; G.targets = []; } chsDrawHl(); }
+    };
+    B.el.addEventListener('pointerup', end); B.el.addEventListener('pointercancel', end);
+  }
+  function chsTargets(view, from) { return view.moves().filter(m => m.from === from).filter((m, i, a) => !m.promo || m.promo === 'q'); }
+  function chsProj() {
+    const forced = p => { const c = p.clone(); c.turn = G.me; c.ep = -1; return c; };
+    let q = forced(G.pos);
+    G.premoves.forEach(pm => { const m = q.moves().find(x => x.from === pm.from && x.to === pm.to && (!x.promo || x.promo === 'q')); if (m) { q.play(m); q = forced(q); } });
+    return q;
+  }
+  function chsTryMove(from, to, view, mine) {
+    const cands = view.moves().filter(m => m.from === from && m.to === to); if (!cands.length) return;
+    G.sel = -1; G.targets = []; G.hint = null;
+    if (!mine) { G.premoves.push({ from: from, to: to }); FX.play('premove'); chsDrawHl(); chsUpdateCtl(); return; }
+    if (cands.length > 1 && cands[0].promo) { chsAskPromo(cands); return; }
+    chsDrawHl(); chsUserMove(cands[0]);
+  }
+  function chsAskPromo(cands) {
+    const B = G.B, to = cands[0].to, p = B.pct(to), white = G.me === 'w', box = chsH('div', 'chs-prom'); G.pendingProm = box;
+    const downFromTop = p.y < 50; box.style.left = p.x + '%'; box.style.top = (downFromTop ? p.y : p.y - 37.5) + '%';
+    const order = ['q', 'n', 'r', 'b']; if (!downFromTop) order.reverse();
+    order.forEach(k => { const b = chsH('button', null, '<img src="' + CH_SVG[(white ? 'w' : 'b') + k.toUpperCase()] + '">'); b.type = 'button'; b.addEventListener('pointerdown', ev => { ev.stopPropagation(); }); b.addEventListener('click', ev => { ev.stopPropagation(); box.remove(); G.pendingProm = null; chsDrawHl(); chsUserMove(cands.find(m => m.promo === k)); }); box.append(b); });
+    B.el.append(box);
+  }
+  function chsCancelProm() { if (G.pendingProm) { G.pendingProm.remove(); G.pendingProm = null; chsDrawHl(); } }
+  function chsClearPremoves() { if (!G) return; G.premoves = []; G.sel = -1; G.targets = []; chsDrawHl(); chsUpdateCtl(); }
+
+  /* ---- playing a move and the reply */
+  function chsSoundFor(m, after) {
+    if (after.status().why === 'checkmate') return 'check';
+    if (after.inCheck()) return 'check'; if (m.promo) return 'promote'; if (m.castle) return 'castle'; return m.cap ? 'capture' : 'move';
+  }
+  function chsApplyMove(m, animate) {
+    const pos = G.pos, san = pos.san(m), u = pos.uci(m); pos.play(m);
+    G.ucis.push(u); G.sans.push(san); G.fens.push(pos.fen()); G.last = { from: m.from, to: m.to };
+    const el_ = G.B.move(m, pos.fen(), animate); FX.play(chsSoundFor(m, pos));
+    chsDrawMoves(); chsDrawCaps(); chsUpdateOpening();
+    return el_;
+  }
+  async function chsUserMove(m) {
+    if (!chsMyTurn()) return;
+    const tok = G.token, s = chsSet(), idx = G.ucis.length;
+    G.busy = true; G.hint = null; chsBanner(''); G.B.setBadge(null);
+    if (G.fx) { try { G.fx.clear(); } catch (e) {} G.fx = null; }
+    const piece = chsApplyMove(m, true); chsDrawHl(); chsUpdateCtl();
+    const st = G.pos.status(); if (st.over) { G.bg = null; chsEnd(st); return; }
+    // rate the move
+    let out = null; const t0 = performance.now();
+    if (s.rate) {
+      try {
+        const eng = chsEngine(); eng.stop();
+        let before = G.ev[idx]; if (!before || before.depth < 12) { const cap0 = setTimeout(() => eng.stop(), 2500); const r = await eng.search({ fen: G.fens[idx], go: 'depth 15', multipv: 3, limit: false }); clearTimeout(cap0); before = { lines: r.lines, depth: r.depth, turn: G.fens[idx].split(' ')[1] }; G.ev[idx] = before; }
+        if (tok !== G.token) return;
+        const cap1 = setTimeout(() => eng.stop(), 2200); const r2 = await eng.search({ fen: G.fens[idx + 1], go: 'depth 15', multipv: 1, limit: false }); clearTimeout(cap1); if (tok !== G.token) return;
+        G.ev[idx + 1] = { lines: r2.lines, depth: r2.depth, turn: G.pos.turn };
+        out = ChessCore.rateAt({ fens: G.fens, evals: G.ev, ucis: G.ucis, sans: G.sans }, idx); G.ratings[idx] = out;
+        G.bg = null; chsDrawMoves();
+      } catch (e) { out = null; }
+    } else { try { CHS.eng && CHS.eng.stop(); } catch (e) {} G.bg = null; }
+    let hold = 0;
+    if (out) {
+      if (out.label === 'brilliant') { hold = chsBrilliant(m, piece); }
+      else { G.B.setBadge(m.to, out.label, true); if (out.label === 'great') FX.play('great'); else if (out.label === 'mistake') FX.play('mistake'); else if (out.label === 'blunder') FX.play('blunder'); }
+    }
+    // the computer's reply
+    const minWait = Math.max(0, 420 - (performance.now() - t0)); if (minWait) await chsSleep(minWait); if (tok !== G.token) return;
+    chsStatus('Computer is thinking…'); chsUpdateCtl();
+    let rep = null; const tr = performance.now();
+    try { rep = await ChessCore.playMove(chsEngine(), G.fens[0], G.ucis, G.level); } catch (e) { rep = null; }
+    if (tok !== G.token) return;
+    if (!rep || !rep.move) { chsStatus('The engine stopped. Reload to continue.'); G.busy = false; return; }
+    const left = hold - (performance.now() - tr); if (left > 0) await chsSleep(left); if (tok !== G.token) return;
+    chsStatus(''); G.B.setBadge(null); if (G.fx) { try { G.fx.clear(); } catch (e) {} G.fx = null; }
+    const cm = G.pos.fromUci(rep.move); if (!cm) { G.busy = false; return; }
+    chsApplyMove(cm, true); G.busy = false; chsDrawHl();
+    const st2 = G.pos.status(); if (st2.over) { chsEnd(st2); return; }
+    chsAfterMove(false);
+  }
+  function chsBrilliant(m, piece) {
+    const B = G.B, p = B.px(m.to);
+    const toast = chsH('div', 'chs-bril', '<span class="b">!!</span><span class="t"><b>Brilliant move</b><small>' + G.sans[G.sans.length - 1] + ' is the best move and a sacrifice that works.</small></span>');
+    const ban = G.dom.banner; ban.className = 'chs-banner bril'; ban.innerHTML = ''; ban.style.display = 'block'; ban.append(toast);
+    G.fx = FX.brilliant({ layer: B.fx, x: p.x, y: p.y, s: p.s, board: B.el, piece: piece, toast: toast });
+    return 550 + 1200;
+  }
+  function chsAfterMove(first) {
+    if (!G || G.over) return;
+    G.hint = null; chsDrawHl(); chsUpdateCtl(); chsDrawLines();
+    if (G.pos.turn !== G.me) { G.busy = true; chsStatus('Computer is thinking…'); chsFirstReply(); return; }
+    G.busy = false;
+    chsBg(); chsUpdateCtl();
+    if (G.premoves.length) {
+      const pm = G.premoves.shift(), m = G.pos.moves().find(x => x.from === pm.from && x.to === pm.to && (!x.promo || x.promo === 'q'));
+      if (m) { setTimeout(() => { if (G && chsMyTurn()) chsUserMove(m); }, 60); } else { G.premoves = []; FX.play('illegal'); chsDrawHl(); }
+    }
+  }
+  async function chsFirstReply() {          // the computer moves first when you play Black
+    const tok = G.token; let rep = null;
+    try { rep = await ChessCore.playMove(chsEngine(), G.fens[0], G.ucis, G.level); } catch (e) { rep = null; }
+    if (!G || tok !== G.token || !rep || !rep.move) return;
+    const cm = G.pos.fromUci(rep.move); if (!cm) return; chsStatus('');
+    chsApplyMove(cm, true); G.busy = false; chsDrawHl();
+    const st = G.pos.status(); if (st.over) { chsEnd(st); return; } chsAfterMove(false);
+  }
+  function chsTakeback() {
+    if (!chsMyTurn() || G.ucis.length < (G.me === 'w' ? 2 : 3)) return;
+    G.token++; try { CHS.eng.stop(); } catch (e) {}
+    const keep = G.ucis.slice(0, G.ucis.length - 2), rep = ChessRules.replay(keep, ChessRules.START_FEN);
+    G.ucis = keep; G.sans = rep.sans; G.fens = rep.fens; G.pos = rep.pos;
+    Object.keys(G.ratings).forEach(k => { if (+k >= keep.length) delete G.ratings[k]; }); G.ev.length = Math.min(G.ev.length, keep.length + 1); G.bg = null; G.hint = null; G.premoves = []; G.sel = -1; G.targets = [];
+    const lm = keep.length ? G.pos.fromUci(keep[keep.length - 1]) : null; G.last = lm ? { from: lm.from, to: lm.to } : null;
+    if (keep.length) { const q = ChessRules.fromFen(G.fens[keep.length - 1]), mm = q.fromUci(keep[keep.length - 1]); if (mm) G.last = { from: mm.from, to: mm.to }; }
+    G.B.setBadge(null); if (G.fx) { try { G.fx.clear(); } catch (e) {} G.fx = null; }
+    G.B.setFen(G.pos.fen()); FX.play('move'); chsBanner(''); chsDrawMoves(); chsDrawCaps(); chsUpdateOpening(); chsDrawHl(); chsEvalBar();
+    G.busy = false; chsBg(); chsUpdateCtl();
+  }
+
+  /* ---- the end of the game */
+  function chsEnd(st) {
+    if (!G || G.over) return; G.over = st; G.busy = false; G.token++; try { CHS.eng.stop(); } catch (e) {}
+    G.premoves = []; G.sel = -1; G.targets = []; G.hint = null; chsDrawHl(); chsEvalBar(); chsDrawLines();
+    const won = (st.result === '1-0' && G.me === 'w') || (st.result === '0-1' && G.me === 'b'), draw = st.result === '1/2-1/2';
+    const why = { checkmate: 'by checkmate', resign: 'by resignation', stalemate: 'by stalemate', insufficient: 'by insufficient material', fifty: 'by the fifty-move rule', threefold: 'by repetition' }[st.why] || '';
+    FX.play(won ? 'win' : draw ? 'draw' : 'lose');
+    chsBanner('<b>' + (draw ? 'Draw' : won ? 'You won' : 'You lost') + '</b><span>' + (draw ? 'The game is drawn ' + why + '.' : (won ? 'Well played ' : 'The computer won ') + why + '.') + ' Saving the game…</span>', won ? 'win' : draw ? 'draw' : 'lose');
+    chsStatus(''); chsDrawCtl(); chsDrawMoves();
+    if (G.ucis.length) {
+      const g = G; api('chessSaveGame', { moves: g.ucis.join(' '), result: st.result, level: g.level, color: g.me, opening: (ChessCore.openingOf(g.fens) || {}).name || '' }).then(r => {
+        if (r && r.ok) { CHS.games = r.games || CHS.games; g.savedId = r.id; if (CHS.prof) { CHS.prof.games++; if (won) CHS.prof.wins++; else if (draw) CHS.prof.draws++; else CHS.prof.losses++; } if (G === g) chsBanner('<b>' + (draw ? 'Draw' : won ? 'You won' : 'You lost') + '</b><span>' + (draw ? 'The game is drawn ' + why + '.' : (won ? 'Well played ' : 'The computer won ') + why + '.') + ' Saved to your account.</span>', won ? 'win' : draw ? 'draw' : 'lose'); }
+      }).catch(() => {});
+    }
+  }
+  function chsReviewFromGame() {
+    if (!G) return;
+    chsReviewOpen({ id: G.savedId || '', moves: G.ucis.slice(), color: G.me, level: G.level, result: G.over.result, time: Date.now(), vsComputer: true, live: { ratings: G.ratings } });
+  }
+
+  /* ---- game review */
+  const chsRevKey = (g, kind) => { let h = 5381; const s = g.moves.join(' ') + '|' + kind; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'chsrev1:' + (h >>> 0).toString(36) + ':' + g.moves.length; };
+  function chsRevCacheGet(k) { try { const j = JSON.parse(localStorage.getItem(k) || 'null'); return j && j.cl ? j : null; } catch (e) { return null; } }
+  function chsRevCachePut(k, v) {
+    try {
+      let idx = JSON.parse(localStorage.getItem('chsrev1:index') || '[]'); idx = idx.filter(x => x !== k); idx.push(k);
+      while (idx.length > 14) { try { localStorage.removeItem(idx.shift()); } catch (e) {} }
+      localStorage.setItem(k, JSON.stringify(v)); localStorage.setItem('chsrev1:index', JSON.stringify(idx));
+    } catch (e) { /* storage full or blocked: the review simply is not kept */ }
+  }
+  function chsRing(pct, color, size) {
+    const r = 26, c = 2 * Math.PI * r;
+    return '<svg viewBox="0 0 64 64" width="' + (size || 64) + '" height="' + (size || 64) + '"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="6"/><circle class="arc" cx="32" cy="32" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100) + ' ' + c + '" transform="rotate(-90 32 32)"/></svg>';
+  }
+  function chsSmooth(pts) {
+    if (pts.length < 2) return '';
+    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)], t = 0.18;
+      const c1x = p1[0] + (p2[0] - p0[0]) * t, c1y = p1[1] + (p2[1] - p0[1]) * t, c2x = p2[0] - (p3[0] - p1[0]) * t, c2y = p2[1] - (p3[1] - p1[1]) * t;
+      d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d;
+  }
+
+  function chsReviewOpen(game) {
+    let rep; try { rep = ChessRules.replay(game.moves, ChessRules.START_FEN); } catch (e) { toast('That game could not be opened.'); return; }
+    if (CHS.rev && CHS.rev.cancel) { try { CHS.rev.cancel(); } catch (e) {} }
+    const S = { game: game, fens: rep.fens, sans: rep.sans, ucis: rep.ucis, cur: rep.ucis.length, cl: null, bests: null, scores: null, busy: false, cancel: null, showBest: false, kind: 'lite', token: 0 };
+    CHS.rev = S; CHS.view = 'review'; if (G) { G.token++; G = null; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} }
+    const root = CHS.root; root.innerHTML = ''; lbRoot.scrollTop = 0;
+    const w = chsH('div', 'chs-play chs-rev'); root.append(w);
+    const col = chsH('div', 'chs-pcol'), side = chsH('div', 'chs-side'); w.append(col, side);
+    const mine = game.color, oppC = mine === 'w' ? 'b' : 'w', lvl = game.level ? chsEloText(game.level) : '';
+    const top = chsH('div', 'chs-pbar', '<span class="chs-av" style="background:#4a4f5c">🖥</span><span class="chs-pn"><b>Computer <em class="chs-rt">' + lvl + '</em></b></span><span class="chs-acc" data-s="' + oppC + '"></span>');
+    const myName = (typeof me !== 'undefined' && (me.display || me.name)) || 'You';
+    const bot = chsH('div', 'chs-pbar', '<span class="chs-av" style="background:#5b6cbf">' + String(myName).slice(0, 1).toUpperCase() + '</span><span class="chs-pn"><b>' + String(myName).replace(/[<>&]/g, '') + '</b></span><span class="chs-acc" data-s="' + mine + '"></span>');
+    const brow = chsH('div', 'chs-brow noeval'), B = chsMakeBoard({ flipped: mine === 'b' }); brow.append(B.el); S.B = B;
+    const ctl = chsH('div', 'chs-rctl');
+    const bt = (ic, fn, title) => { const b = chsH('button', 'chs-rb', chsIc(ic)); b.type = 'button'; b.title = title; b.addEventListener('click', fn); return b; };
+    ctl.append(bt('first', () => chsRevGo(0), 'Start'), bt('prev', () => chsRevGo(S.cur - 1), 'Back one move'), bt('next', () => chsRevGo(S.cur + 1), 'Forward one move'), bt('last', () => chsRevGo(S.ucis.length), 'End'));
+    const note = chsH('div', 'chs-mnote'); S.note = note;
+    col.append(top, brow, bot, ctl, note); S.top = top; S.bot = bot;
+    // side
+    const head = chsH('div', 'chs-card chs-rhead'); S.head = head;
+    const gcard = chsH('div', 'chs-card'); gcard.append(chsH('div', 'chs-eyebrow', 'Who was ahead'));
+    const gwrap = chsH('div', 'chs-graph'); gcard.append(gwrap, chsH('div', 'chs-chips2')); S.gwrap = gwrap; S.chips = gcard.lastChild;
+    const tcard = chsH('div', 'chs-card'); tcard.append(chsH('div', 'chs-eyebrow', 'Move ratings')); const tbl = chsH('div', 'chs-tbl'); tcard.append(tbl); S.tbl = tbl;
+    const mcard = chsH('div', 'chs-card chs-mv'), mh = chsH('div', 'chs-mvh', '<span class="op">Moves</span><span class="st"></span>'), ml = chsH('div', 'chs-moves'); mcard.append(mh, ml); S.mh = mh; S.ml = ml;
+    const acts = chsH('div', 'chs-ctl');
+    const bb = chsBtn('Show best move', '', () => { S.showBest = !S.showBest; bb.classList.toggle('on', S.showBest); chsRevGo(S.cur, true); }, 'bulb'); S.bb = bb; bb.disabled = true; acts.append(bb);
+    if (!chsMobile() && game.vsComputer) { const dr = chsBtn('Deep review', '', () => chsRevRun('full'), 'cpu'); dr.title = 'A stronger, slower analysis (downloads the large engine once). Computers only.'; dr.style.display = 'none'; S.dr = dr; acts.append(dr); fetch('chess/stockfish/stockfish-17.1-single-a496a04.js', { method: 'HEAD' }).then(r => { if (r.ok && CHS.rev === S && S.dr) S.dr.style.display = ''; }).catch(() => {}); }
+    acts.append(chsBtn('Back', '', () => { if (S.cancel) { try { S.cancel(); } catch (e) {} } CHS.rev = null; CHS.view = 'home'; chsRender(); }, 'x'));
+    side.append(head, gcard, tcard, mcard, acts);
+    chsRevDrawHead(); chsRevDrawMoves(); chsRevGo(S.cur, true); FX.enter(w, { y: 6 });
+    chsRevRun('lite');
+    if (!CHS.keyBound) { CHS.keyBound = true; document.addEventListener('keydown', e => { const R_ = CHS.rev; if (!R_ || CHS.view !== 'review' || !CHS.root || !CHS.root.isConnected || /input|textarea/i.test((e.target || {}).tagName || '')) return; if (e.key === 'ArrowLeft') { chsRevGo(R_.cur - 1); e.preventDefault(); } else if (e.key === 'ArrowRight') { chsRevGo(R_.cur + 1); e.preventDefault(); } else if (e.key === 'Home') chsRevGo(0); else if (e.key === 'End') chsRevGo(R_.ucis.length); }); }
+  }
+
+  function chsRevRun(kind) {
+    const S = CHS.rev; if (!S || S.busy) return; S.kind = kind; S.busy = true; const tok = ++S.token;
+    const key = chsRevKey(S.game, kind), hit = chsRevCacheGet(key);
+    if (S.dr) S.dr.disabled = true;
+    chsOpenings().then(() => {
+      if (hit) { S.cl = hit.cl; S.bests = hit.bests; S.scores = hit.scores; S.busy = false; chsRevDone(); return; }
+      const prog = chsH('div', 'chs-prog', '<div><i></i></div><span>Reviewing the game…</span>'); S.head.innerHTML = ''; S.head.append(prog);
+      const eng = chsEngine(kind === 'full' ? 'full' : 'lite');
+      const p = eng.start().then(() => {
+        const job = ChessCore.analyseGame(eng, S.ucis, kind === 'full' ? { go: 'depth 20', multipv: 3, maxMs: 7000 } : { go: 'depth 15', multipv: 3, maxMs: 5000 }, (d, t) => { if (S.token !== tok) return; prog.querySelector('i').style.width = (d / t * 100) + '%'; prog.querySelector('span').textContent = 'Reviewing the game… ' + d + ' of ' + t; });
+        S.cancel = () => { job.cancel(); };
+        return job;
+      });
+      p.then(an => {
+        if (S.token !== tok || CHS.rev !== S) return;
+        const cl = ChessCore.classify(an); S.cl = cl; S.bests = an.evals.map(e => e && e.lines && e.lines[0] ? e.lines[0].pv[0] : null);
+        S.scores = an.evals.map(e => e && e.lines && e.lines[0] ? ChessCore.scoreText(e.lines[0], e.turn) : '');
+        chsRevCachePut(key, { cl: cl, bests: S.bests, scores: S.scores }); S.busy = false; S.cancel = null; chsRevDone();
+      }).catch(err => { if (S.token !== tok || CHS.rev !== S) return; S.busy = false; if (String(err && err.message) === 'cancelled') return; S.head.innerHTML = ''; S.head.append(chsH('div', 'chs-none', 'The review could not run: ' + (kind === 'full' ? 'the full engine did not load.' : 'the chess engine did not load.') + ' Check that the chess folder is uploaded next to index.html.')); if (S.dr) S.dr.disabled = false; });
+    });
+  }
+  function chsRevDone() {
+    const S = CHS.rev; if (!S || !S.cl) return;
+    if (S.bb) S.bb.disabled = false; if (S.dr) S.dr.disabled = S.kind === 'full';
+    chsRevDrawHead(); chsRevDrawGraph(); chsRevDrawTable(); chsRevDrawMoves(); chsRevGo(S.cur, true);
+    if (S.cl.opening) S.mh.querySelector('.op').textContent = S.cl.opening.eco + ' · ' + S.cl.opening.name;
+  }
+  function chsRevDrawHead() {
+    const S = CHS.rev, g = S.game, h = S.head; h.innerHTML = '';
+    const mine = g.color === 'w' ? '1-0' : '0-1', res = g.result === mine ? 'You won' : g.result === '1/2-1/2' ? 'Drawn' : g.result === '*' ? 'Unfinished' : 'You lost';
+    h.append(chsH('div', 'chs-eyebrow', 'Game review'), chsH('div', 'chs-rtitle', '<b>' + res + '</b><span>vs computer ' + (g.level ? chsEloText(g.level) : '') + ' · ' + Math.ceil(S.ucis.length / 2) + ' moves · ' + chsWhen(g.time) + '</span>'));
+    if (!S.cl) { h.append(chsH('div', 'chs-none', 'Rating the moves…')); return; }
+    const rings = chsH('div', 'chs-rings');
+    [['w', 'White'], ['b', 'Black']].forEach(a => {
+      const v = S.cl.acc[a[0]], you = g.color === a[0], c = v >= 85 ? '#81b64c' : v >= 70 ? '#c9c53f' : v >= 55 ? '#e58f2a' : '#ca3431';
+      const r = chsH('div', 'chs-ring', '<div class="rg">' + chsRing(v, c, 74) + '<b>0</b></div><div class="lb"><span class="sw2" style="background:' + (a[0] === 'w' ? '#f0f0f0' : '#2a2c31') + '"></span>' + a[1] + (you ? ' · you' : '') + '</div>');
+      rings.append(r); FX.countTo(r.querySelector('b'), 0, v, 800, x => x.toFixed(1)); const arc = r.querySelector('.arc'), full = arc.getAttribute('stroke-dasharray'); FX.anim(arc, [{ strokeDasharray: '0 999' }, { strokeDasharray: full }], { duration: 800, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    });
+    h.append(rings);
+    ['w', 'b'].forEach(s => { const e = (s === g.color ? S.bot : S.top).querySelector('.chs-acc'); if (e) e.innerHTML = '<small>Accuracy</small><b>' + S.cl.acc[s].toFixed(1) + '</b>'; });
+  }
+  function chsRevDrawTable() {
+    const S = CHS.rev, t = S.tbl; t.innerHTML = '';
+    const names = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inacc', 'mistake', 'blunder'];
+    names.forEach(k => {
+      const L = CHS_LAB[k], wv = S.cl.counts.w[k] || 0, bv = S.cl.counts.b[k] || 0;
+      t.append(chsH('span', 'cw' + (wv ? '' : ' z'), String(wv)), chsH('span', 'ci', '<i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i>'), chsH('span', 'cl', L[2]), chsH('span', 'cb' + (bv ? '' : ' z'), String(bv)));
+    });
+  }
+  function chsRevDrawGraph() {
+    const S = CHS.rev, w = S.gwrap, gr = S.cl.graph, n = gr.length - 1; w.innerHTML = '';
+    if (n < 1) return;
+    const W = 600, H = 150, X = i => i / n * W, Y = v => H * (1 - v / 100), pts = gr.map((v, i) => [X(i), Y(v)]), d = chsSmooth(pts), mid = H / 2;
+    const area = d + ' L' + W + ' ' + mid + ' L0 ' + mid + ' Z';
+    let marks = ''; S.cl.moves.forEach((m, i) => { if (m.label === 'brilliant' || m.label === 'blunder' || m.label === 'great' || m.label === 'mistake') { const L = CHS_LAB[m.label]; marks += '<circle cx="' + X(i + 1).toFixed(1) + '" cy="' + Y(gr[i + 1]).toFixed(1) + '" r="5" fill="' + L[0] + '" stroke="#fff" stroke-width="1.5"/>'; } });
+    w.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '" preserveAspectRatio="none"><defs><clipPath id="chsUp"><rect x="0" y="0" width="' + W + '" height="' + mid + '"/></clipPath><clipPath id="chsDn"><rect x="0" y="' + mid + '" width="' + W + '" height="' + mid + '"/></clipPath></defs>'
+      + '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#2c2f36"/><path d="' + area + '" fill="rgba(240,242,245,.92)" clip-path="url(#chsUp)"/><path d="' + area + '" fill="rgba(12,13,16,.75)" clip-path="url(#chsDn)"/>'
+      + '<line x1="0" y1="' + mid + '" x2="' + W + '" y2="' + mid + '" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4"/><path d="' + d + '" fill="none" stroke="#9cc968" stroke-width="2.4" stroke-linejoin="round"/>' + marks
+      + '<line class="cur" y1="0" y2="' + H + '" stroke="#fff" stroke-width="2" opacity=".9"/>'
+      + '<g fill="#8d939d" font-size="10" font-weight="700" font-family="Inter,sans-serif">' + [0, 10, 20, 30, 40, 50, 60].filter(p => p <= n / 2).map(p => '<text x="' + X(p * 2).toFixed(1) + '" y="' + (H + 13) + '" text-anchor="middle">' + (p === 0 ? '' : p) + '</text>').join('') + '</g></svg>';
+    const jump = e => { const r = w.getBoundingClientRect(); const i = Math.max(0, Math.min(n, Math.round((e.clientX - r.left) / r.width * n))); chsRevGo(i); };
+    let down = false; w.onpointerdown = e => { down = true; try { w.setPointerCapture(e.pointerId); } catch (x) {} jump(e); }; w.onpointermove = e => { if (down) jump(e); }; w.onpointerup = () => { down = false; };
+    // key moments
+    const ch = S.chips; ch.innerHTML = '';
+    const key = S.cl.moves.map((m, i) => ({ m: m, i: i, d: Math.abs(gr[i + 1] - gr[i]) })).filter(x => ['brilliant', 'great', 'blunder', 'mistake'].indexOf(x.m.label) >= 0).sort((a, b) => b.d - a.d).slice(0, 6).sort((a, b) => a.i - b.i);
+    key.forEach(x => { const L = CHS_LAB[x.m.label], num = Math.floor(x.i / 2) + 1 + (x.i % 2 ? '…' : '.'); const c = chsH('button', 'chs-kchip', '<i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i>' + num + ' ' + x.m.san); c.type = 'button'; c.addEventListener('click', () => chsRevGo(x.i + 1)); ch.append(c); });
+    chsRevMarker();
+  }
+  function chsRevMarker() { const S = CHS.rev; if (!S || !S.gwrap) return; const l = S.gwrap.querySelector('line.cur'); if (l) { const x = S.ucis.length ? S.cur / S.ucis.length * 600 : 0; l.setAttribute('x1', x); l.setAttribute('x2', x); } }
+  function chsRevDrawMoves() {
+    const S = CHS.rev, m = S.ml; m.innerHTML = '';
+    const notable = { brilliant: 1, great: 1, inacc: 1, mistake: 1, blunder: 1 };
+    for (let i = 0; i < S.sans.length; i++) {
+      if (i % 2 === 0) m.append(chsH('div', 'n', String(i / 2 + 1)));
+      const c = chsH('button', 'm' + (S.cur === i + 1 ? ' cur' : '')); c.type = 'button'; c.dataset.i = i + 1;
+      const r = S.cl && S.cl.moves[i]; if (r && notable[r.label]) { const L = CHS_LAB[r.label]; c.innerHTML = '<i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i>'; }
+      c.append(document.createTextNode(S.sans[i])); c.addEventListener('click', () => chsRevGo(i + 1)); m.append(c);
+    }
+    if (S.sans.length % 2 === 1) m.append(chsH('div', 'm'));
+  }
+  function chsRevGo(i, force) {
+    const S = CHS.rev; if (!S) return; i = Math.max(0, Math.min(S.ucis.length, i)); const prev = S.cur;
+    if (i === prev && !force) return;
+    S.cur = i; const B = S.B, fen = S.fens[i];
+    if (!force && i === prev + 1) {
+      const before = ChessRules.fromFen(S.fens[prev]), m = before.fromUci(S.ucis[prev]); if (m) { const after = ChessRules.fromFen(fen); B.move(m, fen, true); FX.play(chsSoundFor(m, after)); } else B.setFen(fen);
+    } else { B.setFen(fen); if (!force && Math.abs(i - prev) === 1) FX.play('move'); }
+    const hl = []; let lastM = null;
+    if (i > 0) { const q = ChessRules.fromFen(S.fens[i - 1]), mm = q.fromUci(S.ucis[i - 1]); if (mm) { lastM = mm; hl.push({ sq: mm.from, cls: 'last' }, { sq: mm.to, cls: 'last' }); } }
+    const pos = ChessRules.fromFen(fen); if (pos.inCheck()) hl.push({ sq: pos.kingSq(pos.turn), cls: 'check' });
+    B.setHl(hl);
+    const r = S.cl && i > 0 ? S.cl.moves[i - 1] : null;
+    B.setBadge(lastM && r ? lastM.to : null, r ? r.label : null, !force);
+    const arrows = []; if (S.showBest && S.bests && S.bests[i]) { const bm = pos.fromUci(S.bests[i]); if (bm) arrows.push({ from: bm.from, to: bm.to, color: '#81b64c' }); }
+    B.setArrows(arrows);
+    if (r && (r.label === 'brilliant') && !force && FX.animOn()) { const p = B.px(lastM.to); B.clearFx(); const g = FX.brilliant({ layer: B.fx, x: p.x, y: p.y, s: p.s, board: B.el }); setTimeout(() => { try { g.clear(); } catch (e) {} }, 1900); }
+    else if (r && !force) { if (r.label === 'great') FX.play('great'); else if (r.label === 'mistake') FX.play('mistake'); else if (r.label === 'blunder') FX.play('blunder'); }
+    chsRevNote(r, i);
+    S.ml.querySelectorAll('.m.cur').forEach(x => x.classList.remove('cur')); const cur = S.ml.querySelector('.m[data-i="' + i + '"]'); if (cur) { cur.classList.add('cur'); const t = cur.offsetTop - S.ml.clientHeight / 2; S.ml.scrollTop = Math.max(0, t); }
+    chsRevMarker();
+  }
+  function chsRevNote(r, i) {
+    const S = CHS.rev, n = S.note; n.innerHTML = ''; n.className = 'chs-mnote';
+    if (i === 0) { n.innerHTML = '<span class="t">Start of the game. Step through with the arrows or your keyboard.</span>'; return; }
+    if (!r) { n.innerHTML = '<span class="t"><b>' + S.sans[i - 1] + '</b></span>'; return; }
+    const L = CHS_LAB[r.label], num = Math.floor((i - 1) / 2) + 1 + ((i - 1) % 2 ? '…' : '.');
+    let extra = '';
+    if (['inacc', 'mistake', 'blunder'].indexOf(r.label) >= 0 && r.best) { const q = ChessRules.fromFen(S.fens[i - 1]), bm = q.fromUci(r.best); if (bm) extra = ' Best was <b>' + q.san(bm) + '</b>.'; }
+    const txt = { brilliant: 'a brilliant move', great: 'a great move, the only one that keeps the position', best: 'the best move', excellent: 'an excellent move', good: 'a good move', book: 'a book move', inacc: 'an inaccuracy', mistake: 'a mistake', blunder: 'a blunder' }[r.label];
+    n.innerHTML = '<i class="chs-ico big" style="--c:' + L[0] + '">' + L[1] + '</i><span class="t"><b>' + num + ' ' + r.san + '</b> is ' + txt + '.' + extra + '</span>' + (S.scores && S.scores[i] ? '<span class="sc">' + S.scores[i].replace('-', '−') + '</span>' : '');
+  }
+/*CHESSUI_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -11597,8 +13213,16 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-h';
+  const BUILD = '2026-12-19-i';
   const CHANGELOG = [
+    { id: '2026-12-19-i', ts: '2026-12-19T20:00:00-05:00', title: 'Chess is here', items: [
+      'New Chess tab in Games. Play the computer at any strength from 200 to 3190, powered by Stockfish. Levels under 1320 are approximate. Pick White, Black or random.',
+      'First time in? A quick "How good are you?" screen sets your starting rating (200 to 1600). It stays with your account on every device.',
+      'Your moves are rated as you play: Brilliant, Great, Best, Excellent, Good, Book, Inaccuracy, Mistake and Blunder, with a badge on the piece. Brilliant moves get a big moment with a sound.',
+      'Hints, takebacks, an evaluation bar and the top engine lines are all optional and only work against the computer. Premoves are in too, turned off by default.',
+      'Game review: accuracy for both sides, a "who was ahead" graph, move ratings, the opening name and a button to show the best move. Computers also get a Deep review.',
+      'Your last 20 games against the computer are saved to your account so you can review them from any device.',
+      'Games against the computer are unrated. Rated games with friends are coming next.' ] },
     { id: '2026-12-19-h', ts: '2026-12-19T16:30:00-05:00', title: 'Pool tables back in the Shop banner', items: [
       'Fixed the Shop banner so pool tables, including Koi pond, show again.' ] },
     { id: '2026-12-19-g', ts: '2026-12-19T16:00:00-05:00', title: 'Shop banner fits every pick', items: [
