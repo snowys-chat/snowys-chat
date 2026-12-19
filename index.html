@@ -23,12 +23,13 @@
 <!-- DROPM_PATCHED -->
 <!-- DROP2A_PATCHED -->
 <!-- DROP2B_PATCHED -->
+<!-- DROP2C_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-b">
+  <meta name="build" content="2026-12-19-c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -1095,6 +1096,30 @@
     .pbl { display: grid; grid-template-columns: 28px auto; column-gap: 8px; align-items: center; font-size: 13px; }
     .pbl .pbadge { grid-row: span 2; } .pbl small { color: var(--muted); grid-column: 2; }
     .pnp { margin-top: 8px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    /* ---- live "Listening to" line ---- */
+    .plisten { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--pc, #5865f2) 14%, rgba(0,0,0,.18)); border: 1px solid color-mix(in srgb, var(--pc, #5865f2) 35%, transparent); animation: plIn .25s ease-out; }
+    .plart { position: relative; flex: none; width: 44px; height: 44px; border-radius: 8px; background: rgba(255,255,255,.07); display: grid; place-items: center; font-size: 20px; overflow: hidden; }
+    .plart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .pltx { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .pllab { display: flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .plt { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pla { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2px; width: 14px; height: 11px; }
+    .eq i { display: block; width: 2px; height: 100%; border-radius: 1px; background: #3ba55d; transform-origin: bottom; animation: eqBar 1s ease-in-out infinite; }
+    .eq i:nth-child(2) { animation-delay: -.35s; animation-duration: .8s; } .eq i:nth-child(3) { animation-delay: -.7s; animation-duration: 1.15s; } .eq i:nth-child(4) { animation-delay: -.2s; animation-duration: .9s; }
+    /* ---- the step-by-step help ---- */
+    .lbhelp .card { max-width: 520px; max-height: 88vh; overflow-y: auto; }
+    .lbstep { display: flex; gap: 12px; padding: 12px; margin-top: 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); }
+    .lbnum { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; background: var(--accent, #5865f2); }
+    .lbstx { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .lbstx ul, .lbtrouble ul { margin: 4px 0 6px; padding-left: 18px; font-size: 13.5px; line-height: 1.45; }
+    .lbstx li, .lbtrouble li { margin-bottom: 3px; }
+    .lbstx .btn { align-self: flex-start; }
+    .lbtrouble { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(250,166,26,.08); border: 1px solid rgba(250,166,26,.25); font-size: 13.5px; }
+    @keyframes eqBar { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+    @keyframes plIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    body.anim-off .eq i { animation: none; transform: scaleY(.6); } body.anim-off .plisten { animation: none; }
+    @media (prefers-reduced-motion: reduce) { .eq i { animation: none; transform: scaleY(.6); } .plisten { animation: none; } }
     .pstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .pstatbox { background: var(--bg3); border-radius: 8px; padding: 6px 4px; text-align: center; display: flex; flex-direction: column; }
     .pstatbox b { font-size: 16px; } .pstatbox span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
@@ -6258,6 +6283,53 @@ var POOL = (function () {
   function goToGame(ch, id) { closeProfile(); watchWanted = id; if (ch !== channel) { pendingJump = id; switchChannel(ch, id); } else tryJump(id); }
   function safeImg(u) { return typeof u === 'string' && /^(https:\/\/|data:image\/)/.test(u) && !/["'()\s\\]/.test(u); }
   const SPECIAL_BADGES = [{ id: 'founder', e: '⭐', n: 'Founding member' }, { id: 'vip', e: '💜', n: 'VIP' }, { id: 'helper', e: '🤝', n: 'Helper' }, { id: 'mvp', e: '🎖️', n: 'MVP' }];
+  /** The "Listening to" line: album picture, a small equalizer, the song and the artist. */
+  function listenLine(d) {
+    const w = el('div', null, 'plisten'), art = el('div', '🎵', 'plart');
+    if (d.img && safeImg(d.img)) { const im = document.createElement('img'); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.addEventListener('error', () => im.remove()); im.src = d.img; art.append(im); }
+    const tx = el('div', null, 'pltx'), top = el('div', null, 'pllab'), eq = el('span', null, 'eq'); eq.append(el('i'), el('i'), el('i'), el('i'));
+    top.append(eq, el('span', 'Listening to'));
+    tx.append(top, el('b', d.t || '', 'plt')); if (d.a) tx.append(el('span', d.a, 'pla'));
+    w.append(art, tx); return w;
+  }
+  /** Step-by-step help for the "Listening to" line. Opens on top of the profile editor. */
+  function listenHelp() {
+    const m = el('div', null, 'modal open lbhelp'), c = el('div', null, 'card'); m.append(c);
+    c.append(el('h2', 'Show your music on your profile'), el('p', 'It takes about five minutes and is free. Your profile will show the song you are playing, with the album picture, while you are playing it.', 'hint'));
+    const go = (label, url) => { const b = el('button', label, 'btn ghost sm'); b.type = 'button'; b.addEventListener('click', () => window.open(url, '_blank', 'noopener,noreferrer')); return b; };
+    const steps = [
+      ['Make a ListenBrainz account', 'ListenBrainz is a free music-history site. It remembers what you play and lets this chat read what you are playing now.',
+        ['Press the button below to open listenbrainz.org.', 'Press Log in. It uses a MusicBrainz account, so choose to create a new one. It may ask for an email address and send you a confirmation link, so use one you can open.', 'Remember your username. You will type it in the chat in step 4.'], go('Open ListenBrainz', 'https://listenbrainz.org/')],
+      ['Link Spotify to ListenBrainz', 'This is what lets ListenBrainz see your songs.',
+        ['On listenbrainz.org, open the menu with your username and go to Settings.', 'Find "Connect services" (it may be called music services) and choose Spotify.', 'Press connect, log in to Spotify if it asks, and press Agree. The page should now say Spotify is connected.'], null],
+      ['Check it on ListenBrainz', 'Do this before going back to the chat, so you know the link works.',
+        ['Play any song on Spotify.', 'Open your profile on listenbrainz.org. After a short wait it should show the song as playing now. It can take a minute.'], null],
+      ['Add it to your chat profile', 'Now tell the chat who you are on ListenBrainz.',
+        ['Close this window. In Edit profile, find Live listening (ListenBrainz).', 'Type your ListenBrainz username exactly as it appears on your ListenBrainz profile.', 'Press Check now. If a song is playing it says Working and shows the song. If nothing is playing it says Connected.'], null],
+      ['Switch it on', 'Nothing is shared until you do this.',
+        ['Tick "Show what I am listening to on my profile" and press Save.', 'Open your own profile card. The song shows while you are playing something, and disappears when you stop.', 'You can untick the box or press Disconnect whenever you like.'], null]
+    ];
+    steps.forEach((st, i) => {
+      const box = el('div', null, 'lbstep'), num = el('div', String(i + 1), 'lbnum'), tx = el('div', null, 'lbstx');
+      tx.append(el('b', st[0]), el('small', st[1], 'hint'));
+      const ul = el('ul'); st[2].forEach(t => ul.append(el('li', t))); tx.append(ul); if (st[3]) tx.append(st[3]);
+      box.append(num, tx); c.append(box);
+    });
+    const tr = el('div', null, 'lbtrouble'); tr.append(el('b', 'If something is not working'));
+    const tl = el('ul');
+    ['"ListenBrainz has no user with that name": check the spelling. It must match your ListenBrainz username.', '"Connected, nothing playing": make sure a song is really playing in Spotify, and that Spotify shows as connected in ListenBrainz settings. ListenBrainz can be a minute behind.', '"Could not reach ListenBrainz": try again in a minute.'].forEach(t => tl.append(el('li', t)));
+    tr.append(tl); c.append(tr);
+    const act = el('div', null, 'modal-actions'), done = el('button', 'Got it', 'btn'); done.type = 'button'; act.append(done); c.append(act);
+    const close = () => m.remove(); done.addEventListener('click', close); m.addEventListener('mousedown', e => { if (e.target === m) close(); });
+    document.body.append(m);
+  }
+  function listenLoad(slot, uid, card, anchor) {
+    api('listening', { uid: uid }).then(r => {
+      if (!slot.isConnected || !r || !r.ok || !r.playing) return;
+      slot.replaceWith(listenLine(r)); const o = card.querySelector('.pnp'); if (o) o.remove();
+      if (anchor) placeCard(card, anchor);
+    }).catch(() => {});
+  }
   function statBox(n, label) { const b = el('div', null, 'pstatbox'); b.append(el('b', String(n)), el('span', label)); return b; }
   /** Builds a whole profile card into `card`. Used for the real card and for the live preview in the editor (preview = true). */
   function fillCard(card, p, uid, anchor, preview) {
@@ -6292,6 +6364,8 @@ var POOL = (function () {
       } else body.append(row);
     }
     if (p.nowPlaying) body.append(el('div', '🎵 ' + p.nowPlaying, 'pnp'));
+    if (preview && p.lbEx) body.append(listenLine({ t: 'Your song will show here', a: 'Artist name' }));
+    else if (!preview && p.lb) { const slot = el('div', null, 'plisten-slot'); body.append(slot); listenLoad(slot, uid, card, anchor); }
     if (p.playing && !preview) {
       const g = el('div', null, 'pplay'); g.append(el('span', '🎮'), el('span', 'Playing ' + p.playing.game + (p.playing.vs ? ' vs ' + p.playing.vs : '')));
       if (p.playing.id) { const w = el('button', 'Watch', 'btn'); w.type = 'button'; w.addEventListener('click', () => goToGame(p.playing.channel, p.playing.id)); g.append(w); }
@@ -6383,7 +6457,8 @@ var POOL = (function () {
     const st = {
       bio: cur.bio || '', pr: cur.pronouns || '', ac: cur.avatarColor || S.color, pc: cur.profileColor || '',
       pic: cur.pic || '', picData: '', picClear: false,
-      stText: sl ? sl.t : '', stEmoji: sl ? sl.e : '', stFor: 0, stDirty: false, np: cur.nowPlaying || '', bd: (cur.badgesShown || []).slice()
+      stText: sl ? sl.t : '', stEmoji: sl ? sl.e : '', stFor: 0, stDirty: false, np: cur.nowPlaying || '', bd: (cur.badgesShown || []).slice(),
+      lb: (cur.listen || {}).name || '', lbOn: !!(cur.listen || {}).on
     };
     const m = el('div', null, 'modal open'); peEl = m; m.id = 'profEdit';
     const c = el('div', null, 'card'); m.append(c); c.append(el('h2', 'Edit profile'));
@@ -6401,6 +6476,11 @@ var POOL = (function () {
     const stNote = el('small', sl && sl.until ? 'Clears automatically ' + new Date(sl.until).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '. Change it to restart the timer.' : '', 'hint');
     const stClear = btn('Clear status');
     const np = input(st.np, 40, 'e.g. Lo-fi beats');
+    const lbIn = input(st.lb, 64, 'Your ListenBrainz username'), lbChk = document.createElement('input'); lbChk.type = 'checkbox'; lbChk.checked = st.lbOn;
+    const lbSw = el('label', null, 'chk'); lbSw.append(lbChk, document.createTextNode(' Show what I am listening to on my profile'));
+    const lbCheck = btn('Check now'), lbOff = btn('Disconnect'), lbHow = btn('How to set this up'), lbMsg = el('small', '', 'hint'), lbRow = el('div', null, 'cprow'); lbRow.append(lbHow, lbCheck, lbOff);
+    lbHow.addEventListener('click', listenHelp);
+    const lbHelp = el('small', 'Free. Press "How to set this up" for the steps. Nothing shows when you are not playing anything.', 'hint');
 
     const picPrev = el('div', null, 'picprev'), picFile = document.createElement('input'); picFile.type = 'file'; picFile.accept = 'image/png,image/jpeg,image/gif,image/webp'; picFile.hidden = true;
     const picUp = btn('Upload picture'), picRm = btn('Remove'), picMsg = el('small', '', 'hint');
@@ -6416,6 +6496,7 @@ var POOL = (function () {
         badges: earned.filter(b => st.bd.indexOf(b.id) >= 0), badgesAll: []
       };
       if (!p.badges.length && !st.bd.length) p.badges = earned.slice(0, 3);
+      p.lbEx = st.lbOn && !!st.lb;
       fillCard(pre, p, me.uid, null, true);
       picPrev.innerHTML = ''; picPrev.append(avatarEl({ uid: me.uid, name: S.name, color: st.ac, avatar: S.avatar, pic: st.pic }, 56));
       picRm.style.display = st.pic ? '' : 'none';
@@ -6438,6 +6519,17 @@ var POOL = (function () {
     stE.addEventListener('input', dirtyStatus); stT.addEventListener('input', dirtyStatus); stF.addEventListener('change', dirtyStatus);
     stClear.addEventListener('click', () => { stE.value = ''; stT.value = ''; stF.value = '0'; stNote.textContent = ''; dirtyStatus(); });
     np.addEventListener('input', () => { st.np = np.value; redraw(); });
+    lbIn.addEventListener('input', () => { st.lb = lbIn.value.trim(); if (!st.lb) { st.lbOn = false; lbChk.checked = false; } lbMsg.textContent = ''; redraw(); });
+    lbChk.addEventListener('change', () => { if (lbChk.checked && !st.lb) { lbChk.checked = false; lbMsg.textContent = 'Type your ListenBrainz username first.'; return; } st.lbOn = lbChk.checked; redraw(); });
+    lbOff.addEventListener('click', () => { st.lb = ''; st.lbOn = false; lbIn.value = ''; lbChk.checked = false; lbMsg.textContent = 'Disconnected. Press Save to finish.'; redraw(); });
+    lbCheck.addEventListener('click', () => {
+      if (!lbIn.value.trim()) { lbMsg.textContent = 'Type your ListenBrainz username first.'; return; }
+      lbCheck.disabled = true; lbMsg.textContent = 'Checking…';
+      api('listening', { test: 1, name: lbIn.value.trim() }).then(r => {
+        lbCheck.disabled = false;
+        lbMsg.textContent = !r || !r.ok ? 'Could not check right now.' : r.state === 'playing' ? 'Working. Playing now: ' + r.t + (r.a ? ' by ' + r.a : '') + '.' : r.state === 'idle' ? 'Connected. Nothing is playing right now, or ListenBrainz has not heard it yet.' : r.state === 'nouser' ? 'ListenBrainz has no user with that name.' : 'Could not reach ListenBrainz. Try again in a minute.';
+      }).catch(() => { lbCheck.disabled = false; lbMsg.textContent = 'Could not check right now.'; });
+    });
 
     picUp.addEventListener('click', () => picFile.click());
     picFile.addEventListener('change', () => {
@@ -6450,6 +6542,7 @@ var POOL = (function () {
     c.append(pre,
       field('About me', bio, cnt), field('Pronouns (optional)', pr),
       field('Custom status', stRow, stF, stNote, stClear), field('Now playing (optional)', np),
+      field('Live listening (ListenBrainz)', lbIn, lbSw, lbRow, lbMsg, lbHelp),
       field('Avatar picture', picRow, picMsg, picFile),
       colorPicker('Avatar color', () => st.ac, v => { st.ac = v || S.color; redraw(); }),
       colorPicker('Profile color (card and bio area)', () => st.pc, v => { st.pc = v; redraw(); }, true),
@@ -6459,7 +6552,7 @@ var POOL = (function () {
     cancel.addEventListener('click', () => { m.remove(); peEl = null; });
     m.addEventListener('mousedown', e => { if (e.target === m) { m.remove(); peEl = null; } });
     save.addEventListener('click', () => {
-      const body = { bio: st.bio, pronouns: st.pr, avatarColor: st.ac, profileColor: st.pc, nowPlaying: st.np, badges: st.bd };
+      const body = { bio: st.bio, pronouns: st.pr, avatarColor: st.ac, profileColor: st.pc, nowPlaying: st.np, badges: st.bd, lbName: st.lb, lbOn: st.lbOn };
       if (st.stDirty) { body.statusText = st.stText; body.statusEmoji = st.stEmoji; body.statusFor = st.stFor; }
       if (st.picData) body.picData = st.picData; else if (st.picClear) body.picClear = true;
       save.disabled = true; save.textContent = 'Saving…';
@@ -11434,8 +11527,12 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-b';
+  const BUILD = '2026-12-19-c';
   const CHANGELOG = [
+    { id: '2026-12-19-c', ts: '2026-12-19T04:00:00-05:00', title: 'Now listening on profiles', items: [
+      'Your profile can now show the song you are playing right now, with the album picture and a small moving equalizer. It uses ListenBrainz, a free music-history site.',
+      'To turn it on: make a free ListenBrainz account, link Spotify in its settings, then type your ListenBrainz name under Edit profile and switch it on. You can switch it off or disconnect at any time.',
+      'Nothing shows when you are not playing anything.' ] },
     { id: '2026-12-19-b', ts: '2026-12-19T03:00:00-05:00', title: 'Rematches, a fairer Plinko, and bug fixes', items: [
       'Rematch: when a game between two people ends, either player can ask for a rematch and the other accepts. The other person goes first. Uno, Go Fish and table Blackjack now have Play again, which reopens the table with the same players.',
       'The owner can switch on a coin flip for who goes first in games between two people.',
