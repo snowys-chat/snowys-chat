@@ -26,12 +26,13 @@
 <!-- DROP2C_PATCHED -->
 <!-- DROP2D_PATCHED -->
 <!-- DROP2E_PATCHED -->
+<!-- DROP2F_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-e">
+  <meta name="build" content="2026-12-19-f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -2950,6 +2951,7 @@
     .shseg i::after { content: ""; position: absolute; inset: 0; width: 0; background: #fff; border-radius: 3px; }
     .shseg .done i::after { width: 100%; } .shseg .a i::after { animation: shFill 6s linear forwards; }
     .shfeat:hover .shseg .a i::after { animation-play-state: paused; }
+    .shdaily { margin: 9px 4px 0; text-align: right; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #8b8f98); }
     body.anim-off .shseg .a i::after { animation: none; width: 100%; }
     .shseg span { display: block; margin-top: 7px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .shseg .a span { color: #fff; }
     @keyframes shFill { from { width: 0; } to { width: 100%; } }
@@ -9057,10 +9059,27 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     }
     ft.append(btn); bd.append(ft); c.append(pv, bd); return c;
   }
-  /* The three best things in the Shop: the highest rarity you don't own yet. */
+  /* Today's picks: the same three for everyone, new at midnight New York time. One mythic, then two from epic and legendary. */
+  function shNY() {
+    const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }), o = {};
+    f.formatToParts(new Date()).forEach(p => { o[p.type] = p.value; });
+    return { day: o.year + '-' + o.month + '-' + o.day, left: Math.max(1, 86400 - ((+o.hour) * 3600 + (+o.minute) * 60 + (+o.second))) };
+  }
+  function shRng(str) {
+    let a = 2166136261; for (let i = 0; i < str.length; i++) { a ^= str.charCodeAt(i); a = Math.imul(a, 16777619); }
+    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
   function shFeatured() {
-    const all = (LB.shop ? LB.shop.items : []).filter(i => i.open && !i.owned && i.price > 0).map(i => shNorm(i, i.s === 'gstyle' ? i.gm : null));
-    all.sort((a, b) => (b.q - a.q) || (b.price - a.price)); return all.slice(0, 3);
+    const all = (LB.shop ? LB.shop.items : []).filter(i => i.open && i.price > 0).map(i => shNorm(i, i.s === 'gstyle' ? i.gm : null)).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    const rnd = shRng(shNY().day), take = (pool, n) => { const a = pool.slice(), out = []; while (a.length && out.length < n) out.push(a.splice(Math.floor(rnd() * a.length), 1)[0]); return out; };
+    const myth = take(all.filter(i => i.q >= 4), 1);
+    let mix = all.filter(i => i.q === 2 || i.q === 3), out = myth.slice();
+    while (out.length < 3 && mix.length) {
+      const pick = take(mix, 1)[0]; out.push(pick);
+      const grp = pick.gm || pick.s, other = mix.filter(i => i !== pick && (i.gm || i.s) !== grp);     // keep the picks varied: not two from the same game or kind
+      mix = other.length ? other : mix.filter(i => i !== pick);
+    }
+    return out.slice(0, 1).concat(out.slice(1).sort((a, b) => (b.q - a.q) || String(a.id).localeCompare(String(b.id))));
   }
   function shBanner(slot, redraw) {
     slot.innerHTML = ''; const list = shFeatured(); if (!list.length) return;
@@ -9068,9 +9087,13 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const fz = el('div', null, 'shfeat'), slides = list.map((it, i) => {
       const v = shVar(it), sl = el('div', null, 'shsl' + (i === LB.shSl ? ' on' : '')); sl.style.setProperty('--rc', SH_RC[it.q || 0]);
       const tx = el('div', null, 'shtx'), eb = el('div', null, 'sheb'); eb.append(el('span', QN[it.q || 0] || 'Common', 'shpill'), el('span', SH_CAT[it.gm ? 'gs:' + it.gm : it.s] || 'Item', 'shcat'));
-      const acts = el('div', null, 'shacts'), buy = el('button', null, 'shbig'); buy.type = 'button'; buy.append(shCoin(), el('span', fmtN(it.price) + ' · Buy'));
-      const short = LB.wallet ? it.price - LB.wallet.c : 0; if (short > 0) { buy.disabled = true; buy.title = 'You need ' + fmtN(short) + ' more coins'; }
-      buy.addEventListener('click', () => shBuy(it, () => { shBanner(slot, redraw); redraw(); }, buy));
+      const acts = el('div', null, 'shacts'), buy = el('button', null, 'shbig'); buy.type = 'button';
+      if (it.owned) { buy.append(el('span', '✓ Owned')); buy.disabled = true; buy.classList.add('ghost'); }
+      else {
+        buy.append(shCoin(), el('span', fmtN(it.price) + ' · Buy'));
+        const short = LB.wallet ? it.price - LB.wallet.c : 0; if (short > 0) { buy.disabled = true; buy.title = 'You need ' + fmtN(short) + ' more coins'; }
+        buy.addEventListener('click', () => shBuy(it, () => { shBanner(slot, redraw); redraw(); }, buy));
+      }
       const pvb = el('button', 'Preview', 'shbig ghost'); pvb.type = 'button'; pvb.addEventListener('click', () => shPreviewModal(it, v)); acts.append(buy, pvb);
       tx.append(eb, el('h2', it.n), el('p', it.d || ''), acts); const art = el('div', null, 'shart'); art.append(shPrev(it, v, true)); sl.append(tx, art); fz.append(sl); return sl;
     });
@@ -9080,7 +9103,16 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     segs.forEach((b, i) => b.classList.toggle('done', i < LB.shSl));
     const prev = el('button', null, 'sharr'); prev.type = 'button'; prev.append(shIcon('l')); prev.title = 'Previous'; prev.addEventListener('click', () => go(LB.shSl - 1));
     const next = el('button', null, 'sharr'); next.type = 'button'; next.append(shIcon('r')); next.title = 'Next'; next.addEventListener('click', () => go(LB.shSl + 1));
-    cnt.textContent = '0' + (LB.shSl + 1) + ' / 0' + list.length; ar.append(cnt, prev, next); fn.append(seg, ar); fz.append(fn); slot.append(fz);
+    cnt.textContent = '0' + (LB.shSl + 1) + ' / 0' + list.length; ar.append(cnt, prev, next); fn.append(seg, ar); fz.append(fn);
+    const dl = el('div', null, 'shdaily'); slot.append(fz, dl);
+    const tick = () => {                                                // the countdown to the next set of picks, and a redraw when midnight passes
+      if (!fz.isConnected) return;
+      const left = shNY().left, h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60);
+      dl.textContent = "Today's picks · changes in " + (h ? (m ? h + ' h ' + m + ' m' : h + ' h') : Math.max(m, 1) + ' m');
+      if (left <= 30 && LB.shopPickDay !== 'rolled') { LB.shopPickDay = 'rolled'; setTimeout(() => { LB.shopPickDay = ''; if (fz.isConnected) shBanner(slot, redraw); }, (left + 2) * 1000); }
+      setTimeout(tick, 30000);
+    };
+    tick();
   }
   function shXp(wrap, draw) {
     const w = LB.wallet, note = el('div', 'Turn the coins you win into level XP. A daily limit keeps levels something you earn by playing.', 'lbsm'); note.style.margin = '4px 0 12px'; wrap.append(note);
@@ -11543,8 +11575,11 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-e';
+  const BUILD = '2026-12-19-f';
   const CHANGELOG = [
+    { id: '2026-12-19-f', ts: '2026-12-19T03:00:00-05:00', title: 'Daily Shop picks', items: [
+      'The big banner at the top of the Shop now shows three picks that change every day at midnight (New York time): one mythic and two from epic and legendary. Everyone sees the same three, and anything you already own shows as Owned.',
+      'A small countdown in the corner says how long until the next picks.' ] },
     { id: '2026-12-19-e', ts: '2026-12-19T02:45:00-05:00', title: 'Search highlight fix', items: [
       'Fixed: after jumping to a message from search, that message could shrink into a narrow column of big bold letters that covered the chat around it. It is now just highlighted in colour for a moment.' ] },
     { id: '2026-12-19-d', ts: '2026-12-19T02:30:00-05:00', title: 'Listening line keeps itself up to date', items: [
