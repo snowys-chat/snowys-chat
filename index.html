@@ -28,12 +28,13 @@
 <!-- DROP2E_PATCHED -->
 <!-- DROP2F_PATCHED -->
 <!-- DROP2G_PATCHED -->
+<!-- DROP2H_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-g">
+  <meta name="build" content="2026-12-19-h">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -2944,6 +2945,7 @@
     .shbig.ghost { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .22); } .shbig.ghost:hover { background: rgba(255, 255, 255, .18); }
     .shart { position: absolute; right: 24px; width: min(400px, 44%); top: 14px; bottom: 60px; z-index: 1; display: flex; align-items: center; justify-content: center; }
     .shart .shprev { background: none; width: auto; height: auto; transform-origin: center; }
+    .shart.k-pool .shprev { width: 100%; }
     .shart.k-c4 .c4wrap { width: 300px; margin: 0; }
     .shart.k-c4 .cs-neon.c4wrap { margin-top: 26px; }
     .shart.k-slots .shprev, .shart.k-plinko .shprev { height: 100%; } .shart.k-slots .shslots, .shart.k-plinko .shslots { height: 100%; }
@@ -11595,8 +11597,10 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-g';
+  const BUILD = '2026-12-19-h';
   const CHANGELOG = [
+    { id: '2026-12-19-h', ts: '2026-12-19T16:30:00-05:00', title: 'Pool tables back in the Shop banner', items: [
+      'Fixed the Shop banner so pool tables, including Koi pond, show again.' ] },
     { id: '2026-12-19-g', ts: '2026-12-19T16:00:00-05:00', title: 'Shop banner fits every pick', items: [
       'The daily picks at the top of the Shop now fit properly: game boards, tables and machines are scaled to sit fully inside the banner and no longer run into the arrows or get cut off.',
       'On narrow windows the banner keeps its buttons on one line.' ] },
