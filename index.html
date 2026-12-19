@@ -24,12 +24,13 @@
 <!-- DROP2A_PATCHED -->
 <!-- DROP2B_PATCHED -->
 <!-- DROP2C_PATCHED -->
+<!-- DROP2D_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-c">
+  <meta name="build" content="2026-12-19-d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -6323,12 +6324,26 @@ var POOL = (function () {
     const close = () => m.remove(); done.addEventListener('click', close); m.addEventListener('mousedown', e => { if (e.target === m) close(); });
     document.body.append(m);
   }
+  /** Fills the Listening line and keeps it up to date every 20 seconds while the card stays open. */
   function listenLoad(slot, uid, card, anchor) {
-    api('listening', { uid: uid }).then(r => {
-      if (!slot.isConnected || !r || !r.ok || !r.playing) return;
-      slot.replaceWith(listenLine(r)); const o = card.querySelector('.pnp'); if (o) o.remove();
-      if (anchor) placeCard(card, anchor);
-    }).catch(() => {});
+    let cur = slot, key = '';
+    const np = () => card.querySelector('.pnp');                     // looked up later: the card is not finished being built yet
+    const tick = () => {
+      if (!cur.isConnected) return;                                   // the card was closed or redrawn: stop for good
+      if (document.hidden) { setTimeout(tick, 20000); return; }       // nobody is looking at this tab
+      api('listening', { uid: uid }).then(r => {
+        if (!cur.isConnected || !r || !r.ok) return;
+        if (r.playing) {
+          const k = r.t + '|' + r.a;
+          if (k === key) return;                                      // same song: leave it alone so the equalizer does not restart
+          const n = listenLine(r); cur.replaceWith(n); cur = n; key = k; if (np()) np().style.display = 'none';
+        } else if (key) {
+          const e2 = el('div', null, 'plisten-slot'); cur.replaceWith(e2); cur = e2; key = ''; if (np()) np().style.display = '';
+        } else return;
+        if (anchor) placeCard(card, anchor);
+      }).catch(() => {}).then(() => { if (cur.isConnected) setTimeout(tick, 20000); });
+    };
+    setTimeout(tick, 0);                                              // after the card is on the page
   }
   function statBox(n, label) { const b = el('div', null, 'pstatbox'); b.append(el('b', String(n)), el('span', label)); return b; }
   /** Builds a whole profile card into `card`. Used for the real card and for the live preview in the editor (preview = true). */
@@ -6527,7 +6542,7 @@ var POOL = (function () {
       lbCheck.disabled = true; lbMsg.textContent = 'Checking…';
       api('listening', { test: 1, name: lbIn.value.trim() }).then(r => {
         lbCheck.disabled = false;
-        lbMsg.textContent = !r || !r.ok ? 'Could not check right now.' : r.state === 'playing' ? 'Working. Playing now: ' + r.t + (r.a ? ' by ' + r.a : '') + '.' : r.state === 'idle' ? 'Connected. Nothing is playing right now, or ListenBrainz has not heard it yet.' : r.state === 'nouser' ? 'ListenBrainz has no user with that name.' : 'Could not reach ListenBrainz' + (r.why ? ' (' + r.why + ')' : '') + '. Try again in a minute.';
+        lbMsg.textContent = !r || !r.ok ? 'Could not check right now.' : r.state === 'playing' ? 'Working. Playing now: ' + r.t + (r.a ? ' by ' + r.a : '') + '.' : r.state === 'idle' ? 'Connected. Nothing is playing right now, or ListenBrainz has not heard it yet.' : r.state === 'nouser' ? 'ListenBrainz has no user with that name.' : r.state === 'wait' ? 'Wait a few seconds, then press Check now again.' : 'Could not reach ListenBrainz' + (r.why ? ' (' + r.why + ')' : '') + '. Try again in a minute.';
       }).catch(() => { lbCheck.disabled = false; lbMsg.textContent = 'Could not check right now.'; });
     });
 
@@ -11527,8 +11542,11 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-c';
+  const BUILD = '2026-12-19-d';
   const CHANGELOG = [
+    { id: '2026-12-19-d', ts: '2026-12-19T02:30:00-05:00', title: 'Listening line keeps itself up to date', items: [
+      'The "Listening to" line on a profile card now updates by itself every 20 seconds while the card is open, and goes away when the music stops.',
+      'There is a "How to set this up" guide for it in Edit profile.' ] },
     { id: '2026-12-19-c', ts: '2026-12-19T04:00:00-05:00', title: 'Now listening on profiles', items: [
       'Your profile can now show the song you are playing right now, with the album picture and a small moving equalizer. It uses ListenBrainz, a free music-history site.',
       'To turn it on: make a free ListenBrainz account, link Spotify in its settings, then type your ListenBrainz name under Edit profile and switch it on. You can switch it off or disconnect at any time.',
