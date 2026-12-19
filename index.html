@@ -25,12 +25,13 @@
 <!-- DROP2B_PATCHED -->
 <!-- DROP2C_PATCHED -->
 <!-- DROP2D_PATCHED -->
+<!-- DROP2E_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-d">
+  <meta name="build" content="2026-12-19-e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -161,8 +162,8 @@
     .msg.first { margin-top: 14px; }
     .msg:hover { background: var(--hover); }
     .msg.mentionme { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: inset 3px 0 var(--accent); }
-    .msg.hl { animation: hl 1.6s ease-out; }
-    @keyframes hl { 0%, 40% { background: color-mix(in srgb, var(--accent) 30%, transparent); } }
+    .msg.jhl { animation: jhl 1.6s ease-out; }
+    @keyframes jhl { 0%, 40% { background: color-mix(in srgb, var(--accent) 30%, transparent); } }
     .row { display: flex; gap: 14px; }
     .gutter { width: 40px; flex: none; }
     .gutter.t { font-size: 10px; color: var(--muted); text-align: center; padding-top: 5px; opacity: 0; user-select: none; }
@@ -2595,9 +2596,9 @@
     .hang .gbtn { margin-top: 10px; }
     .hwordsr { display: flex; flex-direction: column; gap: 8px; margin: 2px 0 12px; }
     .hwr { display: flex; gap: 5px; flex-wrap: wrap; }
-    .hl { width: 28px; height: 36px; border-radius: 6px; display: grid; place-items: center; font-weight: 800; font-size: 18px; background: var(--bg); border: 1px solid var(--border); }
-    .hl.blank { border-bottom: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--bg)); }
-    .hl.got { background: color-mix(in srgb, #3ba55d 25%, var(--bg)); border-color: #3ba55d; animation: lbDraw .25s ease-out; }
+    .hwr .hl { width: 28px; height: 36px; border-radius: 6px; display: grid; place-items: center; font-weight: 800; font-size: 18px; background: var(--bg); border: 1px solid var(--border); }
+    .hwr .hl.blank { border-bottom: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--bg)); }
+    .hwr .hl.got { background: color-mix(in srgb, #3ba55d 25%, var(--bg)); border-color: #3ba55d; animation: lbDraw .25s ease-out; }
     .hwords { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; } .hwords .ginput { width: 100%; }
     .kb { gap: 6px; } .kb button { width: 36px; height: 40px; border-radius: 8px; font-size: 15px; transition: transform .08s, background .12s; } .kb button:active:not(:disabled) { transform: scale(.92); }
     /* checkers (v2): walnut frame, ridged crimson and ivory pieces */
@@ -4388,7 +4389,7 @@
   }
   function jumpTo(id) {
     const e = list.querySelector('.msg[data-id="' + id + '"]'); if (!e) return false;
-    e.scrollIntoView({ block: 'center', behavior: 'smooth' }); e.classList.remove('hl'); void e.offsetWidth; e.classList.add('hl'); return true;
+    e.scrollIntoView({ block: 'center', behavior: 'smooth' }); e.classList.remove('jhl'); void e.offsetWidth; e.classList.add('jhl'); return true;
   }
   function tryJump(id) { if (!jumpTo(id)) toast("That message is too far back to jump to."); }
 
@@ -11542,8 +11543,10 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-d';
+  const BUILD = '2026-12-19-e';
   const CHANGELOG = [
+    { id: '2026-12-19-e', ts: '2026-12-19T02:45:00-05:00', title: 'Search highlight fix', items: [
+      'Fixed: after jumping to a message from search, that message could shrink into a narrow column of big bold letters that covered the chat around it. It is now just highlighted in colour for a moment.' ] },
     { id: '2026-12-19-d', ts: '2026-12-19T02:30:00-05:00', title: 'Listening line keeps itself up to date', items: [
       'The "Listening to" line on a profile card now updates by itself every 20 seconds while the card is open, and goes away when the music stops.',
       'There is a "How to set this up" guide for it in Edit profile.' ] },
