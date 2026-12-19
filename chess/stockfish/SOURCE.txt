@@ -1,0 +1,5 @@
+Stockfish in this folder is the browser build of Stockfish 17.1 by the Stockfish developers (https://stockfishchess.org),
+compiled for WebAssembly by Chess.com's stockfish.js project (https://github.com/nmrugg/stockfish.js).
+Both are licensed under the GNU General Public License v3 (see LICENSE-GPL-3.0.txt). The complete source code is at:
+  https://github.com/official-stockfish/Stockfish
+  https://github.com/nmrugg/stockfish.js
