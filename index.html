@@ -27,12 +27,13 @@
 <!-- DROP2D_PATCHED -->
 <!-- DROP2E_PATCHED -->
 <!-- DROP2F_PATCHED -->
+<!-- DROP2G_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-f">
+  <meta name="build" content="2026-12-19-g">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -2929,7 +2930,7 @@
     .shtop b { color: var(--text); font-weight: 600; } .shtop i { font-style: normal; opacity: .45; } .shtr { margin-left: auto; font-size: 12px; }
     .shpill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rc, #9aa1ad); background: color-mix(in srgb, var(--rc, #9aa1ad) 14%, rgba(10, 11, 14, .5)); border: 1px solid color-mix(in srgb, var(--rc, #9aa1ad) 38%, transparent); }
     /* featured carousel */
-    .shfeat { position: relative; border-radius: 16px; overflow: hidden; height: 276px; border: 1px solid rgba(255, 255, 255, .1); margin-bottom: 26px; background: #101216; color: #fff; }
+    .shfeat { container-type: inline-size; position: relative; border-radius: 16px; overflow: hidden; height: 276px; border: 1px solid rgba(255, 255, 255, .1); margin-bottom: 26px; background: #101216; color: #fff; }
     .shsl { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 36px 46px; opacity: 0; pointer-events: none; transition: opacity .55s ease; background: radial-gradient(110% 150% at 82% 18%, color-mix(in srgb, var(--rc) 34%, #14161c), #101216 72%); }
     .shsl.on { opacity: 1; pointer-events: auto; }
     .shtx { width: min(340px, 46%); position: relative; z-index: 2; }
@@ -2941,8 +2942,11 @@
     .shbig { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 9px; background: #fff; color: #14161a; font-weight: 700; font-size: 13px; cursor: pointer; transition: transform .15s, background .15s; }
     .shbig:hover { transform: translateY(-1px); } .shbig .shcoin { width: 16px; height: 16px; } .shbig[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
     .shbig.ghost { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .22); } .shbig.ghost:hover { background: rgba(255, 255, 255, .18); }
-    .shart { position: absolute; right: 24px; width: min(400px, 44%); top: calc(50% - 22px); transform: translateY(-50%); z-index: 1; }
-    .shart .shprev { background: none; width: auto; height: auto; }
+    .shart { position: absolute; right: 24px; width: min(400px, 44%); top: 14px; bottom: 60px; z-index: 1; display: flex; align-items: center; justify-content: center; }
+    .shart .shprev { background: none; width: auto; height: auto; transform-origin: center; }
+    .shart.k-c4 .c4wrap { width: 300px; margin: 0; }
+    .shart.k-c4 .cs-neon.c4wrap { margin-top: 26px; }
+    .shart.k-slots .shprev, .shart.k-plinko .shprev { height: 100%; } .shart.k-slots .shslots, .shart.k-plinko .shslots { height: 100%; }
     .shart .shpool { width: 100%; transform: perspective(1000px) rotateX(16deg) rotateZ(-5deg); filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .5)); }
     .shfn { position: absolute; left: 36px; right: 30px; bottom: 18px; display: flex; align-items: center; gap: 14px; z-index: 3; }
     .shseg { display: flex; gap: 8px; flex: 1; max-width: 372px; }
@@ -2998,6 +3002,11 @@
     .shbtn.in { background: rgba(35, 165, 89, .12); color: #4fd88b; border: 1px solid rgba(35, 165, 89, .4); cursor: default; }
     .shbtn:not([disabled]):hover { filter: brightness(1.1); transform: translateY(-1px); } .shbtn[disabled]:not(.in) { background: color-mix(in srgb, var(--text) 10%, var(--bg2)); color: var(--muted); cursor: not-allowed; }
     .shbtn:focus-visible, .shdot:focus-visible, .sheye:focus-visible, .shbig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @container (max-width: 620px) {                                 /* a narrow banner: keep the text short so the buttons never wrap onto the progress bars */
+      .shtx { width: 52%; } .shtx p { display: none; } .shtx h2 { font-size: 24px; margin: 8px 0 14px; }
+      .shacts { flex-wrap: nowrap; gap: 6px; } .shbig { height: 34px; padding: 0 11px; font-size: 12px; gap: 6px; white-space: nowrap; }
+    }
+    @container (max-width: 480px) { .shcat { display: none; } .shtx h2 { font-size: 22px; } }
     @media (max-width: 860px) {
       .shshop { grid-template-columns: 1fr; border-radius: 14px; min-height: 0; }
       .shnav { flex-direction: row; overflow-x: auto; gap: 6px; padding: 10px; border-right: 0; border-bottom: 1px solid var(--border); align-items: center; }
@@ -9095,7 +9104,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
         buy.addEventListener('click', () => shBuy(it, () => { shBanner(slot, redraw); redraw(); }, buy));
       }
       const pvb = el('button', 'Preview', 'shbig ghost'); pvb.type = 'button'; pvb.addEventListener('click', () => shPreviewModal(it, v)); acts.append(buy, pvb);
-      tx.append(eb, el('h2', it.n), el('p', it.d || ''), acts); const art = el('div', null, 'shart'); art.append(shPrev(it, v, true)); sl.append(tx, art); fz.append(sl); return sl;
+      tx.append(eb, el('h2', it.n), el('p', it.d || ''), acts); const art = el('div', null, 'shart k-' + (it.gm || it.s)); art.dataset.k = it.gm || it.s; art.append(shPrev(it, v, true)); sl.append(tx, art); fz.append(sl); return sl;
     });
     const fn = el('div', null, 'shfn'), seg = el('div', null, 'shseg'), ar = el('div', null, 'shar'), cnt = el('span', null, 'shcnt');
     const go = n => { LB.shSl = (n + list.length) % list.length; slides.forEach((s, i) => s.classList.toggle('on', i === LB.shSl)); segs.forEach((b, i) => { b.classList.toggle('a', i === LB.shSl); b.classList.toggle('done', i < LB.shSl); const f = b.firstChild; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; }); cnt.textContent = '0' + (LB.shSl + 1) + ' / 0' + list.length; };
@@ -9105,6 +9114,17 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const next = el('button', null, 'sharr'); next.type = 'button'; next.append(shIcon('r')); next.title = 'Next'; next.addEventListener('click', () => go(LB.shSl + 1));
     cnt.textContent = '0' + (LB.shSl + 1) + ' / 0' + list.length; ar.append(cnt, prev, next); fn.append(seg, ar); fz.append(fn);
     const dl = el('div', null, 'shdaily'); slot.append(fz, dl);
+    const fitArt = tries => {                                           // shrink boards and tables that are taller than the banner so the whole thing is on show
+      if (!fz.isConnected) return; let wait = false;
+      fz.querySelectorAll('.shart').forEach(a => {
+        const p = a.firstElementChild, k = a.dataset.k; if (!p || k === 'pool' || k === 'slots' || k === 'plinko') return;
+        p.style.transform = ''; const bw = a.clientWidth, bh = a.clientHeight, w = p.offsetWidth, h = p.offsetHeight;
+        if (!bw || !bh || !w || !h) { wait = true; return; }
+        const f = Math.min(1, bw / w, bh / h); if (f < 1) p.style.transform = 'scale(' + f.toFixed(3) + ')';
+      });
+      if (wait && tries < 20) setTimeout(() => fitArt(tries + 1), 120);
+    };
+    fitArt(0); const onRs = () => { if (!fz.isConnected) window.removeEventListener('resize', onRs); else fitArt(0); }; window.addEventListener('resize', onRs);
     const tick = () => {                                                // the countdown to the next set of picks, and a redraw when midnight passes
       if (!fz.isConnected) return;
       const left = shNY().left, h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60);
@@ -11575,8 +11595,11 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-f';
+  const BUILD = '2026-12-19-g';
   const CHANGELOG = [
+    { id: '2026-12-19-g', ts: '2026-12-19T16:00:00-05:00', title: 'Shop banner fits every pick', items: [
+      'The daily picks at the top of the Shop now fit properly: game boards, tables and machines are scaled to sit fully inside the banner and no longer run into the arrows or get cut off.',
+      'On narrow windows the banner keeps its buttons on one line.' ] },
     { id: '2026-12-19-f', ts: '2026-12-19T03:00:00-05:00', title: 'Daily Shop picks', items: [
       'The big banner at the top of the Shop now shows three picks that change every day at midnight (New York time): one mythic and two from epic and legendary. Everyone sees the same three, and anything you already own shows as Owned.',
       'A small countdown in the corner says how long until the next picks.' ] },
