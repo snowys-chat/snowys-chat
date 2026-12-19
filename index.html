@@ -22,12 +22,13 @@
 <!-- DROPL_PATCHED -->
 <!-- DROPM_PATCHED -->
 <!-- DROP2A_PATCHED -->
+<!-- DROP2B_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-a">
+  <meta name="build" content="2026-12-19-b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3119,7 +3120,7 @@
     .pkdrop { appearance: none; border: 0; flex: 1; min-width: 120px; font: inherit; font-weight: 900; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: #231505; padding: 12px 22px; border-radius: 12px; cursor: pointer; background: linear-gradient(180deg, #ffd27a, #ffb347 55%, #d98a1f); box-shadow: 0 3px 0 #8a5412, 0 8px 18px rgba(0, 0, 0, .35); transition: transform .08s, box-shadow .08s; }
     .pkdrop:active { transform: translateY(3px); box-shadow: 0 0 0 #8a5412, 0 3px 8px rgba(0, 0, 0, .35); }
     .pkmsg { flex-basis: 100%; min-height: 16px; font-size: 12.5px; color: #ff9a95; }
-    .pkstrip { display: flex; flex-wrap: wrap; gap: 5px; min-height: 26px; }
+    .pkstrip { display: flex; flex-wrap: nowrap; overflow: hidden; gap: 5px; height: 26px; flex: none; }
     .pkchip { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #262a33; color: #cfd4dc; animation: pkchip .3s ease-out; }
     @keyframes pkchip { from { transform: scale(.6); opacity: 0; } }
     .pkchip.t0 { background: #3a1519; color: #ff9a95; } .pkchip.t1 { background: #3b2416; color: #ffc08a; } .pkchip.t3 { background: #12342b; color: #8ff0c8; } .pkchip.t4 { background: #3a2c0c; color: #ffe08a; } .pkchip.t5 { background: #4a3608; color: #fff4c2; box-shadow: 0 0 10px rgba(255, 210, 74, .5); }
@@ -4763,6 +4764,7 @@ var POOL = (function () {
       c.head.style.display = '';
       c.head.append(gh('span', null, (GAME_ICON[g.t] || '🎮') + ' ' + (GAME_NAME[g.t] || 'Game')));
       if (g.rk) c.head.append(gh('span', 'gchip rk', 'Ranked'));
+      if (g.cf && g.p && g.p[0]) c.head.append(gh('span', 'gchip', '🪙 Coin flip: ' + g.p[0].n + ' goes first'));
       if (g.mp && g.t === 'uno') UNO_RULES.forEach(rl => { if (g[rl.k]) c.head.append(gh('span', 'gchip', rl.chip)); });
       if (g.mp && g.st === 'open') c.head.append(gh('span', 'gchip', 'Open table'));
       c.head.append(gh('span', 'gsp'));
@@ -4814,6 +4816,13 @@ var POOL = (function () {
       if (g.st === 'done' && pi >= 0 && isSolo(g)) {
         c.gf.append(gbtn('Play again', 'pri sm', () => gameAct(c, 'again')));
         if (g.tl) c.gf.append(gh('small', null, 'Session: ' + g.tl[0] + ' W · ' + g.tl[1] + ' L' + (g.tl[2] ? ' · ' + g.tl[2] + ' draw' + (g.tl[2] > 1 ? 's' : '') : '')));
+      }
+      if (g.st === 'done' && pi >= 0 && g.mp) c.gf.append(gbtn('Play again', 'pri sm', () => gameAct(c, 'again')), gh('small', null, 'Back to an open table with the same players. The host presses Start.'));
+      if (g.st === 'done' && pi >= 0 && !g.mp && !g.cx && g.p && g.p.length === 2 && !isSolo(g)) {
+        const rm = g.rm, other = g.p[1 - pi] && g.p[1 - pi].n || 'them', fresh = rm && Date.now() - rm.ts < 60000;
+        if (fresh && rm.u !== me.uid) c.gf.append(gh('small', 'grm', other + ' wants a rematch'), gbtn('Accept rematch', 'pri sm', () => gameAct(c, 'rematch')));
+        else if (fresh) c.gf.append(gbtn('Waiting for ' + other + '…', 'sm', () => gameAct(c, 'rematch')));
+        else c.gf.append(gbtn('Rematch', 'pri sm', () => gameAct(c, 'rematch')));
       }
       if (priv && g.st === 'play') c.gf.append(gbtn('Close', 'sm', () => c.dismiss()));
       if (priv && g.st === 'done') c.gf.append(gbtn('Dismiss', 'sm', () => c.dismiss()));
@@ -5407,7 +5416,7 @@ var POOL = (function () {
           afterState(); return;
         }
         v.shownN = before + 1; card.m.text = r.text; card.m.edited = r.edited; editSince = Math.max(editSince || 0, r.edited || 0);
-        const ng = gameOf(card.m); if (!v.latest || ng.n >= v.latest.n) v.latest = ng; v.aimSet = false; sync();
+        const ng = gameOf(card.m); if (!v.latest || newerGame(ng, v.latest)) v.latest = ng; v.aimSet = false; sync();
       });
     }
     function sync() {
@@ -5422,8 +5431,11 @@ var POOL = (function () {
       v.shownN = g.n; v.g = g; v.bd = clone(g.bd); afterState();
     }
     v.redraw = function () { draw(); };
+    /* A new game on the same table (Play again or a rematch) starts counting shots from 0 again, so the game number says which one is newer. */
+    const newerGame = (a, b) => (a.gn || 0) !== (b.gn || 0) ? (a.gn || 0) > (b.gn || 0) : a.n >= b.n;
     v.update = function (g) {
-      if (v.latest && g.n < v.latest.n) return;
+      if (v.latest && !newerGame(g, v.latest)) return;
+      if (v.latest && (g.gn || 0) !== (v.latest.gn || 0)) { v.shownN = undefined; v.g = null; v.aimSet = false; v.live = null; v.frames = null; v.sink = null; v.running = false; v.pending = null; }
       v.latest = g; sync();
     };
     v.destroy = function () { v.dead = true; cancelAnimationFrame(v.raf); cancelAnimationFrame(v.liveRaf); timers.forEach(clearInterval); POOLVIEWS.delete(v); };
@@ -8094,8 +8106,8 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       }
       row.append(el('div', null, 'endpad'));
       const nw = el('div', null, 'nw'); row.append(nw);
-      const rowL = () => row.getBoundingClientRect().left;
-      const X = L => { const r = pos[Math.max(2, Math.min(LV_MAX, L))].getBoundingClientRect(); return r.left - rowL() + r.width / 2; };
+      /* offsetLeft ignores the window's zoom-in animation; getBoundingClientRect would measure it while it is still a little small and put every dot too far left */
+      const X = L => { const e = pos[Math.max(2, Math.min(LV_MAX, L))]; return e.offsetLeft + e.offsetWidth / 2; };
       const x0 = X(2) - 14, x1 = X(LV_MAX) + 14;
       const line = el('div', null, 'line'); line.style.left = x0 + 'px'; line.style.width = (x1 - x0) + 'px'; nw.append(line);
       const lvC = Math.max(2, Math.min(LV_MAX, info.l)), fx = info.l < 2 ? x0 : (info.l >= LV_MAX ? X(LV_MAX) : X(lvC) + (X(lvC + 1) - X(lvC)) * Math.max(0, Math.min(1, info.pct))), fw = Math.max(0, fx - x0);
@@ -8415,8 +8427,8 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   }
   function lbXpTrade(parent, after) {
     const w = LB.wallet; if (!w) return null;
-    const room = Math.max(0, w.xpCap - w.xb), max = Math.min(room, Math.floor(w.c / w.perXp));
-    parent.append(el('div', 'Trade coins for XP', 'lbph'), el('div', w.perXp + ' coins = 1 XP · up to ' + w.xpCap + ' XP a day (' + room + ' left today)', 'lbsm'));
+    const room = w.xpUnl ? 1e9 : Math.max(0, w.xpCap - w.xb), max = Math.min(room, Math.floor(w.c / w.perXp));
+    parent.append(el('div', 'Trade coins for XP', 'lbph'), el('div', w.perXp + ' coins = 1 XP' + (w.xpUnl ? ' · no daily limit' : ' · up to ' + w.xpCap + ' XP a day (' + room + ' left today)'), 'lbsm'));
     const row = el('div', null, 'lbrow2'), inp = el('input'); inp.type = 'number'; inp.min = '1'; inp.max = String(Math.max(1, max)); inp.value = String(Math.min(10, Math.max(1, max))); inp.disabled = max < 1;
     const go = el('button', 'Trade', 'gbtn pri'); go.type = 'button'; go.disabled = max < 1;
     const trade = n => { go.disabled = true; api('buyXp', { xp: n }).then(r => { if (r && r.ok) { LB.wallet = r.wallet; toast('+' + r.xp + ' XP for ' + fmtN(r.spent) + ' coins'); try { xpBoxLoad(); } catch (e) {} } else toast(r && r.error === 'cap' ? "You have reached today's XP limit." : r && r.error === 'poor' ? "You don't have enough coins." : 'That did not work.'); after(); }); };
@@ -9029,7 +9041,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       const ec = sec('Economy');
       numRow(ec, 'Starting coins for new players', () => cfg.start, v => cfg.start = v, 0, 100000); numRow(ec, 'Daily bonus', () => cfg.daily, v => cfg.daily = v, 0, 5000); numRow(ec, 'Wordle solve reward', () => cfg.wordle, v => cfg.wordle = v, 0, 5000);
       numRow(ec, 'Dealer wins that pay per day', () => cfg.dealerLimit, v => cfg.dealerLimit = v, 0, 50); numRow(ec, 'Paid games per day vs the same person', () => cfg.pairLimit, v => cfg.pairLimit = v, 1, 20);
-      numRow(ec, 'Coins per 1 XP', () => cfg.perXp, v => cfg.perXp = v, 1, 1000); numRow(ec, 'Most XP a person can buy per day', () => cfg.xpCap, v => cfg.xpCap = v, 0, 500);
+      numRow(ec, 'Coins per 1 XP', () => cfg.perXp, v => cfg.perXp = v, 1, 1000); chkRow(ec, 'Flip a coin for who goes first in games between two people (not against the Dealer)', () => cfg.randFirst === true, v => cfg.randFirst = v); chkRow(ec, 'No daily limit on trading coins for XP', () => cfg.xpUnl !== false, v => cfg.xpUnl = v); numRow(ec, 'Most XP a person can buy per day (used when the box above is off)', () => cfg.xpCap, v => cfg.xpCap = v, 0, 100000);
       numRow(ec, 'Blackjack minimum bet', () => cfg.bjMin, v => cfg.bjMin = v, 1, 1000); numRow(ec, 'Blackjack maximum bet', () => cfg.bjMax, v => cfg.bjMax = v, 1, 5000);
       numRow(ec, 'Table blackjack maximum bet', () => cfg.bjmMax, v => cfg.bjmMax = v, 1, 20000); numRow(ec, 'Daily blackjack winnings limit (0 = none)', () => cfg.bjCap, v => cfg.bjCap = v, 0, 1000000);
       numRow(ec, 'Daily bonus: extra coins per full week of streak', () => cfg.dailyStep, v => cfg.dailyStep = v, 0, 1000); numRow(ec, 'Daily bonus: most it can ever pay', () => cfg.dailyCap, v => cfg.dailyCap = v, 0, 100000);
@@ -10774,7 +10786,7 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
      The server picks every left/right bounce and pays the coins; this page replays the exact path it is sent. You can press Drop as many times as
      you like: presses made within a third of a second are sent together, up to 10 balls at a time. */
   const PK_ROWS = 12, PK_CX = 260, PK_SX = 34, PK_SY = 33, PK_TOP = 72, PK_SLOT_Y = 474;
-  const PK_CHANCE = [22.56, 38.67, 24.17, 10.74, 3.22, 0.59, 0.05];     // % of drops that land d slots from the middle (both sides together)
+  const PK_CHANCE = [18.38, 33.32, 24.65, 14.58, 6.61, 2.10, 0.36];     // % of drops that land d slots from the middle (both sides together)
   const PK_RISKS = [['low', 'Low'], ['med', 'Medium'], ['high', 'High']];
   const pkN = n => Number(n || 0).toLocaleString('en-US');
   const pkMult = m => (m >= 10 ? String(Math.round(m)) : String(Math.round(m * 10) / 10)) + '×';
@@ -10813,7 +10825,13 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
     if (retro) { for (let k = 0; k < 26; k++) { const x = 30 + k * 18.4; s += `<circle class="pkrb${k % 2 ? ' b' : ''}" cx="${x.toFixed(1)}" cy="22" r="3.1"/>`; } s += `<rect x="12" y="8" width="496" height="540" rx="22" fill="none" stroke="#fff0c8" stroke-width="2" opacity=".9" transform="translate(0 0)"/>`; }
     /* pegs */
     s += '<g id="' + i + 'pegs">';
-    for (let k = 0; k < PK_ROWS; k++) for (let j = 0; j <= k; j++) { const p = pkPeg(k, j); s += `<circle class="pkpeg" data-k="${k}" data-j="${j}" cx="${p.x.toFixed(1)}" cy="${p.y}" r="3.6" fill="url(#${i}pg)" ${neon ? 'filter="url(#' + i + 'gw)"' : 'filter="url(#' + i + 'ds)"'}/>`; }
+    for (let k = 0; k < PK_ROWS; k++) for (let j = 0; j <= k; j++) { const p = pkPeg(k, j); s += `<circle class="pkpeg" data-k="${k}" data-j="${j}" cx="${p.x.toFixed(1)}" cy="${p.y}" r="4.2" fill="url(#${i}pg)" ${neon ? 'filter="url(#' + i + 'gw)"' : 'filter="url(#' + i + 'ds)"'}/>`; }
+    /* The rest of the rectangle: pegs out to both walls. A ball dropped from the middle cannot reach the top corners in 12 rows, so these are for looks, but they are real pegs and light up like the others. */
+    for (let k = 0; k < PK_ROWS; k++) for (let j = -8; j <= k + 8; j++) {
+      if (j >= 0 && j <= k) continue;
+      const dx = j - k / 2, half = k % 2 === 0 ? 6 : 5.5; if (Math.abs(dx) > half + 1e-9) continue;
+      const p = pkPeg(k, j); s += `<circle class="pkpeg" data-k="${k}" data-j="${j}" cx="${p.x.toFixed(1)}" cy="${p.y}" r="4.2" fill="url(#${i}pg)" ${neon ? 'filter="url(#' + i + 'gw)"' : 'filter="url(#' + i + 'ds)"'}/>`;
+    }
     s += '</g>';
     /* slots */
     for (let k = 0; k <= PK_ROWS; k++) {
@@ -10826,7 +10844,7 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   }
   function pkPreview(theme) {
     const i = 'pkp' + (++pkPrevN), tbl = [0.4, 0.6, 1.2, 1.2, 2.8, 4, 10], d = gh('div', 'shslots');
-    let balls = ''; [[260, 20], [226, 118], [294, 218]].forEach((b, n) => { balls += `<circle cx="${b[0]}" cy="${b[1]}" r="7.5" fill="url(#${i}bl)" ${theme === 'neon' ? 'filter="url(#' + i + 'gw)"' : ''}/>`; });
+    let balls = ''; [[260, 20], [226, 118], [294, 218]].forEach((b, n) => { balls += `<circle cx="${b[0]}" cy="${b[1]}" r="10.5" fill="url(#${i}bl)" ${theme === 'neon' ? 'filter="url(#' + i + 'gw)"' : ''}/>`; });
     d.innerHTML = '<svg viewBox="0 0 520 570" xmlns="http://www.w3.org/2000/svg">' + pkBoard(i, tbl, theme).replace('<g id="' + i + 'balls"></g>', '<g id="' + i + 'balls">' + balls + '</g>') + '</svg>'; return d;
   }
   let pkPrevN = 0;
@@ -10838,7 +10856,7 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
     const theme = pkThemeOf(typeof GSTY !== 'undefined' ? GSTY.plinko : ''), T = PK_TH[theme] || PK_TH[''];
     let svg = null, gBalls = null, gFx = null, pegEls = {};
     const balEl = gh('b', 'pkbal'), msgEl = gh('span', 'pkmsg'), inEl = gh('span', 'pkair');
-    root.append(wrap); wrap.append(top, gh('div', 'pkboardbox'), ctl, strip); stage.append(root);
+    root.append(wrap); wrap.append(top, strip, gh('div', 'pkboardbox'), ctl); stage.append(root);
     const box = wrap.querySelector('.pkboardbox'); box.append(fxl);
     top.append(gh('span', 'pkcoins', 'Balance '), balEl, gh('span', 'grow'), inEl);
     const say = (t, ms) => { msgEl.textContent = t || ''; clearTimeout(msgT); if (t && ms) msgT = setTimeout(() => { if (!dead) msgEl.textContent = ''; }, ms); };
@@ -10889,7 +10907,7 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
 
     function launch(ball, b, r) {
       const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      el.setAttribute('r', '7.6'); el.setAttribute('fill', 'url(#' + I + 'bl)'); if (T.name === 'neon') el.setAttribute('filter', 'url(#' + I + 'gw)'); else el.setAttribute('filter', 'url(#' + I + 'ds)');
+      el.setAttribute('r', '10.5'); el.setAttribute('fill', 'url(#' + I + 'bl)'); if (T.name === 'neon') el.setAttribute('filter', 'url(#' + I + 'gw)'); else el.setAttribute('filter', 'url(#' + I + 'ds)');
       el.setAttribute('cx', String(PK_CX)); el.setAttribute('cy', '12'); gBalls.append(el);
       const pts = [{ x: PK_CX, y: 26 }]; let rt = 0;
       for (let k = 0; k < PK_ROWS; k++) { rt += ball.p.charAt(k) === '1' ? 1 : 0; pts.push({ x: PK_CX + (rt - (k + 1) / 2) * PK_SX, y: PK_TOP + (k + 1) * PK_SY - 15 }); }
@@ -10903,7 +10921,7 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
       raf = 0; if (dead) return;
       flying.forEach(f => {
         if (f.done) return;
-        let t = (now - f.t0) / f.dur;
+        let t = Math.max(0, (now - f.t0) / f.dur);            /* the frame time can be a hair older than the moment a ball was launched; a negative t would make the ball's position NaN */
         while (t >= 1 && f.k < f.pts.length - 2) {
           f.k++; f.t0 += f.dur; f.dur = (f.k >= PK_ROWS + 1 ? 230 : 185 + Math.random() * 45); t = (now - f.t0) / f.dur;
           if (f.k <= PK_ROWS) hitPeg(f);
@@ -11416,8 +11434,15 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-a';
+  const BUILD = '2026-12-19-b';
   const CHANGELOG = [
+    { id: '2026-12-19-b', ts: '2026-12-19T03:00:00-05:00', title: 'Rematches, a fairer Plinko, and bug fixes', items: [
+      'Rematch: when a game between two people ends, either player can ask for a rematch and the other accepts. The other person goes first. Uno, Go Fish and table Blackjack now have Play again, which reopens the table with the same players.',
+      'The owner can switch on a coin flip for who goes first in games between two people.',
+      'Plinko: bigger ball and pegs, and the ball now tends to keep going the way it is already heading, so it reaches the sides more often. The payouts were re-tuned to match, and the results row no longer moves the board.',
+      'You can now trade coins for as much XP as you like. The owner can bring the daily limit back in Game settings.',
+      'Fixed: Play again against the Dealer in Pool now starts a fresh table.',
+      'Fixed: the level dots on the Rewards screen now line up with the rewards when you look at someone else.' ] },
     { id: '2026-12-19-a', ts: '2026-12-19T00:30:00-05:00', title: 'Plinko, a better Slots, and challenge fixes', items: [
       'Plinko: a new coin game in the lobby. Press Drop as many times as you like (or hold Space). The ball bounces down the pegs into a slot and your bet is multiplied by that slot. Pick Low, Medium or High risk.',
       'Slots: the lever now swings toward you, and 20 percent of every bet goes into the shared jackpot (the pot can grow to 100,000).',
