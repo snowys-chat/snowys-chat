@@ -30,12 +30,13 @@
 <!-- DROP2G_PATCHED -->
 <!-- DROP2H_PATCHED -->
 <!-- CHESS1_PATCHED -->
+<!-- CHESS1B_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-i">
+  <meta name="build" content="2026-12-19-j">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -11685,7 +11686,7 @@ const ChessCore = (function () {
      at a few levels; everything in between is blended. These numbers were set by playing each level against Stockfish at 1320 and
      are approximate. */
   let LOW = [
-    [200, 1, 8, 28, 0.5, 0.7], [300, 1, 8, 25.5, 0.4, 0.52], [400, 1, 8, 24.5, 0.4, 0.46], [500, 1, 8, 23.4, 0.39, 0.38], [600, 1, 6, 18.2, 0.31, 0.27],
+    [200, 1, 8, 26, 0.45, 0.55], [300, 1, 8, 23.5, 0.38, 0.42], [400, 1, 7, 21, 0.35, 0.33], [500, 1, 7, 19.5, 0.33, 0.28], [600, 1, 6, 16.5, 0.29, 0.22],
     [800, 2, 6, 15.1, 0.274, 0.178], [1000, 3, 5, 13, 0.28, 0.04], [1200, 3, 5, 9.5, 0.17, 0], [1320, 3, 5, 8, 0.13, 0]
   ];
   function lowParams(L) {
@@ -11763,6 +11764,32 @@ const ChessCore = (function () {
     return p;
   }
 
+  /** Looks again, deeper, at the positions around the given moves (indexes into an.ucis) and keeps whichever evaluation is deeper.
+      Used to double-check Inaccuracies, Mistakes and Blunders, which are the labels a shallow search gets wrong most often. */
+  function refine(eng, an, idxs, o, onProgress) {
+    o = o || {};
+    const go = o.go || 'depth 20', ms = o.maxMs || 3000; let cancelled = false, done = 0;
+    const p = (async function () {
+      for (const i of idxs) {
+        for (const j of [i, i + 1]) {
+          if (cancelled) throw new Error('cancelled');
+          const old = an.evals[j]; if (old && old.over) continue;
+          const pos = R.fromFen(an.fens[j]); if (pos.status().over) continue;
+          const cap = setTimeout(function () { eng.stop(); }, ms);
+          let r; try { r = await eng.search({ fen: an.fens[j], go: go, multipv: 3, limit: false }); } finally { clearTimeout(cap); }
+          if (cancelled) throw new Error('cancelled');
+          if (r.lines.length && (!old || r.depth >= old.depth)) an.evals[j] = { lines: r.lines, depth: r.depth, turn: pos.turn };
+        }
+        done++; if (onProgress) onProgress(done, idxs.length);
+      }
+      return an;
+    })();
+    p.cancel = function () { cancelled = true; eng.stop(); };
+    return p;
+  }
+  const BAD = { inacc: 1, mistake: 1, blunder: 1 };
+  const CHECK = { inacc: 1, mistake: 1, blunder: 1, brilliant: 1 };   // labels worth a second, deeper look before they are shown
+
   /* ---------------------------------------------------------------- move labels */
   const LABELS = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inacc', 'mistake', 'blunder'];
   let OPEN = null;
@@ -11809,10 +11836,10 @@ const ChessCore = (function () {
       else if (loss <= 2) label = 'excellent';
       else if (loss <= 5) label = 'good';
       else if (loss <= 10) label = 'inacc';
-      else if (loss <= 20) label = 'mistake';
+      else if (loss <= 22) label = 'mistake';
       else label = 'blunder';
       // book moves are never criticised
-      if (book && loss <= 10) label = 'book';
+      if (book) label = 'book';                 // known opening theory is never criticised
       // great: the only move that keeps the position (the next best line is clearly worse), not an obvious recapture
       if (!book && (label === 'best') && before && before.lines.length > 1) {
         const second = lineWin(before.lines[1]), gap = wpBest - second;
@@ -11820,18 +11847,22 @@ const ChessCore = (function () {
         const recapture = prevCap && prevCap.cap && m && m.cap && prevCap.to === m.to;
         if (gap >= 12 && wpBest < 96 && wpBest > 8 && !recapture) label = 'great';
       }
-      // brilliant: a good move that gives up material (a piece or more) and still holds or wins
-      if ((isBest || loss <= 2) && m && !(after && after.over && after.over.why !== 'checkmate')) {
+      // brilliant: the best move (or a close second), that really gives up a piece or more, is not an obvious recapture, still holds or wins,
+      // and is hard to find: nothing else comes close, or it forces mate. Positions that were already won by a mile do not count.
+      const topTwo = !!(before && before.lines.slice(0, 2).some(function (l) { return l.pv[0] === uci; }));
+      if ((isBest || (loss <= 1 && topTwo)) && m && !(after && after.over && after.over.why !== 'checkmate')) {
         const m0 = material(pos), q = pos.clone(); q.play(m);
         const replyU = after && after.lines[0] && after.lines[0].pv[0], rm = replyU ? q.fromUci(replyU) : null;
         let q2 = q; if (rm) { q2 = q.clone(); q2.play(rm); }
         const m1 = material(q2), mine0 = side === 'w' ? m0.w - m0.b : m0.b - m0.w, mine1 = side === 'w' ? m1.w - m1.b : m1.b - m1.w;
         const gave = mine0 - mine1;                         // material the mover is down after the move and the best reply
-        const matedIn = bestL && bestL.mate && bestL.mate > 0 && bestL.mate <= 3;
+        const forcesMate = !!(bestL && bestL.mate && bestL.mate > 0 && bestL.mate <= 4);
         const mover = side === 'w' ? m0.w : m0.b, kept = side === 'w' ? m1.w : m1.b;
         const second = before && before.lines[1] ? lineWin(before.lines[1]) : 0;
-        const notObvious = !(m && m.cap && PIECE_VAL[m.cap.toLowerCase()] >= PIECE_VAL[m.piece.toLowerCase()] - 0.01);
-        if (gave >= 2.5 && mover - kept >= 2.5 && notObvious && wpPlayed >= 48 && (wpBest < 93 || (matedIn && wpBest - second >= 0) || wpBest - second >= 8)) label = 'brilliant';
+        const notObvious = !(m.cap && PIECE_VAL[m.cap.toLowerCase()] >= PIECE_VAL[m.piece.toLowerCase()] - 0.01);
+        const realSac = gave >= 3 && mover - kept >= 3 && !!(rm && rm.cap);
+        const hardToFind = forcesMate ? second < 97 : (wpBest < 88 && wpBest - second >= 10);
+        if (realSac && notObvious && wpPlayed >= 50 && hardToFind) label = 'brilliant';
       }
       out.label = label; return out;
     }
@@ -11867,7 +11898,7 @@ const ChessCore = (function () {
     return san + ' is the engine\'s top choice here.';
   }
 
-  return { rateAt: rateAt, Engine: Engine, playMove: playMove, analyseGame: analyseGame, classify: classify, explain: explain, winPct: winPct, lineWin: lineWin, scoreText: scoreText, lowParams: lowParams, setLow: setLow, setOpenings: setOpenings, openingAt: openingAt, openingOf: openingOf, LABELS: LABELS, UCI_MIN: UCI_MIN, UCI_MAX: UCI_MAX, setBase: function (b) { BASE = b; }, material: material };
+  return { refine: refine, BAD: BAD, CHECK: CHECK, rateAt: rateAt, Engine: Engine, playMove: playMove, analyseGame: analyseGame, classify: classify, explain: explain, winPct: winPct, lineWin: lineWin, scoreText: scoreText, lowParams: lowParams, setLow: setLow, setOpenings: setOpenings, openingAt: openingAt, openingOf: openingOf, LABELS: LABELS, UCI_MIN: UCI_MIN, UCI_MAX: UCI_MAX, setBase: function (b) { BASE = b; }, material: material };
 })();
 /*CHESSCOREJS_END*/
 /*FXJS_BEGIN*/
@@ -12447,9 +12478,9 @@ const ChessCore = (function () {
       if (G.sel >= 0 && G.targets.some(t => t.to === sq)) { chsTryMove(G.sel, sq, view, mine); return; }
       const c = view.b[sq];
       if (c && ((c === c.toUpperCase()) === (G.me === 'w'))) {
-        G.sel = sq; G.targets = chsTargets(view, sq); G.hint = null; chsDrawHl();
-        const pc = B.pcs.get(sq); if (pc && !pre) { /* drag only from the live position */ }
-        if (pc) { drag = { sq: sq, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, el: pc.el, view: view, mine: mine }; try { B.el.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }
+        G.sel = sq; G.targets = mine ? chsTargets(view, sq) : chsPreTargets(view, sq); G.hint = null; chsDrawHl();
+        const pc = B.pcs.get(sq);
+        if (pc && (mine || G.pos.b[sq] === c)) { drag = { sq: sq, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, el: pc.el, view: view, mine: mine }; try { B.el.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }
       } else { G.sel = -1; G.targets = []; chsDrawHl(); }
     });
     B.el.addEventListener('pointermove', e => {
@@ -12469,13 +12500,43 @@ const ChessCore = (function () {
     B.el.addEventListener('pointerup', end); B.el.addEventListener('pointercancel', end);
   }
   function chsTargets(view, from) { return view.moves().filter(m => m.from === from).filter((m, i, a) => !m.promo || m.promo === 'q'); }
+  /* Premoves follow the rules of "where could this piece go once the opponent has replied?": pieces ignore what stands in their way,
+     and a square held by your own piece is allowed (it may be captured, and you want to recapture). The move is checked for real,
+     against the real position, at the moment it is played. */
   function chsProj() {
-    const forced = p => { const c = p.clone(); c.turn = G.me; c.ep = -1; return c; };
-    let q = forced(G.pos);
-    G.premoves.forEach(pm => { const m = q.moves().find(x => x.from === pm.from && x.to === pm.to && (!x.promo || x.promo === 'q')); if (m) { q.play(m); q = forced(q); } });
-    return q;
+    const b = G.pos.b.slice(), me = G.me, W = me === 'w'; let cr = G.pos.cr;
+    const mine = c => c && ((c === c.toUpperCase()) === W);
+    G.premoves.forEach(pm => {
+      const c = b[pm.from]; if (!mine(c)) return; const t = c.toLowerCase(), f0 = pm.from & 7, r0 = pm.from >> 3, f1 = pm.to & 7, r1 = pm.to >> 3;
+      if (t === 'p' && f0 !== f1 && !b[pm.to]) { const cs = pm.to + (W ? -8 : 8); if (b[cs] && b[cs].toLowerCase() === 'p' && !mine(b[cs])) b[cs] = ''; }
+      if (t === 'k') { if (Math.abs(f1 - f0) === 2) { const home = W ? 0 : 56; if (f1 > f0) { b[home + 5] = b[home + 7]; b[home + 7] = ''; } else { b[home + 3] = b[home]; b[home] = ''; } } cr &= W ? ~3 : ~12; }
+      if (t === 'r') { const home = W ? 0 : 56; if (pm.from === home + 7) cr &= W ? ~1 : ~4; if (pm.from === home) cr &= W ? ~2 : ~8; }
+      b[pm.to] = (t === 'p' && r1 === (W ? 7 : 0)) ? (W ? 'Q' : 'q') : c; b[pm.from] = '';
+    });
+    return { b: b, cr: cr, turn: me };
+  }
+  function chsPreTargets(view, from) {
+    const b = view.b, c = b[from], W = G.me === 'w'; if (!c) return [];
+    const mine = x => x && ((x === x.toUpperCase()) === W), enemy = x => x && !mine(x), out = [], f = from & 7, r = from >> 3;
+    const add = (ff, rr) => { if (ff < 0 || ff > 7 || rr < 0 || rr > 7) return; const to = rr * 8 + ff; if (to !== from) out.push({ from: from, to: to, cap: !!enemy(b[to]) }); };
+    const t = c.toLowerCase();
+    if (t === 'n') [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(d => add(f + d[0], r + d[1]));
+    else if (t === 'k') {
+      for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) if (df || dr) add(f + df, r + dr);
+      const home = W ? 0 : 7, bits = W ? 1 : 4;
+      if (r === home && f === 4) { if (view.cr & bits) add(6, r); if (view.cr & (bits * 2)) add(2, r); }
+    } else if (t === 'p') {
+      const dir = W ? 1 : -1, nr = r + dir; if (nr < 0 || nr > 7) return [];
+      if (!enemy(b[nr * 8 + f])) { add(f, nr); if (r === (W ? 1 : 6) && !enemy(b[(r + 2 * dir) * 8 + f])) add(f, r + 2 * dir); }
+      add(f - 1, nr); add(f + 1, nr);
+    } else {
+      const dirs = []; if (t !== 'r') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]); if (t !== 'b') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
+      dirs.forEach(d => { for (let k = 1; k < 8; k++) add(f + d[0] * k, r + d[1] * k); });
+    }
+    return out;
   }
   function chsTryMove(from, to, view, mine) {
+    if (!mine) { if (!chsPreTargets(view, from).some(t => t.to === to)) return; G.sel = -1; G.targets = []; G.hint = null; G.premoves.push({ from: from, to: to }); FX.play('premove'); chsDrawHl(); chsUpdateCtl(); return; }
     const cands = view.moves().filter(m => m.from === from && m.to === to); if (!cands.length) return;
     G.sel = -1; G.targets = []; G.hint = null;
     if (!mine) { G.premoves.push({ from: from, to: to }); FX.play('premove'); chsDrawHl(); chsUpdateCtl(); return; }
@@ -12521,6 +12582,10 @@ const ChessCore = (function () {
         const cap1 = setTimeout(() => eng.stop(), 2200); const r2 = await eng.search({ fen: G.fens[idx + 1], go: 'depth 15', multipv: 1, limit: false }); clearTimeout(cap1); if (tok !== G.token) return;
         G.ev[idx + 1] = { lines: r2.lines, depth: r2.depth, turn: G.pos.turn };
         out = ChessCore.rateAt({ fens: G.fens, evals: G.ev, ucis: G.ucis, sans: G.sans }, idx); G.ratings[idx] = out;
+        if (ChessCore.CHECK[out.label] && out.label !== 'inacc') {      // double-check bad ratings with a deeper look before showing them
+          const an = { fens: G.fens, evals: G.ev, ucis: G.ucis, sans: G.sans };
+          try { await ChessCore.refine(eng, an, [idx], { go: 'depth 20', maxMs: 1800 }); if (tok !== G.token) return; out = ChessCore.rateAt(an, idx); G.ratings[idx] = out; } catch (e) { if (tok !== G.token) return; }
+        }
         G.bg = null; chsDrawMoves();
       } catch (e) { out = null; }
     } else { try { CHS.eng && CHS.eng.stop(); } catch (e) {} G.bg = null; }
@@ -12552,7 +12617,7 @@ const ChessCore = (function () {
   }
   function chsAfterMove(first) {
     if (!G || G.over) return;
-    G.hint = null; chsDrawHl(); chsUpdateCtl(); chsDrawLines();
+    G.hint = null; if (G.pos.turn === G.me) { G.sel = -1; G.targets = []; } chsDrawHl(); chsUpdateCtl(); chsDrawLines();
     if (G.pos.turn !== G.me) { G.busy = true; chsStatus('Computer is thinking…'); chsFirstReply(); return; }
     G.busy = false;
     chsBg(); chsUpdateCtl();
@@ -12589,11 +12654,11 @@ const ChessCore = (function () {
     const won = (st.result === '1-0' && G.me === 'w') || (st.result === '0-1' && G.me === 'b'), draw = st.result === '1/2-1/2';
     const why = { checkmate: 'by checkmate', resign: 'by resignation', stalemate: 'by stalemate', insufficient: 'by insufficient material', fifty: 'by the fifty-move rule', threefold: 'by repetition' }[st.why] || '';
     FX.play(won ? 'win' : draw ? 'draw' : 'lose');
-    chsBanner('<b>' + (draw ? 'Draw' : won ? 'You won' : 'You lost') + '</b><span>' + (draw ? 'The game is drawn ' + why + '.' : (won ? 'Well played ' : 'The computer won ') + why + '.') + ' Saving the game…</span>', won ? 'win' : draw ? 'draw' : 'lose');
+    chsBanner('<b>' + (draw ? 'Draw' : won ? 'You won' : 'You lost') + '</b><span>' + (draw ? 'The game is drawn ' + why + '.' : (won ? 'Well played ' : 'The computer won ') + why + '.') + '</span>', won ? 'win' : draw ? 'draw' : 'lose');
     chsStatus(''); chsDrawCtl(); chsDrawMoves();
     if (G.ucis.length) {
       const g = G; api('chessSaveGame', { moves: g.ucis.join(' '), result: st.result, level: g.level, color: g.me, opening: (ChessCore.openingOf(g.fens) || {}).name || '' }).then(r => {
-        if (r && r.ok) { CHS.games = r.games || CHS.games; g.savedId = r.id; if (CHS.prof) { CHS.prof.games++; if (won) CHS.prof.wins++; else if (draw) CHS.prof.draws++; else CHS.prof.losses++; } if (G === g) chsBanner('<b>' + (draw ? 'Draw' : won ? 'You won' : 'You lost') + '</b><span>' + (draw ? 'The game is drawn ' + why + '.' : (won ? 'Well played ' : 'The computer won ') + why + '.') + ' Saved to your account.</span>', won ? 'win' : draw ? 'draw' : 'lose'); }
+        if (r && r.ok) { CHS.games = r.games || CHS.games; g.savedId = r.id; if (CHS.prof) { CHS.prof.games++; if (won) CHS.prof.wins++; else if (draw) CHS.prof.draws++; else CHS.prof.losses++; } }
       }).catch(() => {});
     }
   }
@@ -12603,7 +12668,7 @@ const ChessCore = (function () {
   }
 
   /* ---- game review */
-  const chsRevKey = (g, kind) => { let h = 5381; const s = g.moves.join(' ') + '|' + kind; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'chsrev1:' + (h >>> 0).toString(36) + ':' + g.moves.length; };
+  const chsRevKey = (g, kind) => { let h = 5381; const s = g.moves.join(' ') + '|' + kind + '|v2'; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'chsrev1:' + (h >>> 0).toString(36) + ':' + g.moves.length; };
   function chsRevCacheGet(k) { try { const j = JSON.parse(localStorage.getItem(k) || 'null'); return j && j.cl ? j : null; } catch (e) { return null; } }
   function chsRevCachePut(k, v) {
     try {
@@ -12676,9 +12741,12 @@ const ChessCore = (function () {
       });
       p.then(an => {
         if (S.token !== tok || CHS.rev !== S) return;
-        const cl = ChessCore.classify(an); S.cl = cl; S.bests = an.evals.map(e => e && e.lines && e.lines[0] ? e.lines[0].pv[0] : null);
-        S.scores = an.evals.map(e => e && e.lines && e.lines[0] ? ChessCore.scoreText(e.lines[0], e.turn) : '');
+        const first = ChessCore.classify(an), bad = first.moves.filter(m => ChessCore.CHECK[m.label]).map(m => m.i);
+        return (bad.length ? (prog.querySelector('span').textContent = 'Double-checking ' + bad.length + ' move' + (bad.length > 1 ? 's' : '') + '…', prog.querySelector('i').style.width = '100%', (function () { const j = ChessCore.refine(eng, an, bad, kind === 'full' ? { go: 'depth 24', maxMs: 6000 } : { go: 'depth 20', maxMs: 3000 }, (d, t) => { if (S.token === tok) prog.querySelector('span').textContent = 'Double-checking moves… ' + d + ' of ' + t; }); S.cancel = () => j.cancel(); return j; })()) : Promise.resolve(an)).then(an2 => {
+        const cl = ChessCore.classify(an2); S.cl = cl; S.bests = an2.evals.map(e => e && e.lines && e.lines[0] ? e.lines[0].pv[0] : null);
+        S.scores = an2.evals.map(e => e && e.lines && e.lines[0] ? ChessCore.scoreText(e.lines[0], e.turn) : '');
         chsRevCachePut(key, { cl: cl, bests: S.bests, scores: S.scores }); S.busy = false; S.cancel = null; chsRevDone();
+        });
       }).catch(err => { if (S.token !== tok || CHS.rev !== S) return; S.busy = false; if (String(err && err.message) === 'cancelled') return; S.head.innerHTML = ''; S.head.append(chsH('div', 'chs-none', 'The review could not run: ' + 'the chess engine did not load.' + ' Check that the chess folder is uploaded next to index.html.')); if (S.dr) S.dr.disabled = false; });
     });
   }
@@ -13213,8 +13281,15 @@ const ChessCore = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-i';
+  const BUILD = '2026-12-19-j';
   const CHANGELOG = [
+    { id: '2026-12-19-j', ts: '2026-12-19T20:30:00-05:00', title: 'Chess: fairer ratings and better premoves', items: [
+      'Brilliant moves are much harder to get now. They need a real piece sacrifice that is the best move, hard to find, and not already winning by a mile.',
+      'Opening book moves are never called mistakes or blunders any more.',
+      'Mistakes, blunders and Brilliants are double-checked with a deeper look before they are shown, so fewer moves are rated wrongly.',
+      'Premoves work like on other chess sites: you can premove a recapture onto a square your own piece is standing on, castle, and chain several premoves.',
+      'Weaker computer levels (around 400) now play fewer silly moves.',
+      'The saving message after a game is gone. Your games are still saved to your account.' ] },
     { id: '2026-12-19-i', ts: '2026-12-19T20:00:00-05:00', title: 'Chess is here', items: [
       'New Chess tab in Games. Play the computer at any strength from 200 to 3190, powered by Stockfish. Levels under 1320 are approximate. Pick White, Black or random.',
       'First time in? A quick "How good are you?" screen sets your starting rating (200 to 1600). It stays with your account on every device.',
