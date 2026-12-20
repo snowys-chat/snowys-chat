@@ -36,6 +36,7 @@
 <!-- BUILDM_PATCHED -->
 <!-- NOCHAL_PATCHED -->
 <!-- BUILDN_PATCHED -->
+<!-- BUILDO_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -43,7 +44,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-20-a">
+  <meta name="build" content="2026-12-20-b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3463,7 +3464,8 @@
     [data-theme="light"] .sk, .light .sk { background: linear-gradient(90deg, rgba(0,0,0,.06) 0, rgba(0,0,0,.12) 45%, rgba(0,0,0,.06) 90%); background-size: 220% 100%; }
     @keyframes mShim { 0% { background-position: 120% 0; } 100% { background-position: -100% 0; } }
     .skwrap { width: 100%; }
-    .skmsgs { padding: 14px 16px; display: flex; flex-direction: column; gap: 18px; }
+    .skmsgs { padding: 14px 16px; display: flex; flex-direction: column; gap: 18px; min-height: 100%; box-sizing: border-box; overflow: hidden; }
+    #list:has(> .skmsgs) { overflow: hidden; }
     .skrow { display: flex; gap: 12px; align-items: flex-start; animation: mRise .5s var(--ease) both; }
     .ska { width: 38px; height: 38px; border-radius: 50%; flex: none; } .sktx { flex: 1; display: flex; flex-direction: column; gap: 9px; padding-top: 4px; } .skl { border-radius: 6px; }
     .sktiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; padding: 4px 0; }
@@ -3552,7 +3554,7 @@
     </header>
     <div id="conn">Connection lost. Reconnecting…</div>
     <div id="msgwrap">
-      <div id="list"><div class="skwrap skmsgs" aria-busy="true"><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:62%;height:12px"></div><div class="sk skl" style="width:38%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:78%;height:12px"></div><div class="sk skl" style="width:52%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:46%;height:12px"></div><div class="sk skl" style="width:30%;height:10px"></div></div></div></div></div>
+      <div id="list"><div class="skwrap skmsgs" aria-busy="true"><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:62%;height:12px"></div><div class="sk skl" style="width:38%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:78%;height:12px"></div><div class="sk skl" style="width:52%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:46%;height:12px"></div><div class="sk skl" style="width:30%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:70%;height:12px"></div><div class="sk skl" style="width:44%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:55%;height:12px"></div><div class="sk skl" style="width:36%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:84%;height:12px"></div><div class="sk skl" style="width:40%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:62%;height:12px"></div><div class="sk skl" style="width:38%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:78%;height:12px"></div><div class="sk skl" style="width:52%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:46%;height:12px"></div><div class="sk skl" style="width:30%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:70%;height:12px"></div><div class="sk skl" style="width:44%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:55%;height:12px"></div><div class="sk skl" style="width:36%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:84%;height:12px"></div><div class="sk skl" style="width:40%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:62%;height:12px"></div><div class="sk skl" style="width:38%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:78%;height:12px"></div><div class="sk skl" style="width:52%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:46%;height:12px"></div><div class="sk skl" style="width:30%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:70%;height:12px"></div><div class="sk skl" style="width:44%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:55%;height:12px"></div><div class="sk skl" style="width:36%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:84%;height:12px"></div><div class="sk skl" style="width:40%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:62%;height:12px"></div><div class="sk skl" style="width:38%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:78%;height:12px"></div><div class="sk skl" style="width:52%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:46%;height:12px"></div><div class="sk skl" style="width:30%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:70%;height:12px"></div><div class="sk skl" style="width:44%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:55%;height:12px"></div><div class="sk skl" style="width:36%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:84%;height:12px"></div><div class="sk skl" style="width:40%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:62%;height:12px"></div><div class="sk skl" style="width:38%;height:10px"></div></div></div><div class="skrow"><div class="sk ska"></div><div class="sktx"><div class="sk skl" style="width:78%;height:12px"></div><div class="sk skl" style="width:52%;height:10px"></div></div></div></div></div>
       <button id="jump"></button>
     </div>
     <div id="typing"><span class="dots"><i></i><i></i><i></i></span><span id="typingText"></span></div>
@@ -4343,7 +4345,7 @@
     msgs.clear(); lastId = 0; lastMsg = null; loaded = false; editSince = null; editing = null; pendingRender = false;
     divId = 0; pendingNew = 0; autoStick = true; pendingJump = jumpId || 0;
     delete unreadCounts[id]; clearReply(); $('#jump').classList.remove('on');
-    list.innerHTML = ''; list.append(skelMsgs(6));
+    list.innerHTML = ''; list.append(skelMsgs(26));
     chSig = ''; renderChannels(); pollNow();
   }
 
@@ -4946,8 +4948,8 @@ var POOL = (function () {
     }
     var len = Math.sqrt(dx * dx + dy * dy);
     var ev = { first: -1, pocketed: [], pk: [], rail: false, steps: 0 };
-    var frames = wantFrames ? [] : null, pockAt = [];
-    if (!A[0] || !(len > 1e-9)) return { pos: pos, ev: ev, frames: frames, pockAt: pockAt };
+    var frames = wantFrames ? [] : null, pockAt = [], snd = frames ? [] : null;
+    if (!A[0] || !(len > 1e-9)) return { pos: pos, ev: ev, frames: frames, pockAt: pockAt, snd: snd };
     var sp = Math.min(1, Math.max(0.03, pw)) * VMAX;
     VX[0] = dx / len * sp; VY[0] = dy / len * sp;
     var d2 = 4 * R * R;
@@ -4971,10 +4973,10 @@ var POOL = (function () {
       for (i = 0; i < 16; i++) {
         if (!A[i]) continue;
         var hit = false;
-        if (X[i] < R) { X[i] = R; if (VX[i] < 0) VX[i] = -VX[i] * E_WALL; VY[i] *= 0.985; hit = true; }
-        else if (X[i] > W - R) { X[i] = W - R; if (VX[i] > 0) VX[i] = -VX[i] * E_WALL; VY[i] *= 0.985; hit = true; }
-        if (Y[i] < R) { Y[i] = R; if (VY[i] < 0) VY[i] = -VY[i] * E_WALL; VX[i] *= 0.985; hit = true; }
-        else if (Y[i] > H - R) { Y[i] = H - R; if (VY[i] > 0) VY[i] = -VY[i] * E_WALL; VX[i] *= 0.985; hit = true; }
+        if (X[i] < R) { X[i] = R; if (VX[i] < 0) { if (snd) snd.push([frames.length, -VX[i], 1]); VX[i] = -VX[i] * E_WALL; } VY[i] *= 0.985; hit = true; }
+        else if (X[i] > W - R) { X[i] = W - R; if (VX[i] > 0) { if (snd) snd.push([frames.length, VX[i], 1]); VX[i] = -VX[i] * E_WALL; } VY[i] *= 0.985; hit = true; }
+        if (Y[i] < R) { Y[i] = R; if (VY[i] < 0) { if (snd) snd.push([frames.length, -VY[i], 1]); VY[i] = -VY[i] * E_WALL; } VX[i] *= 0.985; hit = true; }
+        else if (Y[i] > H - R) { Y[i] = H - R; if (VY[i] > 0) { if (snd) snd.push([frames.length, VY[i], 1]); VY[i] = -VY[i] * E_WALL; } VX[i] *= 0.985; hit = true; }
         if (hit && ev.first >= 0) ev.rail = true;
       }
       for (i = 0; i < 15; i++) {
@@ -4986,6 +4988,7 @@ var POOL = (function () {
           var dist = Math.sqrt(dd), nx = ddx / dist, ny = ddy / dist;
           var vn = (VX[i] - VX[j]) * nx + (VY[i] - VY[j]) * ny;
           if (vn > 0) {
+            if (snd) snd.push([frames.length, vn, 0]);
             var imp = vn * (1 + E_BALL) / 2;
             VX[i] -= imp * nx; VY[i] -= imp * ny; VX[j] += imp * nx; VY[j] += imp * ny;
             if (ev.first < 0 && (i === 0 || j === 0)) ev.first = i === 0 ? j : i;
@@ -5011,7 +5014,7 @@ var POOL = (function () {
     var out = [];
     for (i = 0; i < 16; i++) out.push(A[i] ? [round3(X[i]), round3(Y[i])] : null);
     if (frames) { var last = []; for (i = 0; i < 16; i++) last.push(out[i] ? out[i][0] : -1, out[i] ? out[i][1] : -1); frames.push(last); }
-    return { pos: out, ev: ev, frames: frames, pockAt: pockAt };
+    return { pos: out, ev: ev, frames: frames, pockAt: pockAt, snd: snd };
   }
 
   return { W: W, H: H, R: R, POCKETS: POCKETS, rack: rack, simulate: simulate, round3: round3 };
@@ -5639,12 +5642,13 @@ var POOL = (function () {
         const frames = sim.frames; let ended = false;
         const finish = () => { if (ended) return; ended = true; if (v.frames === frames) { v.frames = null; v.sink = null; } v.animDone = null; resolve(sim.pos); };
         if (!frames || frames.length < 2) { v.bd = clone(sim.pos); draw(); finish(); return; }
-        v.frames = frames; v.fi = 0; v.rollI = 0; v.animDone = finish; v.sink = sinkOf(frames); const endAt = Math.max(frames.length - 1, ...Object.keys(v.sink).map(k => v.sink[k].f + SINK_FRAMES)); const t0 = performance.now(); let sunk = {}; try { SND.play('hit'); } catch (e) {}
+        v.frames = frames; v.fi = 0; v.rollI = 0; v.animDone = finish; v.sink = sinkOf(frames); const endAt = Math.max(frames.length - 1, ...Object.keys(v.sink).map(k => v.sink[k].f + SINK_FRAMES)); const t0 = performance.now(); let sunk = {}, si = 0; const sn = sim.snd || []; try { SND.play('hit'); } catch (e) {}
         const step = ts => {
           if (ended) return;
           if (v.dead) { finish(); return; }
           const i = Math.floor((ts - t0) / (1000 / 60));
           if (i >= endAt) { rollTo(frames, frames.length - 1); v.bd = clone(sim.pos); v.frames = null; v.sink = null; draw(); finish(); return; }
+          while (si < sn.length && sn[si][0] <= i) { const e = sn[si++]; try { if (e[2] === 0) { if (e[1] > 25) SND.play('clack', 0, 0.2 + e[1] / 700); } else if (e[1] > 40) SND.play('rail', 0, 0.2 + e[1] / 900); } catch (er) {} }
           rollTo(frames, Math.min(i, frames.length - 1)); v.fi = i; Object.keys(v.sink).forEach(k => { if (!sunk[k] && i >= v.sink[k].f) { sunk[k] = 1; try { SND.play('pot'); } catch (e) {} } }); draw(); v.raf = requestAnimationFrame(step);
         };
         v.raf = requestAnimationFrame(step);
@@ -10712,18 +10716,19 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
   const SND = (function () {
     const on = () => S.gfx === true && !document.hidden;
     const vol = () => Math.max(0, Math.min(1, S.gvol === undefined || S.gvol === null ? 0.6 : +S.gvol));
+    let K = 1;   /* loudness of the sound being played right now, 0..1 */
     const ready = () => { if (!ac) unlockAudio(); return !!ac && ac.state !== 'closed'; };
     const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0003, peak), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
     function tone(f, t, d, type, peak, f2) {
       const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
       if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
-      env(g, t, 0.008, peak * vol(), d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.06);
+      env(g, t, 0.008, peak * vol() * K, d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.06);
     }
     function noise(t, d, peak, freq, q, ftype) {
       const n = Math.max(1, Math.floor(ac.sampleRate * d)), b = ac.createBuffer(1, n, ac.sampleRate), data = b.getChannelData(0);
       for (let i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
       const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-      s.buffer = b; f.type = ftype || 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1; env(g, t, 0.004, peak * vol(), d);
+      s.buffer = b; f.type = ftype || 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1; env(g, t, 0.004, peak * vol() * K, d);
       s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + 0.05);
     }
     const run = (notes, step, type, peak, t0) => notes.forEach((f, i) => { if (f) tone(f, t0 + i * step, step * 1.7, type || 'triangle', peak || 0.22); });
@@ -10739,8 +10744,10 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       win3: t => { run([523, 659, 784, 1047, 1319, 1047, 1319, 1568], 0.1, 'triangle', 0.27, t); run([262, 330, 392, 523], 0.2, 'sine', 0.2, t); },
       win4: t => { run([523, 659, 784, 1047, 1319, 1568, 1319, 1568, 2093, 1568, 2093, 2637], 0.11, 'triangle', 0.3, t); run([262, 330, 392, 523, 392, 523, 659, 784], 0.17, 'sine', 0.24, t); for (let i = 0; i < 14; i++) tone(1500 + (i % 5) * 260, t + 0.2 + i * 0.12, 0.08, 'square', 0.06); },
       drop: t => { tone(240, t, 0.14, 'sine', 0.4, 120); noise(t + 0.01, 0.05, 0.2, 1800, 1); },
-      pot: t => { tone(150, t, 0.18, 'sine', 0.55, 70); noise(t, 0.08, 0.3, 500, 1); tone(520, t + 0.13, 0.08, 'sine', 0.12, 380); },
-      hit: t => { noise(t, 0.03, 0.5, 3200, 3, 'highpass'); tone(2400, t, 0.035, 'sine', 0.3, 1500); tone(700, t, 0.06, 'triangle', 0.18, 420); },
+      pot: t => { tone(95, t, 0.16, 'sine', 0.5, 60); noise(t, 0.14, 0.22, 700, 0.7, 'lowpass'); noise(t + 0.09, 0.07, 0.12, 500, 0.7, 'lowpass'); tone(260, t + 0.17, 0.05, 'triangle', 0.1, 190); },   // a ball drops into the pocket and rattles
+      hit: t => { noise(t, 0.012, 0.45, 2600, 1, 'highpass'); tone(1500, t, 0.05, 'sine', 0.2, 1000); tone(210, t, 0.09, 'triangle', 0.4, 120); },   // the cue strikes the ball
+      clack: t => { noise(t, 0.012, 0.5, 3200, 5, 'bandpass'); tone(2800, t, 0.06, 'sine', 0.32, 2600); tone(4400, t, 0.035, 'sine', 0.12, 4200); tone(700, t, 0.03, 'sine', 0.12, 500); },   // a ball hits a ball
+      rail: t => { tone(150, t, 0.1, 'sine', 0.45, 90); noise(t, 0.05, 0.25, 500, 0.8, 'lowpass'); },   // a ball hits the cushion
       deal: t => { noise(t, 0.07, 0.3, 3000, 0.9); },
       turn: t => run([740, 988], 0.09, 'sine', 0.2, t),
       /* ---- sounds made for particular games ---- */
@@ -10797,12 +10804,12 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
     return {
       on: on,
       recent: function (ms) { return performance.now() - lastAny < ms; },
-      play: function (name, delay) {
+      play: function (name, delay, k) {
         try {
           if (!(/^ui/.test(name) ? (S.uisnd !== false && !document.hidden) : on()) || !ready() || !SOUNDS[name]) return;
           const now = performance.now(); if (last[name] && now - last[name] < 25) return; last[name] = now; if (!/^ui/.test(name)) lastAny = now;
           if (ac.state === 'suspended') ac.resume();
-          SOUNDS[name](ac.currentTime + (delay || 0));
+          K = k == null ? 1 : Math.max(0.05, Math.min(1, k)); try { SOUNDS[name](ac.currentTime + (delay || 0)); } finally { K = 1; }
         } catch (e) {}
       }
     };
@@ -13920,7 +13927,7 @@ const ChessCore = (function () {
   /** Rows that look like chat messages (an avatar and two lines of text). */
   function skelMsgs(n) {
     const w = skelWrap('skmsgs'), ws = [['62%', '38%'], ['78%', '52%'], ['46%', '30%'], ['70%', '44%'], ['55%', '36%'], ['84%', '40%']];
-    for (let i = 0; i < (n || 6); i++) {
+    for (let i = 0; i < (n || 26); i++) {
       const r = document.createElement('div'); r.className = 'skrow'; r.style.animationDelay = (i * 0.06) + 's';
       const tx = document.createElement('div'); tx.className = 'sktx'; tx.append(skelBox('skl', ws[i % 6][0], '12px'), skelBox('skl', ws[i % 6][1], '10px'));
       r.append(skelBox('ska'), tx); w.append(r);
@@ -14532,8 +14539,11 @@ const ChessCore = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-20-a';
+  const BUILD = '2026-12-20-b';
   const CHANGELOG = [
+    { id: '2026-12-20-b', ts: '2026-12-20T13:30:00-05:00', title: 'Pool sounds and chat loading', items: [
+      'New pool sounds: a softer cue strike, a crisp click when balls hit each other, a dull thud on the cushions, and a low drop and rattle in the pockets. Harder shots sound louder.',
+      'The loading placeholder in chats now fills the whole chat area instead of stopping halfway down.' ] },
     { id: '2026-12-20-a', ts: '2026-12-20T06:00:00-05:00', title: 'Game sounds, reward effects and a smoother shop', items: [
       'Every game now has sounds that fit it: cards flick and slide in Uno, Go Fish and Blackjack, pieces click in Checkers, pens scratch in Tic-Tac-Toe, discs drop in Connect Four, shots splash or boom in Battleship, and Hangman, Wordle, 2048, Minesweeper and Sudoku have their own too.',
       'Pool balls clack harder and pockets plink.',
