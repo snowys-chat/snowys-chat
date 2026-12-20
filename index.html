@@ -12653,7 +12653,7 @@ const ChessCore = (function () {
     const mcard = chsH('div', 'chs-card chs-mv'), mh = chsH('div', 'chs-mvh', '<span class="op">Moves</span><span class="st"></span>'), ml = chsH('div', 'chs-moves'); mcard.append(mh, ml); S.mh = mh; S.ml = ml;
     const acts = chsH('div', 'chs-ctl');
     const bb = chsBtn('Show best move', '', () => { S.showBest = !S.showBest; bb.classList.toggle('on', S.showBest); chsRevGo(S.cur, true); }, 'bulb'); S.bb = bb; bb.disabled = true; acts.append(bb);
-    if (!chsMobile() && game.vsComputer) { const dr = chsBtn('Deep review', '', () => chsRevRun('full'), 'cpu'); dr.title = 'A stronger, slower analysis (downloads the large engine once). Computers only.'; dr.style.display = 'none'; S.dr = dr; acts.append(dr); fetch('chess/stockfish/stockfish-17.1-single-a496a04.js', { method: 'HEAD' }).then(r => { if (r.ok && CHS.rev === S && S.dr) S.dr.style.display = ''; }).catch(() => {}); }
+    if (!chsMobile() && game.vsComputer) { const dr = chsBtn('Deep review', '', () => chsRevRun('full'), 'cpu'); dr.title = 'A deeper, slower analysis that thinks longer about every move. Computers only.'; S.dr = dr; acts.append(dr); }
     acts.append(chsBtn('Back', '', () => { if (S.cancel) { try { S.cancel(); } catch (e) {} } CHS.rev = null; CHS.view = 'home'; chsRender(); }, 'x'));
     side.append(head, gcard, tcard, mcard, acts);
     chsRevDrawHead(); chsRevDrawMoves(); chsRevGo(S.cur, true); FX.enter(w, { y: 6 });
@@ -12667,10 +12667,10 @@ const ChessCore = (function () {
     if (S.dr) S.dr.disabled = true;
     chsOpenings().then(() => {
       if (hit) { S.cl = hit.cl; S.bests = hit.bests; S.scores = hit.scores; S.busy = false; chsRevDone(); return; }
-      const prog = chsH('div', 'chs-prog', '<div><i></i></div><span>Reviewing the game…</span>'); S.head.innerHTML = ''; S.head.append(prog);
-      const eng = chsEngine(kind === 'full' ? 'full' : 'lite');
+      const prog = chsH('div', 'chs-prog', '<div><i></i></div><span>' + (kind === 'full' ? 'Deep review… this takes a few minutes' : 'Reviewing the game…') + '</span>'); S.head.innerHTML = ''; S.head.append(prog);
+      const eng = chsEngine('lite');
       const p = eng.start().then(() => {
-        const job = ChessCore.analyseGame(eng, S.ucis, kind === 'full' ? { go: 'depth 20', multipv: 3, maxMs: 7000 } : { go: 'depth 15', multipv: 3, maxMs: 5000 }, (d, t) => { if (S.token !== tok) return; prog.querySelector('i').style.width = (d / t * 100) + '%'; prog.querySelector('span').textContent = 'Reviewing the game… ' + d + ' of ' + t; });
+        const job = ChessCore.analyseGame(eng, S.ucis, kind === 'full' ? { go: 'depth 22', multipv: 3, maxMs: 9000 } : { go: 'depth 15', multipv: 3, maxMs: 5000 }, (d, t) => { if (S.token !== tok) return; prog.querySelector('i').style.width = (d / t * 100) + '%'; prog.querySelector('span').textContent = (kind === 'full' ? 'Deep review… ' : 'Reviewing the game… ') + d + ' of ' + t; });
         S.cancel = () => { job.cancel(); };
         return job;
       });
@@ -12679,7 +12679,7 @@ const ChessCore = (function () {
         const cl = ChessCore.classify(an); S.cl = cl; S.bests = an.evals.map(e => e && e.lines && e.lines[0] ? e.lines[0].pv[0] : null);
         S.scores = an.evals.map(e => e && e.lines && e.lines[0] ? ChessCore.scoreText(e.lines[0], e.turn) : '');
         chsRevCachePut(key, { cl: cl, bests: S.bests, scores: S.scores }); S.busy = false; S.cancel = null; chsRevDone();
-      }).catch(err => { if (S.token !== tok || CHS.rev !== S) return; S.busy = false; if (String(err && err.message) === 'cancelled') return; S.head.innerHTML = ''; S.head.append(chsH('div', 'chs-none', 'The review could not run: ' + (kind === 'full' ? 'the full engine did not load.' : 'the chess engine did not load.') + ' Check that the chess folder is uploaded next to index.html.')); if (S.dr) S.dr.disabled = false; });
+      }).catch(err => { if (S.token !== tok || CHS.rev !== S) return; S.busy = false; if (String(err && err.message) === 'cancelled') return; S.head.innerHTML = ''; S.head.append(chsH('div', 'chs-none', 'The review could not run: ' + 'the chess engine did not load.' + ' Check that the chess folder is uploaded next to index.html.')); if (S.dr) S.dr.disabled = false; });
     });
   }
   function chsRevDone() {
