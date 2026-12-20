@@ -37,6 +37,8 @@
 <!-- NOCHAL_PATCHED -->
 <!-- BUILDN_PATCHED -->
 <!-- BUILDO_PATCHED -->
+<!-- BUILDP_PATCHED -->
+<!-- BUILDQ_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -44,7 +46,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-20-b">
+  <meta name="build" content="2026-12-20-d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3058,6 +3060,21 @@
 .lbtcf.ended textarea { opacity: .55; cursor: not-allowed; }
 /*LOBBYCSS_END*/
 
+/* the bar that keeps your game one click away while you are in another channel */
+.gpill { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch; background: var(--bg2, #2b2d31); border: 1px solid var(--border, #3f4147); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.35); overflow: hidden; max-width: calc(100vw - 20px); animation: gpIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.gpill.turn { border-color: #3ba55d; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(59,165,93,.35); }
+.gpill .gpgo { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: inherit; font: inherit; padding: 8px 8px 8px 14px; cursor: pointer; min-width: 0; }
+.gpill .gpgo:hover { background: rgba(255,255,255,.06); }
+.gpill .gpn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+.gpill .gpt { font-size: 12px; opacity: .75; white-space: nowrap; } .gpill.turn .gpt { color: #57d17c; opacity: 1; font-weight: 600; }
+.gpill .gpr { font-size: 12px; font-weight: 700; background: var(--accent, #5865f2); color: #fff; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gpill .gpx { background: transparent; border: 0; border-left: 1px solid var(--border, #3f4147); color: inherit; opacity: .6; cursor: pointer; padding: 0 12px; font: inherit; } .gpill .gpx:hover { opacity: 1; background: rgba(255,255,255,.06); }
+@keyframes gpIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.nomotion .gpill { animation: none; }
+@media (max-width: 640px) { .gpill { top: 58px; } .gpill .gpt { display: none; } }
+
+.lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+
 /*SLOTSCSS_BEGIN*/
     /* ---- Slots (drop 1) ---- */
     .slroot { display: flex; justify-content: center; align-items: flex-start; padding: 6px 0 14px; width: 100%; }
@@ -3744,8 +3761,9 @@
     <div class="field"><label></label><label><input id="sMentions" type="checkbox"> Only notify when I'm @mentioned</label></div>
     <div class="field"><label></label><label><input id="sTurn" type="checkbox"> Alert me when it's my turn in a game</label></div>
     <div class="field"><label></label><label><input id="sGfx" type="checkbox"> Game sounds (Slots, discs, pool balls, cards)</label></div>
-    <div class="field"><label>Game and interface volume</label><input id="sGvol" type="range" min="0" max="1" step="0.05"></div>
+    <div class="field"><label>Game sound volume</label><input id="sGvol" type="range" min="0" max="1" step="0.05"></div>
     <div class="field"><label></label><label><input id="sUi" type="checkbox"> Button and menu sounds</label></div>
+    <div class="field"><label>Button and menu volume</label><input id="sUvol" type="range" min="0" max="1" step="0.05"></div>
     <div class="field"><label></label><label><input id="sMotion" type="checkbox"> Smooth animations (turns off by itself if your device asks for reduced motion)</label></div>
 
     <h3>Images</h3>
@@ -3918,7 +3936,7 @@
     document.querySelectorAll('#sTheme button').forEach(b => b.classList.toggle('on', b.dataset.v === S.theme));
     document.querySelectorAll('#sLayout button').forEach(b => b.classList.toggle('on', b.dataset.v === S.layout));
     $('#sFont').value = S.font; $('#sCompact').checked = S.compact; $('#s24h').checked = S.h24;
-    $('#sSound').checked = S.sound; $('#sVol').value = S.volume; $('#sDesktop').checked = S.desktop; $('#sMentions').checked = S.mentionsOnly; $('#sTurn').checked = S.turnAlert !== false; $('#sGfx').checked = S.gfx === true; $('#sUi').checked = S.uisnd !== false; $('#sMotion').checked = S.motion !== false; $('#sGvol').value = (S.gvol === undefined || S.gvol === null) ? 0.6 : S.gvol;
+    $('#sSound').checked = S.sound; $('#sVol').value = S.volume; $('#sDesktop').checked = S.desktop; $('#sMentions').checked = S.mentionsOnly; $('#sTurn').checked = S.turnAlert !== false; $('#sGfx').checked = S.gfx === true; $('#sUi').checked = S.uisnd !== false; $('#sMotion').checked = S.motion !== false; $('#sGvol').value = (S.gvol === undefined || S.gvol === null) ? 0.6 : S.gvol; $('#sUvol').value = (S.uvol === undefined || S.uvol === null) ? ((S.gvol === undefined || S.gvol === null) ? 0.6 : S.gvol) : S.uvol;
     $('#sAnyImg').checked = S.anyImg;
     refreshAdminUI();
     $('#settings').classList.add('open');
@@ -3951,6 +3969,8 @@
     $('#sUi').addEventListener('change', e => { S.uisnd = e.target.checked; saveS(); if (S.uisnd) { unlockAudio(); SND.play('uiok'); } });
     $('#sMotion').addEventListener('change', e => { S.motion = e.target.checked; saveS(); applyMotion(); });
     $('#sGvol').addEventListener('change', () => { SND.play('coin'); });
+    $('#sUvol').addEventListener('input', e => { S.uvol = Number(e.target.value); saveS(); });
+    $('#sUvol').addEventListener('change', () => { SND.play('uiok'); });
     $('#sAnyImg').addEventListener('change', e => { S.anyImg = e.target.checked; saveS(); renderAll(); });
     $('#sDesktop').addEventListener('change', e => {
       if (!e.target.checked) { S.desktop = false; saveS(); return; }
@@ -5633,16 +5653,16 @@ var POOL = (function () {
       }
       v.rollI = i;
     }
-    v.animate = function (from, sh) {
+    v.animate = function (from, sh, fake) {
       /* Only one animation may run at a time: a newer one finishes the older one first. */
       if (v.raf) { cancelAnimationFrame(v.raf); v.raf = 0; }
       if (v.animDone) { const d = v.animDone; v.animDone = null; d(); }
       return new Promise(resolve => {
-        let sim; try { sim = POOL.simulate(from, sh[0], sh[1], sh[2], true); } catch (e) { resolve(null); return; }
+        let sim; try { sim = fake || POOL.simulate(from, sh[0], sh[1], sh[2], true); } catch (e) { resolve(null); return; }
         const frames = sim.frames; let ended = false;
         const finish = () => { if (ended) return; ended = true; if (v.frames === frames) { v.frames = null; v.sink = null; } v.animDone = null; resolve(sim.pos); };
         if (!frames || frames.length < 2) { v.bd = clone(sim.pos); draw(); finish(); return; }
-        v.frames = frames; v.fi = 0; v.rollI = 0; v.animDone = finish; v.sink = sinkOf(frames); const endAt = Math.max(frames.length - 1, ...Object.keys(v.sink).map(k => v.sink[k].f + SINK_FRAMES)); const t0 = performance.now(); let sunk = {}, si = 0; const sn = sim.snd || []; try { SND.play('hit'); } catch (e) {}
+        v.frames = frames; v.fi = 0; v.rollI = 0; v.animDone = finish; v.sink = sinkOf(frames); const endAt = Math.max(frames.length - 1, ...Object.keys(v.sink).map(k => v.sink[k].f + SINK_FRAMES)); const t0 = performance.now(); let sunk = {}, si = 0; const sn = sim.snd || []; try { if (!fake) SND.play('hit'); } catch (e) {}
         const step = ts => {
           if (ended) return;
           if (v.dead) { finish(); return; }
@@ -5820,6 +5840,27 @@ var POOL = (function () {
         const ng = gameOf(card.m); if (!v.latest || newerGame(ng, v.latest)) v.latest = ng; v.aimSet = false; sync();
       });
     }
+    /* A table cleared without a shot (the balls are just gone from the new position): they roll one after another into the nearest pocket, the 8-ball last. */
+    function sinkFake(from, to) {
+      const mv = []; for (let b = 1; b <= 15; b++) if (from[b] && !to[b] && b !== 8) mv.push(b); if (from[8] && !to[8]) mv.push(8);
+      const T = 38, GAP = 13, ids = {}; let end = 0;
+      mv.forEach((b, j) => { let best = POOL.POCKETS[0], bd = 1e9; POOL.POCKETS.forEach(q => { const d = (q[0] - from[b][0]) * (q[0] - from[b][0]) + (q[1] - from[b][1]) * (q[1] - from[b][1]); if (d < bd) { bd = d; best = q; } }); const s0 = j * GAP + (b === 8 ? 24 : 0); ids[b] = { s0: s0, q: best }; end = Math.max(end, s0 + T); });
+      const frames = [];
+      for (let f = 0; f <= end; f++) {
+        const fr = [];
+        for (let i = 0; i < 16; i++) {
+          if (!from[i]) { fr.push(-1, -1); continue; }
+          const m = ids[i];
+          if (!m) { fr.push(to[i] ? to[i][0] : from[i][0], to[i] ? to[i][1] : from[i][1]); continue; }
+          if (f >= m.s0 + T) { fr.push(-1, -1); continue; }
+          const u = Math.max(0, Math.min(1, (f - m.s0) / T)), e = u * u * (3 - 2 * u);
+          fr.push(Math.round((from[i][0] + (m.q[0] - from[i][0]) * e) * 10) / 10, Math.round((from[i][1] + (m.q[1] - from[i][1]) * e) * 10) / 10);
+        }
+        frames.push(fr);
+      }
+      const last = []; for (let i = 0; i < 16; i++) last.push(to[i] ? to[i][0] : -1, to[i] ? to[i][1] : -1); frames.push(last);
+      return { pos: to, frames: frames, snd: [] };
+    }
     function sync() {
       const g = v.latest; if (!g || v.dead || v.running || v.pending) return;
       if (v.shownN === undefined || !v.g) { v.shownN = g.n; v.g = g; v.bd = clone(g.bd); afterState(); return; }
@@ -5827,6 +5868,11 @@ var POOL = (function () {
         const fromA = v.live ? Math.atan2(v.live.a[1], v.live.a[0]) : null;
         v.running = true; v.g = Object.assign({}, v.g); v.bd = clone(g.pv); v.live = null; v.tl = []; v.tlOff = null; ui();
         v.cueStroke(g.pv[0], g.sh, fromA).then(() => v.animate(g.pv, g.sh)).then(() => { v.running = false; v.shownN = g.n; v.g = g; v.bd = clone(g.bd); v.aimSet = false; afterState(); sync(); });
+        return;
+      }
+      if (g.n > v.shownN && g.pv && !g.sh && g.pv.some((p, i) => p && !g.bd[i])) {
+        v.running = true; v.g = Object.assign({}, v.g); v.bd = clone(g.pv); v.live = null; v.tl = []; v.tlOff = null; ui();
+        v.animate(g.pv, null, sinkFake(g.pv, g.bd)).then(() => { v.running = false; v.shownN = g.n; v.g = g; v.bd = clone(g.bd); v.aimSet = false; afterState(); sync(); });
         return;
       }
       v.shownN = g.n; v.g = g; v.bd = clone(g.bd); afterState();
@@ -8828,6 +8874,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
 /*LOBBYJS_BEGIN*/
   /* ============================================================== games lobby (replaces the #games message list), wallet, shop, owner settings */
   const LB = { tab: 'lobby', filter: 'all', cfg: null, wallet: null, wd: null, owner: false, play: null, solo: null, boards: null, boardGame: 'pool', shop: null, shopTab: 'name', ecoFull: null, sig: '', loadedAt: 0, loading: false, modal: null, tick: 0 };
+  try { const lt = store.get('lbtab', 'lobby'); if (['lobby', 'chess', 'matches', 'boards', 'shop'].indexOf(lt) >= 0) LB.tab = lt; } catch (e) {}   /* open on the tab you were last using */
   const LG = [
     { k: 'pool', n: 'Pool', sub: '8-ball', t: '2p', cmd: 'pool', rk: 1 },
     { k: 'ch', n: 'Chess', sub: 'Clocks · rated', t: '2p', cmd: 'chess', rk: 1, chess: 1 },
@@ -8912,9 +8959,40 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     document.body.classList.toggle('lobbyOn', show);
     lbBar.style.display = on ? '' : 'none'; lbRoot.style.display = show ? '' : 'none';
     if (on) { const tp = lbById('chTopic'); if (tp) { tp.textContent = 'Pick a game, or open a table to chat with the players.'; tp.style.display = ''; } }
-    if (!on) { lbClosePlay(true); lbCloseSolo(true); LB.sig = ''; return; }
+    if (!on) { try { lbKeepGame(); } catch (e) {} lbClosePlay(true); lbCloseSolo(true); LB.sig = ''; try { lbPill(); } catch (e) {} return; }
+    if (LB.resume) { LB.resume = null; try { lbPill(); } catch (e) {} }
     lbRenderBar();
     if (show) { lbLoad(); lbRender(); }
+  }
+  /* ---- leaving a game for another channel keeps a bar on screen, so you can step straight back in ---- */
+  function lbKeepGame() {
+    const p = LB.play; if (!p || !p.card || !p.card.g) return; const g = p.card.g;
+    if (g.st !== 'play' || !g.p) return;
+    const opp = g.p.filter(x => x && x.u !== me.uid).map(x => x.n).slice(0, 3).join(', ');
+    LB.resume = { id: p.id, icon: GAME_ICON[g.t] || '🎮', name: GAME_NAME[g.t] || 'Game', opp: opp };
+  }
+  function lbPill() {
+    let p = document.getElementById('gamePill'); const r = LB.resume;
+    if (!r || lbOn()) { if (p) p.remove(); return; }
+    const turn = turnsWaiting > 0 && S.turnAlert !== false, sig = r.id + ':' + (turn ? 1 : 0);
+    if (p && p.dataset.sig === sig) return;
+    if (!p) { p = document.createElement('div'); p.id = 'gamePill'; document.body.append(p); }
+    p.dataset.sig = sig; p.className = 'gpill' + (turn ? ' turn' : ''); p.innerHTML = '';
+    const go = el('button', null, 'gpgo'); go.type = 'button'; go.title = 'Go back to your game';
+    go.append(el('span', r.icon, 'gpi'), el('span', r.name + (r.opp ? ' vs ' + r.opp : ''), 'gpn'), el('span', turn ? 'Your turn' : 'In progress', 'gpt'), el('span', 'Return →', 'gpr'));
+    go.addEventListener('click', lbReturn);
+    const x = el('button', '✕', 'gpx'); x.type = 'button'; x.title = 'Dismiss'; x.setAttribute('aria-label', 'Dismiss'); x.addEventListener('click', () => { LB.resume = null; lbPill(); });
+    p.append(go, x);
+  }
+  function lbReturn() {
+    const r = LB.resume; if (!r) return; const gid = gamesChannelId(); if (!gid) return;
+    LB.resume = null; lbPill(); toast('Opening the game…');
+    if (channel !== gid) switchChannel(gid);
+    let tries = 0; const t = setInterval(() => {
+      tries++;
+      if (channel === gid && msgs.has(r.id)) { clearInterval(t); try { lbOpenPlay(r.id); } catch (e) { toast('Could not open that game.'); } }
+      else if (tries > 170) { clearInterval(t); toast('That game has ended or is too far back to open.'); }
+    }, 150);
   }
   function lbLoad(force) {
     if (LB.loading || (!force && LB.cfg && Date.now() - LB.loadedAt < 45000)) return;
@@ -8924,7 +9002,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       if (r && r.ok) { LB.failed = false; LB.cfg = r.cfg; LB.wallet = r.wallet; LB.wd = r.wd; LB.ch = r.ch || null; LB.owner = !!r.owner; if (r.gs) setStyles(r.gs, r.gv); LB.loadedAt = Date.now(); LB.sig = ''; if (lbOn()) { lbRenderBar(); lbRender(); } }
     }).catch(() => { LB.loading = false; if (!LB.cfg) { LB.failed = true; try { lbRender(); } catch (e) {} } });
   }
-  function lbTab(t) { try { if (t !== LB.tab) motionTab(); } catch (e) {} LB.tab = t; lbClosePlay(true); lbCloseSolo(true); LB.sig = ''; lbSync(); if (t === 'chat') { try { $('#text').focus(); } catch (e) {} } }
+  function lbTab(t) { try { if (t !== LB.tab) motionTab(); } catch (e) {} LB.tab = t; try { if (t !== 'chat') store.set('lbtab', t); } catch (e) {} lbClosePlay(true); lbCloseSolo(true); LB.sig = ''; lbSync(); if (t === 'chat') { try { $('#text').focus(); } catch (e) {} } }
 
   /* ---- the tab bar, with the wallet */
   function lbRenderBar() {
@@ -8933,7 +9011,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const tabs = el('div', null, 'lbtabs');
     const list = [['lobby', 'Lobby'], ['chess', 'Chess'], ['matches', 'My matches'], ['boards', 'Leaderboards'], ['shop', 'Shop']];
     if (LB.owner) list.push(['settings', 'Game settings']);
-    list.forEach(a => { const b = el('button', a[1], 'lbtab' + (LB.tab === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => lbTab(a[0])); tabs.append(b); });
+    list.forEach(a => { const b = el('button', a[1], 'lbtab' + (LB.tab === a[0] ? ' on' : '')); b.type = 'button'; b.addEventListener('click', () => lbTab(a[0])); if (a[0] === 'matches' && turnsWaiting > 0 && S.turnAlert !== false) { const d = el('span', turnsWaiting > 9 ? '9+' : String(turnsWaiting), 'lbturn'); d.title = 'Games waiting for your move'; b.append(d); } tabs.append(b); });
     lbBar.append(tabs, el('span', null, 'grow'));
     const w = LB.wallet;
     if (w) {
@@ -10715,20 +10793,21 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
      SND.play('name') is safe to call from anywhere: it does nothing when sounds are off, the tab is hidden or the browser has not allowed audio yet. */
   const SND = (function () {
     const on = () => S.gfx === true && !document.hidden;
-    const vol = () => Math.max(0, Math.min(1, S.gvol === undefined || S.gvol === null ? 0.6 : +S.gvol));
+    let CUR = '';   /* the sound being played right now, so interface sounds can have their own volume */
+    const vol = () => { const v = /^ui/.test(CUR) ? (S.uvol === undefined || S.uvol === null ? S.gvol : S.uvol) : S.gvol; return Math.max(0, Math.min(1, v === undefined || v === null ? 0.6 : +v)); };
     let K = 1;   /* loudness of the sound being played right now, 0..1 */
     const ready = () => { if (!ac) unlockAudio(); return !!ac && ac.state !== 'closed'; };
     const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0003, peak), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
-    function tone(f, t, d, type, peak, f2) {
+    function tone(f, t, d, type, peak, f2, atk) {
       const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
       if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
-      env(g, t, 0.008, peak * vol() * K, d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.06);
+      env(g, t, atk || 0.008, peak * vol() * K, d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.06);
     }
-    function noise(t, d, peak, freq, q, ftype) {
+    function noise(t, d, peak, freq, q, ftype, atk) {
       const n = Math.max(1, Math.floor(ac.sampleRate * d)), b = ac.createBuffer(1, n, ac.sampleRate), data = b.getChannelData(0);
       for (let i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
       const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-      s.buffer = b; f.type = ftype || 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1; env(g, t, 0.004, peak * vol() * K, d);
+      s.buffer = b; f.type = ftype || 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1; env(g, t, atk || 0.004, peak * vol() * K, d);
       s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + 0.05);
     }
     const run = (notes, step, type, peak, t0) => notes.forEach((f, i) => { if (f) tone(f, t0 + i * step, step * 1.7, type || 'triangle', peak || 0.22); });
@@ -10744,10 +10823,10 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       win3: t => { run([523, 659, 784, 1047, 1319, 1047, 1319, 1568], 0.1, 'triangle', 0.27, t); run([262, 330, 392, 523], 0.2, 'sine', 0.2, t); },
       win4: t => { run([523, 659, 784, 1047, 1319, 1568, 1319, 1568, 2093, 1568, 2093, 2637], 0.11, 'triangle', 0.3, t); run([262, 330, 392, 523, 392, 523, 659, 784], 0.17, 'sine', 0.24, t); for (let i = 0; i < 14; i++) tone(1500 + (i % 5) * 260, t + 0.2 + i * 0.12, 0.08, 'square', 0.06); },
       drop: t => { tone(240, t, 0.14, 'sine', 0.4, 120); noise(t + 0.01, 0.05, 0.2, 1800, 1); },
-      pot: t => { tone(95, t, 0.16, 'sine', 0.5, 60); noise(t, 0.14, 0.22, 700, 0.7, 'lowpass'); noise(t + 0.09, 0.07, 0.12, 500, 0.7, 'lowpass'); tone(260, t + 0.17, 0.05, 'triangle', 0.1, 190); },   // a ball drops into the pocket and rattles
-      hit: t => { noise(t, 0.012, 0.45, 2600, 1, 'highpass'); tone(1500, t, 0.05, 'sine', 0.2, 1000); tone(210, t, 0.09, 'triangle', 0.4, 120); },   // the cue strikes the ball
-      clack: t => { noise(t, 0.012, 0.5, 3200, 5, 'bandpass'); tone(2800, t, 0.06, 'sine', 0.32, 2600); tone(4400, t, 0.035, 'sine', 0.12, 4200); tone(700, t, 0.03, 'sine', 0.12, 500); },   // a ball hits a ball
-      rail: t => { tone(150, t, 0.1, 'sine', 0.45, 90); noise(t, 0.05, 0.25, 500, 0.8, 'lowpass'); },   // a ball hits the cushion
+      pot: t => { tone(85, t, 0.16, 'sine', 0.5, 55, 0.004); noise(t, 0.2, 0.16, 420, 0.7, 'lowpass', 0.01); noise(t + 0.12, 0.38, 0.1, 300, 0.6, 'lowpass', 0.06); noise(t + 0.2, 0.28, 0.05, 700, 0.6, 'lowpass', 0.08); tone(230, t + 0.5, 0.03, 'sine', 0.12, 170, 0.001); noise(t + 0.5, 0.012, 0.18, 2200, 1, 'bandpass', 0.0008); },   // a ball drops into the leather pocket and rolls down to the others
+      hit: t => { noise(t, 0.006, 0.6, 5200, 0.8, 'highpass', 0.0004); tone(2300, t, 0.022, 'sine', 0.24, 2200, 0.0005); tone(310, t, 0.055, 'sine', 0.5, 225, 0.001); noise(t, 0.03, 0.2, 900, 0.8, 'bandpass', 0.001); },   // the cue tip strikes the ball
+      clack: t => { const j = 1 + (Math.random() - 0.5) * 0.07, b = 0.85 + 0.35 * K; noise(t, 0.008, 0.9, 3800 * b, 1.2, 'bandpass', 0.0006); tone(2450 * j, t, 0.024, 'sine', 0.36, 2370 * j, 0.0005); tone(4050 * j * b, t, 0.015, 'sine', 0.22, 3900 * j, 0.0005); tone(6200 * j, t, 0.009, 'sine', 0.1, 0, 0.0005); tone(520 * j, t, 0.03, 'sine', 0.14, 420 * j, 0.001); },   // two hard resin balls meet: a bright tick with a small knock
+      rail: t => { const j = 1 + (Math.random() - 0.5) * 0.1; tone(115 * j, t, 0.1, 'sine', 0.55, 70 * j, 0.0015); noise(t, 0.035, 0.3, 380, 0.8, 'lowpass', 0.001); tone(900 * j, t, 0.016, 'sine', 0.06, 700 * j, 0.0006); },   // a ball hits the rubber cushion
       deal: t => { noise(t, 0.07, 0.3, 3000, 0.9); },
       turn: t => run([740, 988], 0.09, 'sine', 0.2, t),
       /* ---- sounds made for particular games ---- */
@@ -10809,7 +10888,7 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
           if (!(/^ui/.test(name) ? (S.uisnd !== false && !document.hidden) : on()) || !ready() || !SOUNDS[name]) return;
           const now = performance.now(); if (last[name] && now - last[name] < 25) return; last[name] = now; if (!/^ui/.test(name)) lastAny = now;
           if (ac.state === 'suspended') ac.resume();
-          K = k == null ? 1 : Math.max(0.05, Math.min(1, k)); try { SOUNDS[name](ac.currentTime + (delay || 0)); } finally { K = 1; }
+          K = k == null ? 1 : Math.max(0.05, Math.min(1, k)); CUR = name; try { SOUNDS[name](ac.currentTime + (delay || 0)); } finally { K = 1; CUR = ''; }
         } catch (e) {}
       }
     };
@@ -11321,6 +11400,19 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
       body.append(toggle('Shot preview: path, bounces and which balls sink', 'preview'));
       CHEAT.noteEl = el('div', CHEAT.pnote || '', 'cxnote'); body.append(CHEAT.noteEl);
       const mineTurn = g.st === 'play' && g.turn === pi;
+      if (g.st === 'play' && g.turn === pi) {
+        body.append(el('div', 'Clear the table', 'cxh'));
+        const crow = el('div', null, 'cxrow2'), mineGr = g.gr[pi], oppGr = g.gr[1 - pi];
+        [['s', 'Solids (1-7)'], ['t', 'Stripes (9-15)']].forEach(pair => {
+          const grp = pair[0], b = btn(pair[1], () => {
+            if (b.dataset.arm !== '1') { b.dataset.arm = '1'; b.textContent = 'Tap again: finish the game'; setTimeout(() => { if (b.isConnected) { b.dataset.arm = ''; b.textContent = pair[1]; } }, 4000); return; }
+            b.disabled = true; call(c, 'pool_clear', { group: grp }).then(() => { CHEAT.ball = null; CHEAT.pocket = null; CHEAT.reach = null; render(); });
+          });
+          if ((mineGr && mineGr !== grp) || (!mineGr && oppGr === grp)) b.disabled = true;
+          crow.append(b);
+        });
+        body.append(crow, el('div', 'Sinks every ball of that group, then the 8-ball last, and wins the game.', 'cxnote'));
+      }
       body.append(el('div', 'Trick shot', 'cxh'));
       if (!mineTurn) { body.append(el('div', 'Waiting for your turn.', 'cxnote')); return; }
       const balls = legalBalls(g, pi), chips = el('div', null, 'cxballs');
@@ -11368,6 +11460,13 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
       if (t === 'pool') drawPool(body, c, g, pi);
       else if (t === 'uno') {
         body.append(toggle('Show every hand', 'peek', on => { if (on) startPeek(c); else { stopPeek(); CHEAT.peek = null; render(); } }));
+        { /* Auto UNO: the server calls it for you when you play down to one card */
+          CHEAT.au = CHEAT.au || {}; const st = CHEAT.au[c.id];
+          const arow = el('label', null, 'cxrow'), acb = document.createElement('input'); acb.type = 'checkbox'; acb.checked = st === 1; acb.disabled = st === undefined || st === null;
+          acb.addEventListener('change', () => { acb.disabled = true; api('cheat', { id: c.id, op: 'uno_auto', args: { on: acb.checked ? 1 : 0 } }).then(r => { CHEAT.au[c.id] = (r && r.ok && r.cheat) ? r.cheat.on : (acb.checked ? 0 : 1); if (r && r.ok) toast(acb.checked ? 'Auto UNO is on.' : 'Auto UNO is off.'); render(); }).catch(() => { CHEAT.au[c.id] = acb.checked ? 0 : 1; toast('Could not reach the server.'); render(); }); });
+          arow.append(acb, el('span', 'Auto UNO (calls it for you)')); body.append(arow);
+          if (st === undefined) { CHEAT.au[c.id] = null; api('cheat', { id: c.id, op: 'uno_auto', args: {} }).then(r => { CHEAT.au[c.id] = (r && r.ok && r.cheat) ? r.cheat.on : 0; render(); }).catch(() => { CHEAT.au[c.id] = 0; render(); }); }
+        }
         const row = el('div', null, 'cxrow2');
         row.append(btn('Match the pile', () => call(c, 'uno_match').then(r => { if (r && r.ok) toast('Swapped ' + r.cheat.n + ' cards.'); render(); })), btn('Action flood', () => call(c, 'uno_action').then(r => { if (r && r.ok) toast('Swapped ' + r.cheat.n + ' cards.'); render(); })));
         body.append(row, peekBox);
@@ -12424,6 +12523,15 @@ const ChessCore = (function () {
   const chsSet = () => Object.assign({}, CHS_DEF, CHS.set || {});
   const chsMobile = () => document.documentElement.classList.contains('mobile');
   function chsH(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  /** Copies a finished game as PGN text, ready to paste into chess.com or Lichess for analysis. o: { ucis, white, black, result } */
+  function chsCopyPgn(o) {
+    let rep; try { rep = ChessRules.replay(o.ucis || [], ChessRules.START_FEN); } catch (e) { toast('Could not make the PGN.'); return; }
+    const d = new Date(), pad = n => String(n).padStart(2, '0'), res = o.result && /^(1-0|0-1|1\/2-1\/2)$/.test(o.result) ? o.result : '*';
+    const text = ChessRules.pgnText(rep.sans, { result: res, tags: { Event: 'Friends chat game', Site: 'Friends chat', Date: d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()), White: o.white || 'White', Black: o.black || 'Black', Result: res } });
+    const done = () => toast('PGN copied. Paste it into chess.com or Lichess to analyse the game.');
+    const fallback = () => { try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); if (ok) done(); else toast('Could not copy. Your browser blocked it.'); } catch (e) { toast('Could not copy. Your browser blocked it.'); } };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback(); } catch (e) { fallback(); }
+  }
   function chsBtn(text, cls, fn, icon) { const b = chsH('button', 'chs-btn ' + (cls || ''), (icon ? chsIc(icon) : '') + '<span>' + text + '</span>'); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; }
   function chsWhen(t) { const d = new Date(t), n = new Date(), s = Math.floor((n - d) / 864e5); const hm = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); return s <= 0 && d.getDate() === n.getDate() ? 'Today ' + hm : s <= 1 ? 'Yesterday ' + hm : d.toLocaleDateString([], { month: 'short', day: 'numeric' }); }
   function chsLevelName(L) { let best = null; CHS_LV.forEach(a => { if (!best || Math.abs(a[1] - L) < Math.abs(best[1] - L)) best = a; }); return Math.abs(best[1] - L) <= 60 ? best[0] : 'Level'; }
@@ -12858,7 +12966,7 @@ const ChessCore = (function () {
   function chsDrawCtl() {
     const s = chsSet(), c = G.dom.ctl; c.innerHTML = '';
     if (G.over) {
-      c.append(chsBtn('Review game', 'g', () => chsReviewFromGame(), 'eye'), chsBtn('Rematch', '', () => chsStart(G.level, G.me === 'w' ? 'b' : 'w'), 'undo'), chsBtn('New game', '', () => chsLeave(), 'plus'));
+      c.append(chsBtn('Review game', 'g', () => chsReviewFromGame(), 'eye'), chsBtn('Copy PGN', '', () => { const mine = (typeof me !== 'undefined' && (me.display || me.name)) || 'You'; chsCopyPgn({ ucis: G.ucis, white: G.me === 'w' ? mine : 'Computer', black: G.me === 'w' ? 'Computer' : mine, result: G.over && G.over.result }); }), chsBtn('Rematch', '', () => chsStart(G.level, G.me === 'w' ? 'b' : 'w'), 'undo'), chsBtn('New game', '', () => chsLeave(), 'plus'));
       return;
     }
     if (s.hints || G.cheatOn) { const h = chsBtn('Hint', '', () => chsHint(), 'bulb'); h.classList.add('hint'); c.append(h); G.dom.hintBtn = h; }
@@ -13238,6 +13346,7 @@ const ChessCore = (function () {
     const acts = chsH('div', 'chs-ctl');
     const bb = chsBtn('Show best move', '', () => { S.showBest = !S.showBest; bb.classList.toggle('on', S.showBest); chsRevGo(S.cur, true); }, 'bulb'); S.bb = bb; bb.disabled = true; acts.append(bb);
     if (!chsMobile() && game.vsComputer) { const dr = chsBtn('Deep review', '', () => chsRevRun('full'), 'cpu'); dr.title = 'A deeper, slower analysis that thinks longer about every move. Computers only.'; S.dr = dr; acts.append(dr); }
+    acts.append(chsBtn('Copy PGN', '', () => { const nm = game.vsComputer === false && game.opp ? game.opp : 'Computer', mn = game.meName || (typeof me !== 'undefined' && (me.display || me.name)) || 'You'; chsCopyPgn({ ucis: game.moves, white: mine === 'w' ? mn : nm, black: mine === 'w' ? nm : mn, result: game.result }); }));
     acts.append(chsBtn('Back', '', () => { if (S.cancel) { try { S.cancel(); } catch (e) {} } CHS.rev = null; CHS.view = 'home'; chsRender(); }, 'x'));
     side.append(head, gcard, tcard, mcard, acts);
     chsRevDrawHead(); chsRevDrawMoves(); chsRevGo(S.cur, true); FX.enter(w, { y: 6 });
@@ -13505,10 +13614,17 @@ const ChessCore = (function () {
       const d = chsBtn(offered ? 'Draw offered' : 'Offer draw', '', () => { if (!offered && !theirs) gameAct(c, 'dr'); else if (theirs) gameAct(c, 'dr'); }, 'x');
       if (offered) d.disabled = true; if (theirs) d.textContent = 'Accept draw';
       ctl.append(d);
+      if (!g.rk && (g.ply || 0) > 0) {                       /* takeback requests, friendly games only */
+        const mineLast = ((g.ply - 1) % 2) === v.pi && g.turn === 1 - v.pi;
+        if (g.tq === 1 - v.pi) {
+          const y = chsBtn('Accept takeback', 'g', () => { gameAct(c, 'tby'); }, 'undo'), n = chsBtn('Decline', '', () => { gameAct(c, 'tbn'); }, 'x'); ctl.append(y, n);
+        } else if (g.tq === v.pi) { const t = chsBtn('Takeback asked', '', null, 'undo'); t.disabled = true; ctl.append(t); }
+        else if (mineLast) ctl.append(chsBtn('Ask takeback', '', () => { gameAct(c, 'tb'); toast('Takeback asked.'); }, 'undo'));
+      }
       if ((g.ply || 0) <= 2) { const a = chsBtn('Abort', '', () => { gameAct(c, 'abort'); }, 'x'); a.title = 'Cancel the game. Nobody wins or loses.'; ctl.append(a); }
       if (v.premoves.length) { const p = chsBtn('Cancel premoves', 'warn', () => { v.premoves = []; v.sel = -1; v.targets = []; chfHl(v); chfCtl(c, v, g); }, 'x'); ctl.append(p); }
     }
-    if (g.st === 'done' && (g.ply || 0) > 0 && g.why !== 'aborted') ctl.append(chsBtn('Review game', 'g', () => chfReview(c, g), 'eye'));
+    if (g.st === 'done' && (g.ply || 0) > 0 && g.why !== 'aborted') { ctl.append(chsBtn('Review game', 'g', () => chfReview(c, g), 'eye')); ctl.append(chsBtn('Copy PGN', '', () => chsCopyPgn({ ucis: (g.m || '').split(' ').filter(String), white: g.p[0] && g.p[0].n, black: g.p[1] && g.p[1].n, result: g.w === 0 ? '1-0' : g.w === 1 ? '0-1' : '1/2-1/2' }))); }
   }
   function chfEndInfo(g, pi) {
     const nm = i => (g.p[i] ? g.p[i].n : '?'), draw = g.w === -1, why = g.rsg ? 'resign' : g.why;
@@ -14098,6 +14214,46 @@ const ChessCore = (function () {
     } catch (e) {}
   }
 /*GAMEFXJS_END*/
+/*QOLJS_BEGIN*/
+  /* ============================================================== small conveniences: Esc, Alt+arrows, swiping between tabs */
+  (function () {
+    const typing = t => !!t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+    const overlayOpen = () => !!(document.querySelector('.modal.open, #ringOv, #cnModal, #searchPanel.on') || (typeof pcEl !== 'undefined' && pcEl) || (typeof rwEl !== 'undefined' && rwEl));
+    /* Esc leaves an open game and goes back to the lobby (Esc still leaves fullscreen first, and closes pop-ups first) */
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (typing(e.target) || overlayOpen() || document.fullscreenElement) return;
+      if (LB.play && !LB.play.full) lbClosePlay();
+      else if (LB.solo && !(LB.solo.wrap && LB.solo.wrap.classList.contains('lbfull'))) lbCloseSolo();
+    });
+    /* Alt+Up and Alt+Down move between channels */
+    document.addEventListener('keydown', e => {
+      if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+      if (overlayOpen()) return;
+      const list = channels.slice(), i = list.findIndex(c => c.id === channel);
+      if (i < 0 || list.length < 2) return;
+      e.preventDefault(); switchChannel(list[(i + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].id);
+    });
+    /* on a phone, swipe left or right on the games screens to change tab */
+    let sx = 0, sy = 0, st = 0, armed = false;
+    const hscroll = t => { for (let n = t; n && n !== lbRoot; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 4) { const o = getComputedStyle(n).overflowX; if (o === 'auto' || o === 'scroll') return true; } } return false; };
+    lbRoot.addEventListener('touchstart', e => {
+      armed = false; if (e.touches.length !== 1 || LB.play || LB.solo) return;
+      if (LB.tab === 'chess' && typeof CHS !== 'undefined' && CHS.view && CHS.view !== 'home') return;
+      const t = e.target; if (t.closest && t.closest('canvas, input, textarea, select, .chs-board, .cxbox, .modal, [data-noswipe]')) return;
+      if (hscroll(t)) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); armed = true;
+    }, { passive: true });
+    lbRoot.addEventListener('touchend', e => {
+      if (!armed) return; armed = false;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Date.now() - st > 700 || Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2) return;
+      const order = ['lobby', 'chess', 'matches', 'boards', 'shop']; if (LB.owner) order.push('settings');
+      const i = order.indexOf(LB.tab), n = i < 0 ? null : order[i + (dx < 0 ? 1 : -1)];
+      if (n) lbTab(n);
+    }, { passive: true });
+  })();
+/*QOLJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -14309,7 +14465,7 @@ const ChessCore = (function () {
     if ((unread > 0 || myTurn) && away) {
       setFavicon(true);
       if (!flashTimer) { let on = false; flashTimer = setInterval(() => { on = !on; const t = (turnsWaiting > 0 && S.turnAlert !== false) ? 'Your turn!' : '(' + unread + ') New message'; document.title = on ? t : ((unread > 0 ? '(' + unread + ') ' : '') + baseTitle); }, 1000); }
-    } else { clearInterval(flashTimer); flashTimer = null; document.title = baseTitle; setFavicon(false); }
+    } else { clearInterval(flashTimer); flashTimer = null; document.title = myTurn ? '(' + turnsWaiting + ') Your turn · ' + baseTitle : baseTitle; setFavicon(false); }
   }
   function markSeen() {
     if (!loaded) return;
@@ -14539,8 +14695,19 @@ const ChessCore = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-20-b';
+  const BUILD = '2026-12-20-d';
   const CHANGELOG = [
+    { id: '2026-12-20-d', ts: '2026-12-20T16:00:00-05:00', title: 'Stay in your game, chess takebacks and small conveniences', items: [
+      'Leaving a game for another channel now keeps a bar at the top of the screen with the game name, whose turn it is and a Return button, so you can step straight back in. The little x dismisses it.',
+      'Your tab remembers where you were: the games screen opens on the tab you last used.',
+      'A green number on the My matches tab and in the browser tab title shows how many games are waiting for your move.',
+      'Chess with friends: ask for a takeback of your last move in friendly games. The other player can accept or decline.',
+      'Copy PGN on finished chess games and in the review, so you can paste the moves into chess.com or Lichess.',
+      'Press Esc to leave a game and go back to the lobby, and Alt with the Up or Down arrow to move between channels.',
+      'On a phone, swipe left or right on the games screens to change tab.',
+      'Game sounds and button and menu sounds now have their own volume sliders in Settings.' ] },
+    { id: '2026-12-20-c', ts: '2026-12-20T14:00:00-05:00', title: 'More realistic pool sounds', items: [
+      'Pool sounds were rebuilt to sound more like a real table: a sharp tick when the cue meets the ball, a bright click with a small knock when balls collide (every hit sounds a little different), a rubbery thud on the cushions, and a dull drop and roll when a ball goes in a pocket.' ] },
     { id: '2026-12-20-b', ts: '2026-12-20T13:30:00-05:00', title: 'Pool sounds and chat loading', items: [
       'New pool sounds: a softer cue strike, a crisp click when balls hit each other, a dull thud on the cushions, and a low drop and rattle in the pockets. Harder shots sound louder.',
       'The loading placeholder in chats now fills the whole chat area instead of stopping halfway down.' ] },
