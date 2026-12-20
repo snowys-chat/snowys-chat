@@ -31,12 +31,14 @@
 <!-- DROP2H_PATCHED -->
 <!-- CHESS1_PATCHED -->
 <!-- CHESS1B_PATCHED -->
+<!-- CHESS1C_PATCHED -->
+<!-- NAMEHINT_PATCHED -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-j">
+  <meta name="build" content="2026-12-19-k">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3434,7 +3436,7 @@
       </div>
       <div class="seg" id="authTabs"><button type="button" data-v="login" class="on">Log in</button><button type="button" data-v="signup">Sign up</button></div>
       <div class="field col"><label for="aUser">Username</label><input id="aUser" type="text" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
-      <div class="field col signup"><label for="aDisplay">Display name</label><input id="aDisplay" type="text" maxlength="24" autocomplete="nickname" placeholder="What people will see"></div>
+      <div class="field col signup"><label for="aDisplay">Display name</label><input id="aDisplay" type="text" maxlength="24" autocomplete="nickname" placeholder="Your first name"><p class="hint">Please use your real first name so your friends know who you are.</p></div>
       <div class="field col"><label for="aPass">Password</label><input id="aPass" type="password" maxlength="64" autocomplete="current-password"></div>
       <div class="field col signup"><label for="aPass2">Confirm password</label><input id="aPass2" type="password" maxlength="64" autocomplete="new-password"></div>
       <div class="field col signup"><label for="aInvite">Invite code</label><input id="aInvite" type="text" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
@@ -3772,7 +3774,7 @@
     $('#sName').value = S.name;
     const uc = a.userChangeAt > now, dc = a.displayChangeAt > now;
     $('#sUserHint').textContent = uc ? 'You can change your username again on ' + fmtDate(a.userChangeAt) + '.' : 'You log in with this. You can change it once every 30 days.';
-    $('#sNameHint').textContent = dc ? 'You can change your display name again on ' + fmtDate(a.displayChangeAt) + '.' : 'This is the name people see. You can change it once a week.';
+    $('#sNameHint').textContent = dc ? 'You can change your display name again on ' + fmtDate(a.displayChangeAt) + '.' : 'This is the name people see. Please use your real first name. You can change it once a week.';
     $('#sUserBtn').disabled = uc; $('#sNameBtn').disabled = dc; $('#sName').disabled = dc;
   }
   const ACCT_ERR = { bad_display: 'Display names are 2 to 24 characters.', display_taken: 'Someone already has that display name.', bad_username: 'Usernames are 3 to 20 letters, numbers or underscores.', username_taken: 'That username is taken.', bad_password: 'Passwords need 8 to 64 characters.', wrong: 'Wrong password.', locked: 'Too many tries. Wait 10 minutes.', closed: 'Signups are closed right now.', bad_invite: 'That invite code is not right.' };
@@ -10576,7 +10578,7 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
   <circle cx="424" cy="336" r="20" fill="#0b0c0f"/><circle cx="424" cy="336" r="18" fill="url(#${i}chrh)" stroke="#4a505c" stroke-width="1.2"/><circle cx="424" cy="336" r="10.5" fill="#15171b" stroke="#3a3e48"/>
   <g id="${i}lv"></g>
  </g>
- <rect id="${i}hit" x="396" y="236" width="104" height="262" fill="transparent" style="cursor:grab;touch-action:none"/>`;
+ <rect id="${i}hit" x="380" y="146" width="132" height="354" fill="transparent" style="cursor:grab;touch-action:none"/>`;
   }
   /* ---- Machine looks (Shop styles): the same machine, restyled. Neon, Gold and Retro rewrite colours and add trim to the static SVG. ---- */
   function slGrad(s, i, name, stops, x2, y2) {
@@ -11685,9 +11687,21 @@ const ChessCore = (function () {
      a taste for mistakes. The table gives (search depth, candidate moves, temperature in win-chance points, chance of a pure slip)
      at a few levels; everything in between is blended. These numbers were set by playing each level against Stockfish at 1320 and
      are approximate. */
+  /* [level, search depth, candidate moves, temperature, worst allowed loss in win-chance points]. One smooth rule, no random moves:
+     the computer only ever picks from its own sensible candidates, a lower level just picks worse ones more often. */
   let LOW = [
-    [200, 1, 8, 26, 0.45, 0.55], [300, 1, 8, 23.5, 0.38, 0.42], [400, 1, 7, 21, 0.35, 0.33], [500, 1, 7, 19.5, 0.33, 0.28], [600, 1, 6, 16.5, 0.29, 0.22],
-    [800, 2, 6, 15.1, 0.274, 0.178], [1000, 3, 5, 13, 0.28, 0.04], [1200, 3, 5, 9.5, 0.17, 0], [1320, 3, 5, 8, 0.13, 0]
+    [200, 1, 10, 33.0, 50.0],
+    [300, 1, 9, 29.5, 44.6],
+    [400, 2, 8, 24.8, 37.3],
+    [500, 2, 8, 23.3, 35.0],
+    [600, 2, 7, 21.8, 32.7],
+    [700, 2, 7, 20.2, 30.3],
+    [800, 3, 7, 18.7, 27.9],
+    [900, 3, 6, 17.2, 25.5],
+    [1000, 3, 6, 15.6, 23.1],
+    [1100, 3, 6, 14.1, 20.8],
+    [1200, 3, 5, 12.5, 18.4],
+    [1320, 3, 5, 11.0, 16.0]
   ];
   function lowParams(L) {
     L = Math.max(200, Math.min(1320, L));
@@ -11695,10 +11709,10 @@ const ChessCore = (function () {
       const a = LOW[i], b = LOW[i + 1];
       if (L >= a[0] && L <= b[0]) {
         const t = (L - a[0]) / (b[0] - a[0]), mix = k => a[k] + (b[k] - a[k]) * t;
-        return { depth: Math.max(1, Math.round(mix(1))), k: Math.max(2, Math.round(mix(2))), temp: mix(3), slip: mix(4), rand: mix(5) };
+        return { depth: Math.max(1, Math.round(mix(1))), k: Math.max(2, Math.round(mix(2))), temp: mix(3), cap: mix(4) };
       }
     }
-    const z = LOW[LOW.length - 1]; return { depth: z[1], k: z[2], temp: z[3], slip: z[4], rand: z[5] };
+    const z = LOW[LOW.length - 1]; return { depth: z[1], k: z[2], temp: z[3], cap: z[4] };
   }
   function setLow(t) { LOW = t; }
   function rnd() { return Math.random(); }
@@ -11706,18 +11720,14 @@ const ChessCore = (function () {
   function chooseWeak(lines, p) {
     const c = lines.filter(function (l) { return l.pv && l.pv.length; });
     if (!c.length) return null;
-    const top = lineWin(c[0]);
     if (c.length === 1) return c[0].pv[0];
-    // never pass up a forced mate for a slip at the weakest levels' top end, and never throw away a won game with a "slip" unless the level is very low
-    if (rnd() < p.slip) {
-      const pool = c.filter(function (l) { return lineWin(l) >= top - 55 || p.slip > 0.25; });
-      return (pool.length ? pool : c)[Math.floor(rnd() * (pool.length ? pool.length : c.length))].pv[0];
-    }
-    const w = c.map(function (l) { return Math.exp(-(top - lineWin(l)) / Math.max(0.5, p.temp)); });
+    const top = lineWin(c[0]);
+    const pool = c.filter(function (l, i) { return i === 0 || top - lineWin(l) <= p.cap; });      // never a move that is far worse than the best
+    const w = pool.map(function (l) { return Math.exp(-(top - lineWin(l)) / Math.max(0.5, p.temp)); });
     let sum = 0; w.forEach(function (x) { sum += x; });
     let r = rnd() * sum;
-    for (let i = 0; i < c.length; i++) { r -= w[i]; if (r <= 0) return c[i].pv[0]; }
-    return c[0].pv[0];
+    for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i].pv[0]; }
+    return pool[0].pv[0];
   }
   /** The computer's move. level is an Elo number from 200 to 3190. Returns { move: 'e2e4', lines } (lines come from the search, for hints). */
   function playMove(eng, fen, moves, level, o) {
@@ -11725,7 +11735,6 @@ const ChessCore = (function () {
     level = Math.max(200, Math.min(UCI_MAX, Math.round(level)));
     if (level < UCI_MIN) {
       const p = lowParams(level);
-      if (p.rand > 0 && rnd() < p.rand) { const ps = R.fromFen(fen); moves.forEach(function (u) { const mm = ps.fromUci(u); if (mm) ps.play(mm); }); const ls = ps.moves(); if (ls.length) { const pick = ls[Math.floor(rnd() * ls.length)]; return Promise.resolve({ move: ps.uci(pick), lines: [] }); } }
       return eng.search({ fen: fen, moves: moves, go: 'depth ' + p.depth, multipv: p.k, limit: false }).then(function (r) {
         return { move: chooseWeak(r.lines, p) || r.best, lines: r.lines };
       });
@@ -12602,8 +12611,9 @@ const ChessCore = (function () {
     if (tok !== G.token) return;
     if (!rep || !rep.move) { chsStatus('The engine stopped. Reload to continue.'); G.busy = false; return; }
     const left = hold - (performance.now() - tr); if (left > 0) await chsSleep(left); if (tok !== G.token) return;
-    chsStatus(''); G.B.setBadge(null); if (G.fx) { try { G.fx.clear(); } catch (e) {} G.fx = null; }
+    chsStatus(''); if (G.fx) { try { G.fx.clear(); } catch (e) {} G.fx = null; }
     const cm = G.pos.fromUci(rep.move); if (!cm) { G.busy = false; return; }
+    if (G.B.bd && (G.B.bd.sq === cm.to || G.B.bd.sq === cm.from)) G.B.setBadge(null);      // your badge stays after the reply, unless the reply takes or moves that piece
     chsApplyMove(cm, true); G.busy = false; chsDrawHl();
     const st2 = G.pos.status(); if (st2.over) { chsEnd(st2); return; }
     chsAfterMove(false);
@@ -13281,8 +13291,13 @@ const ChessCore = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-j';
+  const BUILD = '2026-12-19-k';
   const CHANGELOG = [
+    { id: '2026-12-19-k', ts: '2026-12-19T21:00:00-05:00', title: 'Smarter weak computers, a better slot lever and real names', items: [
+      'The weaker computer levels in Chess play more like a real beginner now: they only pick sensible moves and just pick worse ones more often, with no more random giveaways.',
+      'Your move rating badge now stays on your piece after the computer replies, until your next move.',
+      'Slots: you can grab the ball on the lever at the top, not only partway down the handle.',
+      'Sign up and Settings now ask you to use your real first name as your display name.' ] },
     { id: '2026-12-19-j', ts: '2026-12-19T20:30:00-05:00', title: 'Chess: fairer ratings and better premoves', items: [
       'Brilliant moves are much harder to get now. They need a real piece sacrifice that is the best move, hard to find, and not already winning by a mile.',
       'Opening book moves are never called mistakes or blunders any more.',
