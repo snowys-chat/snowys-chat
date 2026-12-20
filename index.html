@@ -31,6 +31,7 @@
 <!-- DROP2H_PATCHED -->
 <!-- CHESS1_PATCHED -->
 <!-- CHESS1B_PATCHED -->
+<!-- CHESS2_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -38,7 +39,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-k">
+  <meta name="build" content="2026-12-19-l">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3049,7 +3050,9 @@
     .frletters b.ok { background: #1f6b3a; color: #fff; } .frletters b.no { background: #7a2a2d; color: #fff; }
     .lbframed .lbplaycols.pool2 { align-items: start; }
     @media (max-width: 640px) { .lbframed .lbptop { flex-wrap: wrap; row-gap: 8px; } .lbframed .lbptitle { font-size: 15px; white-space: nowrap; } .lbframed .lbptop .grow { display: none; } .lbframed .frpills { margin-left: auto; } .frtags .ptag, .frpills .ppill { font-size: 10px; padding: 3px 9px; } }
+.lbtcf.ended textarea { opacity: .55; cursor: not-allowed; }
 /*LOBBYCSS_END*/
+
 /*SLOTSCSS_BEGIN*/
     /* ---- Slots (drop 1) ---- */
     .slroot { display: flex; justify-content: center; align-items: flex-start; padding: 6px 0 14px; width: 100%; }
@@ -3318,7 +3321,58 @@
     html.mobile .chs-rings { grid-template-columns: 1fr; }
     @media (max-width: 1100px) { .chs-play { grid-template-columns: minmax(0,1fr); max-width: 720px; margin: 0 auto; } .chs-home { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { .chs-pc.anim { transition: none; } .chs-eval .wh { transition: none; } }
+
+    /* ---- chess against a friend (the card in the games lobby) */
+    .chs.chf { width: min(480px, calc(100vw - 32px)); max-width: 100%; margin: 0 auto; padding: 2px 0 4px; }
+    .chf .chs-pbar { height: 50px; } .chf .chs-brow { margin: 2px 0; }
+    .chf .chs-pn { min-width: 0; } .chf .chs-pn b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chf-clk { margin-left: auto; flex: none; min-width: 84px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 21px; letter-spacing: .01em; color: #d6d9de; background: rgba(255,255,255,.07); border-radius: 10px; padding: 6px 12px; transition: background .25s, color .25s; }
+    .chf-clk.run { background: #f2f2f2; color: #1b1d21; } .chf-clk.low { background: #d94b45; color: #fff; animation: chfpulse 1s ease-in-out infinite; }
+    @keyframes chfpulse { 50% { box-shadow: 0 0 0 4px rgba(217,75,69,.3); } }
+    .chf-st { text-align: center; font-size: 13px; font-weight: 700; color: var(--cmu); min-height: 18px; margin: 6px 0 2px; } .chf-st.mine { color: #cfe8a8; }
+    .chf-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .chf-ctl .chs-btn { height: 36px; font-size: 13px; flex: 1 1 auto; }
+    .chf .chs-banner { margin-top: 8px; }
+    .chf .chs-banner span { display: block; }
+    .chf-mv { max-height: 230px; overflow-y: auto; display: block; }
+    .chf-mr { display: grid; grid-template-columns: 28px 1fr 1fr; gap: 6px; font-size: 13px; padding: 2px 0; color: #d6d9de; } .chf-mr i { color: var(--cdim); font-style: normal; }
+    .chf-mr b { font-weight: 600; } .chf-mr b.br { color: #1baca6; font-weight: 800; } .chf-mr b.br::after { content: ' !!'; }
+.chs-fsub { margin: -4px 0 12px; color: var(--cmu); font-size: 13px; line-height: 1.45; }
+    .chs-friend .chs-btn { width: 100%; }
+
+    /* ---- shop looks for chess: board colors and piece looks */
+    [data-chb="ocean"] .chs-sq.l { background: #d8e6ee; } [data-chb="ocean"] .chs-sq.d { background: #5a86a6; } [data-chb="ocean"] .chs-sq.d .chs-co { color: #d8e6ee; } [data-chb="ocean"] .chs-sq.l .chs-co { color: #5a86a6; }
+    [data-chb="walnut"] .chs-sq.l { background: #e9d3ac; } [data-chb="walnut"] .chs-sq.d { background: #a5703f; } [data-chb="walnut"] .chs-sq.d .chs-co { color: #e9d3ac; } [data-chb="walnut"] .chs-sq.l .chs-co { color: #a5703f; }
+    [data-chb="rose"] .chs-sq.l { background: #f7e1e4; } [data-chb="rose"] .chs-sq.d { background: #c9728a; } [data-chb="rose"] .chs-sq.d .chs-co { color: #f7e1e4; } [data-chb="rose"] .chs-sq.l .chs-co { color: #c9728a; }
+    [data-chb="slate"] .chs-sq.l { background: #aeb6bf; } [data-chb="slate"] .chs-sq.d { background: #5c6773; } [data-chb="slate"] .chs-sq.d .chs-co { color: #aeb6bf; } [data-chb="slate"] .chs-sq.l .chs-co { color: #5c6773; }
+    [data-chb="midnight"] .chs-sq.l { background: #bdb9dd; } [data-chb="midnight"] .chs-sq.d { background: #4b4283; } [data-chb="midnight"] .chs-sq.d .chs-co { color: #bdb9dd; } [data-chb="midnight"] .chs-sq.l .chs-co { color: #4b4283; }
+    [data-chb="ember"] .chs-sq.l { background: #4d4845; } [data-chb="ember"] .chs-sq.d { background: #b8642f; } [data-chb="ember"] .chs-sq.d .chs-co { color: #4d4845; } [data-chb="ember"] .chs-sq.l .chs-co { color: #b8642f; }
+    [data-chb="ember"] .chs-board { box-shadow: 0 0 0 6px #2b2d33, 0 0 0 7px rgba(255,140,60,.35), 0 0 26px rgba(255,120,40,.28), 0 22px 44px rgba(0,0,0,.5); }
+    .chsprev { width: 100%; max-width: none; margin: 0; padding: 14px 16px; } .chsprev-bd { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 3px #2b2d33; }
+    .chsprev-bd .chs-sq { aspect-ratio: 1 / 1; } .chsprev-pc { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+    .chs-h.mk { opacity: .78; }
 /*CHESSCSS_END*/
+/*INVPOPCSS_BEGIN*/
+    .invbox { position: fixed; top: 62px; right: 16px; z-index: 6000; display: flex; flex-direction: column; gap: 10px; width: 318px; max-width: calc(100vw - 24px); pointer-events: none; }
+    .invp { pointer-events: auto; background: linear-gradient(180deg, #2a2d34, #23262c); border: 1px solid rgba(255,255,255,.11); border-radius: 14px; padding: 13px 14px 0; box-shadow: 0 14px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(88,101,242,.25); overflow: hidden; color: #e8eaee; animation: invin .32s cubic-bezier(.2,.9,.3,1.1) both; }
+    .invp.out { animation: invout .24s ease-in both; }
+    @keyframes invin { from { transform: translateX(36px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes invout { to { transform: translateX(36px); opacity: 0; } }
+    .invt { display: flex; align-items: center; gap: 11px; } .invtx { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; font-size: 14px; }
+    .invtx b { color: #fff; display: inline; } .invtx span { display: inline; } .invtx small { color: #a9afb9; font-size: 12px; margin-top: 2px; }
+    .invb { display: flex; gap: 8px; margin: 11px 0 12px; } .invb .btn { flex: 1; height: 34px; padding: 0 10px; font-size: 13px; }
+    .invbar { height: 3px; margin: 0 -14px; background: rgba(255,255,255,.07); } .invbar i { display: block; height: 100%; background: #5865f2; }
+    @media (max-width: 700px) { .invbox { top: 56px; right: 8px; left: 8px; width: auto; max-width: none; } }
+    @media (prefers-reduced-motion: reduce) { .invp, .invp.out { animation: none; } }
+/*INVPOPCSS_END*/
+/*ACCTDELCSS_BEGIN*/
+    .dabk { position: fixed; inset: 0; z-index: 7000; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .dacard { width: 420px; max-width: 100%; background: #2b2d31; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 18px 20px; color: #e8eaee; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+    .dacard h3 { margin: 0 0 10px; } .dalist { margin: 0 0 12px; padding-left: 18px; font-size: 13px; color: #b4bac4; line-height: 1.5; }
+    .dacard input { background: #1e1f22; color: #e8eaee; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 9px 11px; font-size: 14px; outline: none; } .dacard input:focus { border-color: #5865f2; }
+    .dacard label { display: block; font-size: 12px; color: #a9afb9; margin-top: 10px; } .dacard input { display: block; width: 100%; margin-top: 4px; box-sizing: border-box; }
+    .damsg { min-height: 18px; color: #ff7a7a; font-size: 13px; margin-top: 8px; } .daro { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .btn.danger { background: #d83c3e; color: #fff; }
+/*ACCTDELCSS_END*/
   </style>
 </head>
 <body>
@@ -3915,11 +3969,12 @@
       box.innerHTML = '';
       if (!r.ok) return;
       box.append(el('h3', 'Accounts (' + r.accounts.length + ')'));
+      { const dl = el('button', 'Show deleted accounts', 'btn ghost'), dbox = el('div'); dl.type = 'button'; dl.addEventListener('click', () => { dl.remove(); delAcctLog(dbox); }); box.append(dl, dbox); }
       r.accounts.sort((a, b) => a.display.localeCompare(b.display)).forEach(a => {
         const row = el('div', null, 'mute-row');
         row.append(el('span', a.display + ' (@' + a.username + ')' + (a.owner ? ' · owner' : a.admin ? ' · admin' : '') + (a.banned ? (a.kick ? ' · kicked until ' : ' · banned ' + (a.banned >= FOREVER ? 'permanently' : 'until ')) + (a.kick || a.banned < FOREVER ? fmtTime(a.banned) : '') : '')));
         if (a.banned) { const u = el('button', 'Unban', 'btn ghost'); u.type = 'button'; u.addEventListener('click', () => api('unbanUser', { uid: a.uid }).then(() => { toast(a.display + ' unbanned'); loadAccounts(); })); row.append(u); }
-        const m = el('button', 'Manage', 'btn ghost'); m.type = 'button'; m.addEventListener('click', () => userMenu(m, a.uid, a.display, { admin: a.admin, owner: a.owner })); row.append(m);
+        const m = el('button', 'Manage', 'btn ghost'); m.type = 'button'; m.addEventListener('click', () => userMenu(m, a.uid, a.display, { admin: a.admin, owner: a.owner, username: a.username })); row.append(m);   /* ACCTDEL_PATCHED */
         box.append(row);
       });
     }).catch(() => {});
@@ -4023,6 +4078,7 @@
         api('resetPassword', { uid: uid, password: pw }).then(r => toast(r.ok ? name + "'s password was reset and they were logged out" : (r.error === 'bad_password' ? 'Passwords need 8 to 64 characters.' : 'Could not reset the password.'))).catch(() => toast('Could not reach the server.'));
       } });
     }
+    if (me.owner && info.username) items.push({ label: 'Delete account…', fn: () => delAcctDialog(uid, name, info.username) });
     if (!items.length) { toast('Only the owner can manage admins.'); return; }
     showMenu(anchor, items);
   }
@@ -4816,8 +4872,8 @@ var POOL = (function () {
 /*POOLSIM_END*/
 /*GAMESJS_BEGIN*/
   /* ============================================================== games */
-  const GAME_NAME = { ttt: 'Tic-Tac-Toe', c4: 'Connect Four', rps: 'Rock-Paper-Scissors', hang: 'Hangman', pool: '8-Ball Pool', bj: 'Blackjack', guess: 'Number Guess', trivia: 'Trivia', bs: 'Battleship', gofish: 'Go Fish', uno: 'Uno', bjm: 'Table Blackjack' };
-  const GAME_ICON = { ttt: '❌', c4: '🔴', rps: '✊', hang: '🔤', pool: '🎱', bj: '🃏', guess: '🔢', trivia: '❓', bs: '🚢', gofish: '🐟', uno: '🟥', bjm: '🃏' };
+  const GAME_NAME = { ch: 'Chess', ttt: 'Tic-Tac-Toe', c4: 'Connect Four', rps: 'Rock-Paper-Scissors', hang: 'Hangman', pool: '8-Ball Pool', bj: 'Blackjack', guess: 'Number Guess', trivia: 'Trivia', bs: 'Battleship', gofish: 'Go Fish', uno: 'Uno', bjm: 'Table Blackjack' };
+  const GAME_ICON = { ch: '♞', ttt: '❌', c4: '🔴', rps: '✊', hang: '🔤', pool: '🎱', bj: '🃏', guess: '🔢', trivia: '❓', bs: '🚢', gofish: '🐟', uno: '🟥', bjm: '🃏' };
   /* Game styles: how a board looks to YOU. Only the person who picked a style sees it. */
   let GSTY = {};
   const C4_CLS = { '': 'classic', gs_c4_wood: 'wood', gs_c4_neon: 'neon', gs_c4_glass: 'glass' };
@@ -4826,7 +4882,7 @@ var POOL = (function () {
   let GVAR = {};
   /** The Pool table style you use and the variant you picked for it ('' for the default hall). */
   function poolStyle() { const id = GSTY.pool || ''; return { id: id, variant: id ? (GVAR[id] || '') : '' }; }
-  function setStyles(gs, gv) { GSTY = (gs && typeof gs === 'object') ? gs : {}; if (gv && typeof gv === 'object') GVAR = gv; applyC4Style(); try { POOLVIEWS.forEach(pv => { const st = poolStyle(); if (pv.sty !== st.id + '|' + st.variant) pv.restyle(); }); } catch (e) {} try { gameCards.forEach(c => { if (c.g && c.g.t === 'uno') { c.sig = ''; c.update(c.m); } }); } catch (e) {} }
+  function setStyles(gs, gv) { GSTY = (gs && typeof gs === 'object') ? gs : {}; if (gv && typeof gv === 'object') GVAR = gv; applyC4Style(); try { applyChessStyle(); } catch (e) {} try { POOLVIEWS.forEach(pv => { const st = poolStyle(); if (pv.sty !== st.id + '|' + st.variant) pv.restyle(); }); } catch (e) {} try { gameCards.forEach(c => { if (c.g && c.g.t === 'uno') { c.sig = ''; c.update(c.m); } }); } catch (e) {} }
   /** Re-tag boards already on the screen after the choice changes or arrives late. */
   function applyC4Style() {
     const cls = c4Cls(), cols = C4_COLS[cls];
@@ -4847,7 +4903,7 @@ var POOL = (function () {
   const INVITE_MS = 120000;
   const GAME_ERR = { not_your_turn: "It's not your turn.", bad_move: "That move isn't allowed.", column_full: 'That column is full.', already_picked: "You've already picked.", bad_word: 'Use 3 to 16 letters, A to Z only.',
     not_yours: "That isn't yours to play.", spectator: "You're watching this one. Challenge someone to play.", muted: "You're muted.", gone: 'That game was removed.', place_cue: 'Place the cue ball first.', bad_cue: "The cue ball can't go there.",
-    not_playing: 'This game is over.', already_answered: 'Already answered.', bad_layout: "That fleet layout isn't valid.", already: "You're already ready.", not_ready: 'Both players need to be ready first.' };
+    not_playing: 'This game is over.', game_over: 'This game has ended.', already_answered: 'Already answered.', bad_layout: "That fleet layout isn't valid.", already: "You're already ready.", not_ready: 'Both players need to be ready first.' };
   const GAME_CMD_ERR = { slow: 'Slow down a little.', no_target: "I couldn't find that person. Pick a name from the list.", no_game: 'Pick a game: tictactoe, connect4, rps, hangman, pool, battleship, uno or gofish.', self: "You can't challenge yourself.", not_owner: 'Only the owner can do that.', confirm_needed: 'Please confirm to reset.', unknown: 'Unknown command. Type / to see them.', muted: "You're muted." };
   function gameOf(m) {
     const gb = m ? markBody(m.text, 'G') : null; if (gb === null) return null;
@@ -4926,8 +4982,8 @@ var POOL = (function () {
       try {   /* game sounds: a move, a finished game. The first update of a card only records where it is. */
         const pv = c.pv; c.pv = { st: g.st, mv: g.mv || 0 };
         if (pv && SND.on()) {
-          if ((g.mv || 0) > pv.mv && g.st !== 'invite') SND.play(g.t === 'c4' ? 'drop' : (g.t === 'uno' || g.t === 'gofish' || g.t === 'bj' || g.t === 'bjm') ? 'deal' : g.t === 'pool' ? null : 'click');
-          if (pv.st !== 'done' && g.st === 'done' && myIdx(g) >= 0) { const w = g.w; SND.play(typeof w === 'number' && g.p[w] ? (g.p[w].u === me.uid ? 'win' : 'lose') : 'draw', .25); }
+          if ((g.mv || 0) > pv.mv && g.st !== 'invite') SND.play(g.t === 'ch' ? null : g.t === 'c4' ? 'drop' : (g.t === 'uno' || g.t === 'gofish' || g.t === 'bj' || g.t === 'bjm') ? 'deal' : g.t === 'pool' ? null : 'click');
+          if (pv.st !== 'done' && g.st === 'done' && myIdx(g) >= 0 && g.t !== 'ch') { const w = g.w; SND.play(typeof w === 'number' && g.p[w] ? (g.p[w].u === me.uid ? 'win' : 'lose') : 'draw', .25); }
         }
       } catch (e) {}
       const mpOpen = !!(g.mp && g.st === 'open'), mpClosed = !!(g.mp && (g.st === 'cancelled' || g.st === 'expired' || (mpOpen && Date.now() - g.ts > MP_OPEN_MS)));
@@ -4968,7 +5024,7 @@ var POOL = (function () {
     };
     c.buildInvite = function (g, view) {
       const pi = myIdx(g), wrap = gh('div', 'inv');
-      const t = gh('div'); t.append(gh('b', null, g.p[0].n), ' challenged ', gh('b', null, g.p[1].n), ' to ' + (GAME_NAME[g.t] || 'a game') + (g.rk ? ' — ranked, so it counts on the leaderboard.' : '.'));
+      const t = gh('div'); t.append(gh('b', null, g.p[0].n), ' challenged ', gh('b', null, g.p[1].n), ' to ' + (GAME_NAME[g.t] || 'a game') + (g.rk ? ' — ranked, so it counts on the leaderboard.' : '.') + (g.t === 'ch' ? ' Clock: ' + (g.tcn && CHF_TC[g.tcn] ? CHF_TC[g.tcn] : 'none') + '.' : ''));
       wrap.append(t);
       if (view === 'expired') wrap.append(gh('div', 'exp', 'This challenge expired.'));
       else if (g.st === 'invite') {
@@ -5166,7 +5222,7 @@ var POOL = (function () {
     else body.append(gh('span', 'pcf', r));
     e.append(body); return e;
   }
-  /** A casino chip: its colour follows the amount. chipStack() piles a few of them up. */
+  /** A casino chip: its color follows the amount. chipStack() piles a few of them up. */
   function chipCol(n) { return n >= 500 ? '#7b3fd6' : n >= 200 ? '#2a2d35' : n >= 100 ? '#2b63d9' : n >= 50 ? '#d63a3a' : n >= 25 ? '#2aa35a' : '#8e949d'; }
   function chipTxt(n) { n = Math.floor(Number(n) || 0); return n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n); }
   function chipStack(n) {
@@ -5686,7 +5742,7 @@ var POOL = (function () {
     { n: 'games', d: 'List every game command' },
     { n: 'clear', d: 'Remove your private game cards' }
   ];
-  const CH_GAMES = [{ k: 'tictactoe', n: 'Tic-Tac-Toe' }, { k: 'connect4', n: 'Connect Four' }, { k: 'rps', n: 'Rock-Paper-Scissors' }, { k: 'hangman', n: 'Hangman (word duel)' }, { k: 'pool', n: '8-Ball Pool' }, { k: 'battleship', n: 'Battleship' }, { k: 'uno', n: 'Uno (table)' }, { k: 'gofish', n: 'Go Fish (table)' }];
+  const CH_GAMES = [{ k: 'chess', n: 'Chess' }, { k: 'tictactoe', n: 'Tic-Tac-Toe' }, { k: 'connect4', n: 'Connect Four' }, { k: 'rps', n: 'Rock-Paper-Scissors' }, { k: 'hangman', n: 'Hangman (word duel)' }, { k: 'pool', n: '8-Ball Pool' }, { k: 'battleship', n: 'Battleship' }, { k: 'uno', n: 'Uno (table)' }, { k: 'gofish', n: 'Go Fish (table)' }];
   const GAME_KEYS = { tictactoe: 1, ttt: 1, 'tic-tac-toe': 1, connect4: 1, c4: 1, connectfour: 1, rps: 1, rockpaperscissors: 1, hangman: 1, hang: 1, pool: 1, '8ball': 1, '8ballpool': 1, battleship: 1, battleships: 1, bs: 1, uno: 1, gofish: 1, 'go-fish': 1 };
   const DICE = ['1d6', '2d6', '1d20', '2d20', '3d6', '1d100'];
 
@@ -5915,6 +5971,8 @@ var POOL = (function () {
       ['keydown', 'keyup', 'keypress'].forEach(k => inp.addEventListener(k, ev => ev.stopPropagation()));
       box.append(log, row); c.cx.innerHTML = ''; c.cx.append(box); c.chatBox = { log: log, sig: '' };
     }
+    const endedNow = g.st !== 'play', inpEl = c.chatBox.log.parentNode.querySelector('input'), sbEl = c.chatBox.log.parentNode.querySelector('button');
+    if (inpEl) { inpEl.disabled = endedNow; if (sbEl) sbEl.disabled = endedNow; inpEl.placeholder = endedNow ? 'This game has ended' : (pi >= 0 ? 'Say something to the table…' : 'Chat with the table…'); }
     const lines = g.ch || [], sig = lines.length + ':' + (lines.length ? lines[lines.length - 1].ts : 0);
     if (sig !== c.chatBox.sig) {
       c.chatBox.sig = sig; const log = c.chatBox.log, stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 12; log.textContent = '';
@@ -5937,7 +5995,7 @@ var POOL = (function () {
     { k: 'sr', w: 'reverses', t: 'Reverse stacking', d: 'Several Reverses in one turn.', chip: 'Reverse stack' }
   ];
   const MP_ERR = { already: "You're already at this table.", full: 'This table is full.', need_players: 'You need at least two players to start.', not_yours: "That isn't yours to do.", spectator: "You're watching this one.",
-    f_blocked: 'A Wild Draw Four only works when you have no card of the current colour.', pick_color: 'Pick a colour for the wild card.', bad_bet: 'That bet is outside the table limits.', poor: "You don't have enough coins for that.",
+    f_blocked: 'A Wild Draw Four only works when you have no card of the current color.', pick_color: 'Pick a color for the wild card.', bad_bet: 'That bet is outside the table limits.', poor: "You don't have enough coins for that.",
     bad: "That isn't allowed right now.", bad_move: "That move isn't allowed.", not_your_turn: "It's not your turn.", not_playing: 'This game is over.' };
   const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
@@ -5967,7 +6025,7 @@ var POOL = (function () {
   /* ----- an open table: seats, rules, join / start ----- */
   function mpRules(g) {
     if (g.t === 'gofish') return 'Ask another player for a rank you are holding. If they have it, you take every card of that rank. Collect books of four. Most books wins.';
-    if (g.t === 'uno') { const on = UNO_RULES.filter(r => g[r.k]); return 'Match the colour or the number of the top card. First out of cards wins. ' + (on.length ? on.map(r => r.t + ': ' + r.d).join(' ') : 'Standard rules: no stacking.'); }
+    if (g.t === 'uno') { const on = UNO_RULES.filter(r => g[r.k]); return 'Match the color or the number of the top card. First out of cards wins. ' + (on.length ? on.map(r => r.t + ': ' + r.d).join(' ') : 'Standard rules: no stacking.'); }
     return 'Everyone plays their own hand against the Dealer. Bets run from ' + Number(g.mn || 0).toLocaleString() + ' to ' + Number(g.mx || 0).toLocaleString() + ' coins. With 3 or 4 players seated, winning hands pay an extra 10%.';
   }
   function mpBuildOpen(c, g, view) {
@@ -6224,7 +6282,7 @@ var POOL = (function () {
     const t = gh('div', 'unotable'), opps = gh('div', 'unoopps');
     [3, 5].forEach(n => { const o = gh('div', 'unoopp'), fan = gh('div', 'unofan'); for (let i = 0; i < n; i++) { const b = gh('div', 'unoc back mini', 'UNO'); b.style.setProperty('--r', ((i - (n - 1) / 2) * 7) + 'deg'); b.style.animation = 'none'; fan.append(b); } const pl = gh('div', 'gfpill'); pl.append(gh('b', null, n === 3 ? 'Mika' : 'Kit'), gh('small', null, String(n))); o.append(fan, pl); opps.append(o); });
     const mid = gh('div', 'unomid'), dp = gh('div', 'unodraw'), top = gh('div', 'unotop'), tc = unoEl('G7'); tc.style.animation = 'none'; const bk = gh('div', 'unoc back'); bk.style.animation = 'none';
-    dp.append(bk, gh('small', null, 'Draw · 62')); top.append(tc, gh('small', null, 'Colour: Green')); mid.append(dp, top);
+    dp.append(bk, gh('small', null, 'Draw · 62')); top.append(tc, gh('small', null, 'Color: Green')); mid.append(dp, top);
     const row = gh('div', 'mphand uno'); ['Y7', 'G9', 'RS', 'W'].forEach((cd, i) => { const e = unoEl(cd); e.style.setProperty('--r', ((i - 1.5) * 6) + 'deg'); e.style.animation = 'none'; if (i < 2) e.classList.add('can'); row.append(e); });
     t.append(opps, mid); box.append(t, row); return box;
   }
@@ -6247,7 +6305,7 @@ var POOL = (function () {
     const mid = gh('div', 'unomid'), dp = gh('div', 'unodraw'); dp.append(gh('div', 'unoc back', 'UNO'), gh('small', null, 'Draw · ' + g.dn));
     const top = gh('div', 'unotop'), tc = unoEl(g.tc, g.co); tc.disabled = true;
     if (c && c.unoLast !== undefined && c.unoLast !== g.tc + ':' + g.co) tc.classList.add('fresh');   /* only a card that was just played pops in; the rest of the table is redrawn without replaying the deal */
-    if (c) c.unoLast = g.tc + ':' + g.co; top.append(tc, gh('small', null, 'Colour: ' + (UNO_NM[g.co] || '')));
+    if (c) c.unoLast = g.tc + ':' + g.co; top.append(tc, gh('small', null, 'Color: ' + (UNO_NM[g.co] || '')));
     mid.append(dp, top);
     const dirEl = gh('div', 'unodir ' + (g.dir === 1 ? 'cw' : 'ccw'), g.dir === 1 ? '↻' : '↺');
     tb.append(opps, mid, dirEl);
@@ -6271,7 +6329,7 @@ var POOL = (function () {
     });
     gb.append(row);
     if (c.unoPick != null) {
-      const pick = gh('div', 'gline unoact'); pick.append(gh('span', 'mplab', 'Choose a colour:'));
+      const pick = gh('div', 'gline unoact'); pick.append(gh('span', 'mplab', 'Choose a color:'));
       ['R', 'Y', 'G', 'B'].forEach(k => { const b = gh('button', 'unocol ' + UNO_CL[k], UNO_NM[k]); b.type = 'button'; b.addEventListener('click', ev => { ev.stopPropagation(); const i = c.unoPick; c.unoPick = null; unoPlay(c, i, k); }); pick.append(b); });
       pick.append(gbtn('Cancel', 'sm', () => { c.unoPick = null; c.sig = ''; c.update(c.m); })); gb.append(pick);
     }
@@ -6285,7 +6343,7 @@ var POOL = (function () {
     }
     if (g.un === pi) { const ub = gbtn('UNO!', 'pri', () => gameAct(c, 'uno')); ub.classList.add('unobtn'); act.append(ub); }
     if (g.un >= 0 && g.un !== pi && !(g.out && g.out[g.un])) act.append(gbtn('Catch ' + g.p[g.un].n + '!', 'danger', () => gameAct(c, 'catch')));
-    if (c.unoPick == null) gb.append(act);   /* while you pick a colour, the picker takes the action row's place so nothing moves */
+    if (c.unoPick == null) gb.append(act);   /* while you pick a color, the picker takes the action row's place so nothing moves */
     gb.append(gh('div', 'gstatus', !fresh && mine ? 'Getting your hand…' : mine && g.sx ? 'Play another ' + (g.sx === 'S' ? 'Skip' : g.sx === 'r' ? 'Reverse' : g.sx) + ' or press Done.' : mine ? (g.dc ? 'You drew a card you can play. Play it or pass.' : g.pd > 0 ? 'Answer with a +' + (g.pt === 'F' ? '4' : '2') + ' or draw.' : 'Your turn.') : 'Waiting for ' + g.p[g.turn].n + '…'));
   };
 
@@ -6388,11 +6446,11 @@ var POOL = (function () {
   ['mousemove', 'keydown', 'pointerdown', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true }));
   function isIdle() { return Date.now() - lastAct > MIN_IDLE; }
 
-  /* ---- colour helpers: keep custom colours readable ---- */
+  /* ---- color helpers: keep custom colors readable ---- */
   function hexRgb(h) { h = String(h || '').replace('#', ''); if (h.length !== 6) return [88, 101, 242]; return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
   function rgbHex(c) { return '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
   function lum(h) { const c = hexRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
-  function ink(h) { return lum(h) > 0.42 ? '#15171a' : '#ffffff'; }                       // text colour that reads on a solid colour
+  function ink(h) { return lum(h) > 0.42 ? '#15171a' : '#ffffff'; }                       // text color that reads on a solid color
   function mixHex(a, b, t) { const x = hexRgb(a), y = hexRgb(b); return rgbHex([0, 1, 2].map(i => x[i] + (y[i] - x[i]) * t)); }
   function fixAccent(h, theme) {
     h = /^#[0-9a-f]{6}$/i.test(h) ? h : '#5865f2';
@@ -6561,6 +6619,11 @@ var POOL = (function () {
       const line = el('div', null, 'pstats'); line.append(statBox(sx.wins, 'Wins'), statBox(sx.losses, 'Losses'), statBox(sx.draws, 'Draws'), statBox(sx.best, 'Best streak')); body.append(line);
       if (sx.fav) body.append(el('div', 'Favorite game: ' + sx.fav.n, 'pfav'));
       if (sx.games && sx.games.length > 1) body.append(el('div', sx.games.slice(0, 4).map(g => g.n + ' ' + g.w + '–' + g.l).join('  ·  '), 'pgames'));
+    }
+    if (p.chess && !preview) {
+      body.append(el('div', 'CHESS', 'psec'));
+      const cl = el('div', null, 'pstats'); cl.append(statBox(p.chess.rating, 'Rating'), statBox(p.chess.peak || p.chess.rating, 'Peak'), statBox(p.chess.brilliants || 0, 'Brilliants'));
+      body.append(cl, el('div', p.chess.wins + ' won · ' + p.chess.losses + ' lost · ' + p.chess.draws + ' drawn', 'pgames'));
     }
     if (!preview) { body.append(el('div', 'MEMBER SINCE', 'psec'), el('div', fmtJoined(p.joined), 'pjoin')); }
     const act = el('div', null, 'pact');
@@ -7224,8 +7287,8 @@ const COSM = [
   { id: 'gs_pool_volcano', s: 'gstyle', gm: 'pool', q: 3, sh: 1500, n: 'Volcano',       d: 'Black rock rails with glowing lava cracks.' },
   { id: 'gs_pool_koi',     s: 'gstyle', gm: 'pool', q: 4, sh: 2000, n: 'Koi pond',      d: 'Koi swim under your balls. Includes two wall looks.', vr: [['wave', 'Wave tile', '#2fb7c4'], ['bamboo', 'Bamboo', '#7fb04a']] },
   { id: 'gs_unoc_lounge', s: 'gstyle', gm: 'unoc', q: 1, sh: 800,  n: 'Midnight lounge', d: 'Glossy gradient cards with a diamond mark and a navy lattice back.' },
-  { id: 'gs_unoc_paper',  s: 'gstyle', gm: 'unoc', q: 2, sh: 1000, n: 'Paper and ink',   d: 'Printed cards: cream edges, black outlines, flat colours and a striped back.' },
-  { id: 'gs_unoc_neon',   s: 'gstyle', gm: 'unoc', q: 3, sh: 1200, n: 'Neon arcade',     d: 'Dark cards with glowing coloured edges and a colour-ring wild.' },
+  { id: 'gs_unoc_paper',  s: 'gstyle', gm: 'unoc', q: 2, sh: 1000, n: 'Paper and ink',   d: 'Printed cards: cream edges, black outlines, flat colors and a striped back.' },
+  { id: 'gs_unoc_neon',   s: 'gstyle', gm: 'unoc', q: 3, sh: 1200, n: 'Neon arcade',     d: 'Dark cards with glowing colored edges and a color-ring wild.' },
   { id: 'gs_unot_lounge', s: 'gstyle', gm: 'unot', q: 1, sh: 800,  n: 'Midnight lounge', d: 'Deep green felt in a soft-lit oval, with blue buttons.' },
   { id: 'gs_unot_paper',  s: 'gstyle', gm: 'unot', q: 2, sh: 1000, n: 'Paper and ink',   d: 'A cream table with thick black outlines and a dotted print texture.' },
   { id: 'gs_unot_neon',   s: 'gstyle', gm: 'unot', q: 3, sh: 1200, n: 'Neon arcade',     d: 'A dark table with a glowing violet rim and a synth grid floor.' },
@@ -7234,9 +7297,20 @@ const COSM = [
   { id: 'gs_slots_gold',  s: 'gstyle', gm: 'slots', q: 3, sh: 1500, n: 'Gold',        d: 'A polished gold cabinet with a lattice engraving and a maroon prize table.' },
   { id: 'gs_plinko_neon',  s: 'gstyle', gm: 'plinko', q: 2, sh: 1000, n: 'Neon',        d: 'A dark board with glowing tube lights, cyan pegs and a pink ball.' },
   { id: 'gs_plinko_retro', s: 'gstyle', gm: 'plinko', q: 2, sh: 1000, n: 'Retro diner', d: 'A teal enamel board with marquee bulbs, chrome pegs and cream payout plates.' },
-  { id: 'gs_plinko_gold',  s: 'gstyle', gm: 'plinko', q: 3, sh: 1500, n: 'Gold',        d: 'A maroon board in a gold frame with gold pegs and a pearl ball.' }
+  { id: 'gs_plinko_gold',  s: 'gstyle', gm: 'plinko', q: 3, sh: 1500, n: 'Gold',        d: 'A maroon board in a gold frame with gold pegs and a pearl ball.' },
+  /* chess: board colors (chb) and piece sets (chp). Only you see yours, and nothing about the game changes. */
+  { id: 'gs_chb_ocean',    s: 'gstyle', gm: 'chb', q: 1, sh: 800,  n: 'Ocean',         d: 'Pale sea glass and deep harbor blue.' },
+  { id: 'gs_chb_walnut',   s: 'gstyle', gm: 'chb', q: 1, sh: 800,  n: 'Walnut',        d: 'Maple and walnut, like a wooden tournament set.' },
+  { id: 'gs_chb_rose',     s: 'gstyle', gm: 'chb', q: 1, sh: 900,  n: 'Rose',          d: 'Blush and raspberry squares.' },
+  { id: 'gs_chb_slate',    s: 'gstyle', gm: 'chb', q: 2, sh: 1000, n: 'Slate',         d: 'Cool grey stone, easy on the eyes at night.' },
+  { id: 'gs_chb_midnight', s: 'gstyle', gm: 'chb', q: 2, sh: 1000, n: 'Midnight',      d: 'Lavender and deep indigo with a soft glow.' },
+  { id: 'gs_chb_ember',    s: 'gstyle', gm: 'chb', q: 3, sh: 1300, n: 'Ember',         d: 'Charcoal and glowing copper.' },
+  { id: 'gs_chp_flat',     s: 'gstyle', gm: 'chp', q: 2, sh: 1000, n: 'Bold Flat',     d: 'Chunky, simple pieces with clean shapes. A whole new piece set.' },
+  { id: 'gs_chp_cute',     s: 'gstyle', gm: 'chp', q: 2, sh: 1000, n: 'Cute',          d: 'Round, chubby pieces with little smiling faces.' },
+  { id: 'gs_chp_pixel',    s: 'gstyle', gm: 'chp', q: 2, sh: 1200, n: 'Pixel',         d: 'Little 8-bit sprites for every piece.' },
+  { id: 'gs_chp_royal',    s: 'gstyle', gm: 'chp', q: 3, sh: 1500, n: 'Royal',         d: 'Slim, fancy pieces with gold trim, crowns and a red jewel on the king and queen.' }
 ];
-const GSTYLE_GAMES = ['c4', 'pool', 'unoc', 'unot', 'slots', 'plinko'];   // unoc = Uno card faces, unot = the Uno table
+const GSTYLE_GAMES = ['c4', 'pool', 'unoc', 'unot', 'slots', 'plinko', 'chb', 'chp'];   // unoc = Uno card faces, unot = the Uno table
 const QN = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'];
 const COSM_BY = {}; COSM.forEach(function (c) { COSM_BY[c.id] = c; });
 const LV_MAX = 100;
@@ -7678,7 +7752,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       '<g transform="translate(.8 .8) scale(.036)" class="npulse"><path d="M0 -12L10 -8V0C10 7 5 12 0 14C-5 12 -10 7 -10 0V-8Z" fill="url(#gs' + n + ')" stroke="#4a5f8a" stroke-width="1.5"/><path d="M0 -8L6 -5.5V0C6 4.5 3 8 0 9.5Z" fill="#7fa4e6"/><path d="M-3 0L-.8 2.6L3.6 -2.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
   };
 
-  /* ---- Shop frames: a clean ring with twinkling sparkles in the item's colour */
+  /* ---- Shop frames: a clean ring with twinkling sparkles in the item's color */
   COSM.filter(i => i.fx).forEach(i => {
     FK[i.id] = 1.5;
     ART[i.id] = o => {
@@ -8593,6 +8667,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   const LB = { tab: 'lobby', filter: 'all', cfg: null, wallet: null, wd: null, owner: false, play: null, solo: null, boards: null, boardGame: 'pool', shop: null, shopTab: 'name', ecoFull: null, sig: '', loadedAt: 0, loading: false, modal: null, tick: 0 };
   const LG = [
     { k: 'pool', n: 'Pool', sub: '8-ball', t: '2p', cmd: 'pool', rk: 1 },
+    { k: 'ch', n: 'Chess', sub: 'Clocks · rated', t: '2p', cmd: 'chess', rk: 1, chess: 1 },
     { k: 'bs', n: 'Battleship', sub: 'Fleet battle', t: '2p', cmd: 'battleship', rk: 1 },
     { k: 'ck', n: 'Checkers', sub: 'Classic', t: '2p', cmd: 'checkers', rk: 1, sw: 'ck' },
     { k: 'c4', n: 'Connect Four', sub: 'Classic', t: '2p', cmd: 'connect4', rk: 1 },
@@ -8614,6 +8689,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   ];
   const LG_BY = {}; LG.forEach(g => { LG_BY[g.k] = g; });
   const TILE = {   // [gradient from, to, svg art]
+    ch: ['#3d4a2b', '#1c2414', '<g opacity=".5">' + (function () { let q = ''; for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) if ((r + c) % 2) q += '<rect x="' + (c * 20 - 10) + '" y="' + (r * 20) + '" width="20" height="20" fill="#b7c98f"/>'; return q; })() + '</g><text x="80" y="80" font-size="78" text-anchor="middle" fill="#fff" style="filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))">\u265e</text>'],
     pool: ['#0f5a3a', '#0a3321', '<circle cx="62" cy="40" r="11" fill="#fff"/><circle cx="92" cy="30" r="11" fill="#ef4444"/><circle cx="84" cy="56" r="11" fill="#fbbf24"/><circle cx="52" cy="66" r="11" fill="#3b82f6"/><circle cx="110" cy="62" r="11" fill="#111"/>'],
     bs: ['#12356b', '#0a1c3a', '<g stroke="#4b79c9" stroke-width="1" opacity=".6"><path d="M30 20H130M30 40H130M30 60H130M30 80H130M50 8V92M80 8V92M110 8V92"/></g><rect x="44" y="34" width="62" height="14" rx="7" fill="#6aa7ff"/><circle cx="110" cy="62" r="5" fill="#ff5a5a"/>'],
     ck: ['#6b3d1a', '#3d200c', '<g><rect x="30" y="14" width="100" height="76" rx="6" fill="#8a5a2b"/><g fill="#d8b27a"><rect x="30" y="14" width="25" height="19"/><rect x="80" y="14" width="25" height="19"/><rect x="55" y="33" width="25" height="19"/><rect x="105" y="33" width="25" height="19"/><rect x="30" y="52" width="25" height="19"/><rect x="80" y="52" width="25" height="19"/></g><circle cx="67" cy="42" r="9" fill="#e23b3b" stroke="#7a1010" stroke-width="2"/><circle cx="92" cy="61" r="9" fill="#202020" stroke="#000" stroke-width="2"/></g>'],
@@ -8650,6 +8726,9 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   Object.assign(GAME_NAME, { ck: 'Checkers' }); Object.assign(GAME_ICON, { ck: '♟️' });
   Object.assign(GAME_ERR, { poor: "You don't have enough coins for that.", game_off: 'That game is switched off right now.', bad_bet: 'That bet is outside the allowed range.' });
   Object.assign(GAME_CMD_ERR, { game_off: 'That game is switched off right now.', poor: "You don't have enough coins for that bet.", bad_bet: 'That bet is outside the allowed range.' });
+  GAME_KEYS.chess = 1; GAME_KEYS.ch = 1;
+  Object.assign(GAME_ERR, { need_rating: 'Both players need to pick a starting rating on the Chess tab first.' });
+  Object.assign(GAME_CMD_ERR, { need_rating: 'Ranked chess needs both players to pick a starting rating on the Chess tab first.', no_dealer: 'The Dealer does not play chess. Challenge a friend, or play the computer on the Chess tab.' });
   CH_GAMES.push({ k: 'checkers', n: 'Checkers' }); GAME_KEYS.checkers = 1; GAME_KEYS.ck = 1; GAME_KEYS.draughts = 1;
   (function () {
     const set = (n, p) => { const c = CMDS.find(x => x.n === n); if (c) Object.assign(c, p); };
@@ -8850,7 +8929,8 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   }
   function lbBoardRow(r, i) {
     const row = el('div', null, 'lbbrow' + (r.u === me.uid ? ' me' : ''));
-    row.append(el('span', String(i), 'lbbn'), avatarEl({ uid: r.u, name: r.n, color: colorOf(r.u), avatar: avatarOf(r.u) }, 28), el('span', r.u === me.uid ? 'You' : r.n, 'lbbname'), el('span', r.w + ' win' + (r.w === 1 ? '' : 's') + (r.l ? ' · ' + r.l + ' loss' + (r.l === 1 ? '' : 'es') : ''), 'lbbw'));
+    row.append(el('span', String(i), 'lbbn'), avatarEl({ uid: r.u, name: r.n, color: colorOf(r.u), avatar: avatarOf(r.u) }, 28), el('span', r.u === me.uid ? 'You' : r.n, 'lbbname'), r.r !== undefined ? el('span', null, 'lbbw') : el('span', r.w + ' win' + (r.w === 1 ? '' : 's') + (r.l ? ' · ' + r.l + ' loss' + (r.l === 1 ? '' : 'es') : ''), 'lbbw'));
+    if (r.r !== undefined) { const bw = row.lastChild; bw.innerHTML = '<b>' + r.r + '</b> · ' + r.w + 'W ' + r.l + 'L ' + r.d + 'D' + (r.b ? ' · ' + r.b + ' Brilliant' + (r.b === 1 ? '' : 's') : ''); }
     return row;
   }
 
@@ -8895,6 +8975,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
         card.append(row, el('div', null, 'lbrow2')); card.lastChild.append(bet, free);
       }); return;
     }
+    if (g.k === 'ch') { lbStartChess(); return; }
     if (g.t === 'solo') { lbCmd('/' + g.cmd); return; }
     if (g.t === 'party') { lbStartParty(g); return; }
     lbModal('Play ' + g.n, card => {
@@ -8919,10 +9000,39 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       card.append(list);
     });
   }
+  /* ---- challenge a friend to chess: clock, rated or casual, then pick who is online */
+  function lbStartChess() {
+    if (typeof chsLoad === 'function') chsLoad();
+    lbModal('Play chess', card => {
+      let tc = '', ranked = false;
+      card.append(el('p', 'Play a friend live on a board with the same rules and clocks as any chess site. Nobody sees how good a move was until the game is over, except a Brilliant.', 'lbsm'));
+      card.append(el('div', 'Clock', 'lbph'));
+      const seg = el('div', null, 'lbrow2 chfseg');
+      [['', 'No clock'], ['tc5', '5 min'], ['tc10', '10 min'], ['tc1510', '15 | 10']].forEach(a => {
+        const b = el('button', a[1], 'gbtn sm' + (a[0] === tc ? ' pri' : '')); b.type = 'button';
+        b.addEventListener('click', () => { tc = a[0]; seg.querySelectorAll('button').forEach(x => x.classList.remove('pri')); b.classList.add('pri'); });
+        seg.append(b);
+      });
+      card.append(seg, el('div', '15 | 10 means 15 minutes each, plus 10 seconds after every move.', 'lbsm'));
+      const rk = el('label', null, 'lbchk'), rkb = el('input'); rkb.type = 'checkbox'; rkb.addEventListener('change', () => { ranked = rkb.checked; });
+      rk.append(rkb, document.createTextNode(' Rated (changes both ratings)'));
+      card.append(rk, el('div', 'Both players need a starting rating from the Chess tab. The same two people can play 3 rated games a day against each other; after that it is casual.', 'lbsm'));
+      card.append(el('div', 'Challenge someone online', 'lbph lbph2'));
+      const list = el('div', null, 'lbulist'), users = onlineUsers.filter(u => u.uid !== me.uid);
+      if (!users.length) list.append(el('div', 'Nobody else is online right now.', 'lbempty sm'));
+      users.forEach(u => {
+        const r = el('div', null, 'lbmrow'); r.append(avatarEl({ uid: u.uid, name: u.name, color: u.color, avatar: u.avatar }, 32), el('b', u.name, 'lbbname'));
+        const b = el('button', 'Challenge', 'gbtn sm pri'); b.type = 'button';
+        b.addEventListener('click', () => { lbCloseModal(); lbCmd('/challenge @' + u.name + ' chess' + (ranked ? ' ranked' : '') + (tc ? ' ' + tc : '')); });
+        r.append(b); list.append(r);
+      });
+      card.append(list);
+    });
+  }
   function lbStartParty(g) {
     lbModal('Open a ' + g.n + ' table', card => {
       const cfg = LB.cfg, pay = cfg && cfg.pay && cfg.pay[g.k];
-      const rules = { gofish: 'Ask other players for a rank you hold and collect books of four. Most books wins. 2 to 4 players.', uno: 'Match the colour or number of the top card. First out of cards wins. 2 to 4 players.',
+      const rules = { gofish: 'Ask other players for a rank you hold and collect books of four. Most books wins. 2 to 4 players.', uno: 'Match the color or number of the top card. First out of cards wins. 2 to 4 players.',
         bjm: 'Everyone plays their own hand against the Dealer, up to 4 at a table. Bets run from ' + fmtN(cfg.bjMin) + ' to ' + fmtN(cfg.bjmMax) + ' coins, and wins pay an extra 10% with 3 or 4 players seated.' };
       card.append(el('p', rules[g.k], 'lbsm'));
       let ranked = false; const urules = {};
@@ -8954,6 +9064,8 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const sb = el('button', 'Send', 'gbtn pri sm'); sb.type = 'button'; foot.append(ta, sb); box.append(head, list, foot);
     const replies = () => { const all = new Map(st.fetched); msgs.forEach(x => { if (x.thread === root) all.set(x.id, x); }); return Array.from(all.values()).sort((a, b) => a.id - b.id); };
     function render() {
+      const gmm = msgs.get(root) || m, gmx = gmm ? gameOf(gmm) : null, ended = !!(gmx && gmx.st === 'done');   /* the chat closes when the game ends, but stays readable */
+      if (ended !== !!st.ended) { st.ended = ended; ta.disabled = ended || !!st.busy; sb.disabled = ended || !!st.busy; ta.value = ended ? '' : ta.value; ta.placeholder = ended ? 'This game has ended' : 'Say something to the table'; foot.classList.toggle('ended', ended); }
       const rs = replies(); st.total = rs.length;
       const sig = rs.map(x => x.id + ':' + (x.edited || 0)).join(',') + '|' + st.open;
       if (st.open) st.seen = rs.length;
@@ -8967,12 +9079,13 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     head.addEventListener('click', () => { if (!lbNarrow()) return; st.open = !st.open; box.classList.toggle('open', st.open); render(); if (st.open) setTimeout(() => { list.scrollTop = list.scrollHeight; }, 0); });
     function send() {
       if (st.busy) return;   /* a slow reply used to let Enter and the Send button both fire, so the same message went out twice */
+      if (st.ended) { toast('This game has ended.'); return; }
       const text = ta.value.trim(); if (!text) return; if (isMuted() || isLocked()) return; if (!S.name) { openSettings(true); return; }
       st.busy = true; ta.disabled = true; sb.disabled = true;
-      const done = () => { st.busy = false; ta.disabled = false; sb.disabled = false; };
+      const done = () => { st.busy = false; ta.disabled = !!st.ended; sb.disabled = !!st.ended; };
       api('sendMessage', { name: S.name, text: text, channel: m.channel, thread: root, color: S.color, avatar: S.avatar }).then(r => {
         done();
-        if (!r || !r.ok) { if (r && r.error === 'muted') { me.mutedUntil = r.until; updateComposer(); toast("You're muted."); } else if (r && r.error === 'slowmode') toast('Slowmode is on. Wait ' + r.wait + ' more second' + (r.wait === 1 ? '' : 's') + '.'); else toast((r && SEND_ERR[r.error]) || 'That message did not send.'); return; }
+        if (!r || !r.ok) { if (r && r.error === 'muted') { me.mutedUntil = r.until; updateComposer(); toast("You're muted."); } else if (r && r.error === 'slowmode') toast('Slowmode is on. Wait ' + r.wait + ' more second' + (r.wait === 1 ? '' : 's') + '.'); else toast((r && r.error === 'game_over' && 'This game has ended.') || (r && SEND_ERR[r.error]) || 'That message did not send.'); return; }
         ta.value = ''; const x = r.msg; if (x) { recentSent.set(x.id, Date.now()); st.fetched.set(x.id, x); msgs.set(x.id, x); lastId = Math.max(lastId, x.id); }
         render(); list.scrollTop = list.scrollHeight; ta.focus();
       }).catch(() => { done(); toast('That message did not send.'); });
@@ -9096,8 +9209,8 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const draw = () => {
       wrap.innerHTML = ''; const b = LB.boards || {};
       const pills = el('div', null, 'lbpills'); Object.keys(b).filter(k => lbOpen(k)).forEach(k => { const p = el('button', (LG_BY[k] || { n: k }).n, 'lbpill' + (LB.boardGame === k ? ' on' : '')); p.type = 'button'; p.addEventListener('click', () => { LB.boardGame = k; draw(); }); pills.append(p); });
-      wrap.append(pills); const pan = el('div', null, 'lbpanel lbwide'); pan.append(el('div', 'Ranked wins against other people', 'lbph'));
-      const rows = b[LB.boardGame] || []; if (!rows.length) pan.append(el('div', 'No ranked games yet. Challenge someone and tick Ranked.', 'lbempty sm'));
+      wrap.append(pills); const pan = el('div', null, 'lbpanel lbwide'); pan.append(el('div', LB.boardGame === 'ch' ? 'Highest rating · rated games against other people' : 'Ranked wins against other people', 'lbph'));
+      const rows = b[LB.boardGame] || []; if (!rows.length) pan.append(el('div', LB.boardGame === 'ch' ? 'No rated chess games yet. Challenge someone and tick Rated.' : 'No ranked games yet. Challenge someone and tick Ranked.', 'lbempty sm'));
       rows.forEach((r, i) => pan.append(lbBoardRow(r, i + 1))); wrap.append(pan);
       const lv = el('button', 'Open the level board', 'gbtn'); lv.type = 'button'; lv.addEventListener('click', () => { try { openBoard(); } catch (e) {} }); wrap.append(lv);
     };
@@ -9125,15 +9238,16 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   };
   function shIcon(k) { const s = el('span', null, 'shi'); s.innerHTML = '<svg viewBox="0 0 24 24">' + SH_IC[k] + '</svg>'; return s; }
   const SH_NAV = [
-    { g: 'Look', t: [['name', 'Name colours', 'palette'], ['title', 'Titles', 'tag'], ['frame', 'Avatar auras', 'spark'], ['card', 'Profile cards', 'id']] },
-    { g: 'Games', t: [['gs:c4', 'Connect Four', 'grid'], ['gs:pool', 'Pool', 'pool'], ['gs:unoc', 'Uno cards', 'cards'], ['gs:unot', 'Uno table', 'table'], ['gs:slots', 'Slots', 'slots'], ['gs:plinko', 'Plinko', 'plinko']] },
+    { g: 'Look', t: [['name', 'Name colors', 'palette'], ['title', 'Titles', 'tag'], ['frame', 'Avatar auras', 'spark'], ['card', 'Profile cards', 'id']] },
+    { g: 'Games', t: [['gs:c4', 'Connect Four', 'grid'], ['gs:pool', 'Pool', 'pool'], ['gs:unoc', 'Uno cards', 'cards'], ['gs:unot', 'Uno table', 'table'], ['gs:slots', 'Slots', 'slots'], ['gs:plinko', 'Plinko', 'plinko'], ['gs:chb', 'Chess boards', 'grid'], ['gs:chp', 'Chess pieces', 'tag']] },
     { g: 'Boosts', t: [['xp', 'Buy XP', 'bolt'], ['misc', 'Extras', 'gift']] }
   ];
   const SH_NAME = {}; SH_NAV.forEach(g => g.t.forEach(t => { SH_NAME[t[0]] = t[1]; }));
-  const SH_CAT = { name: 'Name colour', title: 'Title', frame: 'Avatar aura', card: 'Profile card', misc: 'Extra', 'gs:c4': 'Connect Four board', 'gs:pool': 'Pool table', 'gs:unoc': 'Uno cards', 'gs:unot': 'Uno table', 'gs:slots': 'Slots machine', 'gs:plinko': 'Plinko board' };
+  const SH_CAT = { name: 'Name color', title: 'Title', frame: 'Avatar aura', card: 'Profile card', misc: 'Extra', 'gs:c4': 'Connect Four board', 'gs:pool': 'Pool table', 'gs:unoc': 'Uno cards', 'gs:unot': 'Uno table', 'gs:slots': 'Slots machine', 'gs:plinko': 'Plinko board', 'gs:chb': 'Chess board', 'gs:chp': 'Chess pieces' };
   const SH_SUB = {
-    name: 'The colour and effect of your name in chat.', title: 'A small tag that sits next to your name.', frame: 'An animated aura around your avatar.', card: 'The backdrop of your profile card.', misc: 'Handy one-off extras.',
+    name: 'The color and effect of your name in chat.', title: 'A small tag that sits next to your name.', frame: 'An animated aura around your avatar.', card: 'The backdrop of your profile card.', misc: 'Handy one-off extras.',
     'gs:c4': 'Change how your board looks. Only you see your style, and the rules never change.', 'gs:pool': 'Change how your table looks. Only you see your style, and the table, pockets and balls never change.',
+    'gs:chb': 'Change the colors of your chess board. Only you see your style, and nothing about the game changes.', 'gs:chp': 'A whole new set of chess pieces, drawn differently. Only you see your set.',
     'gs:unoc': 'Change how your cards look. Only you see your style.', 'gs:unot': 'Change how your Uno table looks. Only you see your style.'
   };
   const SH_SORT = [['price', 'Price, low to high'], ['priceh', 'Price, high to low'], ['rarity', 'Rarity']];
@@ -9166,6 +9280,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const box = el('div', null, 'shprev' + (big ? ' lbgsbig' : ''));
     if (it.gm === 'c4') box.append(c4Demo(c4Cls(it.id), true));
     else if (it.gm === 'unoc' || it.gm === 'unot') box.append(unoPreview(it.gm, it.id));
+    else if (it.gm === 'chb' || it.gm === 'chp') box.append(chsStylePreview(it.gm, it.id));
     else if (it.gm === 'pool') box.append(shPool(it.id, v, big));
     else if (it.gm === 'slots') box.append(slPreview(slThemeOf(it.id)));
     else if (it.gm === 'plinko') box.append(pkPreview(pkThemeOf(it.id)));
@@ -9208,7 +9323,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const eye = el('button', null, 'sheye'); eye.type = 'button'; eye.title = 'Preview'; eye.append(shIcon('eye')); eye.addEventListener('click', () => shPreviewModal(it, v)); pv.append(eye);
     const bd = el('div', null, 'shbd'); bd.append(el('b', it.n + (it.se ? ' · seasonal' : '')), el('p', it.d || '', 'shd'));
     if (it.vr) {
-      const row = el('div', null, 'shvar'); row.append(el('span', it.id === 'gs_pool_koi' ? 'Walls' : 'Colours'));
+      const row = el('div', null, 'shvar'); row.append(el('span', it.id === 'gs_pool_koi' ? 'Walls' : 'Colors'));
       it.vr.forEach(x => { const u = el('button', null, 'shdot' + (x[0] === v ? ' on' : '')); u.type = 'button'; u.title = x[1]; u.style.background = x[2]; u.addEventListener('click', () => shPickVar(it, x[0], redraw)); row.append(u); });
       bd.append(row);
     } else bd.append(el('div', null, 'shvar'));
@@ -9644,7 +9759,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
         rowEls[r].classList.toggle('shake', r === shake);
       }
       popAt = -1;
-      const bs = best(flipping() ? flipRow : undefined);   /* keep the new colours off the keyboard until the tiles have turned over */
+      const bs = best(flipping() ? flipRow : undefined);   /* keep the new colors off the keyboard until the tiles have turned over */
       Object.keys(keyEls).forEach(L => { const c = 'wdk' + (bs[L] ? ' w' + bs[L] : ''); if (keyEls[L].className !== c) keyEls[L].className = c; });
       const mk = flipping() ? '' : (wd ? 'x' + wd.x : '');
       if (msg.dataset.k !== mk) {
@@ -10075,7 +10190,7 @@ TH.koi.animD=(M,W,H)=>{let o='';
 const M = 44, W = 800, H = 400, VW = W + 2 * M, VH = H + 2 * M;
 const KEY = { '': 'hall', gs_pool_tavern: 'tavern', gs_pool_frost: 'frost', gs_pool_neon: 'night', gs_pool_sakura: 'sakura', gs_pool_circuit: 'circuit', gs_pool_steam: 'steam', gs_pool_deco: 'deco', gs_pool_gold: 'gold', gs_pool_galaxy: 'galaxy', gs_pool_volcano: 'lava', gs_pool_koi: 'koi' };
 const recolor = (fn, map) => fn ? function () { let s = fn.apply(this, arguments); Object.keys(map).forEach(k => { s = s.split(k).join(map[k]); }); return s; } : fn;
-/* the look a variant gives a style: a palette change plus a recolour of the style's own artwork */
+/* the look a variant gives a style: a palette change plus a recolor of the style's own artwork */
 const VARIANTS = {
   frost: { aurora: t => { t.felt = ['#cdeedd', '#8fd0b0', '#4fa585']; t.cush = '#3f8a6a'; t.diam = '#3f8a6a';
     t.feltD = (m, w, h) => '<g opacity=".5"><ellipse cx="' + (m + 250) + '" cy="' + (m + 130) + '" rx="260" ry="52" fill="#7dffc4" opacity=".4" transform="rotate(-14 ' + (m + 250) + ' ' + (m + 130) + ')"/><ellipse cx="' + (m + 560) + '" cy="' + (m + 270) + '" rx="280" ry="46" fill="#b79bff" opacity=".32" transform="rotate(12 ' + (m + 560) + ' ' + (m + 270) + ')"/></g>'; } },
@@ -10265,6 +10380,7 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
      read from the game itself, so a panel only appears when the game really has the data. */
   const FR_DOT = { c4: ['#ed4245', '#f6c933'], ttt: ['#35e1ff', '#ff3fa4'], ck: ['#e5484d', '#9aa0aa'], bs: ['#4fc3f7', '#ffb74d'], rps: ['#4fc3f7', '#ffb74d'], hang: ['#4fc3f7', '#ffb74d'] };
   const FR_HOW = {
+    ch: 'Move a piece by tapping it and then a square, or by dragging it. Checkmate the other king to win. Nobody sees how good a move was until the game ends, except a <b>Brilliant</b>.',
     c4: 'Click a column to drop a disc. First to connect <b>four</b> in a row, a column or a diagonal wins.',
     ttt: 'Take turns marking a square. Three in a row, a column or a diagonal wins.',
     ck: 'Pieces move diagonally. <b>Captures are required</b>, and a piece that reaches the far row becomes a king.',
@@ -10273,7 +10389,7 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
     hang: 'Guess letters one at a time. Too many wrong guesses and the drawing is finished.',
     bj: 'Get closer to <b>21</b> than the dealer without going over. The dealer draws until 17.',
     bjm: 'Everyone at the table plays the same dealer. Place a bet, then hit or stand. Beat the dealer to win.',
-    uno: 'Match the top card by colour or value. <b>Say UNO</b> when you have one card left.',
+    uno: 'Match the top card by color or value. <b>Say UNO</b> when you have one card left.',
     gofish: 'Ask another player for a rank you hold. If they have it you take the cards; if not, <b>go fish</b>. Collect books of four.',
     trivia: 'Five quick questions. Pick an answer; you have a 50/50 and a skip, once each.',
     guess: 'Guess the secret number. After each guess you are told higher or lower.',
@@ -10323,6 +10439,7 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
   function frCount(s, ch) { let n = 0; for (let i = 0; i < s.length; i++) if (s.charAt(i) === ch) n++; return n; }
   function frPanelsFor(g, view) {
     const out = [], t = g.t;
+    if (t === 'ch') return chfPanels(g, view);
     if (view !== 'game') { out.push(frHow(t)); return out; }
     if (t === 'c4' || t === 'ttt') out.push(frLog(g, 'Moves', 'Waiting for the first move.'));
     if (t === 'ck') {
@@ -10407,7 +10524,7 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
     let last = '';
     const update = (g, view) => {
       if (!g) return;
-      const solo = isSolo(g), key = JSON.stringify([g.ml, g.lg, g.b, g.sc, g.turn, g.st, g.p.map(p => p.u), g.bk, g.hc, g.gu, g.n, g.tr, g.bt, g.dir, g.sp ? frWatchers(g) : 0, view]) + me.uid;
+      const solo = isSolo(g), key = JSON.stringify([g.ml, g.lg, g.b, g.m, g.bq, g.do, g.sc, g.turn, g.st, g.p.map(p => p.u), g.bk, g.hc, g.gu, g.n, g.tr, g.bt, g.dir, g.sp ? frWatchers(g) : 0, view]) + me.uid;
       if (key === last) return; last = key;
       tags.innerHTML = ''; pills.innerHTML = '';
       tags.append(gh('span', 'ptag' + (g.rk ? ' rk' : ''), g.rk ? 'Ranked' : solo ? 'Solo' : g.mp ? g.p.length + ' players' : 'Casual'));
@@ -10580,7 +10697,7 @@ function seg7(d,x,y,on){const w=16,h=30,t=3.6;const P={a:`${x+2},${y} ${x+w-2},$
  </g>
  <rect id="${i}hit" x="380" y="146" width="132" height="354" fill="transparent" style="cursor:grab;touch-action:none"/>`;
   }
-  /* ---- Machine looks (Shop styles): the same machine, restyled. Neon, Gold and Retro rewrite colours and add trim to the static SVG. ---- */
+  /* ---- Machine looks (Shop styles): the same machine, restyled. Neon, Gold and Retro rewrite colors and add trim to the static SVG. ---- */
   function slGrad(s, i, name, stops, x2, y2) {
     return s.replace(new RegExp('<linearGradient id="' + i + name + '"[^>]*>[\\s\\S]*?</linearGradient>'), '<linearGradient id="' + i + name + '" x1="0" y1="0" x2="' + (x2 || '1') + '" y2="' + (y2 || '0') + '">' + stops.map(a => '<stop offset="' + a[0] + '" stop-color="' + a[1] + '"/>').join('') + '</linearGradient>');
   }
@@ -11548,7 +11665,7 @@ const ChessRules = (function () {
     for (let i = 0; i < 64; i++) { const c = this.b[i]; if (c && c.toUpperCase() !== 'K') { pcs.push(c.toUpperCase()); if (c.toUpperCase() === 'B') bishopsSq.push(((i & 7) + (i >> 3)) & 1); } }
     if (!pcs.length) return true;
     if (pcs.length === 1 && (pcs[0] === 'B' || pcs[0] === 'N')) return true;
-    if (pcs.every(p => p === 'B') && bishopsSq.every(x => x === bishopsSq[0])) return true;   // bishops that all run on one colour
+    if (pcs.every(p => p === 'B') && bishopsSq.every(x => x === bishopsSq[0])) return true;   // bishops that all run on one color
     return false;
   };
   Pos.prototype.repeats = function () { const k = this.keys[this.keys.length - 1]; let n = 0; for (const x of this.keys) if (x === k) n++; return n; };
@@ -11674,6 +11791,8 @@ const ChessCore = (function () {
   function winPct(cp) { return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1); }
   /** A line's score as win chance for the side to move. */
   function lineWin(l) { if (!l) return 50; if (l.mate !== null && l.mate !== undefined) return l.mate > 0 ? 100 : 0; return winPct(l.cp); }
+  /** Centipawns of a line from the side to move's point of view, kept to +-1500 (a forced mate counts as the most). */
+  function lineCp(l) { if (!l) return 0; if (l.mate !== null && l.mate !== undefined) return (l.mate > 0 ? 1 : -1) * (1500 - Math.min(50, Math.abs(l.mate)) * 10); return Math.max(-1500, Math.min(1500, l.cp || 0)); }
   /** Text for a score from White's point of view ("+1.4", "-0.3", "M3"). */
   function scoreText(l, turn) {
     if (!l) return '';
@@ -11831,17 +11950,26 @@ const ChessCore = (function () {
       if (after && after.over) wpAfter = after.over.result === '1/2-1/2' ? 50 : ((after.over.result === '1-0') === (side === 'w') ? 100 : 0);
       else if (after && after.lines.length) wpAfter = 100 - lineWin(after.lines[0]);
       else wpAfter = wpBest;
-      const isBest = bestL && bestL.pv[0] === uci;
+      let isBest = !!(bestL && bestL.pv[0] === uci);
       // when the played move is one of the top lines, its own value is known directly (more exact than the next position's search)
       let wpPlayed = wpAfter;
       if (before) { const own = before.lines.find(function (l) { return l.pv[0] === uci; }); if (own && !(after && after.over)) wpPlayed = Math.min(wpAfter + 3, Math.max(lineWin(own), wpAfter - 3)); if (own && isBest) wpPlayed = wpBest; }
-      const loss = Math.max(0, wpBest - wpPlayed);
+      // a move that is not the engine's first choice but is worth the same (within a few hundredths of a pawn) is as good as the best one
+      const cpBest = bestL ? lineCp(bestL) : 0, ownL = before && before.lines.find(function (l) { return l.pv[0] === uci; });
+      let cpPlayed = cpBest;
+      if (after && after.over) cpPlayed = after.over.result === '1/2-1/2' ? 0 : ((after.over.result === '1-0') === (side === 'w') ? 1500 : -1500);
+      else if (ownL) cpPlayed = lineCp(ownL);
+      else if (after && after.lines.length) cpPlayed = -lineCp(after.lines[0]);
+      if (!isBest && ownL && Math.abs(lineCp(ownL) - cpBest) <= 8 && !(after && after.over)) isBest = true;
+      let loss = Math.max(0, wpBest - wpPlayed);
+      // when one side is already far ahead the win chance barely moves, so a big drop in material would look harmless: use the pawns lost then
+      if (!isBest && (wpBest >= 88 || wpBest <= 12)) loss = Math.max(loss, Math.max(0, cpBest - cpPlayed) / 40);
       out.loss = loss; out.best = bestL ? bestL.pv[0] : null; out.wpBefore = wpBest; out.wpAfter = wpPlayed;
       out.acc = Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * loss) - 3.1669));
       if (bestL && bestL.mate) out.mate = bestL.mate;
       const book = !!openingAt(fens[i + 1]) && i < 24;
       let label;
-      if (isBest || loss < 0.5) label = 'best';
+      if (isBest) label = 'best';
       else if (loss <= 2) label = 'excellent';
       else if (loss <= 5) label = 'good';
       else if (loss <= 10) label = 'inacc';
@@ -12065,7 +12193,7 @@ const ChessCore = (function () {
   /* ===================================================================== CHESS: the screens
      Play the computer at any strength from 200 to 3190, with live move ratings, hints, takebacks, premoves and a full game review.
      Rules: ChessRules.  Engine and ratings: ChessCore.  Sounds and animation: FX.  Everything is saved to the account (record, settings, last 20 games). */
-  const CHS = { loaded: false, loading: false, prof: null, set: null, games: [], starts: [200, 400, 800, 1200, 1600], root: null, view: 'home', g: null, eng: null, engKind: 'lite', openP: null, rev: null, saveT: 0, ready: false };
+  const CHS = { loaded: false, loading: false, prof: null, set: null, games: [], fgames: [], starts: [200, 400, 800, 1200, 1600], root: null, view: 'home', g: null, eng: null, engKind: 'lite', openP: null, rev: null, saveT: 0, ready: false };
   const CHS_DEF = { premove: false, sound: true, anim: true, hints: true, takebacks: true, evalbar: true, rate: true, vol: 0.8, level: 800, color: 'r' };
   const CHS_LV = [['Newcomer', 200], ['Beginner', 400], ['Casual', 800], ['Learner', 1200], ['Club', 1600], ['Strong', 2200], ['Master', 2800], ['Max', 3190]];
   const CHS_START = [[200, 'New to chess', 'I am just learning how the pieces move'], [400, 'Beginner', 'I know the rules and play now and then'], [800, 'Intermediate', 'I play regularly and know some tactics'], [1200, 'Advanced', 'I have played a lot and know openings'], [1600, 'Expert', 'I play in tournaments or study the game']];
@@ -12089,7 +12217,7 @@ const ChessCore = (function () {
     CHS.loading = true;
     api('chessGet', {}).then(r => {
       CHS.loading = false;
-      if (r && r.ok) { CHS.loaded = true; CHS.prof = r.profile; CHS.set = (r.profile && r.profile.settings) || {}; CHS.games = r.games || []; if (r.starts) CHS.starts = r.starts; chsApplyFx(); if (CHS.view === 'home' || CHS.view === 'assess') chsRender(); }
+      if (r && r.ok) { CHS.loaded = true; CHS.prof = r.profile; CHS.set = (r.profile && r.profile.settings) || {}; CHS.games = r.games || []; CHS.fgames = r.fgames || []; if (r.starts) CHS.starts = r.starts; chsApplyFx(); if (CHS.view === 'home' || CHS.view === 'assess') chsRender(); }
       else if (CHS.root) { CHS.root.innerHTML = ''; CHS.root.append(chsH('div', 'chs-empty', 'Could not load chess. Try again in a moment.')); }
     }).catch(() => { CHS.loading = false; if (CHS.root && !CHS.loaded) { CHS.root.innerHTML = ''; const b = chsBtn('Try again', 'g', () => { chsRender(); chsLoad(true); }); CHS.root.append(chsH('div', 'chs-empty', 'Could not reach the server.'), b); } });
   }
@@ -12122,7 +12250,7 @@ const ChessCore = (function () {
     if (CHS.root.parentNode !== lbRoot) { lbRoot.innerHTML = ''; lbRoot.append(CHS.root); }
     if (!CHS.ready) { CHS.ready = true; chsRender(); chsLoad(); try { FX.preload(); } catch (e) {} chsOpenings(); }
   }
-  function lbChess() { chsMount(); }
+  function lbChess() { chsMount(); if (CHS.stale && CHS.loaded) { CHS.stale = false; chsLoad(true); } }
 
   function chsRender() {
     const root = CHS.root; if (!root) return;
@@ -12174,24 +12302,27 @@ const ChessCore = (function () {
     slider.addEventListener('input', () => { level = Number(slider.value); paint(); }); slider.addEventListener('change', () => chsSaveSet({ level: level }));
     paint();
     left.append(chsH('div', 'chs-foot', '* Levels under 1320 use limited depth and random slips, so they are approximate.'));
-    // colour
+    // color
     left.append(chsH('div', 'chs-lbl', 'Play as'));
     const seg = chsH('div', 'chs-seg'); [['w', 'White'], ['r', 'Random'], ['b', 'Black']].forEach(a => { const d = chsH('button', a[0] === color ? 'a' : '', a[1]); d.type = 'button'; d.addEventListener('click', () => { color = a[0]; seg.querySelectorAll('button').forEach(x => x.classList.remove('a')); d.classList.add('a'); chsSaveSet({ color: color }); }); seg.append(d); }); left.append(seg);
     // options
     left.append(chsH('div', 'chs-lbl', 'Options'));
     const opts = chsH('div', 'chs-opts'); left.append(opts);
-    [['hints', 'Hints', 'Show the best move and the engine\'s lines'], ['takebacks', 'Takebacks', 'Undo your last move'], ['evalbar', 'Evaluation bar', 'Who is ahead, as a bar beside the board'], ['rate', 'Rate my moves as I play', 'Brilliant, Great, Blunder and the rest'], ['premove', 'Premoves', 'Queue moves while the computer thinks']].forEach(a => opts.append(chsSwitch(a[0], a[1], a[2])));
+    [['hints', 'Hints', 'Show the best move and the engine\'s lines. Brilliants only count on your profile when this is off.'], ['takebacks', 'Takebacks', 'Undo your last move. Using one stops that game\'s Brilliants from counting.'], ['evalbar', 'Evaluation bar', 'Who is ahead, as a bar beside the board'], ['rate', 'Rate my moves as I play', 'Brilliant, Great, Blunder and the rest'], ['premove', 'Premoves', 'Queue moves while the computer thinks']].forEach(a => opts.append(chsSwitch(a[0], a[1], a[2])));
     const go = chsBtn('Play', 'g xl', () => chsStart(level, color), null); go.classList.add('chs-go'); left.append(go);
     left.append(chsH('div', 'chs-foot', 'Games against the computer are unrated. They never change your rating and give no coins or XP.'));
     // right: rating + settings + games
+    const fc = chsH('div', 'chs-card chs-friend'); right.append(fc);
+    fc.append(chsH('div', 'chs-eyebrow', 'Play a friend'), chsH('p', 'chs-fsub', 'Live games with a clock, rated or casual. Your rating changes only in rated games against other players.'));
+    const fgo = chsBtn('Challenge a friend', 'g', () => { if (typeof lbStartChess === 'function') lbStartChess(); }, 'plus'); fc.append(fgo);
     const rc = chsH('div', 'chs-card chs-rate'); right.append(rc);
     rc.append(chsH('div', 'chs-eyebrow', 'Your rating'));
-    const rr = chsH('div', 'chs-ratrow'); const num = chsH('div', 'chs-big', '0'); rr.append(num, chsH('div', 'chs-rsub', 'Rated games with friends are coming next. Your rating stays with your account on any device.')); rc.append(rr);
+    const rr = chsH('div', 'chs-ratrow'); const num = chsH('div', 'chs-big', '0'); rr.append(num, chsH('div', 'chs-rsub', 'Changes when you play rated games against friends. Your rating stays with your account on any device.')); rc.append(rr);
     FX.countTo(num, 0, p.rating, 700);
-    rc.append(chsH('div', 'chs-rec', '<span><b>' + p.wins + '</b> won</span><span><b>' + p.losses + '</b> lost</span><span><b>' + p.draws + '</b> drawn</span><span>Peak <b>' + (p.peak || p.rating) + '</b></span>'));
-    const sc = chsH('div', 'chs-card'); right.append(sc); sc.append(chsH('div', 'chs-eyebrow', 'Sound and motion'));
+    rc.append(chsH('div', 'chs-rec', '<span><b>' + p.wins + '</b> won</span><span><b>' + p.losses + '</b> lost</span><span><b>' + p.draws + '</b> drawn</span><span>Peak <b>' + (p.peak || p.rating) + '</b></span>' + (p.brl ? '<span><b>' + p.brl + '</b> Brilliant' + (p.brl === 1 ? '' : 's') + '</span>' : '')));
+    const sc = chsH('div', 'chs-card'); right.append(sc); sc.append(chsH('div', 'chs-eyebrow', 'Profile, sound and motion'));
     const so = chsH('div', 'chs-opts'); sc.append(so);
-    so.append(chsSwitch('sound', 'Sound effects', 'Moves, captures, checks and the Brilliant sound'), chsSwitch('anim', 'Animations', 'Turned off automatically if your device asks for reduced motion'));
+    so.append(chsSwitch('showprof', 'Show my chess on my profile', 'Your rating, record and Brilliant count. Off until you turn it on'), chsSwitch('sound', 'Sound effects', 'Moves, captures, checks and the Brilliant sound'), chsSwitch('anim', 'Animations', 'Turned off automatically if your device asks for reduced motion'));
     const vr = chsH('div', 'chs-vol', '<span>Volume</span>'); const vol = chsH('input', 'chs-range small'); vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = Math.round((s.vol === undefined ? 0.8 : s.vol) * 100); vol.style.setProperty('--p', vol.value + '%');
     vol.addEventListener('input', () => { vol.style.setProperty('--p', vol.value + '%'); FX.configure({ vol: vol.value / 100 }); });
     vol.addEventListener('change', () => { chsSaveSet({ vol: vol.value / 100 }); FX.play('move'); }); vr.append(vol); so.append(vr);
@@ -12205,6 +12336,10 @@ const ChessCore = (function () {
     gc.append(chsH('div', 'chs-eyebrow', 'Recent games'));
     if (!CHS.games.length) gc.append(chsH('div', 'chs-none', 'Your last 20 games against the computer are saved here so you can review them from any device.'));
     CHS.games.forEach(gm => gc.append(chsGameRow(gm)));
+    if (CHS.fgames && CHS.fgames.length) {
+      const ff = chsH('div', 'chs-card'); right.append(ff); ff.append(chsH('div', 'chs-eyebrow', 'Games with friends'));
+      CHS.fgames.forEach(gm => ff.append(chsFriendRow(gm)));
+    }
     right.append(chsH('div', 'chs-foot chs-credit', 'Engine: Stockfish (GPLv3). Pieces: "cburnett" by Colin M.L. Burnett (GPLv2+). Opening names: lichess chess-openings (CC0).'));
     FX.enter(wrap, { y: 8 });
   }
@@ -12213,6 +12348,14 @@ const ChessCore = (function () {
     row.innerHTML = '<span class="t"><b>' + title + '</b><small>' + sub + '</small></span><span class="chs-swt' + (on ? ' on' : '') + '"></span>';
     row.addEventListener('click', e => { e.preventDefault(); const v = !chsSet()[key]; chsSaveSet({ [key]: v }); row.querySelector('.chs-swt').classList.toggle('on', v); if (typeof G !== 'undefined' && G) chsAfterSettingChange(key); });
     return row;
+  }
+  function chsFriendRow(gm) {
+    const r = chsH('div', 'chs-grow');
+    const mine = gm.color === 'w' ? '1-0' : '0-1', res = gm.result === mine ? 'Won' : gm.result === '1/2-1/2' ? 'Drawn' : 'Lost';
+    const rt = gm.rated ? (gm.delta > 0 ? ' · +' + gm.delta : gm.delta < 0 ? ' · −' + Math.abs(gm.delta) : ' · ±0') + ' rating' : ' · casual';
+    r.innerHTML = '<span class="chs-res ' + res.toLowerCase() + '">' + res + '</span><span class="m"><b>vs ' + chsEsc(gm.opp) + '</b><small>' + Math.ceil(gm.plies / 2) + ' moves' + rt + (gm.tc && CHF_TC[gm.tc] ? ' · ' + CHF_TC[gm.tc] : '') + ' · ' + chsWhen(gm.time) + '</small></span>';
+    const rv = chsBtn('Review', '', () => { rv.disabled = true; api('chessGetFriendGame', { id: gm.id }).then(x => { if (x && x.ok) chsReviewOpen({ id: x.game.id, moves: x.game.moves.split(' ').filter(String), color: x.game.color, level: 0, result: x.game.result, time: x.game.time, vsComputer: false, opp: x.game.opp, meName: x.game.me }); else { toast('Could not open that game.'); rv.disabled = false; } }).catch(() => { toast('Could not reach the server.'); rv.disabled = false; }); });
+    rv.classList.add('sm'); r.append(rv); return r;
   }
   function chsGameRow(gm) {
     const r = chsH('div', 'chs-grow');
@@ -12230,7 +12373,7 @@ const ChessCore = (function () {
   function chsPieceSrc(c) { return CH_SVG[(c === c.toUpperCase() ? 'w' : 'b') + c.toUpperCase()]; }
   function chsMakeBoard(o) {
     o = o || {};
-    const B = { flipped: !!o.flipped, pcs: new Map(), hlList: [], dotList: [], arrowList: [], bd: null, fenNow: '' };
+    const B = { flipped: !!o.flipped, pcs: new Map(), hlList: [], dotList: [], arrowList: [], bd: null, fenNow: '', marks: new Map(), uarrows: [], rd: null };
     const el = chsH('div', 'chs-board'), sqs = chsH('div', 'chs-sqs'), hl = chsH('div', 'chs-hl'), pl = chsH('div', 'chs-pcs'), ar = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), fx = chsH('div', 'chs-fx'), bdl = chsH('div', 'chs-bdl');
     ar.setAttribute('viewBox', '0 0 800 800'); ar.setAttribute('class', 'chs-arrows');
     el.append(sqs, hl, pl, ar, bdl, fx);
@@ -12253,11 +12396,11 @@ const ChessCore = (function () {
     function place(img, i) { const p = B.pct(i); img.style.left = p.x + '%'; img.style.top = p.y + '%'; }
     B.flip = function (v) { B.flipped = v === undefined ? !B.flipped : !!v; drawSquares(); B.pcs.forEach((o, i) => { o.el.classList.remove('anim'); place(o.el, i); }); B.drawHl(); B.drawArrows(); B.placeBadge(); };
     function addPiece(i, c) {
-      const img = chsH('img', 'chs-pc'); img.draggable = false; img.src = chsPieceSrc(c); img.alt = ''; place(img, i); pl.append(img); B.pcs.set(i, { el: img, ch: c }); return img;
+      const img = chsH('img', 'chs-pc ' + (c === c.toUpperCase() ? 'pw' : 'pb')); img.draggable = false; img.src = chsPieceSrc(c); img.alt = ''; place(img, i); pl.append(img); B.pcs.set(i, { el: img, ch: c }); return img;
     }
     /** Shows a position without any motion. */
     B.setFen = function (fen) {
-      B.fenNow = fen; const b = ChessRules.fromFen(fen).b;
+      B.clearMarks(); B.fenNow = fen; const b = ChessRules.fromFen(fen).b;
       B.pcs.forEach(o => o.el.remove()); B.pcs.clear();
       for (let i = 0; i < 64; i++) if (b[i]) addPiece(i, b[i]);
     };
@@ -12270,7 +12413,7 @@ const ChessCore = (function () {
     };
     /** Animates a move object ({from,to,piece,cap,promo,ep,castle}) that was just played; `after` is the position after it. */
     B.move = function (m, after, animate) {
-      const mover = B.pcs.get(m.from);
+      B.clearMarks(); const mover = B.pcs.get(m.from);
       if (!mover) { B.setFen(after); return null; }
       const cs = m.ep ? (m.to + (m.piece === 'P' ? -8 : 8)) : m.to;
       const gone = B.pcs.get(cs); if (gone && cs !== m.from) { gone.el.remove(); B.pcs.delete(cs); }
@@ -12284,10 +12427,11 @@ const ChessCore = (function () {
       setTimeout(() => { mover.el.style.zIndex = ''; B.sync(after); B.pcs.forEach(o => o.el.classList.remove('anim')); }, animate && FX.animOn() ? 190 : 0);
       B.fenNow = after; return mover.el;
     };
-    /** Squares to colour: [{ sq, cls }] (cls: last, sel, check, pre). */
+    /** Squares to color: [{ sq, cls }] (cls: last, sel, check, pre). */
     B.setHl = function (list) { B.hlList = list || []; B.drawHl(); };
     B.drawHl = function () {
       hl.innerHTML = '';
+      B.marks.forEach((c, sq) => { const d = chsH('div', 'chs-h mk'); const p = B.pct(sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; d.style.background = c; hl.append(d); });
       B.hlList.forEach(h => { const d = chsH('div', 'chs-h ' + h.cls); const p = B.pct(h.sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; hl.append(d); });
       B.dotList.forEach(h => { const d = chsH('div', 'chs-h ' + (h.cap ? 'chs-rng' : 'chs-dt')); const p = B.pct(h.sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; d.innerHTML = '<i></i>'; hl.append(d); });
     };
@@ -12296,7 +12440,8 @@ const ChessCore = (function () {
     B.setArrows = function (list) { B.arrowList = list || []; B.drawArrows(); };
     B.drawArrows = function () {
       let h = '';
-      B.arrowList.forEach(a => {
+      const arrows = B.uarrows.concat(B.arrowList); if (B.rd && B.rd.to !== undefined && B.rd.to !== B.rd.from) arrows.push({ from: B.rd.from, to: B.rd.to, color: B.rd.color });
+      arrows.forEach(a => {
         const x1 = col(a.from) * 100 + 50, y1 = row(a.from) * 100 + 50, x2 = col(a.to) * 100 + 50, y2 = row(a.to) * 100 + 50, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hd = 34, w = 11;
         const ex = x2 - ux * hd, ey = y2 - uy * hd, sx = x1 + ux * 16, sy = y1 + uy * 16, nx = -uy, ny = ux;
         h += '<g fill="' + a.color + '" opacity=".88"><polygon points="' + (sx + nx * w) + ',' + (sy + ny * w) + ' ' + (ex + nx * w) + ',' + (ey + ny * w) + ' ' + (ex + nx * 24) + ',' + (ey + ny * 24) + ' ' + x2 + ',' + y2 + ' ' + (ex - nx * 24) + ',' + (ey - ny * 24) + ' ' + (ex - nx * w) + ',' + (ey - ny * w) + ' ' + (sx - nx * w) + ',' + (sy - ny * w) + '"/></g>';
@@ -12313,6 +12458,41 @@ const ChessCore = (function () {
     };
     B.placeBadge = function () { if (!B.bd) return; const p = B.pct(B.bd.sq); B.bd.el.style.left = (p.x + 12.5 * 0.58) + '%'; B.bd.el.style.top = (p.y - 12.5 * 0.1) + '%'; };
     B.clearFx = function () { fx.innerHTML = ''; };
+    /* ---- your own squares and arrows: right-click a square to color it, right-drag to draw an arrow. Shift = green, Ctrl = yellow, Alt = blue.
+       On a phone: press and hold, then drag. A left-click, or any move, clears them. */
+    const MK = { red: '#e0443e', green: '#5fb34d', yellow: '#e8b830', blue: '#3f86d8' };
+    B.hasMarks = () => B.marks.size > 0 || B.uarrows.length > 0;
+    B.clearMarks = function () { if (!B.hasMarks() && !B.rd) return; B.marks.clear(); B.uarrows = []; B.rd = null; B.drawHl(); B.drawArrows(); };
+    const colOf = e => e.shiftKey ? MK.green : (e.ctrlKey || e.metaKey) ? MK.yellow : e.altKey ? MK.blue : MK.red;
+    let hold = null;
+    const startRd = (e, sq) => { B.rd = { from: sq, to: sq, color: colOf(e), pid: e.pointerId }; try { el.setPointerCapture(e.pointerId); } catch (x) {} };
+    el.addEventListener('pointerdown', e => {
+      if (e.button === 0 && e.pointerType !== 'touch' && B.hasMarks()) B.clearMarks();
+      if (e.button === 2) { const sq = B.sqAt(e.clientX, e.clientY); if (sq >= 0) { e.preventDefault(); startRd(e, sq); } return; }
+      if (e.pointerType === 'touch') {
+        if (B.hasMarks()) B.clearMarks();
+        const sq = B.sqAt(e.clientX, e.clientY); if (sq < 0) return;
+        hold = { x: e.clientX, y: e.clientY, e: e, sq: sq, t: setTimeout(() => { if (!hold) return; hold.on = true; try { navigator.vibrate && navigator.vibrate(12); } catch (x) {} startRd(hold.e, sq); B.drawArrows(); }, 450) };
+      }
+    });
+    el.addEventListener('pointermove', e => {
+      if (hold && !hold.on && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 9) { clearTimeout(hold.t); hold = null; }
+      if (!B.rd || B.rd.pid !== e.pointerId) return;
+      e.stopImmediatePropagation(); const sq = B.sqAt(e.clientX, e.clientY); if (sq >= 0 && sq !== B.rd.to) { B.rd.to = sq; B.drawArrows(); }
+    });
+    const endRd = e => {
+      if (hold) { clearTimeout(hold.t); hold = null; }
+      if (!B.rd || B.rd.pid !== e.pointerId) return;
+      e.stopImmediatePropagation(); const d = B.rd; B.rd = null; const sq = B.sqAt(e.clientX, e.clientY), to = sq >= 0 ? sq : d.to;
+      if (e.type === 'pointercancel') { B.drawArrows(); return; }
+      if (to === d.from) { if (B.marks.get(d.from) === d.color) B.marks.delete(d.from); else B.marks.set(d.from, d.color); B.drawHl(); B.drawArrows(); return; }
+      const i = B.uarrows.findIndex(a => a.from === d.from && a.to === to);
+      if (i >= 0) { const same = B.uarrows[i].color === d.color; B.uarrows.splice(i, 1); if (!same) B.uarrows.push({ from: d.from, to: to, color: d.color }); }
+      else B.uarrows.push({ from: d.from, to: to, color: d.color });
+      B.drawArrows();
+    };
+    el.addEventListener('pointerup', endRd); el.addEventListener('pointercancel', endRd);
+    el.addEventListener('contextmenu', e => e.preventDefault());
     drawSquares();
     return B;
   }
@@ -12325,7 +12505,7 @@ const ChessCore = (function () {
   function chsStart(level, color) {
     const R = ChessRules, me_ = color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     chsApplyFx(); FX.preload();
-    G = { me: me_, level: level, pos: R.fromFen(R.START_FEN), fens: [R.START_FEN], ucis: [], sans: [], ev: [], ratings: {}, premoves: [], sel: -1, targets: [], busy: false, over: null, token: 1, bg: null, bgP: null, hint: null, saved: false, last: null, openName: '', brilliantUntil: 0, startedAt: Date.now(), cheat: false, pendingProm: null };
+    G = { me: me_, level: level, pos: R.fromFen(R.START_FEN), fens: [R.START_FEN], ucis: [], sans: [], ev: [], ratings: {}, premoves: [], sel: -1, targets: [], busy: false, over: null, token: 1, bg: null, bgP: null, hint: null, saved: false, clean: !chsSet().hints, dirty: chsSet().hints ? 'hints were on' : '', brl: 0, brlAny: 0, last: null, openName: '', brilliantUntil: 0, startedAt: Date.now(), cheat: false, pendingProm: null };
     CHS.view = 'play'; chsBuildPlay(); chsOpenings().then(() => chsUpdateOpening());
     G.loading = true; chsStatus('Loading the chess engine…');
     chsEngine('lite').start().then(() => { G.loading = false; FX.play('start'); chsStatus(''); chsAfterMove(true); }).catch(() => { chsStatus('The chess engine could not load. Check that the chess folder was uploaded next to index.html.'); });
@@ -12466,19 +12646,21 @@ const ChessCore = (function () {
     }).catch(() => null);
     return G.bgP;
   }
+  function chsDirty(why) { if (G && G.clean) { G.clean = false; G.dirty = why; } }
   function chsHint() {
     if (!chsMyTurn()) return;
+    chsDirty('you used a hint');
     if (G.hint) { G.hint = null; chsBanner(''); chsDrawHl(); return; }
     const go = () => { const l = G.bg && G.bg.lines && G.bg.lines[0]; if (!l) { chsBanner('<b>Still thinking…</b> try again in a second.'); return; } const u = l.pv[0], m = G.pos.fromUci(u); if (!m) return; G.hint = { from: m.from, to: m.to }; chsDrawHl(); chsBanner('<b>Hint</b><span>' + ChessCore.explain(G.pos, u, G.bg.lines) + '</span>', 'hint'); };
     if (G.bg && G.bg.lines && G.bg.lines.length) go(); else { chsBg(); chsBanner('<b>Looking for a good move…</b>'); setTimeout(go, 900); }
   }
-  function chsCheat() { G.cheatOn = true; chsDrawLines(); if (!G.bg || !G.bg.lines.length) chsBg(); chsHint(); }
+  function chsCheat() { chsDirty('the owner Best move tool was used'); G.cheatOn = true; chsDrawLines(); if (!G.bg || !G.bg.lines.length) chsBg(); chsHint(); }
 
   /* ---- input: tap, tap-tap, drag, premoves */
   function chsBindBoard(B) {
     let drag = null;
     B.el.addEventListener('pointerdown', e => {
-      if (!G || G.over || G.loading || e.button === 2) { if (e.button === 2) chsClearPremoves(); return; }
+      if (!G || G.over || G.loading || e.button === 2) return;
       if (G.pendingProm) { chsCancelProm(); return; }
       const sq = B.sqAt(e.clientX, e.clientY); if (sq < 0) return;
       const mine = chsMyTurn(), pre = !mine && chsSet().premove && G.pos.turn !== G.me && !G.over;
@@ -12495,7 +12677,7 @@ const ChessCore = (function () {
     B.el.addEventListener('pointermove', e => {
       if (!drag) return;
       if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
-      if (!drag.moved) { drag.moved = true; const g = drag.el.cloneNode(); g.className = 'chs-pc drag'; g.style.width = (B.el.clientWidth / 8) + 'px'; document.body.append(g); drag.ghost = g; drag.el.style.opacity = '.3'; }
+      if (!drag.moved) { drag.moved = true; const g = drag.el.cloneNode(); g.className = 'chs-pc drag ' + (drag.el.classList.contains('pb') ? 'pb' : 'pw'); g.style.width = (B.el.clientWidth / 8) + 'px'; document.body.append(g); drag.ghost = g; drag.el.style.opacity = '.3'; }
       const w = B.el.clientWidth / 8; drag.ghost.style.left = (e.clientX - w / 2) + 'px'; drag.ghost.style.top = (e.clientY - w / 2) + 'px';
     });
     const end = e => {
@@ -12512,10 +12694,11 @@ const ChessCore = (function () {
   /* Premoves follow the rules of "where could this piece go once the opponent has replied?": pieces ignore what stands in their way,
      and a square held by your own piece is allowed (it may be captured, and you want to recapture). The move is checked for real,
      against the real position, at the moment it is played. */
-  function chsProj() {
-    const b = G.pos.b.slice(), me = G.me, W = me === 'w'; let cr = G.pos.cr;
+  function chsProj(S) {
+    S = S || G;
+    const b = S.pos.b.slice(), me = S.me, W = me === 'w'; let cr = S.pos.cr;
     const mine = c => c && ((c === c.toUpperCase()) === W);
-    G.premoves.forEach(pm => {
+    S.premoves.forEach(pm => {
       const c = b[pm.from]; if (!mine(c)) return; const t = c.toLowerCase(), f0 = pm.from & 7, r0 = pm.from >> 3, f1 = pm.to & 7, r1 = pm.to >> 3;
       if (t === 'p' && f0 !== f1 && !b[pm.to]) { const cs = pm.to + (W ? -8 : 8); if (b[cs] && b[cs].toLowerCase() === 'p' && !mine(b[cs])) b[cs] = ''; }
       if (t === 'k') { if (Math.abs(f1 - f0) === 2) { const home = W ? 0 : 56; if (f1 > f0) { b[home + 5] = b[home + 7]; b[home + 7] = ''; } else { b[home + 3] = b[home]; b[home] = ''; } } cr &= W ? ~3 : ~12; }
@@ -12524,8 +12707,9 @@ const ChessCore = (function () {
     });
     return { b: b, cr: cr, turn: me };
   }
-  function chsPreTargets(view, from) {
-    const b = view.b, c = b[from], W = G.me === 'w'; if (!c) return [];
+  function chsPreTargets(view, from, S) {
+    S = S || G;
+    const b = view.b, c = b[from], W = S.me === 'w'; if (!c) return [];
     const mine = x => x && ((x === x.toUpperCase()) === W), enemy = x => x && !mine(x), out = [], f = from & 7, r = from >> 3;
     const add = (ff, rr) => { if (ff < 0 || ff > 7 || rr < 0 || rr > 7) return; const to = rr * 8 + ff; if (to !== from) out.push({ from: from, to: to, cap: !!enemy(b[to]) }); };
     const t = c.toLowerCase();
@@ -12577,6 +12761,7 @@ const ChessCore = (function () {
   async function chsUserMove(m) {
     if (!chsMyTurn()) return;
     const tok = G.token, s = chsSet(), idx = G.ucis.length;
+    if (s.hints) chsDirty('hints were on');
     G.busy = true; G.hint = null; chsBanner(''); G.B.setBadge(null);
     if (G.fx) { try { G.fx.clear(); } catch (e) {} G.fx = null; }
     const piece = chsApplyMove(m, true); chsDrawHl(); chsUpdateCtl();
@@ -12600,7 +12785,7 @@ const ChessCore = (function () {
     } else { try { CHS.eng && CHS.eng.stop(); } catch (e) {} G.bg = null; }
     let hold = 0;
     if (out) {
-      if (out.label === 'brilliant') { hold = chsBrilliant(m, piece); }
+      if (out.label === 'brilliant') { G.brlAny++; if (G.clean) G.brl++; hold = chsBrilliant(m, piece); }
       else { G.B.setBadge(m.to, out.label, true); if (out.label === 'great') FX.play('great'); else if (out.label === 'mistake') FX.play('mistake'); else if (out.label === 'blunder') FX.play('blunder'); }
     }
     // the computer's reply
@@ -12646,6 +12831,7 @@ const ChessCore = (function () {
   }
   function chsTakeback() {
     if (!chsMyTurn() || G.ucis.length < (G.me === 'w' ? 2 : 3)) return;
+    chsDirty('you used a takeback');
     G.token++; try { CHS.eng.stop(); } catch (e) {}
     const keep = G.ucis.slice(0, G.ucis.length - 2), rep = ChessRules.replay(keep, ChessRules.START_FEN);
     G.ucis = keep; G.sans = rep.sans; G.fens = rep.fens; G.pos = rep.pos;
@@ -12665,9 +12851,11 @@ const ChessCore = (function () {
     const why = { checkmate: 'by checkmate', resign: 'by resignation', stalemate: 'by stalemate', insufficient: 'by insufficient material', fifty: 'by the fifty-move rule', threefold: 'by repetition' }[st.why] || '';
     FX.play(won ? 'win' : draw ? 'draw' : 'lose');
     chsBanner('<b>' + (draw ? 'Draw' : won ? 'You won' : 'You lost') + '</b><span>' + (draw ? 'The game is drawn ' + why + '.' : (won ? 'Well played ' : 'The computer won ') + why + '.') + '</span>', won ? 'win' : draw ? 'draw' : 'lose');
+    const cap_ = Math.floor(G.ucis.length / 4), counted = G.clean ? Math.min(G.brl, cap_) : 0;
+    if (G.brlAny) { const b = G.dom.banner; const note = chsH('span', null, G.clean ? (counted + ' Brilliant move' + (counted === 1 ? '' : 's') + ' counted.') : 'Brilliants do not count this game: ' + G.dirty + '.'); b.append(note); }
     chsStatus(''); chsDrawCtl(); chsDrawMoves();
     if (G.ucis.length) {
-      const g = G; api('chessSaveGame', { moves: g.ucis.join(' '), result: st.result, level: g.level, color: g.me, opening: (ChessCore.openingOf(g.fens) || {}).name || '' }).then(r => {
+      const g = G; api('chessSaveGame', { moves: g.ucis.join(' '), result: st.result, level: g.level, color: g.me, opening: (ChessCore.openingOf(g.fens) || {}).name || '', brl: g.clean ? g.brl : 0, clean: !!g.clean }).then(r => {
         if (r && r.ok) { CHS.games = r.games || CHS.games; g.savedId = r.id; if (CHS.prof) { CHS.prof.games++; if (won) CHS.prof.wins++; else if (draw) CHS.prof.draws++; else CHS.prof.losses++; } }
       }).catch(() => {});
     }
@@ -12711,8 +12899,9 @@ const ChessCore = (function () {
     const w = chsH('div', 'chs-play chs-rev'); root.append(w);
     const col = chsH('div', 'chs-pcol'), side = chsH('div', 'chs-side'); w.append(col, side);
     const mine = game.color, oppC = mine === 'w' ? 'b' : 'w', lvl = game.level ? chsEloText(game.level) : '';
-    const top = chsH('div', 'chs-pbar', '<span class="chs-av" style="background:#4a4f5c">🖥</span><span class="chs-pn"><b>Computer <em class="chs-rt">' + lvl + '</em></b></span><span class="chs-acc" data-s="' + oppC + '"></span>');
-    const myName = (typeof me !== 'undefined' && (me.display || me.name)) || 'You';
+    const oppName = game.vsComputer === false && game.opp ? chsEsc(game.opp) : 'Computer';
+    const top = chsH('div', 'chs-pbar', '<span class="chs-av" style="background:#4a4f5c">' + (game.vsComputer === false ? chsEsc(oppName.slice(0, 1).toUpperCase()) : '🖥') + '</span><span class="chs-pn"><b>' + oppName + (lvl ? ' <em class="chs-rt">' + lvl + '</em>' : '') + '</b></span><span class="chs-acc" data-s="' + oppC + '"></span>');
+    const myName = (game.meName) || (typeof me !== 'undefined' && (me.display || me.name)) || 'You';
     const bot = chsH('div', 'chs-pbar', '<span class="chs-av" style="background:#5b6cbf">' + String(myName).slice(0, 1).toUpperCase() + '</span><span class="chs-pn"><b>' + String(myName).replace(/[<>&]/g, '') + '</b></span><span class="chs-acc" data-s="' + mine + '"></span>');
     const brow = chsH('div', 'chs-brow noeval'), B = chsMakeBoard({ flipped: mine === 'b' }); brow.append(B.el); S.B = B;
     const ctl = chsH('div', 'chs-rctl');
@@ -12769,7 +12958,7 @@ const ChessCore = (function () {
   function chsRevDrawHead() {
     const S = CHS.rev, g = S.game, h = S.head; h.innerHTML = '';
     const mine = g.color === 'w' ? '1-0' : '0-1', res = g.result === mine ? 'You won' : g.result === '1/2-1/2' ? 'Drawn' : g.result === '*' ? 'Unfinished' : 'You lost';
-    h.append(chsH('div', 'chs-eyebrow', 'Game review'), chsH('div', 'chs-rtitle', '<b>' + res + '</b><span>vs computer ' + (g.level ? chsEloText(g.level) : '') + ' · ' + Math.ceil(S.ucis.length / 2) + ' moves · ' + chsWhen(g.time) + '</span>'));
+    h.append(chsH('div', 'chs-eyebrow', 'Game review'), chsH('div', 'chs-rtitle', '<b>' + res + '</b><span>' + (g.vsComputer === false ? 'vs ' + chsEsc(g.opp || 'a friend') : 'vs computer ' + (g.level ? chsEloText(g.level) : '')) + ' · ' + Math.ceil(S.ucis.length / 2) + ' moves · ' + chsWhen(g.time) + '</span>'));
     if (!S.cl) { h.append(chsH('div', 'chs-none', 'Rating the moves…')); return; }
     const rings = chsH('div', 'chs-rings');
     [['w', 'White'], ['b', 'Black']].forEach(a => {
@@ -12850,7 +13039,558 @@ const ChessCore = (function () {
     const txt = { brilliant: 'a brilliant move', great: 'a great move, the only one that keeps the position', best: 'the best move', excellent: 'an excellent move', good: 'a good move', book: 'a book move', inacc: 'an inaccuracy', mistake: 'a mistake', blunder: 'a blunder' }[r.label];
     n.innerHTML = '<i class="chs-ico big" style="--c:' + L[0] + '">' + L[1] + '</i><span class="t"><b>' + num + ' ' + r.san + '</b> is ' + txt + '.' + extra + '</span>' + (S.scores && S.scores[i] ? '<span class="sc">' + S.scores[i].replace('-', '−') + '</span>' : '');
   }
+
+  /* ===================================================================== CHESS: playing a friend
+     RENDER.ch draws a friend game inside the games lobby frame. The board is built once per game card and kept (the card body is rebuilt
+     on every update), the server checks every move and runs the clocks, and nobody sees how good a move was until the game is over,
+     except a Brilliant, which is found by the mover's own browser and announced to everyone at once. */
+  const CHF_TC = { tc5: '5 min', tc10: '10 min', tc1510: '15 | 10' };
+  let chfSkew = 0;                                     // this device's clock minus the server's, learned from our own moves
+  const chfSq = u => 'abcdefgh'.indexOf(u.charAt(0)) + 8 * (u.charCodeAt(1) - 49);
+  const chfEsc = t => String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  function chfClockText(ms) {
+    if (ms === null || ms === undefined) return '';
+    if (ms < 20000) return '0:' + String(Math.floor(ms / 1000)).padStart(2, '0') + '.' + Math.floor((ms % 1000) / 100);
+    const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function chfLeft(g, i) {
+    if (!g.tm) return null;
+    let ms = g.tm[i];
+    if (g.st === 'play' && g.turn === i && g.lt) ms -= Math.max(0, Date.now() - chfSkew - g.lt);
+    return Math.max(0, ms);
+  }
+  /** Talks to the server without the toast and the optimistic update that `gameAct` does (flags, draw answers, Brilliant reports). */
+  function chfRaw(c, act, args) {
+    return api('gameAction', { id: c.id, act: act, args: args || {} }).then(r => {
+      if (r && r.ok && r.text) { const m = c.m; m.text = r.text; m.edited = r.edited; editSince = Math.max(editSince || 0, r.edited || 0); c.update(m); }
+      return r;
+    });
+  }
+
+  function chfMake(c, g) {
+    const v = { init: 0, pos: null, ply: 0, ucis: [], me: 'w', pi: -1, flipped: null, sel: -1, targets: [], premoves: [], last: null, prom: null, shownBr: {}, badge: null, prevSt: null, tick: 0, gone: 0, flagAt: 0, offSig: '', banKind: '', rq: Promise.resolve(), g: g, hint: null };
+    v.wrap = chsH('div', 'chs chf');
+    const top = chsH('div', 'chs-pbar'), bot = chsH('div', 'chs-pbar');
+    v.top = top; v.bot = bot;
+    v.B = chsMakeBoard({ flipped: false });
+    const brow = chsH('div', 'chs-brow noeval'); brow.append(v.B.el);
+    v.st = chsH('div', 'chf-st'); v.ban = chsH('div', 'chs-banner'); v.ctl = chsH('div', 'chf-ctl');
+    v.wrap.append(top, brow, bot, v.st, v.ban, v.ctl);
+    v.wrap.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.chs-board')) e.preventDefault(); });
+    v.wrap.addEventListener('pointerdown', () => { try { unlockAudio(); } catch (e) {} }, { passive: true });
+    chfBind(c, v);
+    return v;
+  }
+
+  function chfBar(el, g, i, v) {                       // one player's bar: avatar, name, captured pieces, clock
+    const p = g.p[i] || { n: '?' }, mineBar = v.pi === i;
+    el.innerHTML = '<span class="chs-av" style="background:' + (mineBar ? '#5b6cbf' : '#4a4f5c') + '">' + chfEsc(String(p.n || '?').slice(0, 1).toUpperCase()) + '</span>' +
+      '<span class="chs-pn"><b>' + chfEsc(p.n) + '<em class="chs-rt">' + (i === 0 ? 'White' : 'Black') + '</em></b><span class="chs-cap"></span></span>' + (g.tm ? '<span class="chf-clk" data-i="' + i + '"></span>' : '');
+  }
+  function chfCaps(v) {
+    const have = { w: { P: 0, N: 0, B: 0, R: 0, Q: 0 }, b: { P: 0, N: 0, B: 0, R: 0, Q: 0 } }, full = { P: 8, N: 2, B: 2, R: 2, Q: 1 }, val = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
+    v.pos.b.forEach(ch => { if (ch && ch.toUpperCase() !== 'K') have[ch === ch.toUpperCase() ? 'w' : 'b'][ch.toUpperCase()]++; });
+    const lost = { w: [], b: [] }, score = { w: 0, b: 0 };
+    ['w', 'b'].forEach(s => 'QRBNP'.split('').forEach(p => { for (let k = have[s][p]; k < full[p]; k++) { lost[s].push(p); score[s === 'w' ? 'b' : 'w'] += val[p]; } }));
+    ['w', 'b'].forEach((side, idx) => {
+      const bar = idx === 0 ? v.barW : v.barB, cap = bar && bar.querySelector('.chs-cap'); if (!cap) return;
+      cap.innerHTML = ''; const opp = side === 'w' ? 'b' : 'w';
+      lost[opp].forEach(p => { const im = chsH('img'); im.src = CH_SVG[opp + p]; cap.append(im); });
+      const d = score[side] - score[opp]; if (d > 0) cap.append(chsH('span', null, '+' + d));
+    });
+  }
+
+  function chfSync(c, v, g) {
+    const R = ChessRules, B = v.B, pi = myIdx(g), ucis = g.m ? g.m.split(' ').filter(String) : [];
+    v.g = g; v.pi = pi; v.me = pi === 1 ? 'b' : 'w';
+    if (!CHS.loaded) chsLoad();
+    if (v.flipped !== (pi === 1)) { v.flipped = pi === 1; B.flip(v.flipped); }
+    const bottomIdx = pi === 1 ? 1 : 0, topIdx = 1 - bottomIdx;
+    v.barW = bottomIdx === 0 ? v.bot : v.top; v.barB = bottomIdx === 0 ? v.top : v.bot;
+    chfBar(v.top, g, topIdx, v); chfBar(v.bot, g, bottomIdx, v);
+    v.clk = []; v.wrap.querySelectorAll('.chf-clk').forEach(e => { v.clk[Number(e.dataset.i)] = e; });
+    let moved = null;
+    if (!v.init) {
+      v.init = 1; v.pos = R.fromFen(g.fen); v.ply = ucis.length; v.ucis = ucis.slice(); B.setFen(g.fen); v.prevSt = g.st;
+      (g.bq || []).forEach(k => { v.shownBr[k] = 1; }); chsApplyFx(); try { FX.preload(); } catch (e) {}
+    } else if (ucis.length === v.ply + 1 && ucis.slice(0, v.ply).join(' ') === v.ucis.join(' ')) {
+      const u = ucis[v.ply], m = v.pos.fromUci(u);
+      if (m) {
+        v.pos.play(m); v.ply++; v.ucis.push(u); v.sel = -1; v.targets = []; v.hint = null;
+        if (v.pos.fen() === g.fen) { B.move(m, g.fen, true); FX.play(chsSoundFor(m, v.pos)); moved = m; }
+        else { v.pos = R.fromFen(g.fen); B.setFen(g.fen); }
+      }
+    } else if (ucis.length !== v.ply || g.fen !== v.pos.fen()) {
+      v.pos = R.fromFen(g.fen); v.ply = ucis.length; v.ucis = ucis.slice(); B.setFen(g.fen); v.sel = -1; v.targets = []; v.premoves = [];
+    }
+    v.last = g.lst ? { from: chfSq(g.lst.slice(0, 2)), to: chfSq(g.lst.slice(2, 4)) } : null;
+    if (v.badge && moved && (moved.to === v.badge.sq || moved.from === v.badge.sq || v.ply - 1 > v.badge.idx + 1)) { B.setBadge(null); v.badge = null; }
+    if (g.st === 'done') { v.premoves = []; v.sel = -1; v.targets = []; }
+    chfCaps(v); chfHl(v); chfStatus(v, g); chfCtl(c, v, g); chfBanner(c, v, g);
+    // somebody's Brilliant move (found by that player's own browser) is shown to everybody
+    (g.bq || []).forEach(k => { if (!v.shownBr[k]) { if (k >= v.ply - 3) chfBril(c, v, k, k % 2 === (pi === 1 ? 1 : 0) && pi >= 0); else v.shownBr[k] = 1; } });
+    if (v.prevSt === 'play' && g.st === 'done') {
+      CHS.stale = true; setTimeout(() => { if (CHS.loaded) { CHS.stale = false; chsLoad(true); } }, 2500);        // the finished game is now in your list and your rating has moved
+      if (pi >= 0 && g.w !== undefined) FX.play(g.w === -1 ? 'draw' : g.w === pi ? 'win' : 'lose'); else FX.play('draw');
+    }
+    v.prevSt = g.st;
+    if (!v.tick) v.tick = setInterval(() => chfTick(c, v), 200);
+    chfTick(c, v);
+    // premoves go in as soon as it is our turn again
+    if (g.st === 'play' && pi >= 0 && g.turn === pi && v.premoves.length) setTimeout(() => {
+      if (!c.chv || c.chv !== v || c.busy || !v.g || v.g.st !== 'play' || v.g.turn !== v.pi || !v.premoves.length) return;
+      const pm = v.premoves.shift(), m = v.pos.moves().find(x => x.from === pm.from && x.to === pm.to && (!x.promo || x.promo === 'q'));
+      if (m) chfPlay(c, v, m); else { v.premoves = []; FX.play('illegal'); chfHl(v); chfCtl(c, v, v.g); }
+    }, 60);
+  }
+
+  function chfStatus(v, g) {
+    let t = '';
+    if (g.st === 'play') {
+      if (v.pi >= 0) t = g.turn === v.pi ? 'Your move' : 'Waiting for ' + (g.p[1 - v.pi] ? g.p[1 - v.pi].n : 'your opponent') + '…';
+      else t = (g.p[g.turn] ? g.p[g.turn].n : 'Someone') + ' to move';
+      if (v.pos && v.pos.inCheck()) t += ' · check';
+    }
+    v.st.textContent = t; v.st.classList.toggle('mine', g.st === 'play' && v.pi >= 0 && g.turn === v.pi);
+  }
+  function chfHl(v) {
+    const list = [], B = v.B;
+    if (v.last) list.push({ sq: v.last.from, cls: 'last' }, { sq: v.last.to, cls: 'last' });
+    if (v.sel >= 0) list.push({ sq: v.sel, cls: 'sel' });
+    if (v.pos.inCheck()) { const k = v.pos.kingSq(v.pos.turn); if (k >= 0) list.push({ sq: k, cls: 'check' }); }
+    v.premoves.forEach(p => list.push({ sq: p.from, cls: 'pre' }, { sq: p.to, cls: 'pre' }));
+    B.setHl(list); B.setDots(v.targets.map(t => ({ sq: t.to, cap: !!t.cap })));
+    B.setArrows(v.premoves.map(p => ({ from: p.from, to: p.to, color: '#d94b45' })));
+  }
+  function chfTick(c, v) {
+    const g = v.g; if (!g) return;
+    if (!v.wrap.isConnected) { if (++v.gone > 40) { clearInterval(v.tick); v.tick = 0; v.gone = 0; return; } } else v.gone = 0;   // a card is built a moment before it is put on the page
+    if (!g.tm) return;
+    [0, 1].forEach(i => {
+      const el = v.clk && v.clk[i]; if (!el) return;
+      const ms = chfLeft(g, i), run = g.st === 'play' && g.turn === i;
+      el.textContent = chfClockText(ms); el.classList.toggle('run', run); el.classList.toggle('low', run && ms < 30000);
+    });
+    if (v.wrap.isConnected && g.st === 'play' && g.lt && chfLeft(g, g.turn) <= 0 && Date.now() - v.flagAt > 1500) {   // somebody's time is up: ask the server to end the game
+      v.flagAt = Date.now(); chfRaw(c, 'flag', {}).catch(() => {});
+    }
+  }
+
+  /* ---- the controls under the board */
+  function chfCtl(c, v, g) {
+    const ctl = v.ctl; ctl.innerHTML = '';
+    ctl.append(chsBtn('Flip', '', () => { v.flipped = !v.flipped; v.B.flip(v.flipped); const t = v.barW; v.barW = v.barB; v.barB = t; chfCaps(v); chfHl(v); }, 'flip'));
+    if (g.st === 'play' && v.pi >= 0) {
+      const offered = g.do === v.pi, theirs = g.do === 1 - v.pi;
+      const d = chsBtn(offered ? 'Draw offered' : 'Offer draw', '', () => { if (!offered && !theirs) gameAct(c, 'dr'); else if (theirs) gameAct(c, 'dr'); }, 'x');
+      if (offered) d.disabled = true; if (theirs) d.textContent = 'Accept draw';
+      ctl.append(d);
+      if ((g.ply || 0) <= 2) { const a = chsBtn('Abort', '', () => { gameAct(c, 'abort'); }, 'x'); a.title = 'Cancel the game. Nobody wins or loses.'; ctl.append(a); }
+      if (v.premoves.length) { const p = chsBtn('Cancel premoves', 'warn', () => { v.premoves = []; v.sel = -1; v.targets = []; chfHl(v); chfCtl(c, v, g); }, 'x'); ctl.append(p); }
+    }
+    if (g.st === 'done' && (g.ply || 0) > 0 && g.why !== 'aborted') ctl.append(chsBtn('Review game', 'g', () => chfReview(c, g), 'eye'));
+  }
+  function chfEndInfo(g, pi) {
+    const nm = i => (g.p[i] ? g.p[i].n : '?'), draw = g.w === -1, why = g.rsg ? 'resign' : g.why;
+    if (why === 'aborted') return { cls: 'draw', title: 'Game aborted', sub: 'Nobody lost anything.' };
+    const winN = draw ? '' : nm(g.w), loseN = draw ? '' : nm(1 - g.w);
+    const sub = {
+      checkmate: winN + ' won by checkmate.', time: loseN + ' ran out of time.', resign: loseN + ' resigned.', agreed: 'Draw by agreement.', stalemate: 'Draw by stalemate.',
+      insufficient: 'Draw: neither side has enough pieces to checkmate.', fifty: 'Draw by the fifty-move rule.', threefold: 'Draw by repetition.', length: 'Draw: the game reached its length limit.'
+    }[why] || (draw ? 'The game is drawn.' : winN + ' won.');
+    const title = draw ? 'Draw' : pi >= 0 ? (g.w === pi ? 'You won' : 'You lost') : winN + ' won';
+    return { cls: draw ? 'draw' : pi >= 0 ? (g.w === pi ? 'win' : 'lose') : 'draw', title: title, sub: sub };
+  }
+  function chfBanner(c, v, g) {
+    const ban = v.ban, pi = v.pi;
+    if (g.st === 'done') {
+      const e = chfEndInfo(g, pi); let extra = '';
+      if (pi >= 0 && g.el && g.el[pi]) { const r = g.el[pi], d = r[1]; extra += '<span>Rating ' + r[0] + ' → ' + (r[0] + d) + ' (' + (d >= 0 ? '+' : '−') + Math.abs(d) + ')</span>'; }
+      else if (pi >= 0 && g.lim) extra += '<span>Played as casual: you have already played 3 rated games against each other today.</span>';
+      const nb = pi >= 0 ? (g.bq || []).filter(k => (k % 2 === 0) === (pi === 0)).length : 0;
+      if (nb) extra += '<span>' + nb + ' Brilliant move' + (nb === 1 ? '' : 's') + ' this game.</span>';
+      const sig = 'done|' + e.title + e.sub + extra; if (v.offSig === sig) return; v.offSig = sig; v.banKind = 'end';
+      ban.className = 'chs-banner ' + e.cls; ban.style.display = 'block'; ban.innerHTML = '<b>' + chfEsc(e.title) + '</b><span>' + chfEsc(e.sub) + '</span>' + extra;
+      FX.enter(ban, { y: 8, ms: 240 }); return;
+    }
+    if (g.st === 'play' && g.do !== undefined && g.do === 1 - pi && pi >= 0) {
+      const sig = 'offer|' + g.do; if (v.offSig === sig) return; v.offSig = sig; v.banKind = 'offer';
+      ban.className = 'chs-banner hint'; ban.style.display = 'block'; ban.innerHTML = '<b>' + chfEsc(g.p[g.do].n) + ' offers a draw</b>';
+      const row = chsH('div', 'chf-ctl'); row.append(chsBtn('Accept', 'g', () => gameAct(c, 'dr')), chsBtn('Decline', '', () => gameAct(c, 'dn'))); ban.append(row); FX.enter(ban, { y: 8, ms: 240 }); return;
+    }
+    if (v.banKind === 'offer' || v.banKind === 'end') { v.offSig = ''; v.banKind = ''; ban.style.display = 'none'; ban.innerHTML = ''; }
+  }
+
+  /* ---- input: tap, tap-tap, drag, premoves */
+  function chfBind(c, v) {
+    const B = v.B; let drag = null;
+    const canMine = () => { const g = v.g; return !!g && g.st === 'play' && v.pi >= 0 && g.turn === v.pi && !c.busy; };
+    const canPre = () => { const g = v.g; return !!g && g.st === 'play' && v.pi >= 0 && g.turn !== v.pi && chsSet().premove; };
+    B.el.addEventListener('pointerdown', e => {
+      if (e.button === 2) return;
+      if (v.prom) { chfCancelProm(v); return; }
+      const sq = B.sqAt(e.clientX, e.clientY); if (sq < 0) return;
+      const mine = canMine(), pre = !mine && canPre(); if (!mine && !pre) return;
+      const view = mine ? v.pos : chsProj(v);
+      if (v.sel >= 0 && v.targets.some(t => t.to === sq)) { chfTry(c, v, v.sel, sq, view, mine); return; }
+      const pc = view.b[sq];
+      if (pc && ((pc === pc.toUpperCase()) === (v.me === 'w'))) {
+        v.sel = sq; v.targets = mine ? chsTargets(view, sq) : chsPreTargets(view, sq, v); chfHl(v);
+        const el = B.pcs.get(sq);
+        if (el && (mine || v.pos.b[sq] === pc)) { drag = { sq: sq, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, el: el.el, view: view, mine: mine }; try { B.el.setPointerCapture(e.pointerId); } catch (x) {} }
+      } else { v.sel = -1; v.targets = []; chfHl(v); }
+    });
+    B.el.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
+      if (!drag.moved) { drag.moved = true; const gh_ = drag.el.cloneNode(); gh_.className = 'chs-pc drag ' + (drag.el.classList.contains('pb') ? 'pb' : 'pw'); gh_.style.width = (B.el.clientWidth / 8) + 'px'; document.body.append(gh_); drag.ghost = gh_; drag.el.style.opacity = '.25'; }
+      const w = B.el.clientWidth / 8; drag.ghost.style.left = (e.clientX - w / 2) + 'px'; drag.ghost.style.top = (e.clientY - w / 2) + 'px';
+    });
+    const end = e => {
+      if (!drag) return; const d = drag; drag = null;
+      if (d.ghost) { d.ghost.remove(); d.el.style.opacity = ''; }
+      if (!d.moved) return;
+      const sq = B.sqAt(e.clientX, e.clientY);
+      if (sq >= 0 && sq !== d.sq && v.targets.some(t => t.to === sq)) chfTry(c, v, d.sq, sq, d.view, d.mine);
+      else { if (sq !== d.sq) { v.sel = -1; v.targets = []; } chfHl(v); }
+    };
+    B.el.addEventListener('pointerup', end); B.el.addEventListener('pointercancel', end);
+  }
+  function chfTry(c, v, from, to, view, mine) {
+    if (!mine) {
+      if (!chsPreTargets(view, from, v).some(t => t.to === to)) return;
+      v.sel = -1; v.targets = []; v.premoves.push({ from: from, to: to }); FX.play('premove'); chfHl(v); chfCtl(c, v, v.g); return;
+    }
+    const cands = view.moves().filter(m => m.from === from && m.to === to); if (!cands.length) return;
+    v.sel = -1; v.targets = [];
+    if (cands.length > 1 && cands[0].promo) { chfPromo(c, v, cands); return; }
+    chfHl(v); chfPlay(c, v, cands[0]);
+  }
+  function chfPromo(c, v, cands) {
+    const B = v.B, to = cands[0].to, p = B.pct(to), white = v.me === 'w', box = chsH('div', 'chs-prom'); v.prom = box;
+    const down = p.y < 50; box.style.left = p.x + '%'; box.style.top = (down ? p.y : p.y - 37.5) + '%';
+    const order = ['q', 'n', 'r', 'b']; if (!down) order.reverse();
+    order.forEach(k => {
+      const b = chsH('button', null, '<img src="' + CH_SVG[(white ? 'w' : 'b') + k.toUpperCase()] + '">'); b.type = 'button';
+      b.addEventListener('pointerdown', ev => ev.stopPropagation());
+      b.addEventListener('click', ev => { ev.stopPropagation(); box.remove(); v.prom = null; chfHl(v); chfPlay(c, v, cands.find(m => m.promo === k)); });
+      box.append(b);
+    });
+    B.el.append(box);
+  }
+  function chfCancelProm(v) { if (v.prom) { v.prom.remove(); v.prom = null; chfHl(v); } }
+
+  /** Plays our own move: on the board at once, then to the server. If the server refuses, the card puts the board back. */
+  function chfPlay(c, v, m) {
+    const g = v.g, pi = v.pi; if (!g || c.busy || g.st !== 'play' || g.turn !== pi) return;
+    const u = v.pos.uci(m); v.pos.play(m); v.ply++; v.ucis.push(u); v.sel = -1; v.targets = []; v.last = { from: m.from, to: m.to };
+    const idx = v.ucis.length - 1, after = v.pos.fen(), over = v.pos.status().over;
+    v.B.move(m, after, true); FX.play(chsSoundFor(m, v.pos)); chfCaps(v); chfHl(v);
+    if (v.badge && (m.to === v.badge.sq || m.from === v.badge.sq || idx > v.badge.idx + 1)) { v.B.setBadge(null); v.badge = null; }
+    const t0 = Date.now();
+    gameAct(c, 'move', { u: u }, g1 => {
+      g1.m = g1.m ? g1.m + ' ' + u : u; g1.fen = after; g1.turn = 1 - pi; g1.ply = (g1.ply || 0) + 1; g1.lst = u.slice(0, 4); delete g1.do;
+      if (g1.cl && g1.lt) { const el = Math.max(0, Date.now() - chfSkew - g1.lt); g1.tm = g1.tm.slice(); g1.tm[pi] = Math.max(0, g1.tm[pi] - el) + g1.cl[1]; g1.lt = Date.now() - chfSkew; }
+    }).then(r => {
+      if (!r || !r.ok) return;
+      const g2 = c.g; if (g2 && g2.lt) { const sk = (t0 + Date.now()) / 2 - g2.lt; if (Math.abs(sk) < 600000) chfSkew = sk; }
+      if (!over) chfRate(c, v, idx);
+    });
+  }
+
+  /* ---- Brilliant moves: the mover's browser checks its own moves quietly and reports a clean Brilliant to the server */
+  function chfRate(c, v, idx) {
+    const s = chsSet(); if (!s.rate || v.pi < 0) return;
+    const ucis = v.ucis.slice(0, idx + 1); let rp; try { rp = ChessRules.replay(ucis, ChessRules.START_FEN); } catch (e) { return; }
+    v.rq = v.rq.then(async () => {
+      try {
+        await chsOpenings();
+        const eng = chsEngine(), evals = [], tn = f => ChessRules.fromFen(f).turn;
+        let cap = setTimeout(() => eng.stop(), 2500);
+        const r1 = await eng.search({ fen: rp.fens[idx], go: 'depth 15', multipv: 3, limit: false }); clearTimeout(cap);
+        cap = setTimeout(() => eng.stop(), 2200);
+        const r2 = await eng.search({ fen: rp.fens[idx + 1], go: 'depth 15', multipv: 1, limit: false }); clearTimeout(cap);
+        evals[idx] = { lines: r1.lines, depth: r1.depth, turn: tn(rp.fens[idx]) }; evals[idx + 1] = { lines: r2.lines, depth: r2.depth, turn: tn(rp.fens[idx + 1]) };
+        const an = { fens: rp.fens, evals: evals, ucis: rp.ucis, sans: rp.sans };
+        let out = ChessCore.rateAt(an, idx);
+        if (out.label === 'brilliant') {
+          try { await ChessCore.refine(eng, an, [idx], { go: 'depth 20', maxMs: 1800 }); out = ChessCore.rateAt(an, idx); } catch (e) { /* keep the first look */ }
+        }
+        if (out.label === 'brilliant' && c.chv === v) {
+          chfBril(c, v, idx, true);
+          chfRaw(c, 'br', { p: idx }).catch(() => {});
+        }
+      } catch (e) { /* the engine is only a bonus here */ }
+    });
+  }
+  function chfBril(c, v, idx, mine) {
+    if (v.shownBr[idx]) return; v.shownBr[idx] = 1;
+    const g = v.g, B = v.B, u = v.ucis[idx]; if (!u || !g) return;
+    const to = chfSq(u.slice(2, 4)), p = B.px(to), who = mine ? 'You' : (g.p[idx % 2] ? g.p[idx % 2].n : 'Someone');
+    let san = ''; try { san = ChessRules.replay(v.ucis.slice(0, idx + 1)).sans[idx] || ''; } catch (e) {}
+    const toast = chsH('div', 'chs-bril', '<span class="b">!!</span><span class="t"><b>Brilliant move</b><small>' + chfEsc(who) + ' played ' + chfEsc(san) + ', the best move and a sacrifice that works.</small></span>');
+    v.ban.className = 'chs-banner bril'; v.ban.innerHTML = ''; v.ban.style.display = 'block'; v.ban.append(toast); v.banKind = 'bril'; v.offSig = '';
+    B.setBadge(to, 'brilliant', true); v.badge = { idx: idx, sq: to };
+    const piece = B.pcs.get(to);
+    try { if (v.fx) v.fx.clear(); } catch (e) {}
+    v.fx = FX.brilliant({ layer: B.fx, x: p.x, y: p.y, s: p.s, board: B.el, piece: piece && piece.el, toast: toast });
+    setTimeout(() => { if (v.banKind === 'bril') { v.banKind = ''; v.ban.style.display = 'none'; v.ban.innerHTML = ''; try { if (v.fx) v.fx.clear(); } catch (e) {} v.fx = null; } }, 6500);
+  }
+
+  /* ---- after the game: open it in the review */
+  function chfReview(c, g) {
+    const pi = myIdx(g), ucis = (g.m || '').split(' ').filter(String); if (!ucis.length) return;
+    const color = pi === 1 ? 'b' : 'w', oppN = g.p[pi === 1 ? 0 : 1] ? g.p[pi === 1 ? 0 : 1].n : 'Opponent', meN = g.p[pi === 1 ? 1 : 0] ? g.p[pi === 1 ? 1 : 0].n : '';
+    const game = { id: c.id, moves: ucis, color: color, level: 0, result: g.w === 0 ? '1-0' : g.w === 1 ? '0-1' : '1/2-1/2', time: Date.now(), vsComputer: false, opp: oppN, meName: meN };
+    lbClosePlay(true); LB.tab = 'chess'; lbRenderBar(); lbRender();
+    chsReviewOpen(game);
+  }
+  function chfPanels(g, view) {
+    const out = [];
+    if (view !== 'game') { out.push(frHow('ch')); return out; }
+    const info = frPanel('Game'), box = gh('div', 'plog');
+    box.append(frRow('#e6e8eb', (g.tcn ? CHF_TC[g.tcn] + ' clock' : 'No clock')), frRow(g.rk ? '#f6c933' : '#6b7280', g.rk ? 'Rated: counts on your rating' : 'Casual: no rating change'));
+    if (g.st === 'play' && g.do !== undefined && g.p[g.do]) box.append(frRow('#7fb347', g.p[g.do].n + ' offered a draw'));
+    info.append(box); out.push(info);
+    const ucis = g.m ? g.m.split(' ').filter(String) : []; let sans = [];
+    try { sans = ChessRules.replay(ucis, ChessRules.START_FEN).sans; } catch (e) {}
+    const pn = frPanel('Moves', ucis.length ? Math.ceil(ucis.length / 2) + (ucis.length <= 2 ? ' move' : ' moves') : ''), list = gh('div', 'plog chf-mv');
+    if (!sans.length) list.append(gh('span', 'pnone', 'Waiting for the first move.'));
+    for (let i = 0; i < sans.length; i += 2) {
+      const row = gh('div', 'chf-mr'); row.append(gh('i', null, String(i / 2 + 1)));
+      [i, i + 1].forEach(k => { if (sans[k] === undefined) return; const b = gh('b', (g.bq || []).indexOf(k) >= 0 ? 'br' : '', sans[k]); if ((g.bq || []).indexOf(k) >= 0) b.title = 'Brilliant move'; row.append(b); });
+      list.append(row);
+    }
+    pn.append(list); out.push(pn); out.push(frHow('ch')); return out;
+  }
+  RENDER.ch = function (gb, g, c) {
+    const v = c.chv || (c.chv = chfMake(c, g));
+    gb.append(v.wrap);
+    chfSync(c, v, g);
+  };
+
+  /* ---- shop looks for chess: board colors (chb) and piece looks (chp). Only the person wearing them sees them. */
+  const CH_SVG_BASE = Object.assign({}, CH_SVG);    // the standard set, kept so a worn set can be taken off again
+  let chsWornSet = '';
+  function applyChessStyle() {
+    const r = document.documentElement, b = String((typeof GSTY !== 'undefined' && GSTY.chb) || '').replace(/^gs_chb_/, ''), p = String((typeof GSTY !== 'undefined' && GSTY.chp) || '').replace(/^gs_chp_/, '');
+    if (b) r.dataset.chb = b; else delete r.dataset.chb;
+    delete r.dataset.chp;
+    const set = chsetPieces(p) ? p : '';
+    if (set !== chsWornSet) {   // swap the pictures, including pieces already on a board
+      const was = {}; Object.keys(CH_SVG).forEach(k => { was[CH_SVG[k]] = k; });
+      const to = set ? chsetPieces(set) : CH_SVG_BASE;
+      Object.keys(CH_SVG_BASE).forEach(k => { CH_SVG[k] = to[k]; });
+      document.querySelectorAll('.chs:not(.chsprev) img').forEach(im => { const k = was[im.getAttribute('src')]; if (k) im.src = CH_SVG[k]; });
+      chsWornSet = set;
+    }
+  }
+  /** A small picture of a board for the shop: the starting position's four outer ranks, in the style being shown. */
+  function chsStylePreview(gm, id) {
+    const w = chsH('div', 'chs chsprev'), key = String(id).replace(/^gs_ch[bp]_/, '');
+    if (gm === 'chb') w.dataset.chb = key;
+    const bd = chsH('div', 'chsprev-bd'), back = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) {
+      const sq = chsH('div', 'chs-sq ' + ((r + c) % 2 === 0 ? 'l' : 'd')), pc = r === 0 ? 'b' + back[c] : r === 1 ? 'bP' : r === 2 ? 'wP' : 'w' + back[c];
+      const im = chsH('img', 'chsprev-pc ' + (pc.charAt(0) === 'w' ? 'pw' : 'pb')); im.src = (gm === 'chp' && chsetPieces(key) ? chsetPieces(key) : CH_SVG)[pc]; im.alt = ''; sq.append(im); bd.append(sq);
+    }
+    w.append(bd); return w;
+  }
 /*CHESSUI_END*/
+/*INVPOPJS_BEGIN*/
+  /* ============================================================== challenge pop-ups
+     When somebody challenges you, a small card slides in at the top right of whatever page you are on, with Accept and Decline.
+     The server tells every poll which challenges are waiting for you (`inv`), so this works from any channel. */
+  const INVP = { cards: new Map(), box: null, gone: new Set() };
+  function invDetail(i) {
+    const bits = [GAME_NAME[i.t] || 'Game'];
+    bits.push(i.rk ? (i.t === 'ch' ? 'Rated' : 'Ranked') : 'Casual');
+    if (i.t === 'ch') bits.push(i.tc && typeof CHF_TC !== 'undefined' && CHF_TC[i.tc] ? CHF_TC[i.tc] : 'No clock');
+    return bits.join(' · ');
+  }
+  function invBox() {
+    if (!INVP.box) { INVP.box = el('div', null, 'invbox'); INVP.box.id = 'invBox'; document.body.append(INVP.box); }
+    return INVP.box;
+  }
+  function invRemove(id, quick) {
+    const c = INVP.cards.get(id); if (!c) return; INVP.cards.delete(id); clearInterval(c.t);
+    if (quick) { c.el.remove(); return; }
+    c.el.classList.add('out'); setTimeout(() => c.el.remove(), 260);
+  }
+  function invOpen(id) {
+    const gch = gamesChannelId(); if (!gch) return;
+    if (channel !== gch) switchChannel(gch);
+    let tries = 0; const t = setInterval(() => { tries++; if (msgs.get(id)) { clearInterval(t); try { LB.tab = 'lobby'; lbOpenPlay(id); } catch (e) {} } else if (tries > 30) clearInterval(t); }, 300);
+  }
+  function invAdd(i) {
+    if (INVP.cards.size >= 3 || INVP.gone.has(i.id)) return;
+    if (typeof LB !== 'undefined' && LB.play && LB.play.id === i.id) return;      // you are already looking at that challenge
+    const card = el('div', null, 'invp'), who = i.from || 'Someone';
+    const top = el('div', null, 'invt'), tx = el('div', null, 'invtx');
+    tx.append(el('b', who), el('span', ' challenged you'), el('small', invDetail(i)));
+    top.append(avatarEl({ uid: i.fu, name: who, color: colorOf(i.fu), avatar: avatarOf(i.fu) }, 38), tx);
+    const bar = el('div', null, 'invbar'), fill = el('i'); bar.append(fill);
+    const row = el('div', null, 'invb'), acc = el('button', 'Accept', 'btn'), dec = el('button', 'Decline', 'btn ghost'); acc.type = dec.type = 'button';
+    row.append(acc, dec); card.append(top, row, bar);
+    invBox().append(card);
+    const left0 = Math.min(INVITE_MS, Math.max(4000, INVITE_MS - (Date.now() - i.ts))), t0 = Date.now();
+    fill.style.transition = 'none'; fill.style.width = (left0 / INVITE_MS * 100) + '%'; void fill.offsetWidth; fill.style.transition = 'width ' + left0 + 'ms linear'; fill.style.width = '0%';
+    const rec = { el: card, t: setInterval(() => { if (Date.now() - t0 > left0) { INVP.gone.add(i.id); invRemove(i.id); } }, 500) };
+    INVP.cards.set(i.id, rec);
+    const done = () => { acc.disabled = dec.disabled = true; INVP.gone.add(i.id); };
+    acc.addEventListener('click', () => {
+      done();
+      api('gameAction', { id: i.id, act: 'accept', args: {} }).then(r => {
+        invRemove(i.id);
+        if (r && r.ok) { try { editSince = Math.max(editSince || 0, r.edited || 0); } catch (e) {} invOpen(i.id); }
+        else toast(r && r.error === 'not_playing' ? 'That challenge is no longer open.' : (GAME_ERR[r && r.error] || 'That challenge is no longer open.'));
+      }).catch(() => { invRemove(i.id); toast('Could not reach the server.'); });
+    });
+    dec.addEventListener('click', () => { done(); invRemove(i.id); api('gameAction', { id: i.id, act: 'decline', args: {} }).catch(() => {}); });
+    try { if (SND.on()) SND.play('turn'); } catch (e) {}
+    try { if (document.hidden) desktopNotify({ name: who + ' challenged you', text: invDetail(i) }); } catch (e) {}
+  }
+  /** Called with every poll. `list` is the challenges waiting for you right now. */
+  function invUpdate(list) {
+    list = Array.isArray(list) ? list : [];
+    const live = new Set(list.map(i => i.id));
+    INVP.cards.forEach((c, id) => { if (!live.has(id)) invRemove(id); });
+    list.slice().sort((a, b) => a.ts - b.ts).forEach(i => { if (!INVP.cards.has(i.id)) invAdd(i); });
+  }
+/*INVPOPJS_END*/
+/*ACCTDELJS_BEGIN*/
+  /* ============================================================== owner: delete an account */
+  function delAcctDialog(uid, name, username) {
+    const old = document.getElementById('delAcctBack'); if (old) old.remove();
+    const back = el('div', null, 'dabk'); back.id = 'delAcctBack';
+    const card = el('div', null, 'dacard');
+    card.append(el('h3', 'Delete ' + name + '?'));
+    const ul = el('ul', null, 'dalist');
+    ['Their login, coins, rewards and XP are deleted.', 'Their chess rating, saved games and game stats are deleted.', 'Their profile is deleted and they are signed out right away.', 'Their old chat messages stay, with their old name.', 'Their username and name become free for anyone to use.', 'This cannot be undone. A private note of it is kept for you.'].forEach(t => ul.append(el('li', t)));
+    card.append(ul);
+    const l1 = el('label', 'Type their username (' + username + ') to confirm'), i1 = document.createElement('input'); i1.autocomplete = 'off'; i1.spellcheck = false; l1.append(i1);
+    const l2 = el('label', 'Your owner password'), i2 = document.createElement('input'); i2.type = 'password'; i2.autocomplete = 'off'; l2.append(i2);
+    const msg = el('div', '', 'damsg'), row = el('div', null, 'daro');
+    const cancel = el('button', 'Cancel', 'btn ghost'), go = el('button', 'Delete account', 'btn danger'); cancel.type = go.type = 'button';
+    row.append(cancel, go); card.append(l1, l2, msg, row); back.append(card); document.body.append(back);
+    [i1, i2].forEach(i => ['keydown', 'keyup', 'keypress'].forEach(k => i.addEventListener(k, ev => ev.stopPropagation())));
+    const close = () => back.remove();
+    cancel.addEventListener('click', close); back.addEventListener('mousedown', ev => { if (ev.target === back) close(); });
+    go.addEventListener('click', () => {
+      msg.textContent = '';
+      if (i1.value.trim().toLowerCase() !== username) { msg.textContent = 'That is not their username.'; return; }
+      if (!i2.value) { msg.textContent = 'Type your owner password.'; return; }
+      go.disabled = true;
+      api('deleteAccount', { uid: uid, username: i1.value, password: i2.value }).then(r => {
+        go.disabled = false;
+        if (r && r.ok) { close(); toast(name + "'s account was deleted"); onlineSig = ''; try { if ($('#settings').classList.contains('open') && me.owner) { loadAccounts(); } } catch (e) {} return; }
+        const E = { wrong_password: 'That owner password is wrong.', locked: 'Too many wrong tries. Wait 10 minutes.', name_mismatch: 'That is not their username.', protected_user: "You can't delete yourself or another owner.", missing: 'That account was not found.', not_owner: 'Only the owner can do that.' };
+        msg.textContent = (r && E[r.error]) || 'Could not delete the account.';
+      }).catch(() => { go.disabled = false; msg.textContent = 'Could not reach the server.'; });
+    });
+    setTimeout(() => i1.focus(), 30);
+  }
+  function delAcctLog(box) {
+    box.textContent = 'Loading…';
+    api('deletedAccounts').then(r => {
+      box.innerHTML = '';
+      if (!r || !r.ok) return;
+      box.append(el('h3', 'Deleted accounts (' + r.list.length + ')'));
+      if (!r.list.length) box.append(el('p', 'Nobody has been deleted.', 'hint'));
+      r.list.forEach(x => box.append(el('div', x.display + ' (@' + x.username + ') · deleted ' + fmtTime(x.time) + ' by ' + x.by + (x.created ? ' · joined ' + fmtTime(x.created) : ''), 'mute-row')));
+    }).catch(() => { box.textContent = ''; });
+  }
+/*ACCTDELJS_END*/
+/*CHSETS_BEGIN*/
+  /* Chess piece sets from the shop. Every set is drawn here from scratch (nothing copied), as small SVG pictures, in white and black.
+     Only the person wearing a set sees it. Keys match CH_SVG: wK wQ wR wB wN wP and bK bQ bR bB bN bP. */
+  const CHSET_INFO = { flat: 'Bold Flat', pixel: 'Pixel', royal: 'Royal', cute: 'Cute' };
+  const CHSET_CACHE = {};
+  function chsetUri(svg) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+  function chsetWrap(inner, defs) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">' + (defs ? '<defs>' + defs + '</defs>' : '') + inner + '</svg>'; }
+  const CHSET_COL = { w: { fill: '#f4f0e6', line: '#2a2a31', shade: '#d6cfbe', hi: '#ffffff' }, b: { fill: '#4a4a58', line: '#0a0a0d', shade: '#2e2e39', hi: '#6b6b79' } };
+
+  /* ---- Bold Flat: chunky one-piece silhouettes ---- */
+  const CHSET_FLAT = {
+    P: '<circle cx="22.5" cy="13.5" r="5.6"/><path d="M17.5 21.5h10l-1 2.5c2.6 2.4 4 6 4 10.5h-16c0-4.5 1.4-8.1 4-10.500z"/><rect x="11" y="34" width="23" height="4.5" rx="1.5"/>',
+    R: '<path d="M12 8h5.200v4h3.300V8h4v4h3.300V8H33v8.500l-3 3v12.500l3.5 2.500v3.500h-22V34.500L15 32V19.500l-3-3z"/>',
+    N: '<path transform="translate(-1.5 0)" d="M13.5 33C13.5 27 16 23.5 19.5 20c-2.5.5-5 2.5-7 4l-3-2.500C9.5 19 14 14.5 16 11.500L15.5 6l4 2c1-1.5 2-2.5 2.5-3.5.5 1.5 1 2.5 2 3.5 6.5 1.5 11 8 11 18V33z"/><rect x="10.5" y="31.5" width="24" height="7" rx="1.5"/>',
+    B: '<circle cx="22.5" cy="7.6" r="2.8"/><path d="M22.5 10.500c5.5 4.2 8 9 5 14 2 2 3 5.5 3.5 9h-17c.500-3.5 1.5-7 3.5-9-3-5 -.500-9.8 5-14z"/><rect x="11.5" y="33.5" width="22" height="4.8" rx="1.5"/>',
+    Q: '<circle cx="8.5" cy="13" r="2.8"/><circle cx="15.5" cy="9" r="2.8"/><circle cx="22.5" cy="7.5" r="2.8"/><circle cx="29.5" cy="9" r="2.8"/><circle cx="36.5" cy="13" r="2.8"/><path d="M9 16l5 12 1-17 5 15 2.5-17 2.5 17 5-15 1 17 5-12-2.5 22h-22z"/><rect x="10" y="34.5" width="25" height="4" rx="1.5"/>',
+    K: '<rect x="20.7" y="3" width="3.6" height="11" rx="1"/><rect x="17" y="6.5" width="11" height="3.6" rx="1"/><path d="M22.5 15c6.5 0 12.5 3.5 12.5 9 0 3-1.5 5-3 6.500l2 4h-23l2-4c-1.5-1.5-3-3.5-3-6.5 0-5.5 6-9 12.5-9z"/><rect x="9.5" y="34.5" width="26" height="4.2" rx="1.5"/>'
+  };
+  function chsetFlat(side, t) {
+    const c = CHSET_COL[side];
+    let inner = '<g fill="' + c.fill + '" stroke="' + c.line + '" stroke-width="1.5" stroke-linejoin="round">' + CHSET_FLAT[t] + '</g>';
+    if (t === 'B') inner += '<path d="M19.5 15.500l6 6" stroke="' + c.line + '" stroke-width="1.7" stroke-linecap="round" fill="none"/>';
+    if (t === 'N') inner += '<circle cx="21" cy="12.5" r="1.4" fill="' + c.line + '"/><circle cx="10" cy="22.5" r=".9" fill="' + c.line + '"/>';
+    if (t === 'R') inner += '<path d="M15 20h15M15 32h15" stroke="' + c.line + '" stroke-width="1.2" fill="none"/>';
+    return chsetWrap(inner);
+  }
+
+  /* ---- Pixel: little 11 by 11 sprites ---- */
+  const CHSET_PIX = {
+    P: ['    ###    ', '   #...#   ', '   #...#   ', '    ###    ', '   #...#   ', '  #.....#  ', '   #...#   ', '   #...#   ', '  #.....#  ', ' #.......# ', ' ######### '],
+    R: ['### ### ###', '#.# #.# #.#', '#.#######.#', ' #.......# ', '  #.....#  ', '  #.....#  ', '  #.....#  ', '  #.....#  ', ' #.......# ', '#.........#', '###########'],
+    N: ['   ##      ', '  #..#     ', ' #....##   ', '#.#...#..# ', '#....#....#', ' ####.....# ', '    #....#  ', '   #.....#  ', '  #......#  ', ' #........# ', ' ########## '],
+    B: ['    ###    ', '   #...#   ', '  #..#..#  ', '  #.#...#  ', '  #.....#  ', '   #...#   ', '    #.#    ', '   #...#   ', '  #.....#  ', ' #.......# ', ' ######### '],
+    Q: ['#  # # #  #', '## #.#.# ##', '#.##...##.#', '#.#.....#.#', ' #.......# ', '  #.....#  ', '  #.....#  ', '   #...#   ', '  #.....#  ', ' #.......# ', ' ######### '],
+    K: ['     #     ', '    ###    ', '     #     ', '  #######  ', ' #.......# ', ' #.......# ', '  #.....#  ', '   #...#   ', '  #.....#  ', ' #.......# ', ' ######### ']
+  };
+  function chsetPixel(side, t) {
+    const c = CHSET_COL[side], rows = CHSET_PIX[t], cell = 3.6, o = 2.7;
+    let out = '', hi = '';
+    rows.forEach((row, y) => {
+      for (let x = 0; x < 11; x++) {
+        const ch = row.charAt(x) || ' ';
+        if (ch === ' ') continue;
+        out += '<rect x="' + (o + x * cell).toFixed(2) + '" y="' + (o + y * cell).toFixed(2) + '" width="' + (cell + .06).toFixed(2) + '" height="' + (cell + .06).toFixed(2) + '" fill="' + (ch === '#' ? c.line : (x > 5 || y > 8 ? c.shade : c.fill)) + '"/>';
+      }
+    });
+    return chsetWrap('<g shape-rendering="crispEdges">' + out + '</g>');
+  }
+
+  /* ---- Royal: slim, ornate pieces with a gold rim, a two-tier base and red jewels on the king and queen ---- */
+  function chsetRoyal(side, t) {
+    const w = side === 'w', id = 'g' + side, gold = '#c79a2e', gold2 = '#f2d27a';
+    const defs = '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + (w ? '#cfc4a8' : '#17141d') + '"/><stop offset=".45" stop-color="' + (w ? '#fffaf0' : '#52495f') + '"/><stop offset="1" stop-color="' + (w ? '#c2b690' : '#15121a') + '"/></linearGradient><linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + gold2 + '"/><stop offset="1" stop-color="' + gold + '"/></linearGradient>';
+    const body = 'fill="url(#' + id + ')" stroke="' + gold + '" stroke-width="1.2" stroke-linejoin="round"', trim = 'fill="url(#' + id + 'g)" stroke="#8a6a1c" stroke-width=".7" stroke-linejoin="round"';
+    const base = '<path ' + body + ' d="M9 40h27v-3.500H9z"/><path ' + body + ' d="M11.5 36.500h22V33h-22z"/>';
+    const band = (y, x1, x2) => '<rect ' + trim + ' x="' + x1 + '" y="' + y + '" width="' + (x2 - x1) + '" height="2.6" rx="1"/>';
+    const gem = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="1.7" fill="#c4263d" stroke="#6e1020" stroke-width=".5"/>';
+    let s = '';
+    if (t === 'P') s = base + '<path ' + body + ' d="M16 33c.5-6 2.5-9 3.8-11.500h5.400C26.5 24 28.5 27 29 33z"/><ellipse ' + trim + ' cx="22.5" cy="21.5" rx="6.5" ry="2"/><circle ' + body + ' cx="22.5" cy="14.5" r="6"/>';
+    if (t === 'R') s = base + '<path ' + body + ' d="M15.5 33l1.2-14h11.600l1.2 14z"/><path ' + body + ' d="M13 19v-8.500h4.200V13h3.100v-2.500h4.400V13h3.100v-2.500H32V19z"/>' + band(17.5, 12.5, 32.5) + '<path d="M19 27h7" stroke="' + gold + '" stroke-width="1" fill="none"/>';
+    if (t === 'B') s = base + '<path ' + body + ' d="M16.5 33c0-4 1.5-6.5 3-9-4-2.5-6-6.5-3.5-11 1.5-2.7 4.5-5 6.5-7.5 2 2.5 5 4.8 6.5 7.5 2.5 4.5.5 8.5-3.5 11 1.5 2.5 3 5 3 9z"/>' + band(24.5, 15.5, 29.5) + '<circle ' + trim + ' cx="22.5" cy="5" r="2.6"/><path d="M20.8 12.500l3.4 4" stroke="' + gold + '" stroke-width="1.3" stroke-linecap="round"/>';
+    if (t === 'N') s = base + '<g transform="translate(-1.5 0)"><path ' + body + ' d="M13.5 33C13.5 27 16 23.5 19.5 20c-2.5.5-5 2.5-7 4l-3-2.500C9.5 19 14 14.5 16 11.500L15.5 6l4 2c1-1.5 2-2.5 2.5-3.5.5 1.5 1 2.5 2 3.5 6.5 1.5 11 8 11 18V33z"/><path d="M13.5 31h21.5" stroke="' + gold + '" stroke-width="1.3" fill="none"/><path d="M24.5 9.500c5.5 1.5 8.5 7 8.8 14" stroke="' + gold + '" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="22.5" cy="12.5" r="1.4" fill="' + gold + '"/><circle cx="11.5" cy="22.5" r=".9" fill="' + gold + '"/>' + '</g>';
+    if (t === 'Q') s = base + '<path ' + body + ' d="M16 33l1.5-9h10l1.5 9z"/><path ' + body + ' d="M17 24L10 12.500l4 5.5 2.250-9 3.250 9 3-11.5 3 11.5 3.250-9L31 18l4-5.500L28 24z"/>' + band(24, 15.5, 29.5) + [[10, 12], [16.250, 8.5], [22.5, 5.5], [28.750, 8.5], [35, 12]].map(p => '<circle ' + trim + ' cx="' + p[0] + '" cy="' + p[1] + '" r="2.1"/>').join('') + gem(22.5, 19);
+    if (t === 'K') s = base + '<path ' + body + ' d="M15.5 33l2.5-10h9l2.5 10z"/><path ' + body + ' d="M15.5 24l-1.5-9c2-1.5 5-2 8.5-2s6.5.5 8.5 2l-1.5 9z"/>' + band(22, 14.5, 30.5) + '<rect ' + trim + ' x="20.8" y="2" width="3.4" height="10.5" rx="1"/><rect ' + trim + ' x="17.5" y="5" width="10" height="3.4" rx="1"/>' + gem(22.5, 18);
+    return chsetWrap(s, defs);
+  }
+
+  /* ---- Cute: chubby rounded pieces with little faces ---- */
+  function chsetCute(side, t) {
+    const c = CHSET_COL[side], face = side === 'w' ? '#2a2a31' : '#f4f0e6', paths = CHSET_FLAT[t];
+    const fx = { P: [22.5, 13.5], R: [22.5, 24.5], N: [23.5, 17], B: [22.5, 20], Q: [22.5, 29], K: [22.5, 26] }[t];
+    const g = (extra) => '<g stroke-linejoin="round" stroke-linecap="round" ' + extra + '>' + paths + '</g>';
+    let inner = g('fill="' + c.line + '" stroke="' + c.line + '" stroke-width="' + (t === 'Q' ? 3.4 : 5) + '"') + g('fill="' + c.fill + '" stroke="' + c.fill + '" stroke-width="' + (t === 'Q' ? 1.2 : 2.6) + '"');
+    const x = fx[0], y = fx[1], dx = t === 'N' ? 0 : 2.6;
+    inner += '<circle cx="' + (x - dx) + '" cy="' + y + '" r="1.5" fill="' + face + '"/>';
+    if (t !== 'N') inner += '<circle cx="' + (x + dx) + '" cy="' + y + '" r="1.5" fill="' + face + '"/>';
+    if (t !== 'N') inner += '<circle cx="' + (x - 4.6) + '" cy="' + (y + 2.2) + '" r="1.3" fill="#ff8fa3" opacity=".75"/><circle cx="' + (x + 4.6) + '" cy="' + (y + 2.2) + '" r="1.3" fill="#ff8fa3" opacity=".75"/>';
+    inner += '<path d="M' + (x - 1.3) + ' ' + (y + 2.8) + 'q' + (t === 'N' ? '2.6 1.2 4.6 -.6' : '1.3 1.5 2.6 0') + '" stroke="' + face + '" stroke-width="1.1" fill="none" stroke-linecap="round"/>';
+    return chsetWrap(inner);
+  }
+  const CHSET_MAKE = { flat: chsetFlat, pixel: chsetPixel, royal: chsetRoyal, cute: chsetCute };
+  /** The 12 pictures of one set, made the first time they are asked for. */
+  function chsetPieces(id) {
+    if (!CHSET_MAKE[id]) return null;
+    if (CHSET_CACHE[id]) return CHSET_CACHE[id];
+    const out = {};
+    ['w', 'b'].forEach(s => 'KQRBNP'.split('').forEach(t => { out[s + t] = chsetUri(CHSET_MAKE[id](s, t)); }));
+    return (CHSET_CACHE[id] = out);
+  }
+/*CHSETS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -13187,6 +13927,7 @@ const ChessCore = (function () {
       }
       if (nt !== turnsWaiting) { turnsWaiting = nt; chSig = ''; renderChannels(); updateTitle(); }
     }
+    try { invUpdate(r.inv); } catch (e) {}   /* INVPOP_PATCHED */
     if (ding && S.sound) ping();
     if (ding) updateTitle();
 
@@ -13291,8 +14032,17 @@ const ChessCore = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-k';
+  const BUILD = '2026-12-19-l';
   const CHANGELOG = [
+    { id: '2026-12-19-l', ts: '2026-12-19T21:40:00-05:00', title: 'Chess with friends, challenge pop-ups and chess shop styles', items: [
+      'Chess with friends: challenge anyone from the Games tab or with /challenge @Name chess. Pick No clock, 5 min, 10 min or 15 | 10, and choose Rated or Casual.',
+      'Rated chess has its own rating and a Chess leaderboard. After a game you can review it move by move. Move ratings stay hidden during a friend game except for Brilliant moves, and the full ratings show at the end.',
+      'Brilliant moves are counted on your Chess page. Against the computer they only count when you play without hints or takebacks. You can show your chess rating and Brilliants on your profile from the Chess tab if you want to.',
+      'Move ratings are stricter now, so Best is no longer shown on almost every move.',
+      'Right-click a square to mark it red, and right-click and drag to draw arrows, like on chess.com. Hold Shift, Ctrl or Alt for other colors. On a phone, press and hold then drag. Left-click clears them.',
+      'When someone challenges you to a game, a small card with Accept and Decline pops up at the top right, wherever you are on the site.',
+      'The table chat closes when a game ends, but you can still read it.',
+      'Shop: new chess board colors and four new chess piece sets (Bold Flat, Cute, Pixel and Royal). Only you see your own style.' ] },
     { id: '2026-12-19-k', ts: '2026-12-19T21:00:00-05:00', title: 'Smarter weak computers, a better slot lever and real names', items: [
       'The weaker computer levels in Chess play more like a real beginner now: they only pick sensible moves and just pick worse ones more often, with no more random giveaways.',
       'Your move rating badge now stays on your piece after the computer replies, until your next move.',
@@ -13322,7 +14072,7 @@ const ChessCore = (function () {
       'The big banner at the top of the Shop now shows three picks that change every day at midnight (New York time): one mythic and two from epic and legendary. Everyone sees the same three, and anything you already own shows as Owned.',
       'A small countdown in the corner says how long until the next picks.' ] },
     { id: '2026-12-19-e', ts: '2026-12-19T02:45:00-05:00', title: 'Search highlight fix', items: [
-      'Fixed: after jumping to a message from search, that message could shrink into a narrow column of big bold letters that covered the chat around it. It is now just highlighted in colour for a moment.' ] },
+      'Fixed: after jumping to a message from search, that message could shrink into a narrow column of big bold letters that covered the chat around it. It is now just highlighted in color for a moment.' ] },
     { id: '2026-12-19-d', ts: '2026-12-19T02:30:00-05:00', title: 'Listening line keeps itself up to date', items: [
       'The "Listening to" line on a profile card now updates by itself every 20 seconds while the card is open, and goes away when the music stops.',
       'There is a "How to set this up" guide for it in Edit profile.' ] },
@@ -13366,7 +14116,7 @@ const ChessCore = (function () {
       'Pool: the power meter fill now stops exactly at the slider.' ] },
     { id: '2026-12-18-a', ts: '2026-12-18T12:00:00-05:00', title: 'New Pool screen', items: [
       'Pool has a new screen: a header with the Ranked tag, your table style, the shot number and how many people are watching; player cards with whose turn it is and how many balls each side has left; a Potted panel, a Shot log of the last six shots, and a How to shoot guide.',
-      'The power bar is now a coloured meter (Soft, Medium, Hard, Break), the aim caption names the ball you are lined up on, and the Shoot button is bigger.',
+      'The power bar is now a colored meter (Soft, Medium, Hard, Break), the aim caption names the ball you are lined up on, and the Shoot button is bigger.',
       'The table chat sits under those panels, and Fullscreen now shows this whole screen as a game mode, scaled to fit.',
       'Needs the new backend too: the game now remembers the last shots for the Shot log.' ] },
     { id: '2026-12-17-i2', ts: '2026-12-17T23:59:00-05:00', title: 'Pool pockets fixed, bigger Shop', items: [
@@ -13376,7 +14126,7 @@ const ChessCore = (function () {
       'Pool has a new screen. The table is bigger and better lit, the balls roll like real balls (faster shots spin faster), and a bar above the table shows whose turn it is, who has Solids and Stripes, and how many balls each player has left. The table, pockets and balls are exactly the same size as before.',
       'You can see your opponent aim. While they line up a shot you watch their cue glide into place a couple of seconds behind them, and when they shoot you see the cue pull back and strike before the balls move. The owner can turn the live aim off in Game settings if the site feels slow.',
       'The Shop is redesigned. Items are grouped under Look, Games and Boosts, with a Featured banner that cycles through the best items you do not own yet. You can filter by Owned, Not owned or Affordable and sort by price or rarity. Avatar sparkles are now called Avatar auras.',
-      'Pool table styles: Pool hall (free), Tavern, Frost, Neon night, Sakura, Circuit, Steampunk, Art deco, Midnight gold, Galaxy, Volcano and Koi pond with swimming fish. Several have colour or wall options you can switch between after buying. Styles only change how your own table looks.',
+      'Pool table styles: Pool hall (free), Tavern, Frost, Neon night, Sakura, Circuit, Steampunk, Art deco, Midnight gold, Galaxy, Volcano and Koi pond with swimming fish. Several have color or wall options you can switch between after buying. Styles only change how your own table looks.',
       'Uno has new card styles and table styles in the Shop (Midnight lounge, Paper and ink, Neon arcade), sold separately. The current look stays free. The host can now allow stacking the same number, and playing several Skips or Reverses at once.',
       'Games now fill the screen better and have a Fullscreen button. Uno no longer jumps around and responds faster. Fixed: messages in table chat could send twice. The new Wordle picture fits its five boxes.' ] },
     { id: '2026-12-17-h', ts: '2026-12-17T21:00:00-05:00', title: 'New game looks, Game styles and Blackjack changes', items: [
@@ -13400,7 +14150,7 @@ const ChessCore = (function () {
     { id: '2026-12-17-e', ts: '2026-12-17T20:00:00-05:00', title: 'Bug fixes', items: [
       'Fixed: logging in as owner on a second device worked for a second and then logged you out again.',
       'The typing indicator shows up quickly, stays steady while someone types, and disappears the moment their message arrives.',
-      'Wordle: tiles and keys no longer flash while you type, the tiles flip over properly, the keyboard colours wait for the flip, and the picture now spells WORDLE.',
+      'Wordle: tiles and keys no longer flash while you type, the tiles flip over properly, the keyboard colors wait for the flip, and the picture now spells WORDLE.',
       'Hangman: a letter you press no longer flashes red before it turns green or red.',
       'Connect Four: discs only fall in when they are new, and they drop the full height of the column.',
       'Rewards: the yellow streaks on the progress line are spread across the whole line, tiles for Epic and higher breathe and shine, and your marker pulses.',
@@ -13426,7 +14176,7 @@ const ChessCore = (function () {
       'New games: Checkers (challenge a friend or play the Dealer), a daily Wordle with a streak, 2048, Minesweeper and Sudoku. Wordle, 2048, Minesweeper and Sudoku are solo and do not use leaderboards.',
       'Hangman is reworked. Play with 1 to 5 words: more words and more letters give you more chances and draw more of the man. You can switch on one hint for longer words.',
       'Coins: win games to earn coins, claim a daily bonus, and trade coins for a little XP each day. Blackjack now lets you bet coins and double down. Your balance is private.',
-      'The Shop sells extra name colours, titles, avatar sparkles and profile cards for coins, with a few seasonal items.',
+      'The Shop sells extra name colors, titles, avatar sparkles and profile cards for coins, with a few seasonal items.',
       'Every game screen has a fresh look: a wood Checkers board, a felt blackjack table, a glossy Connect Four board and a more detailed Hangman.',
       'Fixed: the Dragon avatar frame animation no longer leaves a piece of the coil behind when it flies away.',
       'Owners get a Game settings tab for payouts, limits, prices, sales and a switch for every game.' ] },
