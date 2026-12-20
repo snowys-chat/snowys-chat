@@ -35,6 +35,7 @@
 <!-- MOTION_PATCHED -->
 <!-- BUILDM_PATCHED -->
 <!-- NOCHAL_PATCHED -->
+<!-- BUILDN_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -42,7 +43,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-19-m">
+  <meta name="build" content="2026-12-20-a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3488,6 +3489,33 @@
     html.nomotion *, html.nomotion *::before, html.nomotion *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
     html.nomotion .sk { animation: none !important; } html.nomotion .ring .ringsvg { animation: mSpin 2.4s linear infinite !important; animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
 /*MOTIONCSS_END*/
+/*GAMEFXCSS_BEGIN*/
+    /* ---- rewards ---- */
+    .rwpop { position: fixed; z-index: 9500; pointer-events: none; font-weight: 800; font-size: 16px; color: #ffd45c; text-shadow: 0 2px 10px rgba(0, 0, 0, .55), 0 0 14px rgba(255, 200, 60, .45); animation: rwUp 1.6s cubic-bezier(.2, .7, .3, 1) both; white-space: nowrap; }
+    .rwpop.xp { color: #8fb4ff; text-shadow: 0 2px 10px rgba(0, 0, 0, .55), 0 0 14px rgba(110, 150, 255, .5); }
+    .rwpop.spend { color: #ff9a9a; text-shadow: 0 2px 10px rgba(0, 0, 0, .55); }
+    @keyframes rwUp { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 15% { opacity: 1; transform: translateY(-4px) scale(1.15); } 30% { transform: translateY(-10px) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46px) scale(1); } }
+    .lbcoin.bump { animation: rwBump .8s var(--spring) both; }
+    @keyframes rwBump { 0% { transform: scale(1); } 25% { transform: scale(1.18); box-shadow: 0 0 0 4px rgba(255, 210, 90, .35); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 210, 90, 0); } }
+    .lvburst { position: fixed; inset: 0; z-index: 9400; pointer-events: none; display: grid; place-items: center; animation: lvFade 2.4s ease both; }
+    .lvring { position: absolute; width: 160px; height: 160px; border-radius: 50%; border: 3px solid rgba(143, 180, 255, .85); box-shadow: 0 0 40px rgba(110, 150, 255, .6), inset 0 0 30px rgba(110, 150, 255, .35); animation: lvRing 1.6s cubic-bezier(.2, .7, .3, 1) both; }
+    .lvtxt { text-align: center; color: #fff; text-shadow: 0 4px 24px rgba(0, 0, 0, .6); animation: lvPop 1.2s var(--spring) both; }
+    .lvtxt small { display: block; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+    .lvtxt b { font-size: 76px; line-height: 1; font-weight: 900; background: linear-gradient(180deg, #fff, #9ec0ff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 18px rgba(80, 120, 255, .65)); }
+    @keyframes lvFade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes lvRing { 0% { transform: scale(.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(3.2); opacity: 0; } }
+    @keyframes lvPop { 0% { transform: scale(.4); opacity: 0; } 40% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+    /* ---- tables: a game card settles in, results land with a pop ---- */
+    @keyframes gIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+    .gcard { animation: gIn .34s var(--ease) both; }
+    .gstatus.win { animation: mPop .55s var(--spring) both; }
+    .gstatus.lose { animation: gLose .5s ease both; }
+    @keyframes gLose { 0% { transform: translateX(0); } 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } 100% { transform: none; } }
+    /* ---- shop ---- */
+    .shbtn:active:not(:disabled) { transform: scale(.94); }
+    .shcard.wearing { animation: shWear .6s var(--spring); }
+    @keyframes shWear { 0% { transform: scale(.97); } 60% { transform: scale(1.025); } 100% { transform: none; } }
+/*GAMEFXCSS_END*/
   </style>
 </head>
 <body>
@@ -5099,10 +5127,10 @@ var POOL = (function () {
       c.m = nm; const g = gameOf(nm); if (!g) { c.gb.textContent = 'This game could not be shown.'; return; }
       c.g = g;
       try {   /* game sounds: a move, a finished game. The first update of a card only records where it is. */
-        const pv = c.pv; c.pv = { st: g.st, mv: g.mv || 0 };
+        const pv = c.pv; c.pv = { st: g.st, mv: g.mv || 0, sn: gfxSnap(g) };
         if (pv && SND.on()) {
-          if ((g.mv || 0) > pv.mv && g.st !== 'invite') SND.play(g.t === 'ch' ? null : g.t === 'c4' ? 'drop' : (g.t === 'uno' || g.t === 'gofish' || g.t === 'bj' || g.t === 'bjm') ? 'deal' : g.t === 'pool' ? null : 'click');
-          if (pv.st !== 'done' && g.st === 'done' && myIdx(g) >= 0 && g.t !== 'ch') { const w = g.w; SND.play(typeof w === 'number' && g.p[w] ? (g.p[w].u === me.uid ? 'win' : 'lose') : 'draw', .25); }
+          if ((g.mv || 0) > pv.mv && g.st !== 'invite') gfxPlay(g, pv);
+          if (pv.st !== 'done' && g.st === 'done' && myIdx(g) >= 0 && g.t !== 'ch') gfxEnd(g);
         }
       } catch (e) {}
       const mpOpen = !!(g.mp && g.st === 'open'), mpClosed = !!(g.mp && (g.st === 'cancelled' || g.st === 'expired' || (mpOpen && Date.now() - g.ts > MP_OPEN_MS)));
@@ -8293,7 +8321,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     [['d', 'dm', old.d === n.d], ['w', 'wm', old.w === n.w]].forEach(k => {
       if (!k[2]) return;
       const gain = (n[k[1]] || 0) & ~(old[k[1]] || 0), set = chalSet_(k[0], k[0] === 'd' ? n.d : n.w);
-      set.forEach((id, i) => { if (gain & (1 << i)) toast('Challenge complete: ' + CHAL[id].n + ' · +' + CHAL[id].xp + ' XP'); });
+      set.forEach((id, i) => { if (gain & (1 << i)) { toast('Challenge complete: ' + CHAL[id].n + ' · +' + CHAL[id].xp + ' XP'); try { SND.play('win2'); rewardPop('+' + CHAL[id].xp + ' XP', null, 'xp'); } catch (e) {} } });
     });
     if (rwRedraw) rwRedraw();
   }
@@ -8310,10 +8338,10 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     if (typeof r.xp === 'number') {
       myXp = r.xp;
       const l = levelOf_(myXp), key = 'lvSeen_' + me.uid, seen = store.get(key, null), parts = [];
-      if (r.xpb > 0) parts.push('Daily bonus: +' + r.xpb + ' XP');
+      if (r.xpb > 0) { parts.push('Daily bonus: +' + r.xpb + ' XP'); try { SND.play('xp'); rewardPop('+' + r.xpb + ' XP', null, 'xp'); } catch (e) {} }
       if (typeof seen !== 'number') store.set(key, l);
       else if (l > seen) {
-        store.set(key, l);
+        store.set(key, l); try { rewardLevelUp(l); } catch (e) {}
         const fresh = COSM.filter(i => i.l && i.l > seen && i.l <= l), claim = fresh.filter(i => needClaim_(i)).length;
         const names = fresh.map(i => i.n + ' ' + SLOT_NAME[i.s].toLowerCase());
         parts.push('You reached level ' + l + '.' + (names.length ? ' New: ' + names.slice(0, 2).join(', ') + (names.length > 2 ? ' and ' + (names.length - 2) + ' more' : '') : '') + (claim ? ' Ready to claim!' : ''));
@@ -8662,7 +8690,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     api('equipCosmetic', { slot: it.s, id: on ? it.id : '' }).then(r => {
       if (r && r.ok) {
         WORN = r.worn; if (SR.mine) SR.mine.cz = r.worn;
-        setLook();
+        setLook(); try { SND.play(on ? 'equip' : 'uiclick'); } catch (e) {}
         onlineSig = ''; if (loaded) renderAll(); redraw(); lvBoxUpdate();
       } else toast(r && r.error === 'locked' ? "You haven't unlocked that yet." : r && r.error === 'claim' ? 'Claim it first.' : 'Could not change that. Try again.');
     }).catch(() => toast('Could not reach the server.'));
@@ -8906,7 +8934,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const w = LB.wallet;
     if (w) {
       const chip = el('button', null, 'lbcoin'); chip.type = 'button'; chip.title = 'Your coins. Click to trade coins for XP.';
-      chip.append(el('span', '🪙'), el('b', fmtN(w.c))); if (w.bonus) chip.append(el('i', '+' + w.daily, 'lbbonus'));
+      chip.append(el('span', '🪙'), el('b', fmtN(w.c))); try { rewardCoins(chip, w.c); } catch (e) {} if (w.bonus) chip.append(el('i', '+' + w.daily, 'lbbonus'));
       chip.addEventListener('click', () => lbWalletPop(chip));
       lbBar.append(chip);
     }
@@ -8917,7 +8945,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     parent.append(el('div', 'Trade coins for XP', 'lbph'), el('div', w.perXp + ' coins = 1 XP' + (w.xpUnl ? ' · no daily limit' : ' · up to ' + w.xpCap + ' XP a day (' + room + ' left today)'), 'lbsm'));
     const row = el('div', null, 'lbrow2'), inp = el('input'); inp.type = 'number'; inp.min = '1'; inp.max = String(Math.max(1, max)); inp.value = String(Math.min(10, Math.max(1, max))); inp.disabled = max < 1;
     const go = el('button', 'Trade', 'gbtn pri'); go.type = 'button'; go.disabled = max < 1;
-    const trade = n => { go.disabled = true; api('buyXp', { xp: n }).then(r => { if (r && r.ok) { LB.wallet = r.wallet; toast('+' + r.xp + ' XP for ' + fmtN(r.spent) + ' coins'); try { xpBoxLoad(); } catch (e) {} } else toast(r && r.error === 'cap' ? "You have reached today's XP limit." : r && r.error === 'poor' ? "You don't have enough coins." : 'That did not work.'); after(); }); };
+    const trade = n => { go.disabled = true; api('buyXp', { xp: n }).then(r => { if (r && r.ok) { LB.wallet = r.wallet; toast('+' + r.xp + ' XP for ' + fmtN(r.spent) + ' coins'); try { SND.play('xp'); rewardPop('+' + r.xp + ' XP', null, 'xp'); } catch (e) {} try { xpBoxLoad(); } catch (e) {} } else toast(r && r.error === 'cap' ? "You have reached today's XP limit." : r && r.error === 'poor' ? "You don't have enough coins." : 'That did not work.'); after(); }); };
     go.addEventListener('click', () => trade(Math.max(1, Math.min(max, Math.floor(Number(inp.value) || 0)))));
     row.append(inp, el('span', 'XP'), go); parent.append(row);
     return { max: max, trade: trade };
@@ -8980,7 +9008,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       btn.addEventListener('click', () => {
         btn.disabled = true;
         api('chClaim', { id: it.id }).then(r => {
-          if (r && r.ok) { LB.ch = r.ch; if (LB.wallet) LB.wallet.c = r.coins; toast(r.paid > 0 ? '+' + r.paid + ' coins for finishing a challenge!' : 'You have reached the daily challenge limit, so that one paid nothing.'); try { SND.play('coin'); } catch (e) {} LB.sig = ''; lbRenderBar(); lbRender(); }
+          if (r && r.ok) { LB.ch = r.ch; if (LB.wallet) LB.wallet.c = r.coins; try { if (r.paid > 0) SND.play('coins'); } catch (e) {} toast(r.paid > 0 ? '+' + r.paid + ' coins for finishing a challenge!' : 'You have reached the daily challenge limit, so that one paid nothing.'); try { SND.play('coin'); } catch (e) {} LB.sig = ''; lbRenderBar(); lbRender(); }
           else { toast(r && r.error === 'claimed' ? 'Already claimed.' : r && r.error === 'not_done' ? 'Not finished yet.' : 'Could not claim that.'); lbLoad(true); }
         }).catch(() => { btn.disabled = false; toast('Could not reach the server.'); });
       });
@@ -9434,15 +9462,15 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     if (btn) btn.disabled = true;
     api('shopBuy', { id: it.id }).then(r => {
       if (r && r.ok) {
-        LB.wallet && (LB.wallet.c = r.coins); const raw = shRaw(it.id); if (raw) raw.owned = true; it.owned = true;
+        try { SND.play('buy'); rewardPop('−' + fmtN(Math.max(0, ((LB.wallet && LB.wallet.c) || 0) - r.coins)), document.querySelector('.lbcoin'), 'spend'); } catch (e) {} LB.wallet && (LB.wallet.c = r.coins); const raw = shRaw(it.id); if (raw) raw.owned = true; it.owned = true;
         if (r.id) { CL = (CL || []).concat([r.id]); if (SR.mine) SR.mine.cl = CL; }
         toast(r.reset ? 'You can change your display name again now.' : it.gm ? 'Bought ' + it.n + '. Press Use to switch to it.' : 'Bought ' + it.n + '.'); lbRenderBar(); done();
-      } else { if (btn) btn.disabled = false; toast(r && r.error === 'poor' ? "You don't have enough coins." : r && r.error === 'owned' ? 'You already own that.' : r && r.error === 'no_wait' ? "You aren't waiting on a display name cooldown." : r && r.error === 'closed' ? 'That item is not on sale right now.' : 'That did not work.'); }
+      } else { try { SND.play('deny'); } catch (e) {} if (btn) btn.disabled = false; toast(r && r.error === 'poor' ? "You don't have enough coins." : r && r.error === 'owned' ? 'You already own that.' : r && r.error === 'no_wait' ? "You aren't waiting on a display name cooldown." : r && r.error === 'closed' ? 'That item is not on sale right now.' : 'That did not work.'); }
     }).catch(() => { if (btn) btn.disabled = false; });
   }
   function shUse(it, v, done, btn) {
     if (btn) btn.disabled = true;
-    if (it.gm) api('equipStyle', { game: it.gm, id: it.id, variant: v || '' }).then(r => { if (r && r.ok) { setStyles(r.gs, r.gv); toast('Using ' + it.n + '.'); done(); } else { if (btn) btn.disabled = false; toast('That did not work.'); } }).catch(() => { if (btn) btn.disabled = false; });
+    if (it.gm) api('equipStyle', { game: it.gm, id: it.id, variant: v || '' }).then(r => { if (r && r.ok) { setStyles(r.gs, r.gv); try { SND.play('equip'); } catch (e) {} toast('Using ' + it.n + '.'); done(); } else { if (btn) btn.disabled = false; toast('That did not work.'); } }).catch(() => { if (btn) btn.disabled = false; });
     else equip(COSM_BY[it.id], true, done);
   }
   function shPickVar(it, vid, done) {
@@ -9941,16 +9969,16 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       if (!wd || wd.x || busy || dead || flipping()) return;
       if (key === 'BACK') { cur = cur.slice(0, -1); draw(); return; }
       if (key === 'ENTER') {
-        if (cur.length < 5) { shake = wd.g.length; draw(); setTimeout(() => { shake = -1; if (!dead) draw(); }, 500); ctx.toast('Type five letters first.'); return; }
+        if (cur.length < 5) { try { SND.play('deny'); } catch (e) {} shake = wd.g.length; draw(); setTimeout(() => { shake = -1; if (!dead) draw(); }, 500); ctx.toast('Type five letters first.'); return; }
         busy = true; const guess = cur;
         ctx.api('wordleGuess', { guess: guess }).then(r => {
           busy = false; if (dead) return;
-          if (r && r.ok) { flipRow = r.wd.g.length - 1; wd = r.wd; cur = ''; draw(); setTimeout(() => { flipRow = -1; if (!dead) draw(); if (r.won) ctx.toast('+' + r.won + ' coins for solving it!'); if (r.won || wd.x) ctx.refresh(); }, 1250); }
+          if (r && r.ok) { flipRow = r.wd.g.length - 1; wd = r.wd; cur = ''; try { for (let i = 0; i < 5; i++) SND.play('flip', i * 0.17); if (r.won) SND.play('win', 1.0); } catch (e) {} draw(); setTimeout(() => { flipRow = -1; if (!dead) draw(); if (r.won) ctx.toast('+' + r.won + ' coins for solving it!'); if (r.won || wd.x) ctx.refresh(); }, 1250); }
           else if (r && r.error === 'done') { wd = r.wd; draw(); } else ctx.toast(r && r.error === 'game_off' ? 'That game is switched off right now.' : 'That did not work.');
         }).catch(() => { busy = false; ctx.toast('Could not reach the server.'); });
         return;
       }
-      if (cur.length < 5 && /^[A-Z]$/.test(key)) { popAt = cur.length; cur += key; draw(); }
+      if (cur.length < 5 && /^[A-Z]$/.test(key)) { popAt = cur.length; cur += key; try { SND.play('tile'); } catch (e) {} draw(); }
     };
     const onKey = ev => {
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return; const t = ev.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
@@ -9979,11 +10007,11 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
         const m = lineMove(line); gain += m.gain;
         for (let j = 0; j < 4; j++) { const v = m.out[j]; let pr, pc; if (dir === 0) { pr = j; pc = i; } else if (dir === 1) { pr = i; pc = 3 - j; } else if (dir === 2) { pr = 3 - j; pc = i; } else { pr = i; pc = j; } nb[pr][pc] = v; if (m.mg.indexOf(j) >= 0) mgl.push(pr + ',' + pc); if (v !== line[j]) moved = true; }
       }
-      if (!moved) return; prev = snap; b = nb; b.__mg = mgl; score += gain; moves++; lastGain = gain; add();
+      if (!moved) return; try { SND.play(gain > 0 ? 'merge' : 'slide'); } catch (e) {} prev = snap; b = nb; b.__mg = mgl; score += gain; moves++; lastGain = gain; add();
       if (score > best) { best = score; LS.set('g2048best', best); }
       if (!keepGoing && b.some(r => r.some(v => v >= 2048))) won = true;
       let can = false; for (let r = 0; r < 4 && !can; r++) for (let c = 0; c < 4; c++) { if (!b[r][c] || (c < 3 && b[r][c] === b[r][c + 1]) || (r < 3 && b[r][c] === b[r + 1][c])) { can = true; break; } }
-      if (!can) over = true; draw();
+      if (!can) { over = true; try { SND.play('lose'); } catch (e) {} } draw();
     };
     const draw = () => {
       head.innerHTML = '';
@@ -10037,7 +10065,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       while (q.length) { const p = q.pop(), x = cells[p[0]][p[1]]; if (x.o || x.f) continue; x.o = 1; if (!x.n && !x.m) near(p[0], p[1], (a, b) => { if (!cells[a][b].o) q.push([a, b]); }); }
     };
     const finish = lost => {
-      over = true; win = !lost; clearInterval(tm); shown = Math.floor((Date.now() - t0) / 1000);
+      over = true; win = !lost; try { SND.play(lost ? 'mine' : 'win'); } catch (e) {} clearInterval(tm); shown = Math.floor((Date.now() - t0) / 1000);
       if (lost) cells.forEach(row => row.forEach(x => { if (x.m && !x.f) x.o = 1; }));
       else { const k = 'minesbest_' + lv, b = LS.get(k, 0); if (!b || shown < b) LS.set(k, shown); }
       draw();
@@ -10053,9 +10081,9 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
         if (boom) { finish(true); return; } check(); draw(); return;
       }
       if (x.m) { x.o = 1; x.hit = 1; finish(true); return; }
-      reveal(r, c); check(); if (!over) draw();
+      try { SND.play('dig'); } catch (e) {} reveal(r, c); check(); if (!over) draw();
     };
-    const flag = (r, c) => { if (over) return; const x = cells[r][c]; if (x.o) return; x.f = x.f ? 0 : 1; flags += x.f ? 1 : -1; draw(); };
+    const flag = (r, c) => { if (over) return; const x = cells[r][c]; if (x.o) return; try { SND.play('flag'); } catch (e) {} x.f = x.f ? 0 : 1; flags += x.f ? 1 : -1; draw(); };
     const draw = () => {
       head.innerHTML = ''; head.className = 'mshead';
       const led = (n, cls) => gh('div', 'msled' + (cls ? ' ' + cls : ''), String(Math.max(-99, Math.min(999, n))).padStart(3, '0'));
@@ -10121,9 +10149,9 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       if (done || sel < 0 || given[sel]) return;
       hist.push({ v: val.slice(), n: notes.map(o => Object.assign({}, o)), m: mistakes }); if (hist.length > 80) hist.shift();
       if (pencil && n) { if (val[sel]) return; if (notes[sel][n]) delete notes[sel][n]; else notes[sel][n] = 1; draw(); return; }
-      val[sel] = n; notes[sel] = {}; if (n && n !== sol[sel]) mistakes++;
+      val[sel] = n; notes[sel] = {}; if (n && n !== sol[sel]) mistakes++; try { SND.play(n && n !== sol[sel] ? 'deny' : 'place'); } catch (e) {}
       if (n) { const r = Math.floor(sel / 9), c = sel % 9; for (let k = 0; k < 9; k++) { delete notes[r * 9 + k][n]; delete notes[k * 9 + c][n]; } }
-      if (val.every((v, i) => v === sol[i])) { done = true; clearInterval(tm); shown = Math.floor((Date.now() - t0) / 1000); const k = 'sudokubest_' + lv, b = LS.get(k, 0); if (!b || shown < b) LS.set(k, shown); }
+      if (val.every((v, i) => v === sol[i])) { done = true; try { SND.play('win3'); } catch (e) {} clearInterval(tm); shown = Math.floor((Date.now() - t0) / 1000); const k = 'sudokubest_' + lv, b = LS.get(k, 0); if (!b || shown < b) LS.set(k, shown); }
       draw();
     };
     const draw = () => {
@@ -10489,7 +10517,7 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       go.disabled = true;
       api('dailyBonus', {}).then(x => {
         cnClose(); store.set('bonusSeen', r.day);
-        if (x && x.ok) { try { if (LB) { LB.wallet = x.wallet; lbRenderBar(); } } catch (e) {} toast('+' + cnN(x.amount) + ' coins' + (x.streak > 1 ? ' · day ' + x.streak + ' streak' : '')); }
+        if (x && x.ok) { try { SND.play('daily'); } catch (e) {} try { if (LB) { LB.wallet = x.wallet; lbRenderBar(); } } catch (e) {} toast('+' + cnN(x.amount) + ' coins' + (x.streak > 1 ? ' · day ' + x.streak + ' streak' : '')); }
         else toast(CN_ERR[x && x.error] || 'Already claimed today.');
       }).catch(() => { go.disabled = false; });
     });
@@ -10691,11 +10719,11 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
       env(g, t, 0.008, peak * vol(), d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.06);
     }
-    function noise(t, d, peak, freq, q) {
+    function noise(t, d, peak, freq, q, ftype) {
       const n = Math.max(1, Math.floor(ac.sampleRate * d)), b = ac.createBuffer(1, n, ac.sampleRate), data = b.getChannelData(0);
       for (let i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
       const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-      s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1; env(g, t, 0.004, peak * vol(), d);
+      s.buffer = b; f.type = ftype || 'bandpass'; f.frequency.value = freq || 1500; f.Q.value = q || 1; env(g, t, 0.004, peak * vol(), d);
       s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); s.stop(t + d + 0.05);
     }
     const run = (notes, step, type, peak, t0) => notes.forEach((f, i) => { if (f) tone(f, t0 + i * step, step * 1.7, type || 'triangle', peak || 0.22); });
@@ -10711,12 +10739,53 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       win3: t => { run([523, 659, 784, 1047, 1319, 1047, 1319, 1568], 0.1, 'triangle', 0.27, t); run([262, 330, 392, 523], 0.2, 'sine', 0.2, t); },
       win4: t => { run([523, 659, 784, 1047, 1319, 1568, 1319, 1568, 2093, 1568, 2093, 2637], 0.11, 'triangle', 0.3, t); run([262, 330, 392, 523, 392, 523, 659, 784], 0.17, 'sine', 0.24, t); for (let i = 0; i < 14; i++) tone(1500 + (i % 5) * 260, t + 0.2 + i * 0.12, 0.08, 'square', 0.06); },
       drop: t => { tone(240, t, 0.14, 'sine', 0.4, 120); noise(t + 0.01, 0.05, 0.2, 1800, 1); },
-      pot: t => { tone(150, t, 0.18, 'sine', 0.55, 70); noise(t, 0.08, 0.3, 500, 1); },
-      hit: t => { noise(t, 0.045, 0.45, 2400, 3); tone(900, t, 0.05, 'triangle', 0.14, 500); },
+      pot: t => { tone(150, t, 0.18, 'sine', 0.55, 70); noise(t, 0.08, 0.3, 500, 1); tone(520, t + 0.13, 0.08, 'sine', 0.12, 380); },
+      hit: t => { noise(t, 0.03, 0.5, 3200, 3, 'highpass'); tone(2400, t, 0.035, 'sine', 0.3, 1500); tone(700, t, 0.06, 'triangle', 0.18, 420); },
       deal: t => { noise(t, 0.07, 0.3, 3000, 0.9); },
       turn: t => run([740, 988], 0.09, 'sine', 0.2, t),
+      /* ---- sounds made for particular games ---- */
+      penx: t => { noise(t, 0.09, 0.3, 4200, 1.2, 'highpass'); tone(1500, t, 0.06, 'triangle', 0.05, 1100); },                       // a pen scratching an X
+      peno: t => { noise(t, 0.13, 0.26, 3600, 1, 'highpass'); tone(1100, t, 0.1, 'triangle', 0.05, 1500); },                        // a pen drawing an O
+      disc: t => { tone(1300, t, 0.05, 'triangle', 0.22, 700); noise(t, 0.025, 0.28, 3800, 2); tone(850, t + 0.1, 0.05, 'triangle', 0.2, 500); noise(t + 0.1, 0.03, 0.3, 3200, 2); tone(600, t + 0.17, 0.04, 'sine', 0.12, 420); },  // a plastic disc dropping and clicking home
+      wood: t => { tone(560, t, 0.06, 'triangle', 0.4, 380); noise(t, 0.035, 0.4, 1900, 3); },                                      // a wooden piece set down
+      woodcap: t => { tone(540, t, 0.06, 'triangle', 0.4, 360); noise(t, 0.035, 0.4, 1900, 3); tone(300, t + 0.075, 0.09, 'triangle', 0.4, 190); noise(t + 0.075, 0.05, 0.35, 800, 2); },   // a piece taken
+      king: t => { tone(560, t, 0.06, 'triangle', 0.4, 380); noise(t, 0.035, 0.4, 1900, 3); run([784, 1047], 0.08, 'triangle', 0.2, t + 0.1); },
+      cardplay: t => { noise(t, 0.06, 0.38, 3400, 0.8); noise(t + 0.035, 0.05, 0.28, 1700, 1); tone(220, t + 0.06, 0.05, 'sine', 0.2, 150); },   // a card flicked onto the pile
+      carddraw: t => { noise(t, 0.12, 0.24, 2300, 0.6); noise(t + 0.07, 0.06, 0.16, 3300, 0.8); },                                  // a card slid off the deck
+      cardsting: t => { SOUNDS.cardplay(t); run([392, 523], 0.07, 'square', 0.1, t + 0.08); },                                         // Skip, Reverse and Plus cards
+      cardwild: t => { SOUNDS.cardplay(t); run([523, 659, 784, 1047, 1319], 0.055, 'triangle', 0.16, t + 0.07); },                      // a Wild card
+      unocall: t => { run([784, 988, 1175], 0.07, 'square', 0.12, t); run([392, 494, 587], 0.07, 'sine', 0.2, t); },
+      shuffle: t => { for (let i = 0; i < 6; i++) noise(t + i * 0.045, 0.05, 0.22, 2500 + (i % 3) * 500, 0.8); },
+      chip: t => { tone(3100, t, 0.07, 'sine', 0.22); tone(4300, t + 0.012, 0.05, 'sine', 0.13); noise(t, 0.02, 0.2, 5000, 2); },  // casino chips
+      chips: t => { SOUNDS.chip(t); SOUNDS.chip(t + 0.07); SOUNDS.chip(t + 0.13); },
+      bust: t => { tone(180, t, 0.3, 'sawtooth', 0.22, 70); noise(t, 0.12, 0.3, 300, 0.8); },
+      splash: t => { noise(t, 0.28, 0.4, 900, 0.5, 'lowpass'); noise(t + 0.02, 0.14, 0.22, 3000, 0.8); tone(380, t + 0.03, 0.12, 'sine', 0.2, 820); },   // a missed shot into the water
+      boom: t => { tone(95, t, 0.4, 'sine', 0.7, 38); noise(t, 0.35, 0.55, 350, 0.7, 'lowpass'); noise(t, 0.08, 0.3, 2200, 1); },     // a hit
+      sunk: t => { SOUNDS.boom(t); SOUNDS.boom(t + 0.16); tone(300, t + 0.3, 0.55, 'sawtooth', 0.14, 70); },
+      sonar: t => { tone(1180, t, 0.7, 'sine', 0.3); tone(1180, t + 0.24, 0.55, 'sine', 0.12); },
+      shake: t => { [0, 0.13, 0.26].forEach(d => { tone(150, t + d, 0.07, 'sine', 0.45, 90); noise(t + d, 0.04, 0.2, 700, 1); }); },     // rock paper scissors, the fist pumps
+      reveal: t => { noise(t, 0.08, 0.3, 2500, 1); tone(660, t, 0.08, 'triangle', 0.22, 880); },
+      ding: t => { tone(988, t, 0.35, 'sine', 0.3); tone(1480, t, 0.3, 'sine', 0.12); },                                              // right answer / right letter
+      buzz: t => { tone(150, t, 0.22, 'sawtooth', 0.22, 120); tone(155, t, 0.22, 'square', 0.1); },                                    // wrong answer / wrong letter
+      bubble: t => { tone(420, t, 0.1, 'sine', 0.3, 900); tone(520, t + 0.1, 0.08, 'sine', 0.22, 980); },                              // go fish
+      book: t => run([523, 659, 784], 0.07, 'triangle', 0.22, t),
+      tile: t => { tone(430, t, 0.07, 'triangle', 0.3, 330); noise(t, 0.03, 0.2, 1500, 1.5); },                                         // a tile or a key
+      flip: t => { noise(t, 0.05, 0.25, 2200, 1); tone(760, t, 0.06, 'triangle', 0.18, 520); },                                         // wordle letter reveal
+      slide: t => { noise(t, 0.12, 0.22, 900, 0.7, 'lowpass'); tone(260, t, 0.1, 'sine', 0.16, 340); },
+      merge: t => { tone(440, t, 0.07, 'triangle', 0.3, 660); tone(880, t + 0.04, 0.1, 'sine', 0.2); },
+      flag: t => { tone(980, t, 0.05, 'square', 0.1, 1200); tone(740, t + 0.05, 0.05, 'square', 0.08); },
+      dig: t => { noise(t, 0.08, 0.3, 700, 0.8, 'lowpass'); tone(200, t, 0.06, 'sine', 0.25, 140); },
+      mine: t => { SOUNDS.boom(t); },
+      place: t => { tone(660, t, 0.05, 'sine', 0.2, 600); },
+      xp: t => run([1047, 1319], 0.05, 'sine', 0.14, t),
+      coins: t => { for (let i = 0; i < 5; i++) { tone(1318 + (i % 2) * 400, t + i * 0.055, 0.07, 'square', 0.07); tone(1975, t + i * 0.055 + 0.03, 0.09, 'square', 0.06); } },
+      daily: t => { run([523, 659, 784], 0.08, 'triangle', 0.22, t); SOUNDS.coins(t + 0.25); },
+      levelup: t => { run([392, 523, 659, 784, 1047], 0.09, 'triangle', 0.26, t); run([196, 262, 330, 392], 0.18, 'sine', 0.2, t); tone(1568, t + 0.5, 0.5, 'sine', 0.15); for (let i = 0; i < 8; i++) tone(1800 + i * 160, t + 0.45 + i * 0.05, 0.06, 'sine', 0.06); },
+      buy: t => { tone(1175, t, 0.05, 'square', 0.1); tone(1568, t + 0.06, 0.06, 'square', 0.1); SOUNDS.coins(t + 0.1); },          // the till
+      equip: t => { tone(480, t, 0.05, 'triangle', 0.25, 700); noise(t, 0.03, 0.2, 2800, 2); tone(900, t + 0.06, 0.1, 'sine', 0.18); },
+      deny: t => { tone(210, t, 0.08, 'square', 0.12); tone(170, t + 0.09, 0.12, 'square', 0.12); },
       uiclick: t => tone(540, t, 0.05, 'sine', 0.1, 430),
-      uitab: t => run([620, 830], 0.05, 'sine', 0.1, t),
+      uitab: t => { tone(420, t, 0.11, 'sine', 0.035, 360); tone(630, t + 0.012, 0.08, 'sine', 0.012, 560); },   // a soft, low pat for changing tabs and channels
       uiopen: t => tone(380, t, 0.13, 'sine', 0.12, 640),
       uiclose: t => tone(560, t, 0.1, 'sine', 0.1, 340),
       uiok: t => run([740, 988], 0.07, 'sine', 0.12, t),
@@ -10724,13 +10793,14 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       lose: t => run([392, 330, 262], 0.15, 'sine', 0.22, t),
       draw: t => run([440, 440], 0.12, 'sine', 0.18, t)
     };
-    const last = {};
+    const last = {}; let lastAny = -1e9;
     return {
       on: on,
+      recent: function (ms) { return performance.now() - lastAny < ms; },
       play: function (name, delay) {
         try {
           if (!(/^ui/.test(name) ? (S.uisnd !== false && !document.hidden) : on()) || !ready() || !SOUNDS[name]) return;
-          const now = performance.now(); if (last[name] && now - last[name] < 25) return; last[name] = now;
+          const now = performance.now(); if (last[name] && now - last[name] < 25) return; last[name] = now; if (!/^ui/.test(name)) lastAny = now;
           if (ac.state === 'suspended') ac.resume();
           SOUNDS[name](ac.currentTime + (delay || 0));
         } catch (e) {}
@@ -12672,11 +12742,19 @@ const ChessCore = (function () {
     B.setArrows = function (list) { B.arrowList = list || []; B.drawArrows(); };
     B.drawArrows = function () {
       let h = '';
-      const arrows = B.uarrows.concat(B.arrowList); if (B.rd && B.rd.to !== undefined && B.rd.to !== B.rd.from) arrows.push({ from: B.rd.from, to: B.rd.to, color: B.rd.color });
+      const arrows = B.uarrows.concat(B.arrowList); if (B.rd && B.rd.to !== undefined && B.rd.to !== B.rd.from) arrows.push({ from: B.rd.from, to: B.rd.to, color: MKA[B.rd.color] });
       arrows.forEach(a => {
-        const x1 = col(a.from) * 100 + 50, y1 = row(a.from) * 100 + 50, x2 = col(a.to) * 100 + 50, y2 = row(a.to) * 100 + 50, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hd = 34, w = 11;
-        const ex = x2 - ux * hd, ey = y2 - uy * hd, sx = x1 + ux * 16, sy = y1 + uy * 16, nx = -uy, ny = ux;
-        h += '<g fill="' + a.color + '" opacity=".88"><polygon points="' + (sx + nx * w) + ',' + (sy + ny * w) + ' ' + (ex + nx * w) + ',' + (ey + ny * w) + ' ' + (ex + nx * 24) + ',' + (ey + ny * 24) + ' ' + x2 + ',' + y2 + ' ' + (ex - nx * 24) + ',' + (ey - ny * 24) + ' ' + (ex - nx * w) + ',' + (ey - ny * w) + ' ' + (sx - nx * w) + ',' + (sy - ny * w) + '"/></g>';
+        const x1 = col(a.from) * 100 + 50, y1 = row(a.from) * 100 + 50, x2 = col(a.to) * 100 + 50, y2 = row(a.to) * 100 + 50;
+        const dc = Math.round((x2 - x1) / 100), dr = Math.round((y2 - y1) / 100), knight = (Math.abs(dc) === 1 && Math.abs(dr) === 2) || (Math.abs(dc) === 2 && Math.abs(dr) === 1);
+        /* a knight move bends like the knight does: two squares along the long way, then one across. Everything else is a straight arrow. */
+        const pts = knight ? (Math.abs(dc) === 2 ? [[x1, y1], [x2, y1], [x2, y2]] : [[x1, y1], [x1, y2], [x2, y2]]) : [[x1, y1], [x2, y2]];
+        const last = pts[pts.length - 1], prev = pts[pts.length - 2], dx = last[0] - prev[0], dy = last[1] - prev[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+        const HL = 36, HW = 26, W = 8.5;     /* head length, head half-width, shaft half-width */
+        const bx = last[0] - ux * HL, by = last[1] - uy * HL;
+        const body = pts.slice(0, -1).map((q, k) => (k === 0 ? [q[0] + (pts[1][0] - q[0] > 0 ? 1 : pts[1][0] - q[0] < 0 ? -1 : 0) * 14, q[1] + (pts[1][1] - q[1] > 0 ? 1 : pts[1][1] - q[1] < 0 ? -1 : 0) * 14] : q));
+        const line = body.concat([[bx, by]]).map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+        h += '<g opacity=".82"><polyline points="' + line + '" fill="none" stroke="' + a.color + '" stroke-width="' + (W * 2) + '" stroke-linejoin="round" stroke-linecap="butt"/>'
+          + '<polygon fill="' + a.color + '" stroke="' + a.color + '" stroke-width="2" stroke-linejoin="round" points="' + (bx + nx * HW).toFixed(1) + ',' + (by + ny * HW).toFixed(1) + ' ' + last[0] + ',' + last[1] + ' ' + (bx - nx * HW).toFixed(1) + ',' + (by - ny * HW).toFixed(1) + '"/></g>';
       });
       ar.innerHTML = h;
     };
@@ -12690,12 +12768,14 @@ const ChessCore = (function () {
     };
     B.placeBadge = function () { if (!B.bd) return; const p = B.pct(B.bd.sq); B.bd.el.style.left = (p.x + 12.5 * 0.58) + '%'; B.bd.el.style.top = (p.y - 12.5 * 0.1) + '%'; };
     B.clearFx = function () { fx.innerHTML = ''; };
-    /* ---- your own squares and arrows: right-click a square to color it, right-drag to draw an arrow. Shift = green, Ctrl = yellow, Alt = blue.
+    /* ---- your own squares and arrows: right-click a square to color it, right-drag to draw an arrow. Same colors as chess.com.
        On a phone: press and hold, then drag. A left-click, or any move, clears them. */
     const MK = { red: '#e0443e', green: '#5fb34d', yellow: '#e8b830', blue: '#3f86d8' };
+    /* like chess.com: an arrow is yellow-orange by default (Ctrl red, Alt blue, Shift green); a square is red by default (Ctrl yellow, Alt blue, Shift green) */
+    const MKA = { none: '#ffa21f', ctrl: '#e0443e', alt: '#3f86d8', shift: '#5fb34d' }, MKS = { none: MK.red, ctrl: MK.yellow, alt: MK.blue, shift: MK.green };
     B.hasMarks = () => B.marks.size > 0 || B.uarrows.length > 0;
     B.clearMarks = function () { if (!B.hasMarks() && !B.rd) return; B.marks.clear(); B.uarrows = []; B.rd = null; B.drawHl(); B.drawArrows(); };
-    const colOf = e => e.shiftKey ? MK.green : (e.ctrlKey || e.metaKey) ? MK.yellow : e.altKey ? MK.blue : MK.red;
+    const colOf = e => e.shiftKey ? 'shift' : (e.ctrlKey || e.metaKey) ? 'ctrl' : e.altKey ? 'alt' : 'none';
     let hold = null;
     const startRd = (e, sq) => { B.rd = { from: sq, to: sq, color: colOf(e), pid: e.pointerId }; try { el.setPointerCapture(e.pointerId); } catch (x) {} };
     el.addEventListener('pointerdown', e => {
@@ -12717,10 +12797,11 @@ const ChessCore = (function () {
       if (!B.rd || B.rd.pid !== e.pointerId) return;
       e.stopImmediatePropagation(); const d = B.rd; B.rd = null; const sq = B.sqAt(e.clientX, e.clientY), to = sq >= 0 ? sq : d.to;
       if (e.type === 'pointercancel') { B.drawArrows(); return; }
-      if (to === d.from) { if (B.marks.get(d.from) === d.color) B.marks.delete(d.from); else B.marks.set(d.from, d.color); B.drawHl(); B.drawArrows(); return; }
+      if (to === d.from) { const mc = MKS[d.color]; if (B.marks.get(d.from) === mc) B.marks.delete(d.from); else B.marks.set(d.from, mc); B.drawHl(); B.drawArrows(); return; }
+      const ac = MKA[d.color];
       const i = B.uarrows.findIndex(a => a.from === d.from && a.to === to);
-      if (i >= 0) { const same = B.uarrows[i].color === d.color; B.uarrows.splice(i, 1); if (!same) B.uarrows.push({ from: d.from, to: to, color: d.color }); }
-      else B.uarrows.push({ from: d.from, to: to, color: d.color });
+      if (i >= 0) { const same = B.uarrows[i].color === ac; B.uarrows.splice(i, 1); if (!same) B.uarrows.push({ from: d.from, to: to, color: ac }); }
+      else B.uarrows.push({ from: d.from, to: to, color: ac });
       B.drawArrows();
     };
     el.addEventListener('pointerup', endRd); el.addEventListener('pointercancel', endRd);
@@ -13908,6 +13989,108 @@ const ChessCore = (function () {
     document.querySelectorAll('.modal').forEach(md => { let was = md.classList.contains('open'); new MutationObserver(() => { const on = md.classList.contains('open'); if (on !== was) { SND.play(on ? 'uiopen' : 'uiclose'); was = on; } }).observe(md, { attributes: true, attributeFilter: ['class'] }); });
   } catch (e) {}
 /*MOTIONJS_END*/
+/*GAMEFXJS_BEGIN*/
+  /* ============================================================== per-game sounds
+     A table card remembers a small snapshot of its game after every update. gfxPlay(g, pv) compares the new state with that
+     snapshot, works out what just happened (a mark, a capture, a miss, a card) and plays the sound that belongs to that game. */
+  const GFX_N = (s, ch) => { let n = 0; for (let i = 0; i < s.length; i++) if (s.charAt(i) === ch) n++; return n; };
+  function gfxSnap(g) {
+    try {
+      const sn = {};
+      if (g.t === 'ttt') sn.b = String(g.b || '');
+      else if (g.t === 'c4') sn.b = (g.b || []).join('');
+      else if (g.t === 'ck') sn.b = (g.b || []).join('');
+      else if (g.t === 'bs') { sn.ls = JSON.stringify(g.ls || null); sn.ph = g.ph; sn.b = (g.b || []).map(x => String(x || '')); }
+      else if (g.t === 'rps') { sn.rd = g.rd; sn.sc = (g.sc || []).join(','); }
+      else if (g.t === 'hang') { sn.gu = String(g.gu || ''); sn.wr = g.wr || 0; sn.nw = g.nw || 0; }
+      else if (g.t === 'uno') { sn.tc = g.tc; sn.hc = (g.hc || []).join(','); sn.un = g.un; sn.dr = (g.hc || []).reduce((a, b) => a + b, 0); }
+      else if (g.t === 'gofish') { sn.la = JSON.stringify(g.la || null); sn.bk = (g.bk || []).reduce((a, b) => a + (b ? b.length : 0), 0); }
+      else if (g.t === 'bj') { sn.pc = (g.pc || []).length; sn.dc = (g.dc || []).length; sn.hid = g.hid; }
+      return sn;
+    } catch (e) { return {}; }
+  }
+  function gfxPlay(g, pv) {
+    const P = (n, d) => SND.play(n, d);
+    const o = pv.sn || {}, n = gfxSnap(g);
+    switch (g.t) {
+      case 'ttt': {
+        let ch = ''; for (let i = 0; i < n.b.length; i++) if (n.b.charAt(i) !== (o.b || '').charAt(i) && n.b.charAt(i).trim()) ch = n.b.charAt(i);
+        P(/o/i.test(ch) ? 'peno' : 'penx'); return;
+      }
+      case 'c4': P('disc'); return;
+      case 'ck': {
+        const was = (o.b || '').replace(/\./g, '').length, now = n.b.replace(/\./g, '').length;
+        const up = (s) => s.replace(/[^A-Z]/g, '').length;
+        P(now < was ? 'woodcap' : up(n.b) > up(o.b || '') ? 'king' : 'wood'); return;
+      }
+      case 'bs': {
+        if (n.ph === 'fire' && o.ph === 'place') { P('sonar'); return; }
+        if (n.ls !== o.ls && g.ls) {
+          const t = 1 - g.ls[2], c = String((g.b || [])[t] || '').charAt(g.ls[0] * 10 + g.ls[1]);
+          const sunkNow = (n.b[t] ? GFX_N(n.b[t], 's') : 0) > (o.b && o.b[t] ? GFX_N(o.b[t], 's') : 0);
+          P(c === 'm' ? 'splash' : sunkNow ? 'sunk' : 'boom'); return;
+        }
+        P('click'); return;
+      }
+      case 'rps': P('shake'); P('reveal', 0.42); return;
+      case 'hang': P(n.wr > (o.wr || 0) ? 'buzz' : n.gu.length > (o.gu || '').length ? 'ding' : 'click'); return;
+      case 'uno': {
+        if (n.un !== o.un && n.un >= 0) { P('unocall'); return; }
+        if (n.tc !== o.tc) {
+          const v = String(n.tc || '').slice(1);
+          P(n.tc === 'W' || n.tc === 'F' ? 'cardwild' : /^[Sr+]$/.test(v) ? 'cardsting' : 'cardplay');
+        } else P('carddraw');
+        return;
+      }
+      case 'gofish': {
+        if (n.bk > (o.bk || 0)) { P('cardplay'); P('book', 0.12); return; }
+        const la = g.la; P(la && la.k === 'got' ? 'cardplay' : 'bubble'); return;
+      }
+      case 'bj': P(n.hid === 0 && o.hid === 1 ? 'cardplay' : 'carddraw'); return;
+      case 'bjm': P('carddraw'); return;
+      case 'pool': return;
+      case 'ch': return;
+      default: P('click');
+    }
+  }
+  function gfxEnd(g) {
+    const w = g.w, mine = typeof w === 'number' && g.p[w] && g.p[w].u === me.uid;
+    if (g.t === 'bj') { SND.play(g.res === 'bust' ? 'bust' : mine ? (g.res === 'blackjack' ? 'win3' : 'win') : g.res === 'push' ? 'draw' : 'lose', .25); return; }
+    SND.play(typeof w === 'number' && g.p[w] ? (mine ? 'win' : 'lose') : 'draw', .25);
+  }
+
+  /* ============================================================== rewards: coins, XP, level-ups
+     A small number floats up from where the reward landed, the coin counter gives a little bump, and a sound plays. */
+  let RW_LAST_COINS = null;
+  function rewardPop(text, anchor, kind) {
+    try {
+      if (!(typeof motionOn === 'function' ? motionOn() : true)) return;
+      const d = document.createElement('div'); d.className = 'rwpop' + (kind ? ' ' + kind : ''); d.textContent = text;
+      let x = window.innerWidth - 150, y = 90;
+      if (anchor && anchor.getBoundingClientRect) { const r = anchor.getBoundingClientRect(); if (r.width) { x = r.left + r.width / 2 - 30; y = r.bottom + 6; } }
+      d.style.left = Math.max(8, Math.min(window.innerWidth - 120, x)) + 'px'; d.style.top = y + 'px';
+      document.body.append(d); setTimeout(() => d.remove(), 1700);
+    } catch (e) {}
+  }
+  function rewardCoins(chip, c) {
+    const prev = RW_LAST_COINS; RW_LAST_COINS = c;
+    if (prev === null || c <= prev) return;
+    try {
+      chip.classList.add('bump'); setTimeout(() => chip.classList.remove('bump'), 900);
+      rewardPop('+' + fmtN(c - prev), chip);
+      if (!SND.recent(1500)) SND.play(c - prev >= 100 ? 'coins' : 'coin');
+    } catch (e) {}
+  }
+  function rewardLevelUp(l) {
+    try {
+      SND.play('levelup');
+      if (typeof motionOn === 'function' && !motionOn()) return;
+      const d = document.createElement('div'); d.className = 'lvburst';
+      d.innerHTML = '<div class="lvring"></div><div class="lvtxt"><small>Level up</small><b>' + String(l) + '</b></div>';
+      document.body.append(d); setTimeout(() => d.remove(), 2400);
+    } catch (e) {}
+  }
+/*GAMEFXJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -14349,8 +14532,16 @@ const ChessCore = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-19-m';
+  const BUILD = '2026-12-20-a';
   const CHANGELOG = [
+    { id: '2026-12-20-a', ts: '2026-12-20T06:00:00-05:00', title: 'Game sounds, reward effects and a smoother shop', items: [
+      'Every game now has sounds that fit it: cards flick and slide in Uno, Go Fish and Blackjack, pieces click in Checkers, pens scratch in Tic-Tac-Toe, discs drop in Connect Four, shots splash or boom in Battleship, and Hangman, Wordle, 2048, Minesweeper and Sudoku have their own too.',
+      'Pool balls clack harder and pockets plink.',
+      'Rewards feel like rewards: coins and XP float up from your counter when you earn them, the coin counter bounces, and reaching a new level plays a short celebration.',
+      'The shop has a till sound when you buy and a click when you equip something.',
+      'Tab and channel changes now make a much softer sound.',
+      'Chess arrows work like chess.com: right-drag draws a yellow-orange arrow (hold Ctrl for red, Alt for blue, Shift for green), knight moves bend in an L, and a left-click clears them.',
+      'Turn on Game sounds in Settings to hear them. Button and menu sounds and the animations have their own switches there too.' ] },
     { id: '2026-12-19-m', ts: '2026-12-19T23:30:00-05:00', title: 'Smoother site, loading screens and a new Chess tab', items: [
       'The whole site moves more smoothly now: menus, pop-ups, buttons and tab changes ease in instead of snapping.',
       'New loading screens: shimmering placeholders while the site opens or a tab loads, and a spinning ring with the logo when your connection drops or something fails to load, with a Try again button.',
