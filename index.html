@@ -39,6 +39,7 @@
 <!-- BUILDO_PATCHED -->
 <!-- BUILDP_PATCHED -->
 <!-- BUILDQ_PATCHED -->
+<!-- BUILDR_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -46,7 +47,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-20-d">
+  <meta name="build" content="2026-12-21-a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -1008,11 +1009,11 @@
     .member.idle .mname { opacity: .65; }
     .pavwrap .sdot { position: absolute; right: -2px; bottom: 2px; width: 18px; height: 18px; border: 4px solid var(--bg); }
     /* profile card */
-    .pcard { position: fixed; z-index: 80; width: 320px; max-width: calc(100vw - 16px); background: color-mix(in srgb, var(--pc, #5865f2) 14%, var(--bg)); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 40px var(--shadow); overflow: hidden; animation: cardIn .18s ease-out; }
+    .pcard { position: fixed; z-index: 80; width: 360px; max-width: calc(100vw - 16px); background: color-mix(in srgb, var(--pc, #5865f2) 14%, var(--bg)); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 40px var(--shadow); overflow: hidden; animation: cardIn .18s ease-out; }
     .pcard.prev { position: relative; width: 100%; max-width: none; margin: 10px 0 14px; z-index: 0; animation: none; }
     .pcard.sheet { left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; max-width: none; max-height: 80vh; overflow-y: auto; }
-    .pbanner { height: 62px; }
-    .pavwrap { position: relative; margin: -36px 0 0 16px; width: 72px; height: 72px; }
+    .pbanner { height: 112px; }
+    .pavwrap { position: relative; margin: -40px 0 0 16px; width: 72px; height: 72px; }
     .pav { border: 5px solid var(--bg); box-sizing: content-box; margin: -5px; }
     .pbody { padding: 8px 16px 14px; }
     .pname { display: flex; align-items: center; gap: 8px; font-size: 18px; flex-wrap: wrap; }
@@ -3075,6 +3076,111 @@ html.nomotion .gpill { animation: none; }
 
 .lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
 
+/* the bar that keeps your game one click away while you are in another channel */
+.gpill { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch; background: var(--bg2, #2b2d31); border: 1px solid var(--border, #3f4147); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.35); overflow: hidden; max-width: calc(100vw - 20px); animation: gpIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.gpill.turn { border-color: #3ba55d; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(59,165,93,.35); }
+.gpill .gpgo { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: inherit; font: inherit; padding: 8px 8px 8px 14px; cursor: pointer; min-width: 0; }
+.gpill .gpgo:hover { background: rgba(255,255,255,.06); }
+.gpill .gpn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+.gpill .gpt { font-size: 12px; opacity: .75; white-space: nowrap; } .gpill.turn .gpt { color: #57d17c; opacity: 1; font-weight: 600; }
+.gpill .gpr { font-size: 12px; font-weight: 700; background: var(--accent, #5865f2); color: #fff; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gpill .gpx { background: transparent; border: 0; border-left: 1px solid var(--border, #3f4147); color: inherit; opacity: .6; cursor: pointer; padding: 0 12px; font: inherit; } .gpill .gpx:hover { opacity: 1; background: rgba(255,255,255,.06); }
+@keyframes gpIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.nomotion .gpill { animation: none; }
+@media (max-width: 640px) { .gpill { top: 58px; } .gpill .gpt { display: none; } }
+
+.lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+
+/* the bar that keeps your game one click away while you are in another channel */
+.gpill { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch; background: var(--bg2, #2b2d31); border: 1px solid var(--border, #3f4147); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.35); overflow: hidden; max-width: calc(100vw - 20px); animation: gpIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.gpill.turn { border-color: #3ba55d; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(59,165,93,.35); }
+.gpill .gpgo { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: inherit; font: inherit; padding: 8px 8px 8px 14px; cursor: pointer; min-width: 0; }
+.gpill .gpgo:hover { background: rgba(255,255,255,.06); }
+.gpill .gpn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+.gpill .gpt { font-size: 12px; opacity: .75; white-space: nowrap; } .gpill.turn .gpt { color: #57d17c; opacity: 1; font-weight: 600; }
+.gpill .gpr { font-size: 12px; font-weight: 700; background: var(--accent, #5865f2); color: #fff; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gpill .gpx { background: transparent; border: 0; border-left: 1px solid var(--border, #3f4147); color: inherit; opacity: .6; cursor: pointer; padding: 0 12px; font: inherit; } .gpill .gpx:hover { opacity: 1; background: rgba(255,255,255,.06); }
+@keyframes gpIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.nomotion .gpill { animation: none; }
+@media (max-width: 640px) { .gpill { top: 58px; } .gpill .gpt { display: none; } }
+
+.lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+
+/* the bar that keeps your game one click away while you are in another channel */
+.gpill { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch; background: var(--bg2, #2b2d31); border: 1px solid var(--border, #3f4147); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.35); overflow: hidden; max-width: calc(100vw - 20px); animation: gpIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.gpill.turn { border-color: #3ba55d; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(59,165,93,.35); }
+.gpill .gpgo { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: inherit; font: inherit; padding: 8px 8px 8px 14px; cursor: pointer; min-width: 0; }
+.gpill .gpgo:hover { background: rgba(255,255,255,.06); }
+.gpill .gpn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+.gpill .gpt { font-size: 12px; opacity: .75; white-space: nowrap; } .gpill.turn .gpt { color: #57d17c; opacity: 1; font-weight: 600; }
+.gpill .gpr { font-size: 12px; font-weight: 700; background: var(--accent, #5865f2); color: #fff; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gpill .gpx { background: transparent; border: 0; border-left: 1px solid var(--border, #3f4147); color: inherit; opacity: .6; cursor: pointer; padding: 0 12px; font: inherit; } .gpill .gpx:hover { opacity: 1; background: rgba(255,255,255,.06); }
+@keyframes gpIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.nomotion .gpill { animation: none; }
+@media (max-width: 640px) { .gpill { top: 58px; } .gpill .gpt { display: none; } }
+
+.lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+
+/* the bar that keeps your game one click away while you are in another channel */
+.gpill { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch; background: var(--bg2, #2b2d31); border: 1px solid var(--border, #3f4147); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.35); overflow: hidden; max-width: calc(100vw - 20px); animation: gpIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.gpill.turn { border-color: #3ba55d; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(59,165,93,.35); }
+.gpill .gpgo { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: inherit; font: inherit; padding: 8px 8px 8px 14px; cursor: pointer; min-width: 0; }
+.gpill .gpgo:hover { background: rgba(255,255,255,.06); }
+.gpill .gpn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+.gpill .gpt { font-size: 12px; opacity: .75; white-space: nowrap; } .gpill.turn .gpt { color: #57d17c; opacity: 1; font-weight: 600; }
+.gpill .gpr { font-size: 12px; font-weight: 700; background: var(--accent, #5865f2); color: #fff; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gpill .gpx { background: transparent; border: 0; border-left: 1px solid var(--border, #3f4147); color: inherit; opacity: .6; cursor: pointer; padding: 0 12px; font: inherit; } .gpill .gpx:hover { opacity: 1; background: rgba(255,255,255,.06); }
+@keyframes gpIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.nomotion .gpill { animation: none; }
+@media (max-width: 640px) { .gpill { top: 58px; } .gpill .gpt { display: none; } }
+
+.lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+
+/* the bar that keeps your game one click away while you are in another channel */
+.gpill { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch; background: var(--bg2, #2b2d31); border: 1px solid var(--border, #3f4147); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.35); overflow: hidden; max-width: calc(100vw - 20px); animation: gpIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.gpill.turn { border-color: #3ba55d; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(59,165,93,.35); }
+.gpill .gpgo { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: inherit; font: inherit; padding: 8px 8px 8px 14px; cursor: pointer; min-width: 0; }
+.gpill .gpgo:hover { background: rgba(255,255,255,.06); }
+.gpill .gpn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+.gpill .gpt { font-size: 12px; opacity: .75; white-space: nowrap; } .gpill.turn .gpt { color: #57d17c; opacity: 1; font-weight: 600; }
+.gpill .gpr { font-size: 12px; font-weight: 700; background: var(--accent, #5865f2); color: #fff; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gpill .gpx { background: transparent; border: 0; border-left: 1px solid var(--border, #3f4147); color: inherit; opacity: .6; cursor: pointer; padding: 0 12px; font: inherit; } .gpill .gpx:hover { opacity: 1; background: rgba(255,255,255,.06); }
+@keyframes gpIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.nomotion .gpill { animation: none; }
+@media (max-width: 640px) { .gpill { top: 58px; } .gpill .gpt { display: none; } }
+
+.lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+
+/* the bar that keeps your game one click away while you are in another channel */
+.gpill { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch; background: var(--bg2, #2b2d31); border: 1px solid var(--border, #3f4147); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.35); overflow: hidden; max-width: calc(100vw - 20px); animation: gpIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.gpill.turn { border-color: #3ba55d; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(59,165,93,.35); }
+.gpill .gpgo { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: inherit; font: inherit; padding: 8px 8px 8px 14px; cursor: pointer; min-width: 0; }
+.gpill .gpgo:hover { background: rgba(255,255,255,.06); }
+.gpill .gpn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+.gpill .gpt { font-size: 12px; opacity: .75; white-space: nowrap; } .gpill.turn .gpt { color: #57d17c; opacity: 1; font-weight: 600; }
+.gpill .gpr { font-size: 12px; font-weight: 700; background: var(--accent, #5865f2); color: #fff; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gpill .gpx { background: transparent; border: 0; border-left: 1px solid var(--border, #3f4147); color: inherit; opacity: .6; cursor: pointer; padding: 0 12px; font: inherit; } .gpill .gpx:hover { opacity: 1; background: rgba(255,255,255,.06); }
+@keyframes gpIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.nomotion .gpill { animation: none; }
+@media (max-width: 640px) { .gpill { top: 58px; } .gpill .gpt { display: none; } }
+
+.lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+
+/* the bar that keeps your game one click away while you are in another channel */
+.gpill { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch; background: var(--bg2, #2b2d31); border: 1px solid var(--border, #3f4147); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.35); overflow: hidden; max-width: calc(100vw - 20px); animation: gpIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.gpill.turn { border-color: #3ba55d; box-shadow: 0 6px 22px rgba(0,0,0,.35), 0 0 0 2px rgba(59,165,93,.35); }
+.gpill .gpgo { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; color: inherit; font: inherit; padding: 8px 8px 8px 14px; cursor: pointer; min-width: 0; }
+.gpill .gpgo:hover { background: rgba(255,255,255,.06); }
+.gpill .gpn { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+.gpill .gpt { font-size: 12px; opacity: .75; white-space: nowrap; } .gpill.turn .gpt { color: #57d17c; opacity: 1; font-weight: 600; }
+.gpill .gpr { font-size: 12px; font-weight: 700; background: var(--accent, #5865f2); color: #fff; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.gpill .gpx { background: transparent; border: 0; border-left: 1px solid var(--border, #3f4147); color: inherit; opacity: .6; cursor: pointer; padding: 0 12px; font: inherit; } .gpill .gpx:hover { opacity: 1; background: rgba(255,255,255,.06); }
+@keyframes gpIn { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+html.nomotion .gpill { animation: none; }
+@media (max-width: 640px) { .gpill { top: 58px; } .gpill .gpt { display: none; } }
+
+.lbtab .lbturn { display: inline-block; margin-left: 6px; min-width: 16px; padding: 0 5px; height: 16px; line-height: 16px; border-radius: 8px; background: #3ba55d; color: #fff; font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px; }
+
 /*SLOTSCSS_BEGIN*/
     /* ---- Slots (drop 1) ---- */
     .slroot { display: flex; justify-content: center; align-items: flex-start; padding: 6px 0 14px; width: 100%; }
@@ -3296,6 +3402,9 @@ html.nomotion .gpill { animation: none; }
     .chs-h.check { background: radial-gradient(circle, rgba(255,0,0,.8) 0, rgba(231,0,0,.55) 30%, rgba(169,0,0,0) 72%); }
     .chs-h.pre { background: rgba(214,60,55,.52); }
     .chs-h.chs-dt i { position: absolute; left: 34%; top: 34%; width: 32%; height: 32%; border-radius: 50%; background: rgba(0,0,0,.17); }
+    .chs-arrows .arin { transform-box: view-box; animation: chsArIn .13s cubic-bezier(.2,.9,.3,1.1) both; } @keyframes chsArIn { from { transform: scale(.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    html.nomotion .chs-arrows .arin { animation: none; }
+    .chs-h.soft i { opacity: .55; transform: scale(.72); }
     .chs-h.chs-rng i { position: absolute; inset: 0; border-radius: 50%; border: 6px solid rgba(0,0,0,.17); background: none; }
     .chs-pc { position: absolute; width: 12.5%; height: 12.5%; filter: drop-shadow(0 2px 1.5px rgba(0,0,0,.28)); pointer-events: none; -webkit-user-drag: none; }
     .chs-pc.anim { transition: left .17s cubic-bezier(.3,.8,.3,1), top .17s cubic-bezier(.3,.8,.3,1); }
@@ -3412,7 +3521,7 @@ html.nomotion .gpill { animation: none; }
     .chh-clocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .chh-ck { background: #2c2f35; border: 2px solid var(--cln); border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer; color: inherit; font: inherit; transition: transform .18s, border-color .18s, background .18s; }
     .chh-ck:hover { transform: translateY(-2px); } .chh-ck b { display: block; font-size: 15px; color: #fff; } .chh-ck span { font-size: 10.5px; color: var(--cmu); } .chh-ck.on { border-color: #86c23d; background: #2b3622; }
-    .chh-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: #1f2125; border-radius: 12px; padding: 4px; }
+    .chh-seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; background: #1f2125; border-radius: 12px; padding: 4px; }
     .chh-seg button { padding: 7px 4px; border-radius: 9px; border: 0; background: none; text-align: center; font: inherit; font-weight: 700; color: var(--cmu); cursor: pointer; font-size: 13px; transition: background .18s, color .18s; } .chh-seg button.on { background: #3b4a2d; color: #fff; } .chh-seg small { display: block; font-weight: 500; font-size: 10.5px; color: var(--cmu); }
     .chh-list { max-height: calc(100vh - 470px); min-height: 100px; overflow: auto; padding-right: 2px; }
     .chh-pl { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; background: #2c2f35; border: 1px solid var(--cln); margin-bottom: 7px; transition: transform .18s; } .chh-pl:hover { transform: translateX(3px); }
@@ -3434,6 +3543,55 @@ html.nomotion .gpill { animation: none; }
     .mobile .chh { grid-template-columns: 1fr; } .mobile .chh-lv { grid-template-columns: repeat(4, 1fr); } .mobile .chh-two { grid-template-columns: 1fr; } .mobile .chh-bot { flex-direction: column; align-items: stretch; } .mobile .chs-btn.chh-go { flex: none; width: 100%; } .mobile .chh-list { max-height: none; }
     @media (max-width: 900px) { .chh { grid-template-columns: 1fr; } .chh-lv { grid-template-columns: repeat(4, 1fr); } }
 /*CHESSCSS_END*/
+
+.chs-mnote .coach { display: block; margin-top: 3px; font-weight: 500; opacity: .86; line-height: 1.35; }
+.chs-tbl .go { cursor: pointer; } .chs-tbl .go:hover { filter: brightness(1.25); }
+
+.chh-960 { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 2px; cursor: pointer; }
+.chh-960 input { margin-top: 4px; width: 18px; height: 18px; accent-color: #81b64c; flex: none; }
+.chh-960 b { display: block; font-size: 14px; } .chh-960 small { display: block; color: var(--cmu); font-size: 12px; margin-top: 1px; line-height: 1.35; }
+
+.chs-mnote .coach { display: block; margin-top: 3px; font-weight: 500; opacity: .86; line-height: 1.35; }
+.chs-tbl .go { cursor: pointer; } .chs-tbl .go:hover { filter: brightness(1.25); }
+
+.chh-960 { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 2px; cursor: pointer; }
+.chh-960 input { margin-top: 4px; width: 18px; height: 18px; accent-color: #81b64c; flex: none; }
+.chh-960 b { display: block; font-size: 14px; } .chh-960 small { display: block; color: var(--cmu); font-size: 12px; margin-top: 1px; line-height: 1.35; }
+
+.chs-mnote .coach { display: block; margin-top: 3px; font-weight: 500; opacity: .86; line-height: 1.35; }
+.chs-tbl .go { cursor: pointer; } .chs-tbl .go:hover { filter: brightness(1.25); }
+
+.chh-960 { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 2px; cursor: pointer; }
+.chh-960 input { margin-top: 4px; width: 18px; height: 18px; accent-color: #81b64c; flex: none; }
+.chh-960 b { display: block; font-size: 14px; } .chh-960 small { display: block; color: var(--cmu); font-size: 12px; margin-top: 1px; line-height: 1.35; }
+
+.chs-mnote .coach { display: block; margin-top: 3px; font-weight: 500; opacity: .86; line-height: 1.35; }
+.chs-tbl .go { cursor: pointer; } .chs-tbl .go:hover { filter: brightness(1.25); }
+
+.chh-960 { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 2px; cursor: pointer; }
+.chh-960 input { margin-top: 4px; width: 18px; height: 18px; accent-color: #81b64c; flex: none; }
+.chh-960 b { display: block; font-size: 14px; } .chh-960 small { display: block; color: var(--cmu); font-size: 12px; margin-top: 1px; line-height: 1.35; }
+
+.chs-mnote .coach { display: block; margin-top: 3px; font-weight: 500; opacity: .86; line-height: 1.35; }
+.chs-tbl .go { cursor: pointer; } .chs-tbl .go:hover { filter: brightness(1.25); }
+
+.chh-960 { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 2px; cursor: pointer; }
+.chh-960 input { margin-top: 4px; width: 18px; height: 18px; accent-color: #81b64c; flex: none; }
+.chh-960 b { display: block; font-size: 14px; } .chh-960 small { display: block; color: var(--cmu); font-size: 12px; margin-top: 1px; line-height: 1.35; }
+
+.chs-mnote .coach { display: block; margin-top: 3px; font-weight: 500; opacity: .86; line-height: 1.35; }
+.chs-tbl .go { cursor: pointer; } .chs-tbl .go:hover { filter: brightness(1.25); }
+
+.chh-960 { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 2px; cursor: pointer; }
+.chh-960 input { margin-top: 4px; width: 18px; height: 18px; accent-color: #81b64c; flex: none; }
+.chh-960 b { display: block; font-size: 14px; } .chh-960 small { display: block; color: var(--cmu); font-size: 12px; margin-top: 1px; line-height: 1.35; }
+
+.chs-mnote .coach { display: block; margin-top: 3px; font-weight: 500; opacity: .86; line-height: 1.35; }
+.chs-tbl .go { cursor: pointer; } .chs-tbl .go:hover { filter: brightness(1.25); }
+
+.chh-960 { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 2px; cursor: pointer; }
+.chh-960 input { margin-top: 4px; width: 18px; height: 18px; accent-color: #81b64c; flex: none; }
+.chh-960 b { display: block; font-size: 14px; } .chh-960 small { display: block; color: var(--cmu); font-size: 12px; margin-top: 1px; line-height: 1.35; }
 /*INVPOPCSS_BEGIN*/
     .invbox { position: fixed; top: 62px; right: 16px; z-index: 6000; display: flex; flex-direction: column; gap: 10px; width: 318px; max-width: calc(100vw - 24px); pointer-events: none; }
     .invp { pointer-events: auto; background: linear-gradient(180deg, #2a2d34, #23262c); border: 1px solid rgba(255,255,255,.11); border-radius: 14px; padding: 13px 14px 0; box-shadow: 0 14px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(88,101,242,.25); overflow: hidden; color: #e8eaee; animation: invin .32s cubic-bezier(.2,.9,.3,1.1) both; }
@@ -6845,6 +7003,7 @@ var POOL = (function () {
     }
     if (act.children.length) body.append(act);
     if (p.cz && p.cz.cd && COSM_BY[p.cz.cd]) { banner.append(cardFx(p.cz.cd)); card.dataset.cs = p.cz.cd; }
+    else banner.append(el('div', null, 'pfx plain'));
     card.append(banner, wrap, body);
   }
   /** Owner only: give or take away the special badges. */
@@ -10886,7 +11045,7 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
       play: function (name, delay, k) {
         try {
           if (!(/^ui/.test(name) ? (S.uisnd !== false && !document.hidden) : on()) || !ready() || !SOUNDS[name]) return;
-          const now = performance.now(); if (last[name] && now - last[name] < 25) return; last[name] = now; if (!/^ui/.test(name)) lastAny = now;
+          const now = performance.now(); if (last[name] && now - last[name] < (/^ui/.test(name) ? 60 : 25)) return; last[name] = now; if (!/^ui/.test(name)) lastAny = now;
           if (ac.state === 'suspended') ac.resume();
           K = k == null ? 1 : Math.max(0.05, Math.min(1, k)); CUR = name; try { SOUNDS[name](ac.currentTime + (delay || 0)); } finally { K = 1; CUR = ''; }
         } catch (e) {}
@@ -11765,11 +11924,13 @@ const ChessRules = (function () {
   /* castling right bits: 1 white king side, 2 white queen side, 4 black king side, 8 black queen side */
   const CR = { K: 1, Q: 2, k: 4, q: 8 };
 
-  function Pos() { this.b = new Array(64).fill(''); this.turn = 'w'; this.cr = 0; this.ep = -1; this.half = 0; this.full = 1; this.hist = []; this.keys = []; }
+  /* Chess960: this.cf = { k: king file, r: king side rook file, q: queen side rook file } (a normal game is 4, 7, 0). this.v9 is true when the position was written with rook files
+     (Shredder style: HAha) instead of KQkq: then castling moves are written king takes own rook (e1h1), which is also what the engine expects in Chess960 mode. */
+  function Pos() { this.b = new Array(64).fill(''); this.turn = 'w'; this.cr = 0; this.ep = -1; this.half = 0; this.full = 1; this.hist = []; this.keys = []; this.cf = { k: 4, r: 7, q: 0 }; this.v9 = false; }
 
   Pos.prototype.clone = function () {
     const p = new Pos(); p.b = this.b.slice(); p.turn = this.turn; p.cr = this.cr; p.ep = this.ep; p.half = this.half; p.full = this.full;
-    p.hist = this.hist.slice(); p.keys = this.keys.slice(); return p;
+    p.hist = this.hist.slice(); p.keys = this.keys.slice(); p.cf = this.cf; p.v9 = this.v9; return p;
   };
 
   function fromFen(fen) {
@@ -11783,7 +11944,28 @@ const ChessRules = (function () {
       if (file !== 8) throw new Error('bad fen');
     }
     p.turn = f[1] === 'b' ? 'b' : 'w';
-    p.cr = 0; if (f[2] && f[2] !== '-') for (const c of f[2]) p.cr |= CR[c] || 0;
+    p.cr = 0;
+    if (f[2] && f[2] !== '-') {
+      const wk = p.b.indexOf('K'), bk = p.b.indexOf('k'), cf = { k: 4, r: 7, q: 0 };
+      for (const c of f[2]) {
+        if (CR[c]) { p.cr |= CR[c]; continue; }
+        if (!/^[A-Ha-h]$/.test(c)) continue;                                  // a rook file: Shredder style castling rights (Chess960)
+        const white = c < 'a', file = c.toLowerCase().charCodeAt(0) - 97, kf = (white ? wk : bk) & 7;
+        p.v9 = true; cf.k = kf; if (file > kf) { cf.r = file; p.cr |= white ? 1 : 4; } else { cf.q = file; p.cr |= white ? 2 : 8; }
+      }
+      if (p.v9) p.cf = cf;
+      else if (p.cr) {                                                         // KQkq written for a position that is not the normal set up: use the outermost rooks (X-FEN)
+        let odd = false;
+        [[1, 2, 0, 'R', wk], [4, 8, 56, 'r', bk]].forEach(x => {
+          if (!(p.cr & (x[0] | x[1])) || x[4] < 0) return;
+          const kf = x[4] & 7, base = x[2], rk = x[3]; let r = -1, q = -1;
+          for (let f = 7; f > kf; f--) if (p.b[base + f] === rk) { r = f; break; }
+          for (let f = 0; f < kf; f++) if (p.b[base + f] === rk) { q = f; break; }
+          if (kf !== 4 || (p.cr & x[0] && r >= 0 && r !== 7) || (p.cr & x[1] && q >= 0 && q !== 0)) { odd = true; cf.k = kf; if (r >= 0) cf.r = r; if (q >= 0) cf.q = q; }
+        });
+        if (odd) { p.cf = cf; p.v9 = true; }
+      }
+    }
     p.ep = f[3] && f[3] !== '-' ? sqOf(f[3]) : -1;
     p.half = +f[4] || 0; p.full = +f[5] || 1;
     p.keys = [p.key()];
@@ -11797,7 +11979,9 @@ const ChessRules = (function () {
       for (let f = 0; f < 8; f++) { const c = this.b[r * 8 + f]; if (!c) e++; else { if (e) { s += e; e = 0; } s += c; } }
       if (e) s += e; if (r) s += '/';
     }
-    let c = ''; for (const k of 'KQkq') if (this.cr & CR[k]) c += k;
+    let c = '';
+    if (this.v9) { const L = f => 'abcdefgh'[f]; if (this.cr & 1) c += L(this.cf.r).toUpperCase(); if (this.cr & 2) c += L(this.cf.q).toUpperCase(); if (this.cr & 4) c += L(this.cf.r); if (this.cr & 8) c += L(this.cf.q); }
+    else for (const k of 'KQkq') if (this.cr & CR[k]) c += k;
     return s + ' ' + this.turn + ' ' + (c || '-') + ' ' + (this.ep >= 0 ? sqName(this.ep) : '-') + ' ' + this.half + ' ' + this.full;
   };
   /** Position key for repetition: the placement, side to move, castling rights and an en passant square only if it can really be used. */
@@ -11856,16 +12040,7 @@ const ChessRules = (function () {
           const ff = f + d[0], rr = r + d[1]; if (ff < 0 || ff > 7 || rr < 0 || rr > 7) continue;
           const to = rr * 8 + ff; if (!mine(b[to])) out.push({ from: s, to: to, piece: c, cap: b[to] || '', promo: '' });
         }
-        if (t === 'K') {
-          const home = W ? 4 : 60, enemy = W ? 'b' : 'w';
-          if (s === home && !this.inCheck()) {
-            const ks = W ? CR.K : CR.k, qs = W ? CR.Q : CR.q, rook = W ? 'R' : 'r';
-            if ((this.cr & ks) && b[home + 3] === rook && !b[home + 1] && !b[home + 2] && !this.attacked(home + 1, enemy) && !this.attacked(home + 2, enemy))
-              out.push({ from: s, to: home + 2, piece: c, cap: '', promo: '', castle: 'k' });
-            if ((this.cr & qs) && b[home - 4] === rook && !b[home - 1] && !b[home - 2] && !b[home - 3] && !this.attacked(home - 1, enemy) && !this.attacked(home - 2, enemy))
-              out.push({ from: s, to: home - 2, piece: c, cap: '', promo: '', castle: 'q' });
-          }
-        }
+        if (t === 'K' && this.cr & (W ? 3 : 12)) this.castles(s, W, out);
       } else {
         const dirs = t === 'B' ? BD : t === 'R' ? RD : BD.concat(RD);
         for (const d of dirs) {
@@ -11883,20 +12058,38 @@ const ChessRules = (function () {
   };
 
   /** Plays a move on the board without any bookkeeping beyond the state, returns what is needed to take it back. */
+  /** Castling moves for the king on square s. The rules are the Chess960 ones (a normal game is the case king e, rooks a and h):
+      the king and the castling rook end on the g and f files (king side) or the c and d files (queen side), every square between where they
+      start and end must be empty (apart from those two pieces) and the king may not start on, cross or land on an attacked square. */
+  Pos.prototype.castles = function (s, W, out) {
+    const b = this.b, base = W ? 0 : 56, enemy = W ? 'b' : 'w', rook = W ? 'R' : 'r', cf = this.cf;
+    if (s !== base + cf.k || this.attacked(s, enemy)) return;
+    [['k', cf.r, 6, 5, W ? 1 : 4], ['q', cf.q, 2, 3, W ? 2 : 8]].forEach(x => {
+      if (!(this.cr & x[4])) return;
+      const rf = base + x[1], kd = base + x[2], rd = base + x[3];
+      if (b[rf] !== rook) return;
+      const lo = Math.min(s, rf, kd, rd), hi = Math.max(s, rf, kd, rd);
+      for (let q = lo; q <= hi; q++) if (q !== s && q !== rf && b[q]) return;
+      const kp = b[s], rp = b[rf]; b[s] = ''; b[rf] = '';                      // look through the two pieces that are about to move
+      let ok = true; for (let q = Math.min(s, kd); q <= Math.max(s, kd); q++) if (this.attacked(q, enemy)) { ok = false; break; }
+      b[s] = kp; b[rf] = rp;
+      if (ok) out.push({ from: s, to: this.v9 ? rf : kd, piece: kp, cap: '', promo: '', castle: x[0], kd: kd, rf: rf, rd: rd });
+    });
+  };
   Pos.prototype.make = function (m) {
     const b = this.b, u = { cr: this.cr, ep: this.ep, half: this.half, full: this.full, cap: '', capSq: -1 };
     const piece = b[m.from], W = this.turn === 'w';
+    if (m.castle) {
+      const rk = b[m.rf]; b[m.from] = ''; b[m.rf] = ''; b[m.kd] = piece; b[m.rd] = rk;
+      this.cr &= ~(W ? 3 : 12); this.ep = -1; this.half++; if (!W) this.full++; this.turn = W ? 'b' : 'w'; return u;
+    }
     b[m.from] = '';
     if (m.ep) { const cs = m.to + (W ? -8 : 8); u.cap = b[cs]; u.capSq = cs; b[cs] = ''; }
     else if (b[m.to]) { u.cap = b[m.to]; u.capSq = m.to; }
     b[m.to] = m.promo ? (W ? m.promo.toUpperCase() : m.promo) : piece;
-    if (m.castle) {
-      const home = W ? 0 : 56;
-      if (m.castle === 'k') { b[home + 5] = b[home + 7]; b[home + 7] = ''; } else { b[home + 3] = b[home]; b[home] = ''; }
-    }
     // castling rights
     if (piece === 'K') this.cr &= ~3; else if (piece === 'k') this.cr &= ~12;
-    for (const [sq, bit] of [[0, 2], [7, 1], [56, 8], [63, 4]]) if (m.from === sq || m.to === sq) this.cr &= ~bit;
+    for (const [sq, bit] of [[this.cf.q, 2], [this.cf.r, 1], [56 + this.cf.q, 8], [56 + this.cf.r, 4]]) if (m.from === sq || m.to === sq) this.cr &= ~bit;
     this.ep = m.dbl ? (m.from + m.to) / 2 : -1;
     if (piece.toUpperCase() === 'P' || u.cap) this.half = 0; else this.half++;
     if (!W) this.full++;
@@ -11905,11 +12098,11 @@ const ChessRules = (function () {
   };
   Pos.prototype.unmake = function (m, u) {
     const b = this.b; this.turn = this.turn === 'w' ? 'b' : 'w'; const W = this.turn === 'w';
-    const piece = m.promo ? (W ? 'P' : 'p') : b[m.to];
     if (m.castle) {
-      const home = W ? 0 : 56;
-      if (m.castle === 'k') { b[home + 7] = b[home + 5]; b[home + 5] = ''; } else { b[home] = b[home + 3]; b[home + 3] = ''; }
+      const kp = b[m.kd], rp = b[m.rd]; b[m.kd] = ''; b[m.rd] = ''; b[m.from] = kp; b[m.rf] = rp;
+      this.cr = u.cr; this.ep = u.ep; this.half = u.half; this.full = u.full; return;
     }
+    const piece = m.promo ? (W ? 'P' : 'p') : b[m.to];
     b[m.from] = piece; b[m.to] = '';
     if (u.capSq >= 0) b[u.capSq] = u.cap;
     this.cr = u.cr; this.ep = u.ep; this.half = u.half; this.full = u.full;
@@ -11933,7 +12126,9 @@ const ChessRules = (function () {
   Pos.prototype.fromUci = function (t) {
     t = String(t || ''); if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(t)) return null;
     const from = sqOf(t.slice(0, 2)), to = sqOf(t.slice(2, 4)), pr = t[4] || '';
-    return this.moves().find(m => m.from === from && m.to === to && (m.promo || '') === pr) || null;
+    const ms = this.moves();
+    return ms.find(m => m.from === from && m.to === to && (m.promo || '') === pr)
+      || ms.find(m => m.castle && m.from === from && (m.kd === to || m.rf === to) && !pr) || null;
   };
 
   Pos.prototype.san = function (m, legal) {
@@ -12019,7 +12214,19 @@ const ChessRules = (function () {
     let body = ''; sans.forEach((x, i) => { body += (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + x + ' '; });
     return s + body + (o.result || '*');
   }
-  return { Pos: Pos, fromFen: fromFen, START_FEN: START_FEN, sqName: sqName, sqOf: sqOf, perft: perft, replay: replay, pgnText: pgnText, isWhite: isW };
+  /** Chess960 starting position number n (0..959, the usual numbering; 518 is the normal chess set up) as a FEN with rook files for the castling rights. */
+  function start960(n) {
+    n = ((n | 0) % 960 + 960) % 960; const row = new Array(8).fill('');
+    row[[1, 3, 5, 7][n % 4]] = 'b'; n = Math.floor(n / 4);
+    row[[0, 2, 4, 6][n % 4]] = 'b'; n = Math.floor(n / 4);
+    const free = () => row.map((c, i) => c ? -1 : i).filter(i => i >= 0);
+    let f = free(); row[f[n % 6]] = 'q'; n = Math.floor(n / 6);
+    const KN = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]][n];
+    f = free(); KN.forEach(i => { row[f[i]] = 'n'; }); f = free(); row[f[0]] = 'r'; row[f[1]] = 'k'; row[f[2]] = 'r';
+    const back = row.join(''), kf = back.indexOf('k'), rq = back.indexOf('r'), rk = back.lastIndexOf('r'), L = i => 'abcdefgh'[i];
+    return back + '/pppppppp/8/8/8/8/PPPPPPPP/' + back.toUpperCase() + ' w ' + L(rk).toUpperCase() + L(rq).toUpperCase() + L(rk) + L(rq) + ' - 0 1';
+  }
+  return { start960: start960, Pos: Pos, fromFen: fromFen, START_FEN: START_FEN, sqName: sqName, sqOf: sqOf, perft: perft, replay: replay, pgnText: pgnText, isWhite: isW };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = ChessRules;
 /*CHESSRULESJS_END*/
@@ -12094,6 +12301,7 @@ const ChessCore = (function () {
           self.setOpt('MultiPV', Math.max(1, o.multipv || 1));
           if (o.limit !== undefined) { self.setOpt('UCI_LimitStrength', o.limit ? 'true' : 'false'); }
           if (o.elo) self.setOpt('UCI_Elo', o.elo);
+          self.setOpt('UCI_Chess960', /^\S+ \S+ [A-Ha-h]/.test(String(o.fen)) ? 'true' : 'false');      // Chess960 start positions come with rook files for the castling rights
           self.send('position fen ' + o.fen + (o.moves && o.moves.length ? ' moves ' + o.moves.join(' ') : ''));
           self.send('go ' + (o.go || 'depth 10'));
         });
@@ -12185,52 +12393,63 @@ const ChessCore = (function () {
   const PIECE_VAL = { p: 1, n: 3, b: 3.15, r: 5, q: 9, k: 0 };
   function material(pos) { let w = 0, b = 0; pos.b.forEach(function (c) { if (!c) return; const v = PIECE_VAL[c.toLowerCase()]; if (c === c.toUpperCase()) w += v; else b += v; }); return { w: w, b: b }; }
 
-  /** Analyses every position of a game. ucis: the moves. Calls onProgress(done, total). Resolves { fens, evals:[{lines, depth, turn}] } where evals[i] is the position before move i (and the last is the final position). */
+  /** Runs jobs 0..n-1 over one or several engines at once: each engine takes the next job when it is free. */
+  function runPool(engs, n, work, isCancelled) {
+    return new Promise(function (resolve, reject) {
+      let next = 0, live = engs.length, failed = false;
+      if (!n) { resolve(); return; }
+      engs.forEach(function (eng) {
+        (async function () {
+          try {
+            while (!failed && !isCancelled()) { const k = next++; if (k >= n) break; await work(eng, k); }
+          } catch (e) { if (!failed) { failed = true; reject(e); } }
+          if (--live === 0 && !failed) { if (isCancelled()) reject(new Error('cancelled')); else resolve(); }
+        })();
+      });
+    });
+  }
+  const asList = function (e) { return Array.isArray(e) ? e : [e]; };
+
+  /** Analyses every position of a game. ucis: the moves. Calls onProgress(done, total). Resolves { fens, evals:[{lines, depth, turn}] } where evals[i] is the position before move i (and the last is the final position).
+      eng may be one engine or a list of them: the positions are shared out, so the review is as many times quicker.
+      Positions deep inside known opening theory (the move before and the move after are both book moves) only need a quick look: they are never criticised. */
   function analyseGame(eng, ucis, o, onProgress) {
     o = o || {};
-    const rep = R.replay(ucis, o.startFen), fens = rep.fens, evals = new Array(fens.length), total = fens.length;
-    let i = 0, cancelled = false;
+    const engs = asList(eng), rep = R.replay(ucis, o.startFen), fens = rep.fens, evals = new Array(fens.length), total = fens.length;
+    let done = 0, cancelled = false;
     const go = o.go || 'depth 12';
-    const job = { cancel: function () { cancelled = true; eng.stop(); } };
-    const p = new Promise(function (resolve, reject) {
-      (function next() {
-        if (cancelled) { reject(new Error('cancelled')); return; }
-        if (i >= total) { resolve({ fens: fens, evals: evals, ucis: rep.ucis, sans: rep.sans }); return; }
-        const pos = R.fromFen(fens[i]), st = pos.status();
-        if (st.over) { evals[i] = { lines: [], depth: 0, turn: pos.turn, over: st }; i++; if (onProgress) onProgress(i, total); next(); return; }
-        const cap = o.maxMs ? setTimeout(function () { eng.stop(); }, o.maxMs) : 0;
-        eng.search({ fen: fens[i], go: go, multipv: o.multipv || 3, limit: false }).then(function (r) {
-          clearTimeout(cap);
-          if (cancelled) { reject(new Error('cancelled')); return; }
-          evals[i] = { lines: r.lines, depth: r.depth, turn: pos.turn }; i++; if (onProgress) onProgress(i, total); next();
-        }).catch(function (e) { clearTimeout(cap); reject(e); });
-      })();
-    });
-    p.cancel = job.cancel;
+    const cheap = function (k) { return k > 0 && k < 24 && k + 1 < fens.length && !!openingAt(fens[k]) && !!openingAt(fens[k + 1]); };
+    const p = runPool(engs, total, async function (e, k) {
+      const pos = R.fromFen(fens[k]), st = pos.status();
+      if (st.over) { evals[k] = { lines: [], depth: 0, turn: pos.turn, over: st }; done++; if (onProgress) onProgress(done, total); return; }
+      const cap = o.maxMs ? setTimeout(function () { e.stop(); }, o.maxMs) : 0; let r;
+      try { r = await e.search({ fen: fens[k], go: cheap(k) ? 'depth 9' : go, multipv: cheap(k) ? 1 : (o.multipv || 3), limit: false }); } finally { clearTimeout(cap); }
+      if (cancelled) throw new Error('cancelled');
+      evals[k] = { lines: r.lines, depth: r.depth, turn: pos.turn }; done++; if (onProgress) onProgress(done, total);
+    }, function () { return cancelled; }).then(function () { return { fens: fens, evals: evals, ucis: rep.ucis, sans: rep.sans }; });
+    p.cancel = function () { cancelled = true; engs.forEach(function (e) { e.stop(); }); };
     return p;
   }
 
   /** Looks again, deeper, at the positions around the given moves (indexes into an.ucis) and keeps whichever evaluation is deeper.
-      Used to double-check Inaccuracies, Mistakes and Blunders, which are the labels a shallow search gets wrong most often. */
+      Used to double-check Inaccuracies, Mistakes and Blunders, which are the labels a shallow search gets wrong most often.
+      Each position is looked at once even when two bad moves in a row share it, and the work is shared out over every engine given. */
   function refine(eng, an, idxs, o, onProgress) {
     o = o || {};
-    const go = o.go || 'depth 20', ms = o.maxMs || 3000; let cancelled = false, done = 0;
-    const p = (async function () {
-      for (const i of idxs) {
-        for (const j of [i, i + 1]) {
-          if (cancelled) throw new Error('cancelled');
-          const old = an.evals[j]; if (old && old.over) continue;
-          const pos = R.fromFen(an.fens[j]); if (pos.status().over) continue;
-          const cap = setTimeout(function () { eng.stop(); }, ms);
-          let r; try { r = await eng.search({ fen: an.fens[j], go: go, multipv: 3, limit: false }); } finally { clearTimeout(cap); }
-          if (cancelled) throw new Error('cancelled');
-          if (r.lines.length && (!old || r.depth >= old.depth)) an.evals[j] = { lines: r.lines, depth: r.depth, turn: pos.turn };
-        }
-        done++; if (onProgress) onProgress(done, idxs.length);
+    const engs = asList(eng), go = o.go || 'depth 20', ms = o.maxMs || 3000; let cancelled = false, done = 0;
+    const seen = {}, js = [];
+    idxs.forEach(function (i) { [i, i + 1].forEach(function (j) { if (!seen[j]) { seen[j] = 1; js.push(j); } }); });
+    const p = runPool(engs, js.length, async function (e, k) {
+      const j = js[k], old = an.evals[j];
+      if (!(old && old.over) && !R.fromFen(an.fens[j]).status().over) {
+        const pos = R.fromFen(an.fens[j]), cap = setTimeout(function () { e.stop(); }, ms); let r;
+        try { r = await e.search({ fen: an.fens[j], go: go, multipv: 3, limit: false }); } finally { clearTimeout(cap); }
+        if (cancelled) throw new Error('cancelled');
+        if (r.lines.length && (!old || r.depth >= old.depth)) an.evals[j] = { lines: r.lines, depth: r.depth, turn: pos.turn };
       }
-      return an;
-    })();
-    p.cancel = function () { cancelled = true; eng.stop(); };
+      done++; if (onProgress) onProgress(done, js.length);
+    }, function () { return cancelled; }).then(function () { return an; });
+    p.cancel = function () { cancelled = true; engs.forEach(function (e) { e.stop(); }); };
     return p;
   }
   const BAD = { inacc: 1, mistake: 1, blunder: 1 };
@@ -12288,11 +12507,17 @@ const ChessCore = (function () {
       const book = !!openingAt(fens[i + 1]) && i < 24;
       let label;
       if (isBest) label = 'best';
-      else if (loss <= 2) label = 'excellent';
-      else if (loss <= 5) label = 'good';
-      else if (loss <= 10) label = 'inacc';
-      else if (loss <= 22) label = 'mistake';
+      else if (loss <= 3) label = 'excellent';
+      else if (loss <= 8) label = 'good';          // an ordinary playable move is just a good move, not something to criticise
+      else if (loss <= 14) label = 'inacc';
+      else if (loss <= 28) label = 'mistake';
       else label = 'blunder';
+      // when the game is already decided (one side far ahead, or the mover still clearly winning / clearly lost whatever they play) a worse move is not a Mistake or Blunder
+      if (label === 'mistake' || label === 'blunder') {
+        if (wpPlayed >= 80 && wpBest >= 88) label = 'inacc';
+        else if (wpBest <= 10 && !(after && after.over)) label = 'good';
+        else if (wpPlayed >= 85) label = 'good';
+      } else if (label === 'inacc' && ((wpPlayed >= 88) || wpBest <= 10)) label = 'good';
       // book moves are never criticised
       if (book) label = 'book';                 // known opening theory is never criticised
       // great: the only move that keeps the position (the next best line is clearly worse), not an obvious recapture
@@ -12525,9 +12750,9 @@ const ChessCore = (function () {
   function chsH(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   /** Copies a finished game as PGN text, ready to paste into chess.com or Lichess for analysis. o: { ucis, white, black, result } */
   function chsCopyPgn(o) {
-    let rep; try { rep = ChessRules.replay(o.ucis || [], ChessRules.START_FEN); } catch (e) { toast('Could not make the PGN.'); return; }
+    let rep; try { rep = ChessRules.replay(o.ucis || [], o.sf || ChessRules.START_FEN); } catch (e) { toast('Could not make the PGN.'); return; }
     const d = new Date(), pad = n => String(n).padStart(2, '0'), res = o.result && /^(1-0|0-1|1\/2-1\/2)$/.test(o.result) ? o.result : '*';
-    const text = ChessRules.pgnText(rep.sans, { result: res, tags: { Event: 'Friends chat game', Site: 'Friends chat', Date: d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()), White: o.white || 'White', Black: o.black || 'Black', Result: res } });
+    const text = ChessRules.pgnText(rep.sans, { result: res, tags: Object.assign(o.sf ? { Variant: 'Chess960', SetUp: '1', FEN: o.sf } : {}, { Event: 'Friends chat game', Site: 'Friends chat', Date: d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()), White: o.white || 'White', Black: o.black || 'Black', Result: res }) });
     const done = () => toast('PGN copied. Paste it into chess.com or Lichess to analyse the game.');
     const fallback = () => { try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); if (ok) done(); else toast('Could not copy. Your browser blocked it.'); } catch (e) { toast('Could not copy. Your browser blocked it.'); } };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback(); } catch (e) { fallback(); }
@@ -12561,6 +12786,16 @@ const ChessCore = (function () {
     ChessCore.setBase('chess/stockfish/');
     CHS.eng = new ChessCore.Engine(kind, 'chess/stockfish/'); CHS.engKind = kind; return CHS.eng;
   }
+  /** The engines for a game review: one per spare processor core (up to three), so the positions are looked at side by side. */
+  function chsEnginePool() {
+    const hc = navigator.hardwareConcurrency || 2, mob = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || '');
+    const n = Math.max(1, Math.min(mob ? 2 : 3, hc >= 6 ? 3 : hc >= 3 ? 2 : 1));
+    const first = chsEngine('lite'), list = [first];
+    chsPoolFree();
+    for (let k = 1; k < n; k++) { try { ChessCore.setBase('chess/stockfish/'); list.push(new ChessCore.Engine('lite', 'chess/stockfish/')); } catch (e) {} }
+    CHS.extra = list.slice(1); return list;
+  }
+  function chsPoolFree() { (CHS.extra || []).forEach(e => { try { e.destroy(); } catch (x) {} }); CHS.extra = []; }
   function chsOpenings() {
     if (CHS.openP) return CHS.openP;
     CHS.openP = fetch('chess/openings.json').then(r => r.ok ? r.json() : null).then(j => { if (j && j.d) ChessCore.setOpenings(j.d); return j; }).catch(() => null);
@@ -12704,8 +12939,11 @@ const ChessCore = (function () {
       d.append(chsH('span', null, a[1]));
       d.addEventListener('click', () => { color = a[0]; pa.querySelectorAll('.chh-pb').forEach(x => x.classList.remove('on')); d.classList.add('on'); chsSaveSet({ color: color }); }); pa.append(d);
     });
+    const vr = chsH('label', 'chh-960'), vb = chsH('input'); vb.type = 'checkbox'; vb.checked = !!chsSet().v960;
+    vr.append(vb, chsH('span', null, '<b>Chess960</b><small>The pieces on the back row start in a random order. Castle by moving your king onto your rook.</small>'));
+    vb.addEventListener('change', () => chsSaveSet({ v960: vb.checked })); body.append(vr);
     const bot = chsH('div', 'chh-bot'); body.append(bot);
-    const go = chsBtn('Play', 'g chh-go', () => chsStart(level, color)); bot.append(go);
+    const go = chsBtn('Play', 'g chh-go', () => chsStart(level, color, vb.checked)); bot.append(go);
     const chips = chsH('div', 'chh-chips'); bot.append(chips);
     CHH_OPTS.forEach(a => chips.append(chsH('span', 'chh-chip' + (chsSet()[a[0]] ? '' : ' off'), a[1])));
     const ed = chsH('button', 'chh-edit', 'Edit options'); ed.type = 'button'; chips.append(ed);
@@ -12717,7 +12955,7 @@ const ChessCore = (function () {
   }
   /** Play a friend: clock, rated or casual, then pick who is online. */
   function chhFriend(body) {
-    let tc = CHS.ftc === undefined ? 'tc10' : CHS.ftc, rated = CHS.frated !== false, sig = '';
+    let tc = CHS.ftc === undefined ? 'tc10' : CHS.ftc, rated = CHS.frated !== false, sig = '', v9 = !!CHS.fv960;
     const inv = chsH('div', 'chh-inv'), two = chsH('div', 'chh-two'), list = chsH('div', 'chh-list'), wait = chsH('div', 'chh-wait');
     const cw = chsH('div'), tw = chsH('div'); cw.append(chsH('div', 'chs-eyebrow', 'Clock')); tw.append(chsH('div', 'chs-eyebrow', 'Game type'));
     const clocks = chsH('div', 'chh-clocks'), seg = chsH('div', 'chh-seg'); cw.append(clocks); tw.append(seg); two.append(cw, tw);
@@ -12725,26 +12963,30 @@ const ChessCore = (function () {
     function paintOpts() {
       clocks.innerHTML = ''; seg.innerHTML = '';
       CHH_TCS.forEach(a => { const b = chsH('button', 'chh-ck' + (a[0] === tc ? ' on' : ''), '<b>' + a[1] + '</b><span>' + a[2] + '</span>'); b.type = 'button'; b.addEventListener('click', () => { tc = a[0]; CHS.ftc = tc; paintOpts(); }); clocks.append(b); });
-      [[true, 'Rated', 'Changes rating'], [false, 'Casual', 'Just for fun']].forEach(a => { const b = chsH('button', a[0] === rated ? 'on' : '', a[1] + '<small>' + a[2] + '</small>'); b.type = 'button'; b.addEventListener('click', () => { rated = a[0]; CHS.frated = rated; paintOpts(); sig = ''; paintPeople(); }); seg.append(b); });
+      [['r', 'Rated', 'Changes rating'], ['c', 'Casual', 'Just for fun'], ['9', 'Chess960', 'Random start']].forEach(a => {
+        const on = a[0] === '9' ? v9 : (!v9 && (a[0] === 'r') === rated);
+        const b = chsH('button', on ? 'on' : '', a[1] + '<small>' + a[2] + '</small>'); b.type = 'button';
+        b.addEventListener('click', () => { v9 = a[0] === '9'; if (!v9) rated = a[0] === 'r'; CHS.fv960 = v9; CHS.frated = rated; paintOpts(); sig = ''; paintPeople(); }); seg.append(b);
+      });
     }
     function person(u) {
       const rt = CHS.who && CHS.who[u.uid], r = chsH('div', 'chh-pl'); const av = chsH('span', 'chh-av'); av.append(avatarEl({ uid: u.uid, name: u.name, color: u.color, avatar: u.avatar }, 36)); av.append(chsH('i', u.idle ? 'idle' : ''));
       const t = chsH('div', 'chh-t'); t.append(chsH('b', null, chsEsc(u.name)), chsH('small', null, rt ? 'Rating ' + rt.r : 'No rating yet · casual only'));
       const tag = chsH('span', 'chh-rt', rt ? String(rt.r) : 'New');
-      const bad = rated && !rt, b = chsBtn(bad ? 'Casual only' : 'Challenge', bad ? '' : 'g', () => {
+      const bad = rated && !v9 && !rt, b = chsBtn(bad ? 'Casual only' : 'Challenge', bad ? '' : 'g', () => {
         if (typeof lbCmd !== 'function') return; b.disabled = true;
-        lbCmd('/challenge @' + u.name + ' chess' + (rated ? ' ranked' : '') + (tc ? ' ' + tc : ''), () => {}); setTimeout(() => { b.disabled = false; }, 2500);
+        lbCmd('/challenge @' + u.name + ' chess' + (v9 ? ' 960' : rated ? ' ranked' : '') + (tc ? ' ' + tc : ''), () => {}); setTimeout(() => { b.disabled = false; }, 2500);
       }); b.classList.add('sm'); if (bad) b.disabled = true;
       r.append(av, t, tag, b); return r;
     }
     function paintPeople() {
       const people = (typeof onlineUsers !== 'undefined' ? onlineUsers : []).filter(u => u.uid && u.uid !== me.uid);
-      const iv = chhInvites(), nsig = [rated, people.map(u => u.uid + (u.idle ? 'i' : '')).join(','), iv.inc.map(x => x.m.id).join(','), iv.out.map(x => x.m.id).join(','), CHS.whoAt].join('|');
+      const iv = chhInvites(), nsig = [rated, v9, people.map(u => u.uid + (u.idle ? 'i' : '')).join(','), iv.inc.map(x => x.m.id).join(','), iv.out.map(x => x.m.id).join(','), CHS.whoAt].join('|');
       if (nsig === sig) return; sig = nsig;
       list.innerHTML = ''; inv.innerHTML = ''; wait.innerHTML = '';
       iv.inc.forEach(x => {
         const g = x.g, row = chsH('div', 'chh-iv'); const av = chsH('span', 'chh-av'); av.append(avatarEl({ uid: g.p[0].u, name: g.p[0].n, color: colorOf(g.p[0].u), avatar: avatarOf(g.p[0].u) }, 36));
-        row.append(av, chsH('div', 'chh-t', '<b>' + chsEsc(g.p[0].n) + ' challenged you</b><small>' + (g.rk ? 'Rated' : 'Casual') + ' · ' + (CHF_TC[g.tcn] || 'No clock') + '</small>'));
+        row.append(av, chsH('div', 'chh-t', '<b>' + chsEsc(g.p[0].n) + ' challenged you</b><small>' + (g.zn !== undefined ? 'Chess960' : g.rk ? 'Rated' : 'Casual') + ' · ' + (CHF_TC[g.tcn] || 'No clock') + '</small>'));
         const a = chsBtn('Accept', 'g', () => { a.disabled = d.disabled = true; api('gameAction', { id: x.m.id, act: 'accept', args: {} }).then(r => { if (r && r.ok) invOpen(x.m.id); else { toast('That challenge is no longer open.'); sig = ''; paintPeople(); } }).catch(() => { a.disabled = d.disabled = false; toast('Could not reach the server.'); }); });
         const d = chsBtn('Decline', '', () => { a.disabled = d.disabled = true; api('gameAction', { id: x.m.id, act: 'decline', args: {} }).then(() => { sig = ''; paintPeople(); }).catch(() => {}); });
         a.classList.add('sm'); d.classList.add('sm'); row.append(a, d); inv.append(row);
@@ -12833,13 +13075,14 @@ const ChessCore = (function () {
       B.clearMarks(); const mover = B.pcs.get(m.from);
       if (!mover) { B.setFen(after); return null; }
       const cs = m.ep ? (m.to + (m.piece === 'P' ? -8 : 8)) : m.to;
-      const gone = B.pcs.get(cs); if (gone && cs !== m.from) { gone.el.remove(); B.pcs.delete(cs); }
+      const gone = B.pcs.get(cs); if (gone && cs !== m.from && !m.castle) { gone.el.remove(); B.pcs.delete(cs); }
       B.pcs.delete(m.from); B.pcs.set(m.to, mover);
       mover.el.classList.toggle('anim', !!animate && FX.animOn()); mover.el.style.zIndex = 3; place(mover.el, m.to);
       if (m.promo) { const np = m.piece === m.piece.toUpperCase() ? m.promo.toUpperCase() : m.promo; mover.ch = np; mover.el.src = chsPieceSrc(np); }
       if (m.castle) {
-        const rank = m.from >> 3, kingSide = (m.to & 7) === 6, rf = rank * 8 + (kingSide ? 7 : 0), rt = rank * 8 + (kingSide ? 5 : 3), rk = B.pcs.get(rf);
-        if (rk) { B.pcs.delete(rf); B.pcs.set(rt, rk); rk.el.classList.toggle('anim', !!animate && FX.animOn()); place(rk.el, rt); }
+        const rf = m.rf !== undefined ? m.rf : (m.from >> 3) * 8 + ((m.to & 7) === 6 ? 7 : 0), rt = m.rd !== undefined ? m.rd : (m.from >> 3) * 8 + ((m.to & 7) === 6 ? 5 : 3), kd = m.kd !== undefined ? m.kd : m.to, rk = B.pcs.get(rf);
+        if (kd !== m.to) { B.pcs.delete(m.to); B.pcs.set(kd, mover); place(mover.el, kd); }              // Chess960: the move is written king takes rook, the king itself lands on the g or c file
+        if (rk && rk !== mover) { B.pcs.delete(rf); B.pcs.set(rt, rk); rk.el.classList.toggle('anim', !!animate && FX.animOn()); place(rk.el, rt); }
       }
       setTimeout(() => { mover.el.style.zIndex = ''; B.sync(after); B.pcs.forEach(o => o.el.classList.remove('anim')); }, animate && FX.animOn() ? 190 : 0);
       B.fenNow = after; return mover.el;
@@ -12850,7 +13093,7 @@ const ChessCore = (function () {
       hl.innerHTML = '';
       B.marks.forEach((c, sq) => { const d = chsH('div', 'chs-h mk'); const p = B.pct(sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; d.style.background = c; hl.append(d); });
       B.hlList.forEach(h => { const d = chsH('div', 'chs-h ' + h.cls); const p = B.pct(h.sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; hl.append(d); });
-      B.dotList.forEach(h => { const d = chsH('div', 'chs-h ' + (h.cap ? 'chs-rng' : 'chs-dt')); const p = B.pct(h.sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; d.innerHTML = '<i></i>'; hl.append(d); });
+      B.dotList.forEach(h => { const d = chsH('div', 'chs-h ' + (h.cap ? 'chs-rng' : 'chs-dt') + (h.soft ? ' soft' : '')); const p = B.pct(h.sq); d.style.left = p.x + '%'; d.style.top = p.y + '%'; d.innerHTML = '<i></i>'; hl.append(d); });
     };
     B.setDots = function (list) { B.dotList = list || []; B.drawHl(); };
     /** Arrows: [{ from, to, color }] */
@@ -12868,7 +13111,8 @@ const ChessCore = (function () {
         const bx = last[0] - ux * HL, by = last[1] - uy * HL;
         const body = pts.slice(0, -1).map((q, k) => (k === 0 ? [q[0] + (pts[1][0] - q[0] > 0 ? 1 : pts[1][0] - q[0] < 0 ? -1 : 0) * 14, q[1] + (pts[1][1] - q[1] > 0 ? 1 : pts[1][1] - q[1] < 0 ? -1 : 0) * 14] : q));
         const line = body.concat([[bx, by]]).map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
-        h += '<g opacity=".82"><polyline points="' + line + '" fill="none" stroke="' + a.color + '" stroke-width="' + (W * 2) + '" stroke-linejoin="round" stroke-linecap="butt"/>'
+        const fr = B.fresh && B.fresh.from === a.from && B.fresh.to === a.to && performance.now() - B.fresh.t < 220;
+        h += '<g opacity=".82"' + (fr ? ' class="arin" style="transform-origin:' + x1 + 'px ' + y1 + 'px"' : '') + '><polyline points="' + line + '" fill="none" stroke="' + a.color + '" stroke-width="' + (W * 2) + '" stroke-linejoin="round" stroke-linecap="butt"/>'
           + '<polygon fill="' + a.color + '" stroke="' + a.color + '" stroke-width="2" stroke-linejoin="round" points="' + (bx + nx * HW).toFixed(1) + ',' + (by + ny * HW).toFixed(1) + ' ' + last[0] + ',' + last[1] + ' ' + (bx - nx * HW).toFixed(1) + ',' + (by - ny * HW).toFixed(1) + '"/></g>';
       });
       ar.innerHTML = h;
@@ -12892,6 +13136,8 @@ const ChessCore = (function () {
     B.clearMarks = function () { if (!B.hasMarks() && !B.rd) return; B.marks.clear(); B.uarrows = []; B.rd = null; B.drawHl(); B.drawArrows(); };
     const colOf = e => e.shiftKey ? 'shift' : (e.ctrlKey || e.metaKey) ? 'ctrl' : e.altKey ? 'alt' : 'none';
     let hold = null;
+    /* the pointer must be inside the middle part of a square before the arrow snaps to it, so it does not flicker between squares at the edges */
+    const inner = (e, m) => { const r = el.getBoundingClientRect(), w = r.width / 8, fx = ((e.clientX - r.left) % w) / w, fy = ((e.clientY - r.top) % w) / w; return Math.abs(fx - 0.5) <= m && Math.abs(fy - 0.5) <= m; };
     const startRd = (e, sq) => { B.rd = { from: sq, to: sq, color: colOf(e), pid: e.pointerId }; try { el.setPointerCapture(e.pointerId); } catch (x) {} };
     el.addEventListener('pointerdown', e => {
       if (e.button === 0 && e.pointerType !== 'touch' && B.hasMarks()) B.clearMarks();
@@ -12905,19 +13151,19 @@ const ChessCore = (function () {
     el.addEventListener('pointermove', e => {
       if (hold && !hold.on && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 9) { clearTimeout(hold.t); hold = null; }
       if (!B.rd || B.rd.pid !== e.pointerId) return;
-      e.stopImmediatePropagation(); const sq = B.sqAt(e.clientX, e.clientY); if (sq >= 0 && sq !== B.rd.to) { B.rd.to = sq; B.drawArrows(); }
+      e.stopImmediatePropagation(); const sq = B.sqAt(e.clientX, e.clientY); if (sq >= 0 && sq !== B.rd.to && inner(e, 0.3)) { B.rd.to = sq; B.drawArrows(); }
     });
     const endRd = e => {
       if (hold) { clearTimeout(hold.t); hold = null; }
       if (!B.rd || B.rd.pid !== e.pointerId) return;
-      e.stopImmediatePropagation(); const d = B.rd; B.rd = null; const sq = B.sqAt(e.clientX, e.clientY), to = sq >= 0 ? sq : d.to;
+      e.stopImmediatePropagation(); const d = B.rd; B.rd = null; const sq = B.sqAt(e.clientX, e.clientY), to = (sq >= 0 && inner(e, 0.4)) ? sq : d.to;
       if (e.type === 'pointercancel') { B.drawArrows(); return; }
       if (to === d.from) { const mc = MKS[d.color]; if (B.marks.get(d.from) === mc) B.marks.delete(d.from); else B.marks.set(d.from, mc); B.drawHl(); B.drawArrows(); return; }
       const ac = MKA[d.color];
       const i = B.uarrows.findIndex(a => a.from === d.from && a.to === to);
       if (i >= 0) { const same = B.uarrows[i].color === ac; B.uarrows.splice(i, 1); if (!same) B.uarrows.push({ from: d.from, to: to, color: ac }); }
       else B.uarrows.push({ from: d.from, to: to, color: ac });
-      B.drawArrows();
+      B.fresh = { from: d.from, to: to, t: performance.now() }; B.drawArrows();
     };
     el.addEventListener('pointerup', endRd); el.addEventListener('pointercancel', endRd);
     el.addEventListener('contextmenu', e => e.preventDefault());
@@ -12930,10 +13176,12 @@ const ChessCore = (function () {
   const chsSleep = ms => new Promise(r => setTimeout(r, ms));
   const chsMyTurn = () => !!G && !G.over && G.pos.turn === G.me && !G.busy;
 
-  function chsStart(level, color) {
+  /** v960: play Chess960, a random one of the 960 starting positions (the pieces on the back row are shuffled). */
+  function chsStart(level, color, v960) {
     const R = ChessRules, me_ = color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
+    const zn = v960 ? Math.floor(Math.random() * 960) : undefined, sf = v960 ? R.start960(zn) : R.START_FEN;
     chsApplyFx(); FX.preload();
-    G = { me: me_, level: level, pos: R.fromFen(R.START_FEN), fens: [R.START_FEN], ucis: [], sans: [], ev: [], ratings: {}, premoves: [], sel: -1, targets: [], busy: false, over: null, token: 1, bg: null, bgP: null, hint: null, saved: false, clean: !chsSet().hints, dirty: chsSet().hints ? 'hints were on' : '', brl: 0, brlAny: 0, last: null, openName: '', brilliantUntil: 0, startedAt: Date.now(), cheat: false, pendingProm: null };
+    G = { me: me_, level: level, sf: v960 ? sf : '', zn: zn, v960: !!v960, pos: R.fromFen(sf), fens: [sf], ucis: [], sans: [], ev: [], ratings: {}, premoves: [], sel: -1, targets: [], busy: false, over: null, token: 1, bg: null, bgP: null, hint: null, saved: false, clean: !chsSet().hints, dirty: chsSet().hints ? 'hints were on' : '', brl: 0, brlAny: 0, last: null, openName: '', brilliantUntil: 0, startedAt: Date.now(), cheat: false, pendingProm: null };
     CHS.view = 'play'; chsBuildPlay(); chsOpenings().then(() => chsUpdateOpening());
     G.loading = true; chsStatus('Loading the chess engine…');
     chsEngine('lite').start().then(() => { G.loading = false; FX.play('start'); chsStatus(''); chsAfterMove(true); }).catch(() => { chsStatus('The chess engine could not load. Check that the chess folder was uploaded next to index.html.'); });
@@ -12966,14 +13214,13 @@ const ChessCore = (function () {
   function chsDrawCtl() {
     const s = chsSet(), c = G.dom.ctl; c.innerHTML = '';
     if (G.over) {
-      c.append(chsBtn('Review game', 'g', () => chsReviewFromGame(), 'eye'), chsBtn('Copy PGN', '', () => { const mine = (typeof me !== 'undefined' && (me.display || me.name)) || 'You'; chsCopyPgn({ ucis: G.ucis, white: G.me === 'w' ? mine : 'Computer', black: G.me === 'w' ? 'Computer' : mine, result: G.over && G.over.result }); }), chsBtn('Rematch', '', () => chsStart(G.level, G.me === 'w' ? 'b' : 'w'), 'undo'), chsBtn('New game', '', () => chsLeave(), 'plus'));
+      c.append(chsBtn('Review game', 'g', () => chsReviewFromGame(), 'eye'), chsBtn('Copy PGN', '', () => { const mine = (typeof me !== 'undefined' && (me.display || me.name)) || 'You'; chsCopyPgn({ sf: G.sf, ucis: G.ucis, white: G.me === 'w' ? mine : 'Computer', black: G.me === 'w' ? 'Computer' : mine, result: G.over && G.over.result }); }), chsBtn('Rematch', '', () => chsStart(G.level, G.me, G.v960), 'undo'), chsBtn('New game', '', () => chsLeave(), 'plus'));
       return;
     }
     if (s.hints || G.cheatOn) { const h = chsBtn('Hint', '', () => chsHint(), 'bulb'); h.classList.add('hint'); c.append(h); G.dom.hintBtn = h; }
     if (s.takebacks) { const t = chsBtn('Takeback', '', () => chsTakeback(), 'undo'); G.dom.tbBtn = t; c.append(t); }
     c.append(chsBtn('Flip', '', () => { G.B.flip(); chsDrawHl(); }, 'flip'));
     if (typeof LB !== 'undefined' && LB.owner) { const k = chsBtn('Best move', 'own', () => chsCheat(), 'cpu'); k.title = 'Owner only'; c.append(k); }
-    const pm = chsBtn('Cancel premoves', 'warn', () => chsClearPremoves(), 'x'); pm.style.display = G.premoves.length ? '' : 'none'; G.dom.pmBtn = pm; c.append(pm);
     c.append(chsBtn('Resign', 'r', () => { if (G.busy && !G.loading) { if (!confirm('Resign this game?')) return; } else if (!confirm('Resign this game?')) return; chsEnd({ over: true, result: G.me === 'w' ? '0-1' : '1-0', why: 'resign' }); }, 'flag'));
     chsUpdateCtl();
   }
@@ -12981,7 +13228,6 @@ const ChessCore = (function () {
     if (!G || G.over) return;
     if (G.dom.tbBtn) G.dom.tbBtn.disabled = !(chsMyTurn() && G.ucis.length >= (G.me === 'w' ? 2 : 3));
     if (G.dom.hintBtn) G.dom.hintBtn.disabled = !chsMyTurn();
-    if (G.dom.pmBtn) G.dom.pmBtn.style.display = G.premoves.length ? '' : 'none';
   }
   function chsAfterSettingChange(key) {
     if (!G) return; const s = chsSet();
@@ -13009,8 +13255,8 @@ const ChessCore = (function () {
     m.scrollTop = m.scrollHeight;
   }
   function chsUpdateOpening() {
-    if (!G) return; const o = ChessCore.openingOf(G.fens); G.openName = o ? o.eco + ' · ' + o.name : '';
-    if (G.dom && G.dom.op) G.dom.op.textContent = G.openName || (G.ucis.length ? 'Out of the book' : 'Opening');
+    if (!G) return; const o = G.v960 ? null : ChessCore.openingOf(G.fens); G.openName = o ? o.eco + ' · ' + o.name : '';
+    if (G.dom && G.dom.op) G.dom.op.textContent = G.v960 ? 'Chess960 · start no. ' + G.zn : (G.openName || (G.ucis.length ? 'Out of the book' : 'Opening'));
   }
   function chsDrawCaps() {
     const have = { w: { P: 0, N: 0, B: 0, R: 0, Q: 0 }, b: { P: 0, N: 0, B: 0, R: 0, Q: 0 } }, full = { P: 8, N: 2, B: 2, R: 2, Q: 1 }, val = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
@@ -13029,7 +13275,7 @@ const ChessCore = (function () {
     if (G.pos.inCheck()) { const k = G.pos.kingSq(G.pos.turn); if (k >= 0) list.push({ sq: k, cls: 'check' }); }
     G.premoves.forEach(p => list.push({ sq: p.from, cls: 'pre' }, { sq: p.to, cls: 'pre' }));
     G.B.setHl(list);
-    G.B.setDots(G.targets.map(t => ({ sq: t.to, cap: !!t.cap })));
+    G.B.setDots(G.targets.map(t => ({ sq: t.to, cap: !!t.cap, soft: !!t.soft })));
     const arr = []; G.premoves.forEach(p => arr.push({ from: p.from, to: p.to, color: '#d94b45' }));
     if (G.hint) arr.push({ from: G.hint.from, to: G.hint.to, color: '#81b64c' });
     G.B.setArrows(arr);
@@ -13100,12 +13346,13 @@ const ChessCore = (function () {
         G.sel = sq; G.targets = mine ? chsTargets(view, sq) : chsPreTargets(view, sq); G.hint = null; chsDrawHl();
         const pc = B.pcs.get(sq);
         if (pc && (mine || G.pos.b[sq] === c)) { drag = { sq: sq, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, el: pc.el, view: view, mine: mine }; try { B.el.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }
-      } else { G.sel = -1; G.targets = []; chsDrawHl(); }
+      } else if (!mine && G.premoves.length) { G.premoves = []; G.sel = -1; G.targets = []; G.hint = null; FX.play('illegal'); chsDrawHl(); chsUpdateCtl(); }   // a click anywhere else cancels the premoves
+      else { G.sel = -1; G.targets = []; chsDrawHl(); }
     });
     B.el.addEventListener('pointermove', e => {
       if (!drag) return;
       if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
-      if (!drag.moved) { drag.moved = true; const g = drag.el.cloneNode(); g.className = 'chs-pc drag ' + (drag.el.classList.contains('pb') ? 'pb' : 'pw'); g.style.width = (B.el.clientWidth / 8) + 'px'; document.body.append(g); drag.ghost = g; drag.el.style.opacity = '.3'; }
+      if (!drag.moved) { drag.moved = true; const g = drag.el.cloneNode(); g.className = 'chs-pc drag ' + (drag.el.classList.contains('pb') ? 'pb' : 'pw'); g.style.width = (B.el.clientWidth / 8) + 'px'; (document.fullscreenElement || document.body).append(g); drag.ghost = g; drag.el.style.opacity = '.3'; }
       const w = B.el.clientWidth / 8; drag.ghost.style.left = (e.clientX - w / 2) + 'px'; drag.ghost.style.top = (e.clientY - w / 2) + 'px';
     });
     const end = e => {
@@ -13139,7 +13386,7 @@ const ChessCore = (function () {
     S = S || G;
     const b = view.b, c = b[from], W = S.me === 'w'; if (!c) return [];
     const mine = x => x && ((x === x.toUpperCase()) === W), enemy = x => x && !mine(x), out = [], f = from & 7, r = from >> 3;
-    const add = (ff, rr) => { if (ff < 0 || ff > 7 || rr < 0 || rr > 7) return; const to = rr * 8 + ff; if (to !== from) out.push({ from: from, to: to, cap: !!enemy(b[to]) }); };
+    const add = (ff, rr, soft) => { if (ff < 0 || ff > 7 || rr < 0 || rr > 7) return; const to = rr * 8 + ff; if (to !== from) out.push({ from: from, to: to, cap: !!enemy(b[to]), soft: !!soft }); };   /* soft: only possible if something moves out of the way first */
     const t = c.toLowerCase();
     if (t === 'n') [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(d => add(f + d[0], r + d[1]));
     else if (t === 'k') {
@@ -13149,10 +13396,10 @@ const ChessCore = (function () {
     } else if (t === 'p') {
       const dir = W ? 1 : -1, nr = r + dir; if (nr < 0 || nr > 7) return [];
       if (!enemy(b[nr * 8 + f])) { add(f, nr); if (r === (W ? 1 : 6) && !enemy(b[(r + 2 * dir) * 8 + f])) add(f, r + 2 * dir); }
-      add(f - 1, nr); add(f + 1, nr);
+      add(f - 1, nr, !enemy(b[nr * 8 + f - 1])); add(f + 1, nr, !enemy(b[nr * 8 + f + 1]));
     } else {
       const dirs = []; if (t !== 'r') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]); if (t !== 'b') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
-      dirs.forEach(d => { for (let k = 1; k < 8; k++) add(f + d[0] * k, r + d[1] * k); });
+      dirs.forEach(d => { let blocked = false; for (let k = 1; k < 8; k++) { const ff = f + d[0] * k, rr = r + d[1] * k; if (ff < 0 || ff > 7 || rr < 0 || rr > 7) break; add(ff, rr, blocked); if (b[rr * 8 + ff]) blocked = true; } });
     }
     return out;
   }
@@ -13261,7 +13508,7 @@ const ChessCore = (function () {
     if (!chsMyTurn() || G.ucis.length < (G.me === 'w' ? 2 : 3)) return;
     chsDirty('you used a takeback');
     G.token++; try { CHS.eng.stop(); } catch (e) {}
-    const keep = G.ucis.slice(0, G.ucis.length - 2), rep = ChessRules.replay(keep, ChessRules.START_FEN);
+    const keep = G.ucis.slice(0, G.ucis.length - 2), rep = ChessRules.replay(keep, G.sf || ChessRules.START_FEN);
     G.ucis = keep; G.sans = rep.sans; G.fens = rep.fens; G.pos = rep.pos;
     Object.keys(G.ratings).forEach(k => { if (+k >= keep.length) delete G.ratings[k]; }); G.ev.length = Math.min(G.ev.length, keep.length + 1); G.bg = null; G.hint = null; G.premoves = []; G.sel = -1; G.targets = [];
     const lm = keep.length ? G.pos.fromUci(keep[keep.length - 1]) : null; G.last = lm ? { from: lm.from, to: lm.to } : null;
@@ -13283,18 +13530,18 @@ const ChessCore = (function () {
     if (G.brlAny) { const b = G.dom.banner; const note = chsH('span', null, G.clean ? (counted + ' Brilliant move' + (counted === 1 ? '' : 's') + ' counted.') : 'Brilliants do not count this game: ' + G.dirty + '.'); b.append(note); }
     chsStatus(''); chsDrawCtl(); chsDrawMoves();
     if (G.ucis.length) {
-      const g = G; api('chessSaveGame', { moves: g.ucis.join(' '), result: st.result, level: g.level, color: g.me, opening: (ChessCore.openingOf(g.fens) || {}).name || '', brl: g.clean ? g.brl : 0, clean: !!g.clean }).then(r => {
+      const g = G; api('chessSaveGame', { moves: (g.v960 ? 'z' + g.zn + ' ' : '') + g.ucis.join(' '), result: st.result, level: g.level, color: g.me, opening: (ChessCore.openingOf(g.fens) || {}).name || '', brl: g.clean ? g.brl : 0, clean: !!g.clean }).then(r => {
         if (r && r.ok) { CHS.games = r.games || CHS.games; g.savedId = r.id; if (CHS.prof) { CHS.prof.games++; if (won) CHS.prof.wins++; else if (draw) CHS.prof.draws++; else CHS.prof.losses++; } }
       }).catch(() => {});
     }
   }
   function chsReviewFromGame() {
     if (!G) return;
-    chsReviewOpen({ id: G.savedId || '', moves: G.ucis.slice(), color: G.me, level: G.level, result: G.over.result, time: Date.now(), vsComputer: true, live: { ratings: G.ratings } });
+    chsReviewOpen({ id: G.savedId || '', sf: G.sf, moves: G.ucis.slice(), color: G.me, level: G.level, result: G.over.result, time: Date.now(), vsComputer: true, live: { ratings: G.ratings } });
   }
 
   /* ---- game review */
-  const chsRevKey = (g, kind) => { let h = 5381; const s = g.moves.join(' ') + '|' + kind + '|v2'; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'chsrev1:' + (h >>> 0).toString(36) + ':' + g.moves.length; };
+  const chsRevKey = (g, kind) => { let h = 5381; const s = (g.sf || '') + g.moves.join(' ') + '|' + kind + '|v3'; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'chsrev1:' + (h >>> 0).toString(36) + ':' + g.moves.length; };
   function chsRevCacheGet(k) { try { const j = JSON.parse(localStorage.getItem(k) || 'null'); return j && j.cl ? j : null; } catch (e) { return null; } }
   function chsRevCachePut(k, v) {
     try {
@@ -13319,7 +13566,9 @@ const ChessCore = (function () {
   }
 
   function chsReviewOpen(game) {
-    let rep; try { rep = ChessRules.replay(game.moves, ChessRules.START_FEN); } catch (e) { toast('That game could not be opened.'); return; }
+    if (game.moves && /^z\d{1,3}$/.test(game.moves[0] || '')) { game.sf = ChessRules.start960(+game.moves[0].slice(1)); game.moves = game.moves.slice(1); }        // a Chess960 game is saved with its start position number in front
+    game.sf = game.sf || '';
+    let rep; try { rep = ChessRules.replay(game.moves, game.sf || ChessRules.START_FEN); } catch (e) { toast('That game could not be opened.'); return; }
     if (CHS.rev && CHS.rev.cancel) { try { CHS.rev.cancel(); } catch (e) {} }
     const S = { game: game, fens: rep.fens, sans: rep.sans, ucis: rep.ucis, cur: rep.ucis.length, cl: null, bests: null, scores: null, busy: false, cancel: null, showBest: false, kind: 'lite', token: 0 };
     CHS.rev = S; CHS.view = 'review'; if (G) { G.token++; G = null; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} }
@@ -13345,9 +13594,10 @@ const ChessCore = (function () {
     const mcard = chsH('div', 'chs-card chs-mv'), mh = chsH('div', 'chs-mvh', '<span class="op">Moves</span><span class="st"></span>'), ml = chsH('div', 'chs-moves'); mcard.append(mh, ml); S.mh = mh; S.ml = ml;
     const acts = chsH('div', 'chs-ctl');
     const bb = chsBtn('Show best move', '', () => { S.showBest = !S.showBest; bb.classList.toggle('on', S.showBest); chsRevGo(S.cur, true); }, 'bulb'); S.bb = bb; bb.disabled = true; acts.append(bb);
-    if (!chsMobile() && game.vsComputer) { const dr = chsBtn('Deep review', '', () => chsRevRun('full'), 'cpu'); dr.title = 'A deeper, slower analysis that thinks longer about every move. Computers only.'; S.dr = dr; acts.append(dr); }
-    acts.append(chsBtn('Copy PGN', '', () => { const nm = game.vsComputer === false && game.opp ? game.opp : 'Computer', mn = game.meName || (typeof me !== 'undefined' && (me.display || me.name)) || 'You'; chsCopyPgn({ ucis: game.moves, white: mine === 'w' ? mn : nm, black: mine === 'w' ? nm : mn, result: game.result }); }));
-    acts.append(chsBtn('Back', '', () => { if (S.cancel) { try { S.cancel(); } catch (e) {} } CHS.rev = null; CHS.view = 'home'; chsRender(); }, 'x'));
+    const nm = chsBtn('Next mistake', '', () => chsRevJump(m => m.side === mine && (m.label === 'mistake' || m.label === 'blunder' || m.label === 'inacc'), 1), 'next'); nm.title = 'Jump to your next inaccuracy, mistake or blunder'; acts.append(nm);
+    if (!chsMobile()) { const dr = chsBtn('Deep review', '', () => chsRevRun('full'), 'cpu'); dr.title = 'A deeper, slower analysis that thinks longer about every move.'; S.dr = dr; acts.append(dr); }
+    acts.append(chsBtn('Copy PGN', '', () => { const nm = game.vsComputer === false && game.opp ? game.opp : 'Computer', mn = game.meName || (typeof me !== 'undefined' && (me.display || me.name)) || 'You'; chsCopyPgn({ sf: game.sf, ucis: game.moves, white: mine === 'w' ? mn : nm, black: mine === 'w' ? nm : mn, result: game.result }); }));
+    acts.append(chsBtn('Back', '', () => { if (S.cancel) { try { S.cancel(); } catch (e) {} } CHS.rev = null; chsPoolFree(); CHS.view = 'home'; chsRender(); }, 'x'));
     side.append(head, gcard, tcard, mcard, acts);
     chsRevDrawHead(); chsRevDrawMoves(); chsRevGo(S.cur, true); FX.enter(w, { y: 6 });
     chsRevRun('lite');
@@ -13361,9 +13611,10 @@ const ChessCore = (function () {
     chsOpenings().then(() => {
       if (hit) { S.cl = hit.cl; S.bests = hit.bests; S.scores = hit.scores; S.busy = false; chsRevDone(); return; }
       const prog = chsH('div', 'chs-prog', '<div><i></i></div><span>' + (kind === 'full' ? 'Deep review… this takes a few minutes' : 'Reviewing the game…') + '</span>'); S.head.innerHTML = ''; S.head.append(prog);
-      const eng = chsEngine('lite');
-      const p = eng.start().then(() => {
-        const job = ChessCore.analyseGame(eng, S.ucis, kind === 'full' ? { go: 'depth 22', multipv: 3, maxMs: 9000 } : { go: 'depth 15', multipv: 3, maxMs: 5000 }, (d, t) => { if (S.token !== tok) return; prog.querySelector('i').style.width = (d / t * 100) + '%'; prog.querySelector('span').textContent = (kind === 'full' ? 'Deep review… ' : 'Reviewing the game… ') + d + ' of ' + t; });
+      const eng = chsEnginePool();
+      const p = Promise.all(eng.map(e => e.start().catch(err => { if (e === eng[0]) throw err; e.destroy(); return null; }))).then(() => {
+        for (let k = eng.length - 1; k > 0; k--) if (eng[k].dead) eng.splice(k, 1);
+        const job = ChessCore.analyseGame(eng, S.ucis, kind === 'full' ? { go: 'depth 22', multipv: 3, maxMs: 9000, startFen: S.game.sf || undefined } : { go: 'depth 15', multipv: 3, maxMs: 5000, startFen: S.game.sf || undefined }, (d, t) => { if (S.token !== tok) return; prog.querySelector('i').style.width = (d / t * 100) + '%'; prog.querySelector('span').textContent = (kind === 'full' ? 'Deep review… ' : 'Reviewing the game… ') + d + ' of ' + t; });
         S.cancel = () => { job.cancel(); };
         return job;
       });
@@ -13373,9 +13624,9 @@ const ChessCore = (function () {
         return (bad.length ? (prog.querySelector('span').textContent = 'Double-checking ' + bad.length + ' move' + (bad.length > 1 ? 's' : '') + '…', prog.querySelector('i').style.width = '100%', (function () { const j = ChessCore.refine(eng, an, bad, kind === 'full' ? { go: 'depth 24', maxMs: 6000 } : { go: 'depth 20', maxMs: 3000 }, (d, t) => { if (S.token === tok) prog.querySelector('span').textContent = 'Double-checking moves… ' + d + ' of ' + t; }); S.cancel = () => j.cancel(); return j; })()) : Promise.resolve(an)).then(an2 => {
         const cl = ChessCore.classify(an2); S.cl = cl; S.bests = an2.evals.map(e => e && e.lines && e.lines[0] ? e.lines[0].pv[0] : null);
         S.scores = an2.evals.map(e => e && e.lines && e.lines[0] ? ChessCore.scoreText(e.lines[0], e.turn) : '');
-        chsRevCachePut(key, { cl: cl, bests: S.bests, scores: S.scores }); S.busy = false; S.cancel = null; chsRevDone();
+        chsRevCachePut(key, { cl: cl, bests: S.bests, scores: S.scores }); S.busy = false; S.cancel = null; chsPoolFree(); chsRevDone();
         });
-      }).catch(err => { if (S.token !== tok || CHS.rev !== S) return; S.busy = false; if (String(err && err.message) === 'cancelled') return; S.head.innerHTML = ''; S.head.append(chsH('div', 'chs-none', 'The review could not run: ' + 'the chess engine did not load.' + ' Check that the chess folder is uploaded next to index.html.')); if (S.dr) S.dr.disabled = false; });
+      }).catch(err => { chsPoolFree(); try { if (String(err && err.message) !== 'cancelled') console.error('Review failed: ' + (err && (err.stack || err.message || err))); } catch (x) {} if (S.token !== tok || CHS.rev !== S) return; S.busy = false; if (String(err && err.message) === 'cancelled') return; S.head.innerHTML = ''; S.head.append(chsH('div', 'chs-none', 'The review could not run: ' + 'the chess engine did not load.' + ' Check that the chess folder is uploaded next to index.html.')); if (S.dr) S.dr.disabled = false; });
     });
   }
   function chsRevDone() {
@@ -13398,12 +13649,20 @@ const ChessCore = (function () {
     h.append(rings);
     ['w', 'b'].forEach(s => { const e = (s === g.color ? S.bot : S.top).querySelector('.chs-acc'); if (e) e.innerHTML = '<small>Accuracy</small><b>' + S.cl.acc[s].toFixed(1) + '</b>'; });
   }
+  /** Jumps to the next move (after the one on the board, wrapping round) that fits; dir -1 goes backwards. */
+  function chsRevJump(pred, dir) {
+    const S = CHS.rev; if (!S || !S.cl) return; const mv = S.cl.moves, n = mv.length; dir = dir || 1;
+    for (let k = 1; k <= n; k++) { const idx = ((S.cur - 1 + dir * k) % n + n) % n; if (pred(mv[idx])) { chsRevGo(idx + 1); return true; } }
+    toast('No moves like that in this game.'); return false;
+  }
   function chsRevDrawTable() {
     const S = CHS.rev, t = S.tbl; t.innerHTML = '';
     const names = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inacc', 'mistake', 'blunder'];
     names.forEach(k => {
       const L = CHS_LAB[k], wv = S.cl.counts.w[k] || 0, bv = S.cl.counts.b[k] || 0;
-      t.append(chsH('span', 'cw' + (wv ? '' : ' z'), String(wv)), chsH('span', 'ci', '<i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i>'), chsH('span', 'cl', L[2]), chsH('span', 'cb' + (bv ? '' : ' z'), String(bv)));
+      const cw = chsH('span', 'cw' + (wv ? '' : ' z'), String(wv)), ci = chsH('span', 'ci', '<i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i>'), cl = chsH('span', 'cl', L[2]), cb = chsH('span', 'cb' + (bv ? '' : ' z'), String(bv));
+      if (wv + bv) [cw, ci, cl, cb].forEach(el => { el.classList.add('go'); el.title = 'Jump to the next ' + L[2].toLowerCase() + ' move'; el.addEventListener('click', () => chsRevJump(m => m.label === k, 1)); });
+      t.append(cw, ci, cl, cb);
     });
   }
   function chsRevDrawGraph() {
@@ -13458,6 +13717,55 @@ const ChessCore = (function () {
     S.ml.querySelectorAll('.m.cur').forEach(x => x.classList.remove('cur')); const cur = S.ml.querySelector('.m[data-i="' + i + '"]'); if (cur) { cur.classList.add('cur'); const t = cur.offsetTop - S.ml.clientHeight / 2; S.ml.scrollTop = Math.max(0, t); }
     chsRevMarker();
   }
+
+  /* ---- the coach: one or two short sentences on why a move was or was not good, worked out from the board and the engine's verdict */
+  const CO_VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }, CO_NAME = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+  const coV = c => CO_VAL[String(c || 'p').toLowerCase()] || 0, coN = c => CO_NAME[String(c || 'p').toLowerCase()] || 'piece';
+  function coBestTake(pos) {       // the best thing the side to move in pos can win by capturing (a recapture is counted)
+    let best = null;
+    pos.moves().forEach(m2 => {
+      if (!m2.cap || String(m2.cap).toLowerCase() === 'k') return;
+      const q = pos.clone(); q.play(m2); const back = q.moves().some(x => x.cap && x.to === m2.to);
+      const gain = coV(m2.cap) - (back ? coV(m2.piece) : 0);
+      if (gain > 0 && (!best || gain > best.gain)) best = { gain: gain, m: m2, free: !back };
+    });
+    return best;
+  }
+  function coMateIn1(pos) { return pos.moves().some(m2 => { const q = pos.clone(); q.play(m2); return q.status().why === 'checkmate'; }); }
+  function chsCoach(S, r, i) {
+    try {
+      const sq = ChessRules.sqName, pos = ChessRules.fromFen(S.fens[i - 1]), m = pos.fromUci(r.uci); if (!m) return '';
+      const after = ChessRules.fromFen(S.fens[i]), L = r.label, mine = coN(m.piece);
+      const bm = r.best ? pos.fromUci(r.best) : null, bsan = bm ? pos.san(bm) : '';
+      const pc = n => Math.round(n) + '%';
+      if (['inacc', 'mistake', 'blunder'].indexOf(L) < 0) {
+        if (L === 'brilliant') return 'A real sacrifice that works: you give up material for a much stronger position.';
+        if (L === 'great') return 'The only move that keeps your position together. Well found.';
+        if (L === 'book') return 'Standard opening theory.';
+        if (after.status().why === 'checkmate') return 'Checkmate!';
+        if (m.cap) { const back = pos.clone(); back.play(m); const rec = back.moves().some(x => x.cap && x.to === m.to); return rec ? (coV(m.cap) >= coV(m.piece) ? 'Takes the ' + coN(m.cap) + ' and comes out ahead in the trade.' : 'A fair trade that keeps things level.') : 'Wins a free ' + coN(m.cap) + '.'; }
+        if (m.castle) return 'Castles: your king is safer and your rook joins the game.';
+        if (m.promo) return 'Promotes the pawn to a ' + coN(m.promo) + '.';
+        if (after.inCheck()) return 'Gives check and keeps the initiative.';
+        if (pos.attacked(m.from, after.turn) && !after.attacked(m.to, after.turn)) return 'Moves your ' + mine + ' out of danger.';
+        if (i <= 24 && (m.piece.toLowerCase() === 'n' || m.piece.toLowerCase() === 'b')) return 'Develops your ' + mine + ' and brings it into the game.';
+        if (i <= 24 && m.piece.toLowerCase() === 'p' && /^[cdef][45]$/.test(sq(m.to))) return 'Claims space in the centre.';
+        if (L === 'best') return 'The strongest move in this position.';
+        if (L === 'excellent') return 'A very good move, almost as strong as the best.';
+        return 'A solid move that keeps your position healthy.';
+      }
+      let why = '';
+      const take = coBestTake(after);
+      if (coMateIn1(after)) why = 'This lets your opponent checkmate you in one move.';
+      else if (take && take.gain >= 1 && (take.gain >= 3 || take.free)) why = 'This leaves your ' + coN(take.m.cap) + ' on ' + sq(take.m.to) + (take.free ? ' unprotected' : ' to a winning capture') + '.';
+      else if (r.mate && r.mate > 0 && r.best !== r.uci) why = 'You missed a forced checkmate.';
+      else if (bm && bm.cap && !m.cap && coV(bm.cap) >= 3) why = 'You missed a chance to win material.';
+      if (!why) why = 'Your winning chances fall from ' + pc(r.wpBefore) + ' to ' + pc(r.wpAfter) + '.';
+      let better = '';
+      if (bm) { const q = pos.clone(); q.play(bm); better = ' Better was ' + bsan + (q.status().why === 'checkmate' ? ', checkmate' : bm.cap ? ', winning the ' + coN(bm.cap) : q.inCheck() ? ', with check' : bm.castle ? ', getting your king safe' : '') + '.'; }
+      return why + better;
+    } catch (e) { return ''; }
+  }
   function chsRevNote(r, i) {
     const S = CHS.rev, n = S.note; n.innerHTML = ''; n.className = 'chs-mnote';
     if (i === 0) { n.innerHTML = '<span class="t">Start of the game. Step through with the arrows or your keyboard.</span>'; return; }
@@ -13466,7 +13774,8 @@ const ChessCore = (function () {
     let extra = '';
     if (['inacc', 'mistake', 'blunder'].indexOf(r.label) >= 0 && r.best) { const q = ChessRules.fromFen(S.fens[i - 1]), bm = q.fromUci(r.best); if (bm) extra = ' Best was <b>' + q.san(bm) + '</b>.'; }
     const txt = { brilliant: 'a brilliant move', great: 'a great move, the only one that keeps the position', best: 'the best move', excellent: 'an excellent move', good: 'a good move', book: 'a book move', inacc: 'an inaccuracy', mistake: 'a mistake', blunder: 'a blunder' }[r.label];
-    n.innerHTML = '<i class="chs-ico big" style="--c:' + L[0] + '">' + L[1] + '</i><span class="t"><b>' + num + ' ' + r.san + '</b> is ' + txt + '.' + extra + '</span>' + (S.scores && S.scores[i] ? '<span class="sc">' + S.scores[i].replace('-', '−') + '</span>' : '');
+    const coach = chsCoach(S, r, i);
+    n.innerHTML = '<i class="chs-ico big" style="--c:' + L[0] + '">' + L[1] + '</i><span class="t"><b>' + num + ' ' + r.san + '</b> is ' + txt + '.' + (coach ? '<span class="coach">' + coach.replace(/[<>&]/g, '') + '</span>' : extra) + '</span>' + (S.scores && S.scores[i] ? '<span class="sc">' + S.scores[i].replace('-', '−') + '</span>' : '');
   }
 
   /* ===================================================================== CHESS: playing a friend
@@ -13546,7 +13855,7 @@ const ChessCore = (function () {
       const u = ucis[v.ply], m = v.pos.fromUci(u);
       if (m) {
         v.pos.play(m); v.ply++; v.ucis.push(u); v.sel = -1; v.targets = []; v.hint = null;
-        if (v.pos.fen() === g.fen) { B.move(m, g.fen, true); FX.play(chsSoundFor(m, v.pos)); moved = m; }
+        if (v.pos.fen() === g.fen) { B.move(m, g.fen, true); if (sndOnce('c:' + gKey(g) + ':' + g.ply)) FX.play(chsSoundFor(m, v.pos)); moved = m; }
         else { v.pos = R.fromFen(g.fen); B.setFen(g.fen); }
       }
     } else if (ucis.length !== v.ply || g.fen !== v.pos.fen()) {
@@ -13560,7 +13869,7 @@ const ChessCore = (function () {
     (g.bq || []).forEach(k => { if (!v.shownBr[k]) { if (k >= v.ply - 3) chfBril(c, v, k, k % 2 === (pi === 1 ? 1 : 0) && pi >= 0); else v.shownBr[k] = 1; } });
     if (v.prevSt === 'play' && g.st === 'done') {
       CHS.stale = true; setTimeout(() => { if (CHS.loaded) { CHS.stale = false; chsLoad(true); } }, 2500);        // the finished game is now in your list and your rating has moved
-      if (pi >= 0 && g.w !== undefined) FX.play(g.w === -1 ? 'draw' : g.w === pi ? 'win' : 'lose'); else FX.play('draw');
+      if (sndOnce('ce:' + gKey(g))) { if (pi >= 0 && g.w !== undefined) FX.play(g.w === -1 ? 'draw' : g.w === pi ? 'win' : 'lose'); else FX.play('draw'); }
     }
     v.prevSt = g.st;
     if (!v.tick) v.tick = setInterval(() => chfTick(c, v), 200);
@@ -13588,7 +13897,7 @@ const ChessCore = (function () {
     if (v.sel >= 0) list.push({ sq: v.sel, cls: 'sel' });
     if (v.pos.inCheck()) { const k = v.pos.kingSq(v.pos.turn); if (k >= 0) list.push({ sq: k, cls: 'check' }); }
     v.premoves.forEach(p => list.push({ sq: p.from, cls: 'pre' }, { sq: p.to, cls: 'pre' }));
-    B.setHl(list); B.setDots(v.targets.map(t => ({ sq: t.to, cap: !!t.cap })));
+    B.setHl(list); B.setDots(v.targets.map(t => ({ sq: t.to, cap: !!t.cap, soft: !!t.soft })));
     B.setArrows(v.premoves.map(p => ({ from: p.from, to: p.to, color: '#d94b45' })));
   }
   function chfTick(c, v) {
@@ -13622,9 +13931,8 @@ const ChessCore = (function () {
         else if (mineLast) ctl.append(chsBtn('Ask takeback', '', () => { gameAct(c, 'tb'); toast('Takeback asked.'); }, 'undo'));
       }
       if ((g.ply || 0) <= 2) { const a = chsBtn('Abort', '', () => { gameAct(c, 'abort'); }, 'x'); a.title = 'Cancel the game. Nobody wins or loses.'; ctl.append(a); }
-      if (v.premoves.length) { const p = chsBtn('Cancel premoves', 'warn', () => { v.premoves = []; v.sel = -1; v.targets = []; chfHl(v); chfCtl(c, v, g); }, 'x'); ctl.append(p); }
     }
-    if (g.st === 'done' && (g.ply || 0) > 0 && g.why !== 'aborted') { ctl.append(chsBtn('Review game', 'g', () => chfReview(c, g), 'eye')); ctl.append(chsBtn('Copy PGN', '', () => chsCopyPgn({ ucis: (g.m || '').split(' ').filter(String), white: g.p[0] && g.p[0].n, black: g.p[1] && g.p[1].n, result: g.w === 0 ? '1-0' : g.w === 1 ? '0-1' : '1/2-1/2' }))); }
+    if (g.st === 'done' && (g.ply || 0) > 0 && g.why !== 'aborted') { ctl.append(chsBtn('Review game', 'g', () => chfReview(c, g), 'eye')); ctl.append(chsBtn('Copy PGN', '', () => chsCopyPgn({ sf: g.zn !== undefined ? chfStartOf(g) : '', ucis: (g.m || '').split(' ').filter(String), white: g.p[0] && g.p[0].n, black: g.p[1] && g.p[1].n, result: g.w === 0 ? '1-0' : g.w === 1 ? '0-1' : '1/2-1/2' }))); }
   }
   function chfEndInfo(g, pi) {
     const nm = i => (g.p[i] ? g.p[i].n : '?'), draw = g.w === -1, why = g.rsg ? 'resign' : g.why;
@@ -13674,12 +13982,13 @@ const ChessCore = (function () {
         v.sel = sq; v.targets = mine ? chsTargets(view, sq) : chsPreTargets(view, sq, v); chfHl(v);
         const el = B.pcs.get(sq);
         if (el && (mine || v.pos.b[sq] === pc)) { drag = { sq: sq, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, el: el.el, view: view, mine: mine }; try { B.el.setPointerCapture(e.pointerId); } catch (x) {} }
-      } else { v.sel = -1; v.targets = []; chfHl(v); }
+      } else if (!mine && v.premoves.length) { v.premoves = []; v.sel = -1; v.targets = []; FX.play('illegal'); chfHl(v); chfCtl(c, v, v.g); }   // a click anywhere else cancels the premoves
+      else { v.sel = -1; v.targets = []; chfHl(v); }
     });
     B.el.addEventListener('pointermove', e => {
       if (!drag) return;
       if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
-      if (!drag.moved) { drag.moved = true; const gh_ = drag.el.cloneNode(); gh_.className = 'chs-pc drag ' + (drag.el.classList.contains('pb') ? 'pb' : 'pw'); gh_.style.width = (B.el.clientWidth / 8) + 'px'; document.body.append(gh_); drag.ghost = gh_; drag.el.style.opacity = '.25'; }
+      if (!drag.moved) { drag.moved = true; const gh_ = drag.el.cloneNode(); gh_.className = 'chs-pc drag ' + (drag.el.classList.contains('pb') ? 'pb' : 'pw'); gh_.style.width = (B.el.clientWidth / 8) + 'px'; (document.fullscreenElement || document.body).append(gh_); drag.ghost = gh_; drag.el.style.opacity = '.25'; }
       const w = B.el.clientWidth / 8; drag.ghost.style.left = (e.clientX - w / 2) + 'px'; drag.ghost.style.top = (e.clientY - w / 2) + 'px';
     });
     const end = e => {
@@ -13721,7 +14030,7 @@ const ChessCore = (function () {
     const g = v.g, pi = v.pi; if (!g || c.busy || g.st !== 'play' || g.turn !== pi) return;
     const u = v.pos.uci(m); v.pos.play(m); v.ply++; v.ucis.push(u); v.sel = -1; v.targets = []; v.last = { from: m.from, to: m.to };
     const idx = v.ucis.length - 1, after = v.pos.fen(), over = v.pos.status().over;
-    v.B.move(m, after, true); FX.play(chsSoundFor(m, v.pos)); chfCaps(v); chfHl(v);
+    v.B.move(m, after, true); if (sndOnce('c:' + gKey(v.g) + ':' + ((v.g.ply || 0) + 1))) FX.play(chsSoundFor(m, v.pos)); chfCaps(v); chfHl(v);
     if (v.badge && (m.to === v.badge.sq || m.from === v.badge.sq || idx > v.badge.idx + 1)) { v.B.setBadge(null); v.badge = null; }
     const t0 = Date.now();
     gameAct(c, 'move', { u: u }, g1 => {
@@ -13737,7 +14046,7 @@ const ChessCore = (function () {
   /* ---- Brilliant moves: the mover's browser checks its own moves quietly and reports a clean Brilliant to the server */
   function chfRate(c, v, idx) {
     const s = chsSet(); if (!s.rate || v.pi < 0) return;
-    const ucis = v.ucis.slice(0, idx + 1); let rp; try { rp = ChessRules.replay(ucis, ChessRules.START_FEN); } catch (e) { return; }
+    const ucis = v.ucis.slice(0, idx + 1); let rp; try { rp = ChessRules.replay(ucis, chfStartOf(v.g)); } catch (e) { return; }
     v.rq = v.rq.then(async () => {
       try {
         await chsOpenings();
@@ -13763,7 +14072,7 @@ const ChessCore = (function () {
     if (v.shownBr[idx]) return; v.shownBr[idx] = 1;
     const g = v.g, B = v.B, u = v.ucis[idx]; if (!u || !g) return;
     const to = chfSq(u.slice(2, 4)), p = B.px(to), who = mine ? 'You' : (g.p[idx % 2] ? g.p[idx % 2].n : 'Someone');
-    let san = ''; try { san = ChessRules.replay(v.ucis.slice(0, idx + 1)).sans[idx] || ''; } catch (e) {}
+    let san = ''; try { san = ChessRules.replay(v.ucis.slice(0, idx + 1), chfStartOf(g)).sans[idx] || ''; } catch (e) {}
     const toast = chsH('div', 'chs-bril', '<span class="b">!!</span><span class="t"><b>Brilliant move</b><small>' + chfEsc(who) + ' played ' + chfEsc(san) + ', the best move and a sacrifice that works.</small></span>');
     v.ban.className = 'chs-banner bril'; v.ban.innerHTML = ''; v.ban.style.display = 'block'; v.ban.append(toast); v.banKind = 'bril'; v.offSig = '';
     B.setBadge(to, 'brilliant', true); v.badge = { idx: idx, sq: to };
@@ -13777,19 +14086,28 @@ const ChessCore = (function () {
   function chfReview(c, g) {
     const pi = myIdx(g), ucis = (g.m || '').split(' ').filter(String); if (!ucis.length) return;
     const color = pi === 1 ? 'b' : 'w', oppN = g.p[pi === 1 ? 0 : 1] ? g.p[pi === 1 ? 0 : 1].n : 'Opponent', meN = g.p[pi === 1 ? 1 : 0] ? g.p[pi === 1 ? 1 : 0].n : '';
-    const game = { id: c.id, moves: ucis, color: color, level: 0, result: g.w === 0 ? '1-0' : g.w === 1 ? '0-1' : '1/2-1/2', time: Date.now(), vsComputer: false, opp: oppN, meName: meN };
+    const game = { id: c.id, moves: ucis, sf: g.zn !== undefined ? chfStartOf(g) : '', v960: g.zn !== undefined, color: color, level: 0, result: g.w === 0 ? '1-0' : g.w === 1 ? '0-1' : '1/2-1/2', time: Date.now(), vsComputer: false, opp: oppN, meName: meN };
     lbClosePlay(true); LB.tab = 'chess'; lbRenderBar(); lbRender();
     chsReviewOpen(game);
   }
+  /** The position this friend game started from (a normal game, or a Chess960 one). */
+  function chfStartOf(g) { return g && g.zn !== undefined ? ChessRules.start960(g.zn) : ChessRules.START_FEN; }
   function chfPanels(g, view) {
     const out = [];
     if (view !== 'game') { out.push(frHow('ch')); return out; }
     const info = frPanel('Game'), box = gh('div', 'plog');
+    if (g.zn !== undefined) box.append(frRow('#b57bee', 'Chess960: random start position'));
     box.append(frRow('#e6e8eb', (g.tcn ? CHF_TC[g.tcn] + ' clock' : 'No clock')), frRow(g.rk ? '#f6c933' : '#6b7280', g.rk ? 'Rated: counts on your rating' : 'Casual: no rating change'));
     if (g.st === 'play' && g.do !== undefined && g.p[g.do]) box.append(frRow('#7fb347', g.p[g.do].n + ' offered a draw'));
-    info.append(box); out.push(info);
     const ucis = g.m ? g.m.split(' ').filter(String) : []; let sans = [];
-    try { sans = ChessRules.replay(ucis, ChessRules.START_FEN).sans; } catch (e) {}
+    if (ucis.length && g.zn === undefined) {            /* the name of the opening you are playing, as in the games against the computer */
+      let opn = null; const orow = frRow('#5b8def', 'Opening: …');
+      const show = () => { try { const o = ChessCore.openingOf(ChessRules.replay(ucis, chfStartOf(g)).fens); opn = o; orow.lastChild.textContent = o ? o.eco + ' · ' + o.name : (ucis.length > 1 ? 'Out of the book' : 'Opening: …'); } catch (e) {} };
+      show(); box.append(orow); chsOpenings().then(show).catch(() => {});
+    }
+    info.append(box); out.push(info);
+    
+    try { sans = ChessRules.replay(ucis, chfStartOf(g)).sans; } catch (e) {}
     const pn = frPanel('Moves', ucis.length ? Math.ceil(ucis.length / 2) + (ucis.length <= 2 ? ' move' : ' moves') : ''), list = gh('div', 'plog chf-mv');
     if (!sans.length) list.append(gh('span', 'pnone', 'Waiting for the first move.'));
     for (let i = 0; i < sans.length; i += 2) {
@@ -14132,7 +14450,16 @@ const ChessCore = (function () {
       return sn;
     } catch (e) { return {}; }
   }
+  /* The same game can be on screen twice (the table in the list and the opened game), and a card can be rebuilt after an update.
+     Each sound belongs to one moment in one game, so it is only ever played once. */
+  const SNDSEEN = new Map();
+  function gKey(g) { return (g.t || '') + '|' + (g.p || []).map(x => x && x.u).join(',') + '|' + (g.id || g.sd || g.ts || ''); }
+  function sndOnce(key) {
+    const n = Date.now(); SNDSEEN.forEach((t, k) => { if (n - t > 10000) SNDSEEN.delete(k); });
+    if (SNDSEEN.has(key)) return false; SNDSEEN.set(key, n); return true;
+  }
   function gfxPlay(g, pv) {
+    if (!sndOnce('m:' + gKey(g) + ':' + (g.mv || 0))) return;
     const P = (n, d) => SND.play(n, d);
     const o = pv.sn || {}, n = gfxSnap(g);
     switch (g.t) {
@@ -14177,6 +14504,7 @@ const ChessCore = (function () {
     }
   }
   function gfxEnd(g) {
+    if (!sndOnce('e:' + gKey(g))) return;
     const w = g.w, mine = typeof w === 'number' && g.p[w] && g.p[w].u === me.uid;
     if (g.t === 'bj') { SND.play(g.res === 'bust' ? 'bust' : mine ? (g.res === 'blackjack' ? 'win3' : 'win') : g.res === 'push' ? 'draw' : 'lose', .25); return; }
     SND.play(typeof w === 'number' && g.p[w] ? (mine ? 'win' : 'lose') : 'draw', .25);
@@ -14695,8 +15023,21 @@ const ChessCore = (function () {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-20-d';
+  const BUILD = '2026-12-21-a';
   const CHANGELOG = [
+    { id: '2026-12-21-a', ts: '2026-12-21T12:00:00-05:00', title: 'Chess960, a chess coach, faster and fairer reviews', items: [
+      'Chess960 is here: tick it when you play the computer, or pick it as the game type when you challenge a friend. The pieces on the back row start in a random order. Castle by moving your king onto your rook. Chess960 games are casual and do not change ratings.',
+      'The review is gentler. An ordinary playable move is now just Good, and a move is only called a Mistake or a Blunder when it really throws the game away. Moves are not marked as mistakes when the game was already decided.',
+      'Reviews run quicker: the engine looks at several positions at once, opening moves are skimmed, and each double-check is only done once.',
+      'A coach line under every move in the review: one or two short sentences on why the move was good or not, and what was better.',
+      'Easier reviewing: a Next mistake button, and click any row of the Move ratings table to jump to the next move of that kind.',
+      'Deep review is now available on games against friends too.',
+      'Chess with friends now shows the opening you are playing, like the games against the computer do.',
+      'Premoves now also show the squares you could reach once a blocking piece moves, in a softer dot.',
+      'Right-click arrows on the board are less jumpy and pop in faster.',
+      'Playing the computer: Rematch now keeps the colour you chose instead of swapping sides.',
+      'Profile card banners are bigger, move more, and plain colour banners now have a gentle shine.',
+      'Fixed: a dragged chess piece disappearing in full screen, and sounds playing a second time shortly after the first.' ] },
     { id: '2026-12-20-d', ts: '2026-12-20T16:00:00-05:00', title: 'Stay in your game, chess takebacks and small conveniences', items: [
       'Leaving a game for another channel now keeps a bar at the top of the screen with the game name, whose turn it is and a Return button, so you can step straight back in. The little x dismisses it.',
       'Your tab remembers where you were: the games screen opens on the tab you last used.',
