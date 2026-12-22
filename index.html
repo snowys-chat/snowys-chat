@@ -47,6 +47,7 @@
 <!-- BUILDW_PATCHED -->
 <!-- BUILDX_PATCHED -->
 <!-- BUILDY_PATCHED -->
+<!-- BUILDZ_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -54,7 +55,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-22-c">
+  <meta name="build" content="2026-12-22-d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3706,6 +3707,84 @@ html:not(.mobile) .rv .rv-imp { flex: 1 1 0; min-height: 0; max-height: none; }
 .rv-an .pr { display: flex; align-items: center; gap: 8px; color: var(--cmu); } .rv-an .pr button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--cln); background: rgba(255,255,255,.07); cursor: pointer; display: grid; place-items: center; padding: 0; } .rv-an .pr img { width: 34px; height: 34px; }
 .rv.an .rv-coach { opacity: .5; }
 .chs-mnote.an { border-color: rgba(129,182,76,.45); }
+
+/* ---- the new Chess home (banner, four ways to play, the panel, the daily column) */
+.chh.chh2 { display: block; }
+.chh2 .chh-ban { position: relative; display: flex; align-items: center; gap: 22px; border-radius: 20px; padding: 14px 18px 14px 26px; min-height: 148px; border: 1px solid #3b5a2a; background: linear-gradient(110deg,#1c3314 0%,#27481c 55%,#20361a 100%); box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+.chh2 .chh-ban::before { content: ""; position: absolute; inset: 0; border-radius: 20px; opacity: .09; pointer-events: none; background: repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/54px 54px; -webkit-mask: linear-gradient(90deg,transparent 38%,#000); mask: linear-gradient(90deg,transparent 38%,#000); }
+.chh2 .chh-ban > * { position: relative; }
+.chh2 .chh-ban .chs-eyebrow { color: #a9c995; margin: 0 0 2px; }
+.chh2 .chh-bl { flex: none; width: 240px; }
+.chh2 .chh-rate { display: flex; align-items: baseline; gap: 8px; } .chh2 .chh-rate b { font-size: 50px; font-weight: 900; line-height: 1; letter-spacing: -.03em; color: #fff; } .chh2 .chh-rate small { font-size: 13px; font-weight: 700; color: #a9c995; }
+.chh2 .chh-prog { margin-top: 10px; } .chh-prog .l { display: flex; justify-content: space-between; font-size: 11px; color: #a9c995; margin-bottom: 5px; }
+.chh-prog .t { height: 6px; border-radius: 3px; background: rgba(0,0,0,.28); } .chh-prog .t i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg,#9ccc4a,#d7ef9a); }
+.chh2 .chh-st { display: flex; gap: 8px; }
+.chh2 .chh-st div { background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 9px 13px; min-width: 70px; text-align: left; }
+.chh2 .chh-st b { display: block; font-size: 21px; font-weight: 800; color: #fff; line-height: 1.1; } .chh2 .chh-st span { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: #a9c995; }
+.chh2 .chh-cw { margin-left: auto; display: flex; align-items: center; gap: 14px; min-width: 0; }
+.chh2 .chh-bub { position: relative; background: #f4f5f7; color: #1c1d21; border-radius: 16px; padding: 11px 15px; max-width: 190px; box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+.chh2 .chh-bub b { display: block; font-size: 13px; line-height: 1.3; } .chh2 .chh-bub small { display: block; margin-top: 3px; font-size: 11px; color: #6a707c; font-weight: 600; }
+.chh2 .chh-bub::after { content: ""; position: absolute; right: -10px; top: 50%; margin-top: -9px; border-left: 14px solid #f4f5f7; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.chh2 .chh-avw { position: relative; flex: none; width: 118px; height: 118px; }
+.chh2 .chh-cav { width: 118px; height: 118px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px rgba(255,255,255,.25), 0 0 0 8px rgba(139,195,74,.35), 0 12px 22px rgba(0,0,0,.45); }
+.chh2 .chh-swap { position: absolute; right: -2px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: #2b2d33; display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 4px 10px rgba(0,0,0,.5); transition: transform .15s; }
+.chh2 .chh-swap:hover { transform: rotate(180deg) scale(1.06); } .chh2 .chh-swap svg { width: 16px; height: 16px; stroke: #d7efc2; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chh2 .chh-gear { flex: none; width: 46px; height: 46px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.25); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .15s; }
+.chh2 .chh-gear:hover { background: rgba(0,0,0,.4); } .chh2 .chh-gear svg { width: 22px; height: 22px; stroke: #d7efc2; fill: none; stroke-width: 1.7; }
+.chh-pop { display: none; position: absolute !important; right: 14px; top: calc(100% - 10px); z-index: 30; width: 330px; max-width: calc(100% - 28px); background: #2b2d31; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px 16px; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+.chh-pop.open { display: block; } .chh-pop .chs-eyebrow { color: #8d939d !important; } .chh-pop .chh-sw1 > * { min-width: 0; } .chh-pop .chs-range.small { width: 100%; }
+.chh2 .chh-sec { margin: 22px 2px 10px; } .chh2 .chh-sec .chs-eyebrow { margin: 0; }
+.chh2 .chh-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 18px; }
+.chh2 .chh-mode { position: relative; display: flex; align-items: center; gap: 14px; text-align: left; border: 1px solid var(--cln); border-radius: 18px; padding: 16px; min-height: 108px; background: #2b2d33; color: inherit; font: inherit; cursor: pointer; min-width: 0; transition: transform .18s, border-color .18s, box-shadow .18s; }
+.chh2 .chh-mode:hover { transform: translateY(-2px); }
+.chh2 .chh-mode.on { background: linear-gradient(150deg,#2f4a1d,#2b2d33 85%); border-color: #86c23d; box-shadow: 0 0 0 2px rgba(134,194,61,.2), 0 12px 30px rgba(134,194,61,.12); }
+.chh2 .chh-gh { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; pointer-events: none; } .chh2 .chh-gh img { position: absolute; right: -10px; bottom: -22px; width: 96px; opacity: .07; filter: grayscale(1) brightness(2); }
+.chh2 .chh-med { position: relative; flex: none; width: 62px; height: 62px; border-radius: 18px; background: #1c1d21; border: 1px solid #373a42; display: grid; place-items: center; } .chh2 .chh-mode.on .chh-med { background: #24331a; border-color: #4d7a2c; }
+.chh2 .chh-med img { width: 44px; height: 44px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.55)); }
+.chh2 .chh-mode .t { position: relative; min-width: 0; display: block; } .chh2 .chh-mode .t b { display: block; font-size: 17px; font-weight: 800; color: #fff; line-height: 1.15; } .chh2 .chh-mode .t small { display: block; margin-top: 2px; font-size: 12px; color: var(--cmu); }
+.chh2 .chh-chip2 { display: inline-block; margin-top: 9px; font-size: 11px; font-weight: 700; color: #b9dd96; background: #22331a; border: 1px solid #35502a; border-radius: 7px; padding: 3px 8px; white-space: nowrap; }
+.chh2 .chh-new { position: absolute; top: -8px; right: 12px; left: auto; }
+.chh2-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+.chh2 .chh-main { padding: 22px 24px; border-radius: 20px; }
+.chh2 .chh-split { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 22px; }
+.chh2 .chh-lv { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 4px; }
+.chh2 .chh-lc { padding: 9px 4px 8px; border-radius: 13px; background: #1f2024; } .chh2 .chh-lc .chh-lp { display: block; width: 26px; height: 26px; margin: 0 auto 3px; opacity: .55; } .chh2 .chh-lc.on .chh-lp { opacity: 1; }
+.chh2 .chh-lc.on { background: linear-gradient(#2f4421,#24331a); }
+.chh2 .chh-big { font-size: 58px; }
+.chh2 .chh-pb { height: 54px; border-radius: 14px; background: #1f2024; } .chh2 .chh-pb.on { background: linear-gradient(#2f4421,#24331a); }
+.chh2 .chh-pp { width: 30px; height: 30px; display: block; } .chh2 .chh-rnd2 { display: inline-flex; } .chh2 .chh-rnd2 .chh-pp + .chh-pp { margin-left: -14px; }
+.chh-opp { position: relative; border-radius: 16px; border: 1px solid #35502a; padding: 16px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; background: linear-gradient(170deg,#262e1d,#1c1d21 80%); overflow: hidden; }
+.chh-opp::before { content: ""; position: absolute; inset: 0; opacity: .03; background: repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/34px 34px; pointer-events: none; } .chh-opp > * { position: relative; }
+.chh-ring { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle,#2f4a1f,#1c1d21 70%); border: 2px solid #5e9a31; box-shadow: 0 0 0 6px rgba(139,195,74,.08), 0 0 28px rgba(139,195,74,.2); } .chh-ring img { width: 64px; height: 64px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+.chh-opp > b { margin-top: 12px; font-size: 18px; color: #fff; } .chh-opp > small { color: var(--cmu); font-size: 12px; margin-top: 2px; }
+.chh-tr { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 12px; } .chh-tr i { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: rgba(0,0,0,.3); color: #c9ccd3; }
+.chh-mt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 14px; width: 100%; } .chh-mt div { font-size: 10.5px; color: var(--cmu); text-align: left; } .chh-mt i { display: block; height: 5px; border-radius: 3px; background: rgba(0,0,0,.35); margin-top: 3px; } .chh-mt u { display: block; height: 100%; border-radius: 3px; background: #8bc34a; }
+.chh-rec { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); width: 100%; font-size: 11px; color: #a9c995; line-height: 1.4; } .chh-rec b { color: #fff; font-size: 13px; }
+.chh2 .chh-bot { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 18px; }
+.chh2 .chs-btn.chh-go { flex: none; width: 100%; height: 58px; font-size: 19px; font-weight: 900; border-radius: 16px; }
+.chh-strip { display: flex !important; align-items: center; gap: 10px; width: 100%; margin: 0 !important; padding: 11px 14px; border-radius: 12px; background: #1f2024 !important; border: 1px dashed #444850 !important; color: #c9ccd3 !important; font: inherit; font-size: 13px !important; font-weight: 600 !important; cursor: pointer; text-align: left; }
+.chh-strip svg { width: 16px; height: 16px; stroke: #86c23d; fill: none; stroke-width: 2; flex: none; } .chh-strip .c { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; } .chh-strip .chh-chip { font-style: normal; font-size: 11px; padding: 3px 8px; border-radius: 7px; background: #2f4421; border: 0; color: #b9dd96; }
+.chh-strip:hover { border-color: #86c23d !important; }
+.chh2 .chh-ch { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; } .chh2 .chh-ch .chs-eyebrow { margin: 0 !important; } .chh2 .chh-ch em { font-style: normal; font-size: 12px; font-weight: 700; color: #86c23d; }
+.chh-fr { display: flex; align-items: center; gap: 11px; padding: 8px 0; border-top: 1px solid var(--cln); } .chh-fr:first-of-type { border-top: 0; } .chh-fr .chh-t { flex: 1; min-width: 0; } .chh-more { margin-top: 6px; font-size: 12px; color: var(--cmu); }
+.chpz-card .chpz-row { display: flex; gap: 14px; align-items: center; } .chpz-side { min-width: 0; } .chpz-side b { display: block; font-size: 14px; color: #fff; } .chpz-side small { display: block; color: var(--cmu); font-size: 12px; margin: 2px 0 10px; line-height: 1.35; }
+.chpz-bd { display: grid; grid-template-columns: repeat(8, 1fr); border-radius: 8px; overflow: hidden; border: 2px solid #1c1d21; user-select: none; -webkit-user-select: none; }
+.chpz-bd.mini { width: 132px; height: 132px; flex: none; } .chpz-bd.mini.done { opacity: .55; filter: grayscale(.4); }
+.chpz-sq { position: relative; aspect-ratio: 1 / 1; cursor: pointer; } .chpz-sq.l { background: #eeeed2; } .chpz-sq.d { background: #7a9a55; }
+.chpz-pc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.chpz-sq.sel { box-shadow: inset 0 0 0 100px rgba(255,235,59,.5); } .chpz-sq.last { box-shadow: inset 0 0 0 100px rgba(255,235,59,.28); } .chpz-sq.chk { box-shadow: inset 0 0 0 100px rgba(224,85,91,.55); }
+.chpz-sq.hint { box-shadow: inset 0 0 0 100px rgba(80,170,255,.55); animation: chpzh 1s ease-in-out infinite; } @keyframes chpzh { 50% { opacity: .55; } }
+.chpz-sq.dot::after { content: ""; position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; border-radius: 50%; background: rgba(0,0,0,.25); }
+.chpz-sq.cap::after { content: ""; position: absolute; inset: 6%; border-radius: 50%; border: 4px solid rgba(0,0,0,.25); }
+.chpz-mc { width: 520px; } .chpz-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; } .chpz-title b { display: block; font-size: 18px; color: #fff; } .chpz-title span { font-size: 12.5px; color: var(--cmu); }
+.chpz-host .chpz-bd { width: 100%; max-width: 440px; margin: 0 auto; border-width: 3px; transition: box-shadow .2s; } .chpz-host .chpz-bd.bad { box-shadow: 0 0 0 3px #e0555b; animation: chpzs .4s; } .chpz-host .chpz-bd.won { box-shadow: 0 0 0 3px #86c23d, 0 0 30px rgba(134,194,61,.5); }
+@keyframes chpzs { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+.chpz-coach { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 60px; } .chpz-cav { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; } .chpz-say { flex: 1; background: rgba(255,255,255,.06); border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.4; color: #e6e8eb; } .chpz-say b { color: #fff; }
+.chpz-acts { display: flex; gap: 8px; margin-top: 12px; }
+@media (max-width: 1000px) { .chh2-grid { grid-template-columns: 1fr; } .chh2 .chh-modes { grid-template-columns: repeat(2, 1fr); } .chh2 .chh-ban { flex-wrap: wrap; } .chh2 .chh-st { order: 3; } }
+@media (max-width: 760px) { .chh2 .chh-split { grid-template-columns: 1fr; } .chh2 .chh-bub { display: none; } .chh2 .chh-cw { margin-left: 0; } .chh2 .chh-ban { padding: 14px; gap: 14px; } .chh2 .chh-bl { width: auto; flex: 1; } .chh2 .chh-st div { min-width: 0; padding: 8px 10px; } .chh2 .chh-avw, .chh2 .chh-cav { width: 84px; height: 84px; } .chh2 .chh-rate b { font-size: 40px; } .chh2 .chh-main { padding: 16px; } .chh2 .chh-big { font-size: 46px; } .chpz-mc { width: 100%; } }
+@media (max-width: 520px) { .chh2 .chh-modes { grid-template-columns: 1fr; } }
+html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-modes { grid-template-columns: repeat(2, 1fr); } html.mobile .chh2 .chh-split { grid-template-columns: 1fr; }
 
 /*CHESSCSS_END*/
 /*INVPOPCSS_BEGIN*/
@@ -12979,7 +13058,21 @@ const ChessCore = (function () {
   const CHH_METER = { 200: 1, 400: 2, 800: 3, 1200: 3, 1600: 4, 2200: 4, 2800: 5, 3190: 5 };
   const CHH_TCS = [['', 'None', 'No clock'], ['tc5', '5 min', 'Blitz'], ['tc10', '10 min', 'Rapid'], ['tc1510', '15 | 10', '+10 sec']];
   const CHH_OPTS = [['hints', '💡 Hints'], ['takebacks', '↩ Takebacks'], ['evalbar', '📊 Eval bar'], ['rate', '⭐ Move ratings'], ['premove', '⚡ Premoves']];
+  const CHH_OPT_NAMES = { hints: 'Hints', takebacks: 'Takebacks', evalbar: 'Eval bar', rate: 'Move ratings', premove: 'Premoves' };
+  const CHH_PIECE = { 200: 'wP', 400: 'wN', 800: 'wB', 1200: 'wR', 1600: 'wQ', 2200: 'wK', 2800: 'bQ', 3190: 'bK' };
+  /** How each strength plays: three short traits and four skill bars (0-100). Our own descriptions, not measured numbers. */
+  const CHH_OPP = {
+    200: { tr: ['Gives pieces away', 'Wanders around', 'Very forgiving'], m: [8, 6, 10, 5] },
+    400: { tr: ['Misses threats', 'Plays fast', 'Forgiving'], m: [18, 14, 20, 12] },
+    800: { tr: ['Plays fast', 'Still blunders', 'Great for learning'], m: [30, 25, 35, 20] },
+    1200: { tr: ['Knows the basics', 'Misses tactics', 'Loves captures'], m: [42, 38, 48, 34] },
+    1600: { tr: ['Solid', 'Sets small traps', 'Knows openings'], m: [60, 55, 66, 55] },
+    2200: { tr: ['Sharp tactics', 'Rarely blunders', 'Punishes mistakes'], m: [80, 76, 82, 76] },
+    2800: { tr: ['Deep calculation', 'Precise endgames', 'Very hard to beat'], m: [93, 90, 94, 92] },
+    3190: { tr: ['Full strength', 'Never tires', 'Almost impossible'], m: [100, 100, 100, 100] }
+  };
   CHS.mode = 'cpu'; CHS.who = null; CHS.whoAt = 0;
+  function chhPiece(k, cls) { const i = chsH('img', cls || 'chh-pic'); i.src = (typeof CH_SVG_BASE !== 'undefined' ? CH_SVG_BASE : CH_SVG)[k]; i.alt = ''; i.draggable = false; return i; }
   function chhTile(k, cls) { const i = chsH('img', cls || 'chh-tile'); i.src = (typeof CH_SVG_BASE !== 'undefined' ? CH_SVG_BASE : CH_SVG)[k]; i.alt = ''; return i; }
   function chhBlurb(L) { return L < 300 ? 'Just learning and gives pieces away' : L < 600 ? 'A beginner who still hangs pieces' : L < 1000 ? 'A relaxed player who still blunders' : L < 1400 ? 'Knows the basics but misses tactics' : L < 1900 ? 'A solid club player' : L < 2400 ? 'Strong and rarely slips' : L < 3000 ? 'Master level' : 'Full strength Stockfish'; }
   /** Who is online and has a chess rating, so the friend list can show it and block rated games with unrated people. */
@@ -13002,76 +13095,145 @@ const ChessCore = (function () {
     const back = chsH('div', 'chh-modal'); back.id = 'chhModal'; const card = chsH('div', 'chh-mcard chs'); card.append(chsH('h3', null, title)); build(card, () => back.remove());
     back.append(card); back.addEventListener('mousedown', ev => { if (ev.target === back) back.remove(); }); document.body.append(back);
   }
-  function chsHome(root) {
-    const p = CHS.prof, wrap = chsH('div', 'chh'); root.append(wrap);
-    const main = chsH('div', 'chh-card chh-main'), right = chsH('div', 'chh-col'); wrap.append(main, right);
-    const modes = chsH('div', 'chh-modes'), body = chsH('div', 'chh-body'); main.append(modes, body);
-    const mk = (key, piece, title, sub) => {
-      const b = chsH('button', 'chh-mode' + (CHS.mode === key ? ' on' : '')); b.type = 'button';
-      b.append(chhTile(piece), chsH('span', null, '<b>' + title + '</b><small>' + sub + '</small>'));
-      b.addEventListener('click', () => { if (key === 'learn') { chsLearnOpen(); return; } if (CHS.mode === key) return; CHS.mode = key; modes.querySelectorAll('.chh-mode').forEach(x => x.classList.toggle('on', x === b)); show(); });
-      return b;
-    };
-    modes.append(mk('cpu', 'bK', 'Play the computer', 'Pick the strength'), mk('coach', 'wN', 'Play a coach', 'Pip, Gambit and more'), mk('friend', 'wQ', 'Play a friend', 'Live, with a clock'), mk('learn', 'wB', 'Learn chess', 'Step by step lessons'));
-    { const nw = chsH('i', 'chh-new', 'NEW'); modes.children[3].append(nw); }
-    function show() { body.innerHTML = ''; if (CHS.mode === 'friend') chhFriend(body); else if (CHS.mode === 'coach') chhCoach(body, show); else chhCpu(body, show); FX.enter(body, { y: 6 }); }
-    show();
-    // ----- right column: rating, recent games, settings
-    const rc = chsH('div', 'chh-card'); right.append(rc);
-    rc.append(chsH('div', 'chs-eyebrow', 'Your rating'));
-    const rr = chsH('div', 'chh-rate'), num = chsH('b', null, '0'); rr.append(num); rc.append(rr); FX.countTo(num, 0, p.rating, 700);
-    const tot = Math.max(1, p.wins + p.losses + p.draws);
-    rc.append(chsH('div', 'chh-bar', '<i style="width:' + (p.wins / tot * 100) + '%;background:#86c23d"></i><i style="width:' + (p.draws / tot * 100) + '%;background:#9aa1ad"></i><i style="width:' + (p.losses / tot * 100) + '%;background:#e0555b"></i>'));
-    rc.append(chsH('div', 'chh-leg', '<span><b>' + p.wins + '</b> won</span><span><b>' + p.draws + '</b> drawn</span><span><b>' + p.losses + '</b> lost</span>'));
-    rc.append(chsH('div', 'chh-stat', '<div><b>' + (p.peak || p.rating) + '</b><span>Peak</span></div><div><b>' + (p.brl || 0) + '</b><span>Brilliants</span></div><div><b>' + (p.wins + p.losses + p.draws) + '</b><span>Games</span></div>'));
-    { const rcard = chcRecordCard(); if (rcard) right.append(rcard); }
-    const gc = chsH('div', 'chh-card'); right.append(gc); gc.append(chsH('div', 'chs-eyebrow', 'Recent games'));
-    const recent = CHS.games.map(g => ({ t: g.time, r: () => chsGameRow(g) })).concat((CHS.fgames || []).map(g => ({ t: g.time, r: () => chsFriendRow(g) }))).sort((a, b) => b.t - a.t).slice(0, 3);
-    if (!recent.length) gc.append(chsH('div', 'chs-none', 'Your games are saved here so you can review them from any device.'));
-    recent.forEach(x => gc.append(x.r()));
-    const sc = chsH('div', 'chh-card chh-sets'); right.append(sc);
-    const s = chsSet(), sw = chsH('div', 'chh-sw2'); sc.append(sw);
-    sw.append(chsSwitch('showprof', 'Chess on my profile', 'Your rating, record and Brilliant count. Off until you turn it on'), chsSwitch('sound', 'Sound effects', 'Moves, captures, checks and the Brilliant sound'), chsSwitch('anim', 'Animations', 'Turned off automatically if your device asks for reduced motion'));
-    sw.prepend(chcCoachRow(() => chsRender()));
-    const vr = chsH('div', 'chs-vol', '<span>Volume</span>'); const vol = chsH('input', 'chs-range small'); vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = Math.round((s.vol === undefined ? 0.8 : s.vol) * 100); vol.style.setProperty('--p', vol.value + '%');
+  /** The people who are online right now and could play: everyone but me. */
+  const chhPeople = () => (typeof onlineUsers !== 'undefined' ? onlineUsers : []).filter(u => u && u.uid && u.uid !== me.uid);
+  function chhTier(rating) { let cur = CHS_LV[0]; CHS_LV.forEach(a => { if (rating >= a[1]) cur = a; }); const nxt = CHS_LV.find(a => a[1] > rating) || null; return { cur: cur, nxt: nxt, pct: nxt ? Math.max(0, Math.min(1, (rating - cur[1]) / (nxt[1] - cur[1]))) : 1 }; }
+  /** The banner: your rating and record, your coach with a line to say, and the settings button. */
+  function chhBanner(p) {
+    const ban = chsH('div', 'chh-ban'), t = chhTier(p.rating);
+    const l = chsH('div', 'chh-bl'); l.append(chsH('div', 'chs-eyebrow', 'Your rating'));
+    const rr = chsH('div', 'chh-rate'), num = chsH('b', null, '0'); rr.append(num, chsH('small', null, t.cur[0])); l.append(rr); FX.countTo(num, 0, p.rating, 700);
+    l.append(chsH('div', 'chh-prog', '<div class="l"><span>' + (t.nxt ? 'Next level: ' + t.nxt[0] : 'Top level reached') + '</span><span>' + (t.nxt ? t.nxt[1] : '') + '</span></div><div class="t"><i style="width:' + Math.round(t.pct * 100) + '%"></i></div>'));
+    ban.append(l);
+    ban.append(chsH('div', 'chh-st', '<div><b>' + p.wins + '</b><span>Won</span></div><div><b>' + p.draws + '</b><span>Drawn</span></div><div><b>' + p.losses + '</b><span>Lost</span></div><div><b>' + (p.brl || 0) + '</b><span>Brilliants</span></div>'));
+    const id = chcCid(), inf = CoachArt.info(id), cw = chsH('div', 'chh-cw');
+    const bub = chsH('div', 'chh-bub', '<b>' + chsEsc(coachEv(id, 'start', 'h') || 'Ready when you are.') + '</b><small>' + chsEsc(inf.name) + '</small>');
+    const avw = chsH('div', 'chh-avw'), av = chsH('div', 'chh-cav'); const art = CoachArt.create(id, 118, 'idle', { still: chcStill() }); av.append(art); avw.append(av);
+    const sw = chsH('button', 'chh-swap'); sw.type = 'button'; sw.title = 'Switch coach'; sw.setAttribute('aria-label', 'Switch coach'); sw.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>';
+    sw.addEventListener('click', () => chcPicker(() => chsRender())); avw.append(sw); cw.append(bub, avw); ban.append(cw);
+    setTimeout(() => { try { chcSay(art, 'happy'); } catch (e) {} }, 200); setTimeout(() => { try { chcSay(art, 'idle'); } catch (e) {} }, 1900);
+    const gear = chsH('button', 'chh-gear'); gear.type = 'button'; gear.title = 'Settings'; gear.setAttribute('aria-label', 'Chess settings');
+    gear.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+    ban.append(gear);
+    const pop = chhSettingsPop(); ban.append(pop);
+    const shut = ev => { if (!pop.isConnected) { document.removeEventListener('mousedown', shut, true); return; } if (pop.classList.contains('open') && !pop.contains(ev.target) && !gear.contains(ev.target)) pop.classList.remove('open'); };
+    document.addEventListener('mousedown', shut, true);
+    gear.addEventListener('click', () => pop.classList.toggle('open'));
+    return ban;
+  }
+  /** Sound, animations, volume and the profile switch, tucked behind the gear. */
+  function chhSettingsPop() {
+    const pop = chsH('div', 'chh-pop'); pop.append(chsH('div', 'chs-eyebrow', 'Chess settings'));
+    const s = chsSet(), sw = chsH('div', 'chh-sw1'); pop.append(sw);
+    sw.append(chsSwitch('showprof', 'Chess on my profile', 'Your rating, record and Brilliant count. Off until you turn it on'), chsSwitch('sound', 'Sound effects', 'Moves, captures, checks and the Brilliant sound'), chsSwitch('anim', 'Animations', 'Turned off, the coach faces stay still too'));
+    const vr = chsH('div', 'chs-vol', '<span>Volume</span>'), vol = chsH('input', 'chs-range small'); vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = Math.round((s.vol === undefined ? 0.8 : s.vol) * 100); vol.style.setProperty('--p', vol.value + '%');
     vol.addEventListener('input', () => { vol.style.setProperty('--p', vol.value + '%'); FX.configure({ vol: vol.value / 100 }); });
     vol.addEventListener('change', () => { chsSaveSet({ vol: vol.value / 100 }); FX.play('move'); }); vr.append(vol); sw.append(vr);
     if (typeof LB !== 'undefined' && LB.owner) {
-      const oc = chsH('div', 'chh-card'); right.append(oc); oc.append(chsH('div', 'chs-eyebrow', 'Owner: let a player pick their starting rating again'));
+      pop.append(chsH('div', 'chs-eyebrow chh-gap', 'Owner: let a player pick their starting rating again'));
       const row = chsH('div', 'chs-orow'), inp = chsH('input'); inp.type = 'text'; inp.placeholder = 'Username or display name'; inp.maxLength = 60;
-      const b = chsBtn('Reset', '', () => { const v = inp.value.trim(); if (!v) return; if (!confirm('Let ' + v + ' choose their starting rating again? Their win/loss record stays.')) return; b.disabled = true; api('chessReset', { user: v }).then(r => { b.disabled = false; toast(r && r.ok ? v + ' can choose a starting rating again.' : 'Could not reset that person.'); }).catch(() => { b.disabled = false; toast('Could not reach the server.'); }); });
-      row.append(inp, b); oc.append(row);
+      const b = chsBtn('Reset', '', () => { const v = inp.value.trim(); if (!v) return; if (!confirm('Let ' + v + ' choose their starting rating again? Their win/loss record stays.')) return; b.disabled = true; api('chessReset', { user: v }).then(r => { b.disabled = false; toast(r && r.ok ? v + ' can choose their starting rating again.' : 'Could not find that player.'); }).catch(() => { b.disabled = false; }); });
+      row.append(inp, b); pop.append(row);
     }
-    right.append(chsH('div', 'chs-foot chs-credit', 'Engine: Stockfish (GPLv3). Pieces: "cburnett" by Colin M.L. Burnett (GPLv2+). Opening names: lichess chess-openings (CC0).'));
+    pop.append(chsH('div', 'chs-foot chs-credit', 'Engine: Stockfish (GPLv3). Pieces: "cburnett" by Colin M.L. Burnett (GPLv2+). Opening names: lichess chess-openings (CC0).'));
+    return pop;
+  }
+  /** Friends who are online, with a way to invite them. */
+  function chhFriendsCard() {
+    const c = chsH('div', 'chh-card'), ppl = chhPeople();
+    c.append(chsH('div', 'chh-ch', '<span class="chs-eyebrow">Friends online</span><em>' + ppl.length + ' online</em>'));
+    if (!ppl.length) { c.append(chsH('div', 'chs-none', 'Nobody else is online right now. When a friend opens the site they show up here.')); return c; }
+    ppl.slice(0, 4).forEach(u => {
+      const r = chsH('div', 'chh-fr'), av = chsH('span', 'chh-av'); av.append(avatarEl({ uid: u.uid, name: u.name, color: u.color, avatar: u.avatar }, 34)); av.append(chsH('i', u.idle ? 'idle' : ''));
+      const rt = CHS.who && CHS.who[u.uid];
+      r.append(av, chsH('div', 'chh-t', '<b>' + chsEsc(u.name) + '</b><small>' + (u.idle ? 'Away' : 'Online') + (rt ? ' · rated ' + rt.r : '') + '</small>'));
+      const b = chsBtn('Invite', 'g', () => { CHS.mode = 'friend'; chsRender(); try { lbRoot.scrollTop = 0; } catch (e) {} }); b.classList.add('sm'); r.append(b); c.append(r);
+    });
+    if (ppl.length > 4) c.append(chsH('div', 'chh-more', '+ ' + (ppl.length - 4) + ' more in Friend'));
+    return c;
+  }
+  function chsHome(root) {
+    const p = CHS.prof, wrap = chsH('div', 'chh chh2'); root.append(wrap);
+    wrap.append(chhBanner(p));
+    wrap.append(chsH('div', 'chh-sec', '<span class="chs-eyebrow">Choose how to play</span>'));
+    const modes = chsH('div', 'chh-modes'); wrap.append(modes);
+    const grid = chsH('div', 'chh2-grid'), main = chsH('div', 'chh-card chh-main'), right = chsH('div', 'chh-col'); wrap.append(grid); grid.append(main, right);
+    const body = chsH('div', 'chh-body'); main.append(body);
+    const chipFor = key => {
+      if (key === 'cpu') return '8 levels';
+      if (key === 'coach') return '7 coaches';
+      if (key === 'friend') { const n = chhPeople().length; return n ? n + ' online' : 'Live, with a clock'; }
+      try { if (CHL && CHL.data) { const n = (CHL.data.lessons || []).length; return n >= 25 ? 'Course complete' : 'Lesson ' + (n + 1) + ' of 25'; } } catch (e) {}
+      return '25 short lessons';
+    };
+    const mk = (key, piece, title, sub) => {
+      const b = chsH('button', 'chh-mode' + (CHS.mode === key ? ' on' : '')); b.type = 'button';
+      const med = chsH('span', 'chh-med'); med.append(chhPiece(piece));
+      const gh = chsH('span', 'chh-gh'); gh.append(chhPiece(piece));
+      const chip = chsH('span', 'chh-chip2', chipFor(key)); chip.dataset.k = key;
+      b.append(gh, med, chsH('span', 't', '<b>' + title + '</b><small>' + sub + '</small>')); b.querySelector('.t').append(chip);
+      b.addEventListener('click', () => { if (key === 'learn') { chsLearnOpen(); return; } if (CHS.mode === key) return; CHS.mode = key; modes.querySelectorAll('.chh-mode').forEach(x => x.classList.toggle('on', x === b)); show(); });
+      return b;
+    };
+    modes.append(mk('cpu', 'bK', 'Computer', 'Pick the strength'), mk('coach', 'wN', 'Coach', 'Pip, Gambit and more'), mk('friend', 'wP', 'Friend', 'Live, with a clock'), mk('learn', 'wQ', 'Learn chess', 'Step by step lessons'));
+    { const nw = chsH('i', 'chh-new', 'NEW'); modes.children[3].append(nw); }
+    // the lesson count is only known once the course has loaded once; fetch it quietly so the card can say which lesson is next
+    try { if (CHL && !CHL.data && !CHL.homeTried) { CHL.homeTried = true; chlLoad().then(() => { const c = modes.querySelector('.chh-chip2[data-k="learn"]'); if (c && c.isConnected) c.textContent = chipFor('learn'); }); } } catch (e) {}
+    function show() { body.innerHTML = ''; if (CHS.mode === 'friend') chhFriend(body); else if (CHS.mode === 'coach') chhCoach(body, show); else chhCpu(body, show); FX.enter(body, { y: 6 }); }
+    show();
+    // ----- right column: friends, the daily puzzle, recent games
+    right.append(chhFriendsCard());
+    { const pz = chpzCard(); if (pz) right.append(pz); }
+    const gc = chsH('div', 'chh-card'); right.append(gc); gc.append(chsH('div', 'chh-ch', '<span class="chs-eyebrow">Recent games</span>'));
+    const recent = CHS.games.map(g => ({ t: g.time, r: () => chsGameRow(g) })).concat((CHS.fgames || []).map(g => ({ t: g.time, r: () => chsFriendRow(g) }))).sort((a, b) => b.t - a.t).slice(0, 3);
+    if (!recent.length) gc.append(chsH('div', 'chs-none', 'Your games are saved here so you can review them from any device.'));
+    recent.forEach(x => gc.append(x.r()));
+    { const rcard = chcRecordCard(); if (rcard) right.append(rcard); }
+    chhWho(() => { if (!wrap.isConnected) return; const old = right.firstChild; if (old && old.isConnected) { const nw = chhFriendsCard(); right.replaceChild(nw, old); } });
     FX.enter(wrap, { y: 8 });
+  }
+  /** Who you are about to play: a card for the strength you picked. */
+  function chhOppCard(level) {
+    let tier = CHS_LV[0]; CHS_LV.forEach(a => { if (Math.abs(a[1] - level) < Math.abs(tier[1] - level)) tier = a; });
+    const info = CHH_OPP[tier[1]], c = chsH('div', 'chh-opp');
+    const ring = chsH('div', 'chh-ring'); ring.append(chhPiece(CHH_PIECE[tier[1]]));
+    c.append(ring, chsH('b', null, tier[0]), chsH('small', null, 'Rated about ' + level));
+    c.append(chsH('div', 'chh-tr', info.tr.map(t => '<i>' + t + '</i>').join('')));
+    const names = ['Tactics', 'Defence', 'Openings', 'Endgames'];
+    c.append(chsH('div', 'chh-mt', info.m.map((v, i) => '<div>' + names[i] + '<i><u style="width:' + v + '%"></u></i></div>').join('')));
+    let w = 0, d = 0, l = 0;
+    (CHS.games || []).forEach(g => { if (g.coach > 0 || !g.level) return; let t2 = CHS_LV[0]; CHS_LV.forEach(a => { if (Math.abs(a[1] - g.level) < Math.abs(t2[1] - g.level)) t2 = a; }); if (t2[1] !== tier[1]) return; const mine = g.color === 'w' ? '1-0' : '0-1'; if (g.result === mine) w++; else if (g.result === '1/2-1/2') d++; else if (g.result !== '*') l++; });
+    c.append(chsH('div', 'chh-rec', 'Your recent games vs ' + tier[0] + '<br><b>' + w + 'W · ' + d + 'D · ' + l + 'L</b>'));
+    return c;
   }
   /** Play the computer: strength, color, Play. */
   function chhCpu(body, again) {
     const s = chsSet();
     let level = Math.max(200, Math.min(3190, Number(s.level) || 800)), color = s.color || 'r';
     body.append(chsH('div', 'chs-eyebrow', 'Computer strength'));
-    const head = chsH('div', 'chh-lvhead'), big = chsH('div', 'chh-big'), who = chsH('div', 'chh-who'); head.append(big, who); body.append(head);
+    const split = chsH('div', 'chh-split'), ctl = chsH('div', 'chh-ctl'), oppHost = chsH('div', 'chh-opph'); split.append(ctl, oppHost); body.append(split);
+    const head = chsH('div', 'chh-lvhead'), big = chsH('div', 'chh-big'), who = chsH('div', 'chh-who'); head.append(big, who); ctl.append(head);
     const slider = chsH('input', 'chs-range'); slider.type = 'range'; slider.min = 200; slider.max = 3190; slider.step = 10; slider.value = level;
-    const track = chsH('div', 'chs-track chh-track'); track.append(slider); body.append(track);
-    const lv = chsH('div', 'chh-lv'); body.append(lv);
+    const track = chsH('div', 'chs-track chh-track'); track.append(slider); ctl.append(track);
+    const lv = chsH('div', 'chh-lv'); ctl.append(lv);
     function paint() {
       big.innerHTML = level + (level < 1320 ? '<sup>*</sup>' : ''); who.innerHTML = '<b>' + chsLevelName(level) + '</b>' + chhBlurb(level) + (level < 1320 ? ' <em>(approximate)</em>' : '');
       lv.innerHTML = '';
       CHS_LV.forEach(a => {
         const c = chsH('button', 'chh-lc' + (Math.abs(a[1] - level) < 10 ? ' on' : '')); c.type = 'button';
-        let m = ''; for (let i = 0; i < 5; i++) m += '<s' + (i < (CHH_METER[a[1]] || 3) ? ' class="f"' : '') + '></s>';
-        c.innerHTML = '<b>' + a[0] + '</b><span>' + chsEloText(a[1]) + '</span><div class="m">' + m + '</div>';
+        c.append(chhPiece(CHH_PIECE[a[1]], 'chh-lp')); c.insertAdjacentHTML('beforeend', '<b>' + a[0] + '</b><span>' + chsEloText(a[1]) + '</span>');
         c.addEventListener('click', () => { level = a[1]; slider.value = level; paint(); chsSaveSet({ level: level }); }); lv.append(c);
       });
       slider.style.setProperty('--p', ((level - 200) / (3190 - 200) * 100) + '%');
+      oppHost.innerHTML = ''; oppHost.append(chhOppCard(level));
     }
     slider.addEventListener('input', () => { level = Number(slider.value); paint(); }); slider.addEventListener('change', () => chsSaveSet({ level: level }));
     paint();
-    body.append(chsH('div', 'chs-eyebrow chh-gap', 'Play as'));
-    const pa = chsH('div', 'chh-pa'); body.append(pa);
+    ctl.append(chsH('div', 'chs-eyebrow chh-gap', 'Play as'));
+    const pa = chsH('div', 'chh-pa'); ctl.append(pa);
     [['w', 'White'], ['r', 'Random'], ['b', 'Black']].forEach(a => {
       const d = chsH('button', 'chh-pb' + (a[0] === color ? ' on' : '')); d.type = 'button';
-      if (a[0] === 'r') { const r = chsH('span', 'chh-rnd'); r.append(chhTile('wK', 'chh-img'), chhTile('bK', 'chh-img')); d.append(r); } else d.append(chhTile(a[0] === 'w' ? 'wK' : 'bK', 'chh-tile'));
+      if (a[0] === 'r') { const r = chsH('span', 'chh-rnd2'); r.append(chhPiece('wN', 'chh-pp'), chhPiece('bN', 'chh-pp')); d.append(r); } else d.append(chhPiece(a[0] === 'w' ? 'wK' : 'bK', 'chh-pp'));
       d.append(chsH('span', null, a[1]));
       d.addEventListener('click', () => { color = a[0]; pa.querySelectorAll('.chh-pb').forEach(x => x.classList.remove('on')); d.classList.add('on'); chsSaveSet({ color: color }); }); pa.append(d);
     });
@@ -13079,15 +13241,16 @@ const ChessCore = (function () {
     vr.append(vb, chsH('span', null, '<b>Chess960</b><small>The pieces on the back row start in a random order. Castle by moving your king onto your rook.</small>'));
     vb.addEventListener('change', () => chsSaveSet({ v960: vb.checked })); body.append(vr);
     const bot = chsH('div', 'chh-bot'); body.append(bot);
-    const go = chsBtn('Play', 'g chh-go', () => chsStart(level, color, vb.checked)); bot.append(go);
+    const go = chsBtn('Play', 'g chh-go', () => chsStart(level, color, vb.checked), 'play'); bot.append(go);
     chhOptsRow(bot, again);
   }
-  /** The option chips and the "Edit options" window under the Play button (computer and coach games share them). */
+  /** A strip under the Play button that shows the options that are on. Tapping it opens the full list (computer and coach games share it). */
   function chhOptsRow(bot, again) {
-    const chips = chsH('div', 'chh-chips'); bot.append(chips);
-    CHH_OPTS.forEach(a => chips.append(chsH('span', 'chh-chip' + (chsSet()[a[0]] ? '' : ' off'), a[1])));
-    const ed = chsH('button', 'chh-edit', 'Edit options'); ed.type = 'button'; chips.append(ed);
-    ed.addEventListener('click', () => chhModal('Game options', (card, close) => {
+    const st = chsH('button', 'chh-edit chh-strip'); st.type = 'button';
+    const on = CHH_OPTS.filter(a => chsSet()[a[0]]).map(a => CHH_OPT_NAMES[a[0]]);
+    st.innerHTML = '<svg viewBox="0 0 24 24" class="chsic"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="n">Game options</span><span class="c">' + (on.length ? on.map(x => '<i class="chh-chip">' + x + '</i>').join('') : '<i class="chh-chip off">All off</i>') + '</span>';
+    bot.append(st);
+    st.addEventListener('click', () => chhModal('Game options', (card, close) => {
       [['hints', 'Hints', 'Show the best move and the engine\'s lines. Brilliants only count on your profile when this is off.'], ['takebacks', 'Takebacks', 'Undo your last move. Using one stops that game\'s Brilliants from counting.'], ['evalbar', 'Evaluation bar', 'Who is ahead, as a bar beside the board'], ['rate', 'Rate my moves as I play', 'Brilliant, Great, Blunder and the rest'], ['premove', 'Premoves', 'Queue moves while the computer thinks']].forEach(a => card.append(chsSwitch(a[0], a[1], a[2])));
       card.append(chsH('div', 'chs-foot', 'Games against the computer are unrated. They never change your rating and give no coins or XP.'));
       const done = chsBtn('Done', 'g', () => { close(); again(); }); done.classList.add('sm'); card.append(done);
@@ -13393,7 +13556,7 @@ const ChessCore = (function () {
   function chsDrawCtl() {
     const s = chsSet(), c = G.dom.ctl; c.innerHTML = '';
     if (G.over) {
-      c.append(chsBtn('Review game', 'g', () => chsReviewFromGame(), 'eye'), chsBtn('Copy PGN', '', () => { const mine = (typeof me !== 'undefined' && (me.display || me.name)) || 'You'; chsCopyPgn({ sf: G.sf, ucis: G.ucis, white: G.me === 'w' ? mine : 'Computer', black: G.me === 'w' ? 'Computer' : mine, result: G.over && G.over.result }); }), chsBtn('Rematch', '', () => chsStart(G.level, G.me, G.v960), 'undo'), chsBtn('New game', '', () => chsLeave(), 'plus'));
+      c.append(chsBtn('Review game', 'g', () => chsReviewFromGame(), 'eye'), chsBtn('Copy PGN', '', () => { const mine = (typeof me !== 'undefined' && (me.display || me.name)) || 'You'; chsCopyPgn({ sf: G.sf, ucis: G.ucis, white: G.me === 'w' ? mine : 'Computer', black: G.me === 'w' ? 'Computer' : mine, result: G.over && G.over.result }); }), chsBtn('Rematch', '', () => chsStart(G.level, G.me, G.v960), 'undo'), chsBtn('Return to chess lobby', '', () => chsLeave(), 'plus'));
       return;
     }
     if (s.hints || G.cheatOn) { const h = chsBtn('Hint', '', () => chsHint(), 'bulb'); h.classList.add('hint'); c.append(h); G.dom.hintBtn = h; }
@@ -14717,7 +14880,7 @@ const ChessCore = (function () {
     const openAt = idx => { const g2 = Object.assign({}, game); chsReviewOpen(g2); close(); if (idx !== undefined) setTimeout(() => { const S = CHS.rev; if (S && S.cur !== idx) chsRevGo(idx); }, 60); };
     const bRev = chsBtn('Review game', 'g', () => openAt(), 'eye'); bRev.disabled = !canReview;
     const bRe = chsBtn('Rematch', '', () => { close(); if (o.onRematch) o.onRematch(); }, 'undo'); if (!o.onRematch) bRe.disabled = true;
-    const bLo = chsBtn('Back to lobby', '', () => { close(); if (o.onLobby) o.onLobby(); }, 'x');
+    const bLo = chsBtn('Return to chess lobby', '', () => { close(); if (o.onLobby) o.onLobby(); }, 'x');
     const bPg = chsBtn('Copy PGN', '', () => chsCopyPgn({ sf: game.sf, ucis: game.moves, white: game.color === 'w' ? (o.names && o.names.me) : (o.names && o.names.opp), black: game.color === 'w' ? (o.names && o.names.opp) : (o.names && o.names.me), result: game.result })); bPg.disabled = !canReview;
     acts.append(bRev, bRe, bLo, bPg);
     x.addEventListener('click', close); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
@@ -15337,7 +15500,7 @@ const ChessCore = (function () {
   const chlCoach = () => { try { return chcCid(); } catch (e) { return 0; } };
 
   function chlLoad() {
-    return api('chessLearnGet', {}).then(r => { if (r && r.ok && r.learn) { CHL.data = r.learn; CHL.err = false; } else CHL.err = true; }).catch(() => { CHL.err = true; });
+    return api('chessLearnGet', {}).then(r => { if (r && r.ok && r.learn) { CHL.data = r.learn; CHL.err = false; } else { CHL.err = true; CHL.why = String((r && (r.error || r.detail)) || 'no reply'); } }).catch(e => { CHL.err = true; CHL.why = String((e && e.message) || e || 'no connection'); });
   }
   function chsLearnOpen() {
     const root = CHS.root; if (!root) return;
@@ -15368,7 +15531,7 @@ const ChessCore = (function () {
     const top = chsH('div', 'lrn-bar'); const back = chsBtn('Back', 'lrn-back', chlLeave, 'prev'); top.append(back, chsH('b', null, 'Learn chess'));
     const sk = chlStreak(), chip = chsH('span', 'lrn-streak' + (sk ? ' on' : ''), chlIcon.flame + '<b>' + sk + '</b><em>day streak</em>'); chip.title = sk ? 'Days in a row you have finished a lesson' : 'Finish a lesson today to start a streak'; top.append(chip); w.append(top);
     if (CHL.err || !CHL.data) {
-      const c = chsH('div', 'chs-card lrn-err', '<b>Could not load your lessons.</b><p>Check your connection and try again. If it keeps happening, the site may need its latest Code.gs.</p>'); const rt = chsBtn('Try again', 'g', () => { rt.disabled = true; chlLoad().then(() => chlPath()); }); c.append(rt); w.append(c); return;
+      const c = chsH('div', 'chs-card lrn-err', '<b>Could not load your lessons.</b><p>Check your connection and try again. If it keeps happening, the site may need its latest Code.gs.</p><p style="opacity:.6;font-size:12px">Details: ' + String(CHL.why || 'none').replace(/[<>&]/g, '') + '</p>'); const rt = chsBtn('Try again', 'g', () => { rt.disabled = true; chlLoad().then(() => chlPath()); }); c.append(rt); w.append(c); return;
     }
     const id = chlCoach(), nx = chlNext(), total = chlLessons().length, doneN = CHL.data.lessons.length;
     const grid = chsH('div', 'lrn-grid'), main = chsH('div', 'lrn-main'), side = chsH('div', 'lrn-side2'); grid.append(main, side); w.append(grid);
@@ -15563,6 +15726,123 @@ const ChessCore = (function () {
     });
     row.append(cont);
   }
+
+/*PUZZLE_BEGIN*/
+  /* ===================================================================== Daily puzzle: one checkmate puzzle a day on the Chess home.
+     The list below cycles day by day (60 days). Everything is checked in the page with ChessRules, so any move that really mates counts. Your streak is kept in this browser. */
+  /* Daily puzzles: [FEN, moves to mate]. Checked with the rules engine: mate in 1 has a mating move, mate in 2 has a first move that forces mate whatever Black or White replies. */
+  const CHPZ_LIST = [["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",1],["r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",1],["6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",1],["rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",1],["7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",1],["2b2k2/5P2/3p4/rp2p3/1b2K3/3PB1Pq/2P1P2R/3Q4 b - - 1 23",1],["1r2kbn1/3p4/b4p2/4p1p1/8/B3P2R/3P1PP1/4K1N1 b - - 1 16",2],["1nbq1b1r/r3p2R/2p3k1/8/3Pp3/1PP5/4Q1P1/1NB1K1N1 w - - 1 16",2],["1n2kbnr/6p1/3p1p2/7p/8/3P1NPP/3PPP2/1rQ1K2R b k - 1 19",1],["4kr2/3b3R/2p2n2/6p1/1P6/1P4P1/4P3/RN2K3 w - - 2 32",2],["2r5/p1p1R3/5p2/5k2/P7/1p5K/2PP1q2/1RB5 b - - 1 29",2],["1n2kbnr/6p1/5p2/3p3p/3N4/3P2PP/3PPP2/1rQ1K2R b k - 1 20",1],["5k2/8/7p/1qpp3P/8/2b1P3/6P1/2BK2R1 b - - 1 31",2],["r1b5/8/p7/2P3p1/8/8/2N2k2/R6K b - - 3 36",2],["1nbqk3/1p2b3/8/r1p5/5Pp1/8/2PPP2P/1NBQKB1R b K f3 0 13",1],["2r5/8/R7/2P2bp1/8/8/2N2k2/7K b - - 0 38",2],["3qk1r1/3bp1bQ/2p2p2/1p1P4/3P4/2K5/R1n2PPP/6NR w - - 0 18",2],["8/4n1k1/7r/5p2/4B3/1P5N/2p1PP2/4K2R b - - 1 26",1],["8/1b1pnkp1/8/5r2/2P5/1P4B1/r3P3/RNK5 b - - 1 24",2],["rnb1k3/p2p4/4p1pn/6P1/1B2P3/8/P5P1/2Q2K2 w q - 0 20",2],["8/4n1k1/8/5B2/8/1P5r/2p1PP2/4K2R b - - 0 27",1],["8/R7/1p4k1/8/8/3r4/4KP2/1qB2B2 b - - 0 26",2],["2q3k1/4Q3/2pp1n2/6p1/8/6R1/3PPP2/4K3 w - - 1 25",2],["2rk1bn1/3bp3/1pQ5/8/1P6/N7/P1P1P3/2KR4 w - - 3 20",1],["2q3k1/8/3p1Q2/2p3p1/8/6R1/3PPP2/4K3 w - - 0 26",2],["rn1q2k1/p7/8/4p3/PP4P1/N7/3r1P1P/2B1K1NR b K - 1 19",2],["2rk1bn1/3b4/1pQ5/4p3/1P6/8/P1P1P3/1NKR4 w - e6 0 21",1],["3k2r1/3p1K2/6pb/8/2P2P2/7P/3PB3/1RB3b1 b - - 0 27",2],["4kbn1/1pp1p3/2n3p1/1K6/4pP2/RP5b/8/1N3B2 b - - 1 24",2],["8/6R1/3k1p2/1R6/3K4/r7/2P2r2/8 w - - 0 28",1],["8/8/5k2/2pRp2b/2p1Pn2/2P4P/1r3P2/5K2 b - - 1 31",2],["2b1kb2/n1q5/1p1p2K1/2p1p3/2P5/8/N2PP1PP/R1B2B1R b - - 1 25",2],["8/8/3k1pR1/1R6/3K4/r7/2P2r2/8 b - - 1 28",1],["2b1kb2/n1q5/1p1p2K1/2p5/2P1p3/2N5/3PP1PP/R1B2B1R b - - 1 26",2],["2r2b2/4p1pr/1p2Q3/7k/P7/N1P5/4K3/2B2B2 w - - 0 22",2],["rnb5/8/p3k3/6B1/2p5/P2R4/1Q3K2/8 w - - 0 29",1],["4k1q1/p3p3/8/1rpp4/5Q2/2P5/1P3P2/1b2KB1R w - - 2 23",2],["3k4/p3p3/4q3/1BppQ3/8/2P5/1P3P2/1b2K2R w - - 3 25",2],["rnb2k2/pp3pp1/2p5/8/P7/4P1K1/8/3Q1BN1 w - - 0 19",1],["1r1q2n1/4k3/B1p5/p3P3/R3P3/2p3pN/2P5/1Q2K3 b - - 0 23",2],["3k1br1/1r2pp2/Qp1p1np1/8/P6K/4PN1B/3P3P/7R w - - 1 22",2],["r1bk3r/2p1np1p/8/p1n3B1/8/2P5/PP2QP2/1R2K3 w - - 0 17",1],["3k1br1/1pp1ppp1/8/4P3/6K1/R1p5/2P2Q2/2B5 w - - 2 21",2],["3k1br1/1pp1ppp1/8/4P3/6K1/R7/1pP2Q2/8 w - - 0 22",2],["4kbnr/2ppp1pp/8/R7/2B1pP2/8/6PP/1NB1K2R w Kk - 0 15",1],["q3kbn1/3R2p1/3p4/8/3p4/8/1PPP1P2/1bB1KR2 b - - 1 15",2],["r3q3/2pk4/2n5/1BPK2p1/1p5p/7P/PP4PR/4R3 w - - 3 26",2],["2k3n1/p7/bpp5/5pN1/7r/8/P1PP2P1/R2K4 b - - 1 20",1],["2bq4/3pp1b1/1N3k2/8/1Q6/3P3p/rP3P2/4KBR1 w - - 0 21",2],["1nb5/1pppk3/2r5/2P3N1/5K2/2QP2N1/4P3/8 w - - 5 35",2],["r3kbnr/7p/np2B3/8/8/2P1Bp2/3Q4/1N2K2R w - - 1 24",1],["1n2k2r/2p5/5Bp1/8/3q2b1/6P1/P4P2/RN2K1NR b - - 1 18",1],["1rb2k2/p2pppp1/8/1P6/1p1P4/P7/1P2PP1R/R1B2K2 w - - 0 14",1],["4kb2/N4n2/3p4/1q3pp1/4PP2/7b/PPPP3P/R1B1KR2 b Q - 0 15",1],["5k2/2N5/1p6/p7/P1P5/7R/4r2r/2K5 b - - 4 32",1],["rn2k3/1R6/p7/2R2pB1/2p5/5n1N/8/3K4 w q - 0 29",1],["r1n1k2r/p7/n3B2p/2p3B1/8/2PQ4/5P2/1N2K3 w kq - 0 22",1],["3k1r2/1b1p1ppp/8/2B5/2R5/8/4R3/2K5 w - - 3 26",1],["r1bk4/p1pp2Q1/p1n5/8/P4p1P/2P5/8/2B1K2R w K - 0 17",1],["r2k1b2/4p1p1/p1Q3b1/1PB5/P5r1/4P3/1P3P2/R3K3 w Q - 1 21",1]];
+  const chpzNum = () => { const n = chlDayNum(chlDay()); return n === null ? 0 : n; };
+  const chpzKey = () => 'puz_' + ((typeof me !== 'undefined' && me.uid) || 'x');
+  function chpzToday() { const n = chpzNum(), i = ((n % CHPZ_LIST.length) + CHPZ_LIST.length) % CHPZ_LIST.length; return { i: i, fen: CHPZ_LIST[i][0], depth: CHPZ_LIST[i][1], day: chlDay() }; }
+  function chpzState() { const s = store.get(chpzKey(), null) || {}; return { day: s.day || '', solved: !!s.solved, streak: Number(s.streak) || 0, last: s.last || '' }; }
+  function chpzStreak() { const s = chpzState(), ld = chlDayNum(s.last); return ld === null || chpzNum() - ld >= 2 ? 0 : s.streak; }
+  function chpzSolvedToday() { const s = chpzState(); return s.solved && s.day === chlDay(); }
+  function chpzMarkSolved() {
+    if (chpzSolvedToday()) return chpzStreak();
+    const s = chpzState(), ld = chlDayNum(s.last), t = chpzNum(), streak = ld !== null && t - ld === 1 ? s.streak + 1 : 1;
+    store.set(chpzKey(), { day: chlDay(), solved: true, streak: streak, last: chlDay() }); return streak;
+  }
+  const chpzPiece = c => (CH_SVG_BASE_OR())[(c === c.toUpperCase() ? 'w' : 'b') + c.toUpperCase()];
+  function CH_SVG_BASE_OR() { return typeof CH_SVG_BASE !== 'undefined' ? CH_SVG_BASE : CH_SVG; }
+  /** A board for a Pos, with the side to move at the bottom. opts: { sel, dots, from, to, hint, check } return { el, sqEls } */
+  function chpzBoard(pos, o) {
+    o = o || {}; const flip = pos.turn === 'b', bd = chsH('div', 'chpz-bd'), els = {};
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
+      const r = flip ? i : 7 - i, f = flip ? 7 - j : j, sq = r * 8 + f, d = chsH('div', 'chpz-sq ' + ((r + f) % 2 ? 'l' : 'd')); d.dataset.sq = sq; els[sq] = d;
+      const c = pos.b[sq]; if (c) { const im = chsH('img', 'chpz-pc'); im.src = chpzPiece(c); im.alt = ''; im.draggable = false; d.append(im); }
+      if (o.sel === sq) d.classList.add('sel'); if (o.from === sq || o.to === sq) d.classList.add('last'); if (o.hint === sq) d.classList.add('hint');
+      if (o.dots && o.dots.indexOf(sq) >= 0) d.classList.add(c ? 'cap' : 'dot');
+      if (o.check === sq) d.classList.add('chk');
+      bd.append(d);
+    }
+    return { el: bd, sqs: els };
+  }
+  const chpzMates1 = p => { const o = []; for (const m of p.moves()) { const q = p.clone(); q.play(m); const s = q.status(); if (s.over && s.why === 'checkmate') o.push(m); } return o; };
+  /** Does this move (already legal) force mate on the next move, whatever the reply? Returns the replies or null. */
+  function chpzForces(pos, m) {
+    const q = pos.clone(); q.play(m); if (q.status().over) return null; const rs = q.moves(); if (!rs.length) return null;
+    for (const r of rs) { const q2 = q.clone(); q2.play(r); if (q2.status().over || !chpzMates1(q2).length) return null; }
+    return rs;
+  }
+  function chpzSolution(pos, left) {
+    if (left === 1) { const a = chpzMates1(pos); return a.length ? a[0] : null; }
+    for (const m of pos.moves()) if (chpzForces(pos, m)) return m; return null;
+  }
+  /** The small card in the right-hand column of the Chess home. */
+  function chpzCard() {
+    const pz = chpzToday(), pos = ChessRules.fromFen(pz.fen), done = chpzSolvedToday(), st = chpzStreak();
+    const c = chsH('div', 'chh-card chpz-card');
+    c.append(chsH('div', 'chh-ch', '<span class="chs-eyebrow">Daily puzzle</span><em>' + (pz.depth === 1 ? 'Mate in 1' : 'Mate in 2') + '</em>'));
+    const row = chsH('div', 'chpz-row'), b = chpzBoard(pos, {}); b.el.classList.add('mini'); if (done) b.el.classList.add('done'); row.append(b.el);
+    const side = chsH('div', 'chpz-side');
+    side.append(chsH('b', null, done ? 'Solved today' : (pos.turn === 'w' ? 'White' : 'Black') + ' to move'), chsH('small', null, done ? (st > 1 ? st + ' days in a row. A new puzzle comes tomorrow.' : 'A new puzzle comes tomorrow.') : 'Find the checkmate' + (st ? ' · ' + st + ' day streak' : '')));
+    const go = chsBtn(done ? 'Play again' : 'Solve', done ? '' : 'g', () => chpzOpen()); go.classList.add('sm'); side.append(go); row.append(side); c.append(row);
+    return c;
+  }
+  function chpzOpen() {
+    const old = document.getElementById('chpzModal'); if (old) old.remove();
+    const pz = chpzToday(), start = ChessRules.fromFen(pz.fen); let pos = start.clone(), left = pz.depth, sel = null, locked = false, tries = 0, hintN = 0, lastMove = null, closed = false;
+    const cid = (() => { try { return chcCid(); } catch (e) { return 0; } })();
+    const back = chsH('div', 'chh-modal'); back.id = 'chpzModal'; const card = chsH('div', 'chh-mcard chs chpz-mc'); back.append(card);
+    const head = chsH('div', 'chpz-head'), title = chsH('div', 'chpz-title', '<b>Daily puzzle</b><span>' + (pz.depth === 1 ? 'Mate in 1' : 'Mate in 2') + ' · ' + (start.turn === 'w' ? 'White' : 'Black') + ' to move</span>');
+    const x = chsH('button', 'chs-x', chsIc('x') || '×'); x.type = 'button'; x.title = 'Close'; head.append(title, x); card.append(head);
+    const boardHost = chsH('div', 'chpz-host'); card.append(boardHost);
+    const coach = chsH('div', 'chpz-coach'), av = chsH('div', 'chpz-cav'), say = chsH('div', 'chpz-say'); let art = null;
+    try { art = CoachArt.create(cid, 56, 'idle', { still: chcStill() }); av.append(art); } catch (e) {} coach.append(av, say); card.append(coach);
+    const acts = chsH('div', 'chpz-acts'); card.append(acts);
+    const mood = (m, line) => { if (art) { try { chcSay(art, m); } catch (e) {} } if (line !== undefined) say.textContent = line; };
+    const ln = (key, fb) => { try { return coachLine(cid, key, {}, fb) || ''; } catch (e) { return ''; } };
+    function paint() {
+      const dots = sel !== null ? pos.moves().filter(m => m.from === sel).map(m => m.to) : [];
+      const ks = pos.inCheck(pos.turn) ? pos.kingSq(pos.turn) : -1;
+      const b = chpzBoard(pos, { sel: sel, dots: dots, from: lastMove && lastMove.from, to: lastMove && lastMove.to, check: ks });
+      boardHost.innerHTML = ''; boardHost.append(b.el);
+      b.el.addEventListener('click', e => { const d = e.target.closest('.chpz-sq'); if (d) click(Number(d.dataset.sq)); });
+    }
+    function wrong(msg, before) {
+      tries++; locked = true; mood('oops', msg + (ln('learn_bad', 'q_mistake') ? ' ' + ln('learn_bad', 'q_mistake') : ''));
+      const hb = boardHost.firstChild; if (hb) { hb.classList.add('bad'); }
+      try { FX.play('lose'); } catch (e) {}
+      setTimeout(() => { if (closed) return; pos = before; lastMove = null; sel = null; locked = false; paint(); }, 750);
+    }
+    function solved() {
+      locked = true; const st = chpzMarkSolved(); paint(); const hb = boardHost.firstChild; if (hb) hb.classList.add('won');
+      mood('cheer', ln('learn_pass', 'cwon') || 'Checkmate!'); try { FX.play('win'); } catch (e) {}
+      say.innerHTML = ''; say.append(chsH('b', null, 'Checkmate! ' + (st > 1 ? st + ' days in a row.' : 'Come back tomorrow for a new one.')), chsH('span', null, ' ' + (ln('learn_pass', 'cwon') || '')));
+      acts.innerHTML = ''; const d = chsBtn('Done', 'g', () => close()); d.classList.add('sm'); acts.append(d);
+    }
+    function attempt(m) {
+      const before = pos.clone(); lastMove = { from: m.from, to: m.to }; pos.play(m); sel = null; try { FX.play('move'); } catch (e) {}
+      const s = pos.status();
+      if (left === 1) { if (s.over && s.why === 'checkmate') { paint(); solved(); } else { paint(); wrong(s.over ? 'That ends the game, but not with checkmate.' : 'That is not checkmate.', before); } return; }
+      const rs = chpzForces(before, m);
+      if (!rs) { paint(); wrong('That does not force checkmate.', before); return; }
+      locked = true; paint(); mood('happy', 'Good. Now see what they do.');
+      setTimeout(() => {
+        if (closed) return; const r = rs.find(x => x.cap) || rs[0]; pos.play(r); lastMove = { from: r.from, to: r.to }; left = 1; locked = false; paint(); mood('think', 'Now deliver checkmate.');
+      }, 650);
+    }
+    function click(sq) {
+      if (locked || closed) return; const c = pos.b[sq], mine = c && (c === c.toUpperCase()) === (pos.turn === 'w');
+      if (mine) { sel = sel === sq ? null : sq; paint(); return; }
+      if (sel === null) return;
+      const ms = pos.moves().filter(m => m.from === sel && m.to === sq); if (!ms.length) { sel = null; paint(); return; }
+      attempt(ms.find(m => m.promo === 'q') || ms[0]);
+    }
+    const hintBtn = chsBtn('Hint', '', () => {
+      if (locked) return; const m = chpzSolution(pos, left); if (!m) return; hintN = hintN >= 2 ? 1 : hintN + 1; mood('think', hintN === 1 ? 'Look at the glowing piece.' : 'Move it to the marked square.');
+      paint(); const q = boardHost.querySelector('.chpz-sq[data-sq="' + (hintN === 1 ? m.from : m.to) + '"]'); if (q) q.classList.add('hint');
+    }, 'bulb'); hintBtn.classList.add('sm');
+    const resetBtn = chsBtn('Start over', '', () => { if (locked && left === 1 && chpzSolvedToday()) { return; } pos = start.clone(); left = pz.depth; sel = null; lastMove = null; locked = false; hintN = 0; paint(); mood('think', ''); }, 'undo'); resetBtn.classList.add('sm');
+    acts.append(hintBtn, resetBtn);
+    function close() { if (closed) return; closed = true; back.remove(); document.removeEventListener('keydown', onKey, true); if (typeof CHS !== 'undefined' && CHS.view === 'home' && (typeof G === 'undefined' || !G)) { try { chsRender(); } catch (e) {} } }
+    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    document.addEventListener('keydown', onKey, true); x.addEventListener('click', close); back.addEventListener('mousedown', e => { if (e.target === back) close(); });
+    document.body.append(back); paint(); mood('think', (start.turn === 'w' ? 'White' : 'Black') + ' to move. ' + (pz.depth === 1 ? 'Find checkmate in one move.' : 'Find checkmate in two moves.'));
+    FX.enter(card, { y: 10, scale: 0.98, ms: 220 });
+  }
+/*PUZZLE_END*/
 
 /*CHESSUI_END*/
 /*INVPOPJS_BEGIN*/
@@ -16979,8 +17259,16 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-22-c';
+  const BUILD = '2026-12-22-d';
   const CHANGELOG = [
+    { id: '2026-12-22-d', ts: '2026-12-22T17:30:00-05:00', title: 'A new Chess lobby and a daily puzzle', items: [
+      'The Chess tab has a new look. A banner shows your rating, how close you are to the next level, your record and your coach, who says hello. Tap the little arrows on your coach to switch, and the gear for sound, animations and volume.',
+      'Four ways to play sit in a row: Computer, Coach, Friend and Learn chess. Learn chess shows which lesson is next.',
+      'Playing the computer shows who you are about to face: the level, a few traits, skill bars and your recent games against that level. The strength levels are now a grid of pieces.',
+      'Game options is now one tidy strip under Play that shows what you have turned on.',
+      'New: a daily puzzle. A new checkmate puzzle every day, mate in 1 or mate in 2, with Hint and Start over. Solve it to build a streak.',
+      'Friends who are online show on the right with an Invite button, next to your recent games.',
+      'At the end of a game the New game button is now Return to chess lobby.' ] },
     { id: '2026-12-22-c', ts: '2026-12-22T22:00:00-05:00', title: 'Coaches get 15 new moods and a lot more to say', items: [
       '15 new moods for the coaches: smug, suspicious, horrified, steamed, cracking up, nervous, bored, proud, smitten, eureka, cheeky wink, dazed, heartbroken, determined and facepalm. Each coach shows them in their own way, and Rook is a lot angrier now.',
       'Coaches react to much more: forks, pins, skewers, free pieces, a wandering king, pawn storms, early queens, fast and slow moves, hot and cold streaks, comebacks, thrown wins, repeated positions and the fifty move rule.',
