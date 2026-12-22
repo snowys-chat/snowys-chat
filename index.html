@@ -45,6 +45,7 @@
 <!-- BUILDU_PATCHED -->
 <!-- BUILDV_PATCHED -->
 <!-- BUILDW_PATCHED -->
+<!-- BUILDX_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -52,7 +53,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-22-a">
+  <meta name="build" content="2026-12-22-b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3567,6 +3568,143 @@ html.mobile .chc-gav { width: 76px; height: 76px; } html.mobile .chc-counts { gr
 html.mobile .rv-kl { max-height: 260px; }
 .rv-chip.z { display: none; }   /* categories with no moves are left out, so the panel leaves room for the key moments */
 .rv .rv-head { padding: 12px 14px; gap: 8px; } .rv .rv-gcard { padding: 10px 12px; gap: 8px; } .rv .rv-graph svg { height: 50px; }
+
+
+
+/* ---------------------------------------------------------------- Learn chess */
+.chh-modes { grid-template-columns: 1fr 1fr; }
+.lrn { max-width: 1040px; margin: 0 auto; padding-bottom: 40px; }
+.lrn-load { padding: 60px 0; text-align: center; color: var(--cmu); }
+.lrn-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.lrn-bar > b { flex: 1; font-size: 20px; color: #fff; }
+.lrn-back { border-color: rgba(202,52,49,.5); color: #ffb4b0; }
+.lrn-streak { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.06); border: 1px solid var(--cln); color: var(--cmu); font-size: 13px; }
+.lrn-streak b { color: #fff; font-size: 15px; } .lrn-streak .chsic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.lrn-streak.on { color: #ffb347; border-color: rgba(255,179,71,.4); background: rgba(255,179,71,.1); } .lrn-streak.on .chsic { fill: rgba(255,179,71,.35); }
+.lrn-err { text-align: center; } .lrn-err p { color: var(--cmu); }
+.lrn-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 30px; align-items: start; }
+.lrn-main { width: 100%; max-width: 470px; margin: 0 auto; min-width: 0; }
+.lrn-side2 { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 12px; }
+.lrn-hero { display: flex; gap: 14px; align-items: center; }
+.lrn-hav { flex: none; width: 96px; height: 96px; }
+.lrn-hb { flex: 1; min-width: 0; }
+.lrn-hn { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--cdim); font-weight: 800; margin-bottom: 4px; }
+.lrn-ht { color: var(--ctx); line-height: 1.4; margin-bottom: 10px; font-size: 14.5px; } .lrn-ht b { color: #fff; }
+.lrn-go { min-width: 150px; }
+.lrn-hb .lrn-go { width: 100%; }
+.lrn-pcard { display: flex; align-items: center; gap: 16px; }
+.lrn-ring .bg, .lrn-ring .fg { fill: none; stroke-width: 9; } .lrn-ring .bg { stroke: rgba(255,255,255,.09); } .lrn-ring .fg { stroke: #86c23d; stroke-linecap: round; transition: stroke-dasharray .5s; }
+.lrn-pnum b { display: block; font-size: 30px; line-height: 1; color: #fff; } .lrn-pt { font-size: 13px; color: var(--cmu); }
+.lrn-skcard { display: flex; gap: 12px; align-items: center; }
+.lrn-skcard .fl { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.07); color: var(--cdim); display: grid; place-items: center; flex: none; }
+.lrn-skcard.on .fl { background: rgba(255,179,71,.16); color: #ffb347; } .lrn-skcard .chsic { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .lrn-skcard.on .chsic { fill: rgba(255,179,71,.4); }
+.lrn-skcard b { display: block; color: #fff; } .lrn-skcard span { font-size: 12.5px; color: var(--cmu); }
+.lrn-bdg small { font-size: 10.5px; letter-spacing: .12em; color: var(--cdim); font-weight: 800; text-transform: uppercase; }
+.lrn-bdg .row { display: flex; gap: 10px; margin-top: 10px; }
+.lrn-bdg .b { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #34373e; color: #6b707a; } .lrn-bdg .b .chsic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lrn-bdg .b.on { background: #f2c230; color: #5a3d00; box-shadow: 0 4px 0 #b8891a; }
+.lrn-path { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.lrn-chap { position: relative; margin-top: 18px; padding: 16px 18px 16px 20px; border-radius: 18px; background: #25272c; border: 1px solid rgba(255,255,255,.1); border-left: 8px solid var(--cc, #3fa7e0); box-shadow: 0 6px 0 #1a1b1f; overflow: hidden; z-index: 3; }
+.lrn-chap:first-child { margin-top: 4px; }
+.lrn-chap::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 120px; background: repeating-conic-gradient(rgba(255,255,255,.05) 0 25%, transparent 0 50%) 0 0 / 28px 28px; pointer-events: none; }
+.lrn-chap b { display: block; font-size: 20px; color: #fff; margin: 2px 0; } .lrn-chap small { color: var(--cmu); font-size: 13px; position: relative; z-index: 1; }
+.lrn-cn { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cc, #3fa7e0); font-weight: 900; }
+.lrn-chap.lk { --cc: #4a4d55 !important; } .lrn-chap.lk .lrn-cn { color: var(--cdim); } .lrn-chap.lk b { color: var(--cmu); } .lrn-chap.lk small { color: var(--cdim); }
+.lrn-chap.ok { background: rgba(242,194,48,.08); border-color: rgba(242,194,48,.3); border-left-color: #f2c230; } .lrn-chap.ok .lrn-cn { color: #f2c230; }
+.lrn-chap .chs-btn.sm { position: absolute; right: 12px; top: 14px; height: 34px; font-size: 12.5px; z-index: 2; }
+.lrn-col { position: relative; display: flex; flex-direction: column; align-items: center; gap: 52px; padding: 48px 0 12px; }
+.lrn-trail { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+.lrn-trail path { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 13; } .lrn-trail path.walked { stroke: #86c23d; stroke-width: 7; stroke-dasharray: none; opacity: .9; }
+.lrn-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; background: none; border: 0; padding: 0; cursor: pointer; transform: translateX(var(--ox, 0px)); color: inherit; font: inherit; width: 120px; }
+.lrn-node .c { position: relative; display: grid; place-items: center; width: 82px; height: 82px; border-radius: 20px; font-size: 24px; font-weight: 900; color: #fff; transition: transform .15s, box-shadow .15s; border: 3px solid transparent; }
+.lrn-node.lt .c { background: #eeeed2; border-color: #eeeed2; box-shadow: 0 8px 0 #b9b99a; } .lrn-node.dk .c { background: #769656; border-color: #769656; box-shadow: 0 8px 0 #4f6b36; }
+.lrn-node .pic { width: 54px; height: 54px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.18)); pointer-events: none; }
+.lrn-node .t { font-size: 13px; font-weight: 800; color: var(--ctx); max-width: 140px; text-align: center; line-height: 1.25; text-shadow: 0 0 3px #2e3035, 0 0 6px #2e3035, 0 0 9px #2e3035, 0 0 12px #2e3035; }
+.lrn-node .bdg { position: absolute; right: -9px; bottom: -9px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 3px solid #1f2125; } .lrn-node .bdg .chsic { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.lrn-node .bdg.ok { background: #86c23d; color: #fff; } .lrn-node .bdg.lkb { background: #25272c; color: #8d939d; } .lrn-node .bdg.lkb .chsic { width: 14px; height: 14px; stroke-width: 2.4; }
+.lrn-node.done .c { border-color: #f2c230; box-shadow: 0 8px 0 #b8891a, 0 0 0 4px rgba(242,194,48,.35); }
+.lrn-node.cur .c { border-color: #fff; box-shadow: 0 8px 0 #4f6b36, 0 0 0 5px rgba(134,194,61,.6), 0 0 26px rgba(134,194,61,.5); animation: lrnGlow 1.8s ease-in-out infinite; }
+@keyframes lrnGlow { 0%,100% { box-shadow: 0 8px 0 #4f6b36, 0 0 0 5px rgba(134,194,61,.6), 0 0 18px rgba(134,194,61,.35); } 50% { box-shadow: 0 8px 0 #4f6b36, 0 0 0 9px rgba(134,194,61,.3), 0 0 36px rgba(134,194,61,.65); } }
+.lrn-node.lk { cursor: default; } .lrn-node.lk .c { background: #3a3d45; border-color: #3a3d45; box-shadow: 0 8px 0 #2a2c32; } .lrn-node.lk .pic { opacity: .28; filter: grayscale(1); } .lrn-node.lk .t { color: var(--cdim); }
+.lrn-node:not(.lk):hover .c { transform: translateY(-3px); } .lrn-node:not(.lk):active .c { transform: translateY(5px); }
+.lrn-start { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); background: #fff; color: #3d5a24; font-weight: 900; font-size: 13px; letter-spacing: .08em; padding: 7px 14px; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.25); animation: lrnBob 1.3s ease-in-out infinite; pointer-events: none; z-index: 2; }
+.lrn-start::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: #fff; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+@keyframes lrnBob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
+.lrn-node.chk .c { background: #3fa7e0; border-color: #fff; box-shadow: 0 8px 0 #1f78ab; color: #fff; } .lrn-node.chk .c > .chsic { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lrn-node.chk.cur .c { border-color: #fff; box-shadow: 0 8px 0 #1f78ab, 0 0 0 5px rgba(63,167,224,.6), 0 0 26px rgba(63,167,224,.5); }
+.lrn-node.chk.done .c { background: #d4a72c; border-color: #f2c230; box-shadow: 0 8px 0 #b8891a, 0 0 0 4px rgba(242,194,48,.35); }
+.lrn-node.chk.lk .c { background: #3a3d45; border-color: #3a3d45; box-shadow: 0 8px 0 #2a2c32; color: #6b707a; }
+.lrn-mascot { position: absolute; z-index: 1; width: 76px; pointer-events: none; line-height: 0; } .lrn-mascot > * { display: block; } .lrn-mascot.left { left: 0; } .lrn-mascot.right { right: 0; }
+@media (max-width: 860px) {
+  .lrn-grid { display: flex; flex-direction: column; gap: 14px; } .lrn-side2 { order: -1; position: static; } .lrn-pcard, .lrn-bdg { display: none; } .lrn-main { max-width: 400px; }
+  .lrn-chap b { font-size: 17px; } .lrn-chap .chs-btn.sm { position: static; margin-top: 10px; } .lrn-col { gap: 48px; } .lrn-node .c { width: 74px; height: 74px; } .lrn-node .pic { width: 48px; height: 48px; } .lrn-node { width: 110px; } .lrn-mascot { width: 62px; }
+}
+.lrn-intro { display: flex; justify-content: center; padding-top: 20px; }
+.lrn-icard { width: min(520px, 100%); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lrn-it { font-size: 22px; font-weight: 800; color: #fff; } .lrn-is { color: var(--cmu); } .lrn-ib { color: var(--ctx); font-size: 15px; line-height: 1.45; margin-top: 6px; } .lrn-in { color: var(--cmu); font-size: 13px; }
+.lrn-irow { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+.lrn-av { flex: none; } .lrn-av > * { display: block; }
+.lrn-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.lrn-x { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--cln); background: rgba(255,255,255,.06); color: var(--cmu); display: grid; place-items: center; cursor: pointer; } .lrn-x:hover { color: #fff; background: rgba(255,255,255,.12); }
+.lrn-x .chsic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.lrn-pb { flex: 1; height: 14px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; } .lrn-pb i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg,#86c23d,#a6e063); transition: width .35s; }
+.lrn-cnt { font-size: 13px; color: var(--cmu); min-width: 44px; text-align: right; }
+.lrn-stage { display: grid; grid-template-columns: minmax(300px, min(calc(100vh - 190px), 620px)) minmax(300px, 1fr); gap: 24px; align-items: start; justify-content: center; }
+.lrn-stage.nob { grid-template-columns: minmax(0, 560px); }
+.lrn-stage.nob .lrn-bw { display: none; }
+.lrn-bw .chs-board { width: 100%; }
+.lrn-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lrn-crow { display: flex; gap: 14px; align-items: flex-start; }
+.lrn-bub { position: relative; flex: 1; min-width: 0; background: #25272c; border: 1px solid var(--cln); border-radius: 14px; padding: 14px 16px; color: var(--ctx); font-size: 16px; line-height: 1.5; min-height: 60px; }
+.lrn-bub::before { content: ''; position: absolute; left: -7px; top: 22px; width: 12px; height: 12px; background: #25272c; border-left: 1px solid var(--cln); border-bottom: 1px solid var(--cln); transform: rotate(45deg); }
+.lrn-body { display: flex; flex-direction: column; gap: 10px; }
+.lrn-opt { text-align: left; padding: 13px 16px; border-radius: 12px; border: 2px solid var(--cln); border-bottom-width: 4px; background: #25272c; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
+.lrn-opt:hover:not(:disabled) { border-color: rgba(134,194,61,.6); background: #2b3027; } .lrn-opt:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+.lrn-opt.ok { border-color: #86c23d; background: rgba(134,194,61,.16); } .lrn-opt.no { border-color: #ca3431; background: rgba(202,52,49,.16); } .lrn-opt:disabled { cursor: default; }
+.lrn-hint { color: var(--cdim); font-size: 13px; }
+.lrn-prom { display: flex; gap: 10px; } .lrn-prom button { width: 64px; height: 64px; border-radius: 12px; border: 2px solid var(--cln); background: #25272c; cursor: pointer; padding: 4px; } .lrn-prom button:hover { border-color: #86c23d; } .lrn-prom img { width: 100%; height: 100%; }
+.lrn-fb { display: none; border-radius: 14px; padding: 13px 16px; font-size: 15px; line-height: 1.45; flex-direction: column; gap: 4px; }
+.lrn-fb.good, .lrn-fb.bad { display: flex; } .lrn-fb b { font-size: 16px; }
+.lrn-fb.good { background: rgba(134,194,61,.16); border: 1px solid rgba(134,194,61,.5); color: #d5efb5; } .lrn-fb.good b { color: #a6e063; }
+.lrn-fb.bad { background: rgba(202,52,49,.14); border: 1px solid rgba(202,52,49,.5); color: #ffd0cd; } .lrn-fb.bad b { color: #ff8a85; }
+.lrn-act { display: flex; gap: 10px; } .lrn-act .chs-btn { flex: 1; height: 48px; font-size: 15px; }
+html.mobile .lrn-stage, .lrn-stage.mob { grid-template-columns: minmax(0,1fr); }
+@media (max-width: 860px) { .lrn-stage { grid-template-columns: minmax(0,1fr); gap: 14px; } .lrn-bw { max-width: 520px; width: 100%; margin: 0 auto; } .lrn-hero { flex-direction: column; text-align: center; } .lrn-chap .chs-btn.sm { position: static; margin-top: 10px; } .chh-modes { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .lrn-node.cur .c { animation: none; } }
+
+/* ---------------------------------------------------------------- the Improve tab in the review */
+.rv-imp { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; scrollbar-width: thin; max-height: 330px; padding-right: 2px; }
+html:not(.mobile) .rv .rv-imp { flex: 1 1 0; min-height: 0; max-height: none; }
+.imp-coach { background: rgba(255,255,255,.05); border-radius: 12px; padding: 10px 12px; color: var(--ctx); font-size: 14px; line-height: 1.4; }
+.imp-s h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--cdim); font-weight: 800; }
+.imp-ph { display: grid; grid-template-columns: 82px 1fr 64px; gap: 8px; align-items: center; margin-bottom: 6px; position: relative; font-size: 13px; }
+.imp-ph .l { color: var(--ctx); font-weight: 700; } .imp-ph .b { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; } .imp-ph .b i { display: block; height: 100%; border-radius: 99px; } .imp-ph .v { color: #fff; font-weight: 800; text-align: right; font-size: 12.5px; }
+.imp-ph em { position: absolute; right: 0; top: -9px; font-style: normal; font-size: 9px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #ffb347; }
+.imp-ph.weak .l { color: #ffb347; }
+.imp-tip, .imp-line { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ctx); } .imp-tip b { color: #fff; } .imp-line b { color: #fff; }
+.imp-line.bad { color: #ffb8b4; } .imp-line.good { color: #b8e08a; }
+.imp-ck { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; font-size: 13px; }
+.imp-ck i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 12px; margin-top: 1px; }
+.imp-ck.ok i { background: rgba(134,194,61,.25); color: #a6e063; } .imp-ck.no i { background: rgba(202,52,49,.22); color: #ff8a85; }
+.imp-ck b { display: block; color: #fff; } .imp-ck em { display: block; font-style: normal; color: var(--cmu); line-height: 1.4; }
+.imp-wk { display: flex; gap: 10px; margin-top: 8px; font-size: 13px; } .imp-wk i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,179,71,.2); color: #ffb347; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 12px; margin-top: 1px; }
+.imp-wk b { color: #fff; } .imp-wk small { color: var(--cdim); margin-left: 4px; } .imp-wk em { display: block; font-style: normal; color: var(--cmu); line-height: 1.4; }
+
+/* ---------------------------------------------------------------- Analysis board (review) */
+.rv-an { margin: 4px 0 8px; border-radius: 14px; font-size: 13px; }
+.rv-an.idle { color: var(--cdim); padding: 2px 6px; } .rv-an.idle .h { display: flex; align-items: center; gap: 8px; } .rv-an .chsic { width: 15px; height: 15px; flex: none; }
+.rv-an.on { border: 1px solid rgba(129,182,76,.5); padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 0 0 3px rgba(129,182,76,.08); }
+.rv-anp[style*="display: none"] { display: none !important; }
+.rv-an .hd { display: flex; align-items: baseline; gap: 8px; } .rv-an .hd b { color: #fff; font-size: 14px; } .rv-an .hd span { color: var(--cmu); }
+.rv-an .ln { color: var(--ctx); line-height: 1.5; font-weight: 600; word-break: break-word; }
+.rv-an .ev { color: var(--cmu); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .rv-an .ev b { color: #fff; }
+.rv-an .ev .sp { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); border-top-color: #81b64c; animation: rvAnSpin .8s linear infinite; }
+@keyframes rvAnSpin { to { transform: rotate(360deg); } }
+.rv-an .bt { display: flex; gap: 8px; flex-wrap: wrap; } .rv-an .bt .chs-btn { height: 34px; font-size: 12.5px; padding: 0 12px; } .rv-an .bt .chs-btn:disabled { opacity: .45; cursor: default; }
+.rv-an .pr { display: flex; align-items: center; gap: 8px; color: var(--cmu); } .rv-an .pr button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--cln); background: rgba(255,255,255,.07); cursor: pointer; display: grid; place-items: center; padding: 0; } .rv-an .pr img { width: 34px; height: 34px; }
+.rv.an .rv-coach { opacity: .5; }
+.chs-mnote.an { border-color: rgba(129,182,76,.45); }
+
 /*CHESSCSS_END*/
 /*INVPOPCSS_BEGIN*/
     .invbox { position: fixed; top: 62px; right: 16px; z-index: 6000; display: flex; flex-direction: column; gap: 10px; width: 318px; max-width: calc(100vw - 24px); pointer-events: none; }
@@ -12811,6 +12949,7 @@ const ChessCore = (function () {
     if (!CHS.loaded) { root.innerHTML = ''; { const w = skelCards(3); w.classList.add('chesssk'); root.append(w); } return; }
     if (CHS.view === 'play' && G) return;                           // a game in progress keeps its own screen
     if (CHS.view === 'review' && CHS.rev) return;
+    if (CHS.view === 'learn' && CHS.lrn) return;
     root.innerHTML = ''; if (CHS.view !== 'home' || CHS.homeOnce === false) lbRoot.scrollTop = 0;
     if (!CHS.prof || !CHS.prof.set) { chsAssess(root); return; }
     chsHome(root);
@@ -12868,11 +13007,11 @@ const ChessCore = (function () {
     const mk = (key, piece, title, sub) => {
       const b = chsH('button', 'chh-mode' + (CHS.mode === key ? ' on' : '')); b.type = 'button';
       b.append(chhTile(piece), chsH('span', null, '<b>' + title + '</b><small>' + sub + '</small>'));
-      b.addEventListener('click', () => { if (CHS.mode === key) return; CHS.mode = key; modes.querySelectorAll('.chh-mode').forEach(x => x.classList.toggle('on', x === b)); show(); });
+      b.addEventListener('click', () => { if (key === 'learn') { chsLearnOpen(); return; } if (CHS.mode === key) return; CHS.mode = key; modes.querySelectorAll('.chh-mode').forEach(x => x.classList.toggle('on', x === b)); show(); });
       return b;
     };
-    modes.append(mk('cpu', 'bK', 'Play the computer', 'Pick the strength'), mk('coach', 'wN', 'Play a coach', 'Pip, Gambit and more'), mk('friend', 'wQ', 'Play a friend', 'Live, with a clock'));
-    { const nw = chsH('i', 'chh-new', 'NEW'); modes.children[1].append(nw); }
+    modes.append(mk('cpu', 'bK', 'Play the computer', 'Pick the strength'), mk('coach', 'wN', 'Play a coach', 'Pip, Gambit and more'), mk('friend', 'wQ', 'Play a friend', 'Live, with a clock'), mk('learn', 'wB', 'Learn chess', 'Step by step lessons'));
+    { const nw = chsH('i', 'chh-new', 'NEW'); modes.children[3].append(nw); }
     function show() { body.innerHTML = ''; if (CHS.mode === 'friend') chhFriend(body); else if (CHS.mode === 'coach') chhCoach(body, show); else chhCpu(body, show); FX.enter(body, { y: 6 }); }
     show();
     // ----- right column: rating, recent games, settings
@@ -13713,7 +13852,8 @@ const ChessCore = (function () {
     nb.addEventListener('click', () => chsRevNext(1)); dd.addEventListener('click', e => { e.stopPropagation(); chsRevMenu(split); });
     ctl.append(nav, split);
     const note = chsH('div', 'chs-mnote'); S.note = note;
-    col.append(top, brow, bot, ctl); S.top = top; S.bot = bot; S.w = w; S.col = col; S.brow = brow;
+    S.asel = -1; S.atg = []; S.an = null; const anbar = chsH('div', 'rv-an idle'); S.anbar = anbar; const anpanel = chsH('div', 'chs-card rv-an on rv-anp'); anpanel.style.display = 'none'; S.anpanel = anpanel;
+    col.append(top, brow, bot, ctl, anbar); S.top = top; S.bot = bot; S.w = w; S.col = col; S.brow = brow; chsAnDraw(S); chsAnBind(S);
     // side: title and accuracy, the graph, the rating chips, the coach and the moves
     const head = chsH('div', 'chs-card rv-head'); S.head = head;
     const gcard = chsH('div', 'chs-card rv-gcard'); const gwrap = chsH('div', 'chs-graph rv-graph'); gcard.append(gwrap); S.gwrap = gwrap;
@@ -13724,9 +13864,10 @@ const ChessCore = (function () {
     const tabs = chsH('div', 'rv-tabs'), kl = chsH('div', 'rv-kl'); S.kl = kl; S.tab = 'key';
     const tb = (id, label) => { const b = chsH('button', 'rv-tab' + (S.tab === id ? ' on' : ''), label); b.type = 'button'; b.dataset.t = id; b.addEventListener('click', () => { S.tab = id; chsRevTabs(); }); return b; };
     const sc = chsH('div', 'rv-scope'); [['mine', 'Mine'], ['both', 'Both']].forEach(a => { const b = chsH('button', 'rv-sc' + (S.scope === a[0] ? ' on' : ''), a[1]); b.type = 'button'; b.dataset.s = a[0]; b.title = a[0] === 'mine' ? 'Only your moves' : 'Both players\' moves'; b.addEventListener('click', () => { S.scope = a[0]; chsRevAfterFilter(false); }); sc.append(b); });
-    tabs.append(tb('key', 'Key moments'), tb('moves', 'Moves'), sc); S.tabs = tabs; S.sc = sc;
-    mcard.append(mh, tabs, kl, ml);
-    side.append(head, note, ccard, gcard, mcard);
+    tabs.append(tb('key', 'Key moments'), tb('moves', 'Moves'), tb('imp', 'Improve'), sc); S.tabs = tabs; S.sc = sc;
+    const imp = chsH('div', 'rv-imp'); S.imp = imp; imp.style.display = 'none';
+    mcard.append(mh, tabs, kl, ml, imp);
+    side.append(anpanel, head, note, ccard, gcard, mcard);
     chcReviewBuild(S);
     chsRevDrawHead(); chsRevDrawChips(); chsRevDrawMoves(); chsRevDrawKey(); chsRevTabs(); chsRevSize(); chsRevGo(S.cur, true); FX.enter(w, { y: 6 });
     chsRevRun('lite');
@@ -13779,7 +13920,7 @@ const ChessCore = (function () {
     const S = CHS.rev; if (!S || !S.cl) return;
     if (S.dr) S.dr.disabled = S.kind === 'full';
     try { chsRevFinds(S); } catch (e) {}
-    chsRevDrawHead(); chsRevDrawGraph(); chsRevDrawChips(); chsRevDrawMoves(); chsRevDrawKey(); chsRevGo(S.cur, true);
+    chsRevDrawHead(); chsRevDrawGraph(); chsRevDrawChips(); chsRevDrawMoves(); chsRevDrawKey(); if (!S.an) chsRevGo(S.cur, true);
     if (S.cl.opening) S.mh.querySelector('.op').textContent = S.cl.opening.eco + ' · ' + S.cl.opening.name;
   }
   const chsAccColor = v => v >= 85 ? '#81b64c' : v >= 70 ? '#c9c53f' : v >= 55 ? '#e58f2a' : '#ca3431';
@@ -13860,11 +14001,95 @@ const ChessCore = (function () {
     const b = Math.round(Math.max(320, Math.min(availH - over, availW, 780)));
     S.w.style.setProperty('--rvb', b + 'px'); S.w.style.setProperty('--rvh', (b + over) + 'px');
   }
+
+  /* ---- the Improve tab: how the game went by phase, what to do better in the opening, and the habits worth practising */
+  const IMP_TIPS = {
+    hang: ['Leaving pieces unprotected', 'Before every move ask: after this, can they take anything of mine for free? Check the square you move to and the pieces you leave behind.'],
+    matein1: ['Walking into checkmate', 'Before you move, look at every check and capture your opponent has. If one of them ends the game, play something else.'],
+    missmate: ['Missing a checkmate', 'When their king looks exposed, list all your checks. A forced checkmate is worth more than any piece.'],
+    misscap: ['Missing free pieces', 'Look at every capture first. If one of their pieces is unprotected, take it.'],
+    other: ['Slipping without a clear blunder', 'Slow down for a few seconds on each move and ask what your opponent is threatening.']
+  };
+  const IMP_PHASE = {
+    open: ['Opening', 'Pick one opening to learn for white and one for black, and learn the first six moves well. The Learn chess tab teaches the Italian Game.'],
+    mid: ['Middlegame', 'Before each move, look for forks and pins and keep your pieces protected.'],
+    end: ['Endgame', 'In the endgame bring your king into the game and push your passed pawns. The endgame lesson in Learn chess is a good start.']
+  };
+  function chsRevCause(S, r, idx) {
+    const pos = ChessRules.fromFen(S.fens[idx]), m = pos.fromUci(r.uci); if (!m) return 'other';
+    const after = ChessRules.fromFen(S.fens[idx + 1]);
+    if (coMateIn1(after)) return 'matein1';
+    const take = coBestTake(after); if (take && take.gain >= 1 && (take.gain >= 3 || take.free)) return 'hang';
+    if (r.mate && r.mate > 0 && r.best !== r.uci) return 'missmate';
+    const bm = r.best ? pos.fromUci(r.best) : null; if (bm && bm.cap && !m.cap && coV(bm.cap) >= 3) return 'misscap';
+    return 'other';
+  }
+  function chsRevImproveData(S) {
+    const mv = S.cl.moves, mine = S.game.color, white = mine === 'w', BADL = { inacc: 1, mistake: 1, blunder: 1 };
+    const np = fen => { let t = 0; ChessRules.fromFen(fen).b.forEach(c => { if (c) { const u = c.toLowerCase(); if (u === 'n' || u === 'b') t += 3; else if (u === 'r') t += 5; else if (u === 'q') t += 9; } }); return t; };
+    // phases: the first 10 moves each are the opening, then the middlegame until little but pawns and a few pieces are left
+    let ph = 'open'; const phase = [];
+    for (let i = 0; i < mv.length; i++) { if (ph === 'open' && i >= 20) ph = 'mid'; if (ph !== 'end' && i >= 20 && np(S.fens[i]) <= 14) ph = 'end'; phase.push(ph); }
+    const acc = { open: [], mid: [], end: [] }; mv.forEach((r, i) => { if (r.side === mine) acc[phase[i]].push(r.acc); });
+    const phases = ['open', 'mid', 'end'].map(k => ({ k: k, n: acc[k].length, acc: acc[k].length >= 2 ? Math.round(acc[k].reduce((a, b) => a + b, 0) / acc[k].length) : null }));
+    let weak = null; phases.forEach(p => { if (p.acc !== null && p.acc < 85 && (!weak || p.acc < weak.acc)) weak = p; });
+    // opening
+    const my = []; mv.forEach((r, i) => { if (r.side === mine) my.push({ r: r, i: i }); });
+    const book = my.filter(x => x.r.label === 'book').length, off = my.find(x => x.r.label !== 'book');
+    const slip = my.find(x => x.i < 24 && BADL[x.r.label]);
+    let slipTxt = ''; if (slip) { try { const q = ChessRules.fromFen(S.fens[slip.i]), bm = slip.r.best ? q.fromUci(slip.r.best) : null; slipTxt = 'Your first slip was move ' + (Math.floor(slip.i / 2) + 1) + ': ' + slip.r.san + ' (' + CHS_LAB[slip.r.label][2].toLowerCase() + ').' + (bm ? ' Better was ' + q.san(bm) + '.' : ''); } catch (e) {} }
+    const first = my.filter(x => x.i < 24).map(x => { const p = ChessRules.fromFen(S.fens[x.i]), m = p.fromUci(x.r.uci); return { m: m, i: x.i }; }).filter(x => x.m);
+    const enough = first.length >= 6, home = white ? 0 : 7;
+    const minors = new Set(); first.forEach(x => { const t = x.m.piece.toLowerCase(); if ((t === 'n' || t === 'b') && (x.m.from >> 3) === home && x.i < 20) minors.add(x.m.from); });
+    const centre = first.some(x => x.m.piece.toLowerCase() === 'p' && x.i < 12 && ['d4', 'e4', 'd5', 'e5'].indexOf(ChessRules.sqName(x.m.to)) >= 0);
+    const castled = first.some(x => x.m.castle), qEarly = first.filter(x => x.m.piece.toLowerCase() === 'q' && x.i < 10).length;
+    const checks = enough ? [
+      { ok: centre, t: 'Fight for the centre', y: 'You put a pawn in the middle early.', n: 'Try to move a pawn to d4 or e4 (d5 or e5 as black) in your first few moves.' },
+      { ok: minors.size >= 3, t: 'Bring out your knights and bishops', y: 'You developed ' + minors.size + ' of your 4 knights and bishops by move 10.', n: 'You developed ' + minors.size + ' of your 4 knights and bishops by move 10. Bring out the rest before you attack.' },
+      { ok: castled, t: 'Castle to keep your king safe', y: 'You castled in the opening.', n: 'You did not castle in your first 12 moves. Castling protects your king and wakes up a rook.' },
+      { ok: qEarly === 0, t: 'Keep the queen at home early', y: 'You kept your queen back while your other pieces came out.', n: 'You moved your queen in the first five moves. It can be chased around by smaller pieces, so develop those first.' }
+    ] : [];
+    // what to work on
+    const cnt = {}; my.forEach(x => { if (BADL[x.r.label]) { const c = chsRevCause(S, x.r, x.i); cnt[c] = (cnt[c] || 0) + 1; } });
+    const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3).map(k => ({ k: k, n: cnt[k] }));
+    const accAll = S.cl.acc ? Math.round(S.cl.acc[mine]) : null;
+    return { phases: phases, weak: weak, opening: S.cl.opening ? S.cl.opening.eco + ' · ' + S.cl.opening.name : '', book: book, off: off, slipTxt: slipTxt, checks: checks, enough: enough, top: top, accAll: accAll, bad: Object.keys(cnt).reduce((a, k) => a + cnt[k], 0) };
+  }
+  function chsRevDrawImprove() {
+    const S = CHS.rev; if (!S || !S.imp) return; const c = S.imp; c.innerHTML = '';
+    if (!S.cl) { c.append(chsH('div', 'chs-none', 'Rating the moves…')); return; }
+    let D; try { D = chsRevImproveData(S); } catch (e) { c.append(chsH('div', 'chs-none', 'Not enough information in this game to give advice.')); S.impDrawn = true; return; }
+    S.impDrawn = true;
+    const intro = coachImprove(S.coach || 0, (S.game.id || S.game.time || 'g') + ''); if (intro) c.append(chsH('div', 'imp-coach', chsEsc(intro)));
+    // 1. by phase
+    const s1 = chsH('div', 'imp-s'); s1.append(chsH('h4', null, 'Your game, phase by phase'));
+    D.phases.forEach(p => {
+      const row = chsH('div', 'imp-ph' + (D.weak && D.weak.k === p.k ? ' weak' : '')); const col = p.acc === null ? '#5a5f69' : chsAccColor(p.acc);
+      row.innerHTML = '<span class="l">' + IMP_PHASE[p.k][0] + '</span><span class="b"><i style="width:' + (p.acc === null ? 0 : p.acc) + '%;background:' + col + '"></i></span><span class="v">' + (p.acc === null ? (p.n ? 'too short' : 'not reached') : p.acc + '%') + '</span>' + (D.weak && D.weak.k === p.k ? '<em>weakest</em>' : '');
+      s1.append(row);
+    });
+    if (D.weak) s1.append(chsH('p', 'imp-tip', '<b>Work on your ' + IMP_PHASE[D.weak.k][0].toLowerCase() + '.</b> ' + IMP_PHASE[D.weak.k][1])); else if (D.phases.some(p => p.acc !== null)) s1.append(chsH('p', 'imp-tip', '<b>Every phase was solid.</b> Keep it up.'));
+    c.append(s1);
+    // 2. the opening
+    const s2 = chsH('div', 'imp-s'); s2.append(chsH('h4', null, 'Your opening'));
+    s2.append(chsH('p', 'imp-line', D.opening ? '<b>' + chsEsc(D.opening) + '</b>' : 'This game left the opening book almost straight away.'));
+    if (D.book) s2.append(chsH('p', 'imp-line', 'You played ' + D.book + ' book move' + (D.book === 1 ? '' : 's') + (D.off ? ', then left the book on move ' + (Math.floor(D.off.i / 2) + 1) + ' with ' + chsEsc(D.off.r.san) + '.' : '.')));
+    if (D.slipTxt) s2.append(chsH('p', 'imp-line bad', chsEsc(D.slipTxt))); else if (D.enough) s2.append(chsH('p', 'imp-line good', 'No slips in your first 12 moves.'));
+    if (D.enough) D.checks.forEach(k => s2.append(chsH('div', 'imp-ck ' + (k.ok ? 'ok' : 'no'), '<i>' + (k.ok ? '✓' : '✗') + '</i><span><b>' + k.t + '</b><em>' + chsEsc(k.ok ? k.y : k.n) + '</em></span>')));
+    else s2.append(chsH('p', 'imp-line', 'This game was too short to check your opening habits.'));
+    c.append(s2);
+    // 3. what to work on
+    const s3 = chsH('div', 'imp-s'); s3.append(chsH('h4', null, 'What to work on'));
+    if (!D.top.length) s3.append(chsH('p', 'imp-tip', D.bad === 0 ? '<b>A clean game!</b> You made no mistakes' + (D.accAll ? ' and your accuracy was ' + D.accAll + '%' : '') + '. Try a stronger opponent next.' : 'Nothing stood out. Keep playing and reviewing your games.'));
+    D.top.forEach((t, i) => { const T = IMP_TIPS[t.k]; s3.append(chsH('div', 'imp-wk', '<i>' + (i + 1) + '</i><span><b>' + T[0] + '</b> <small>' + t.n + (t.n === 1 ? ' time' : ' times') + '</small><em>' + T[1] + '</em></span>')); });
+    c.append(s3);
+  }
   function chsRevTabs() {
     const S = CHS.rev; if (!S || !S.tabs) return;
     S.tabs.querySelectorAll('.rv-tab').forEach(b => b.classList.toggle('on', b.dataset.t === S.tab));
     S.sc.querySelectorAll('.rv-sc').forEach(b => b.classList.toggle('on', b.dataset.s === S.scope));
     S.kl.style.display = S.tab === 'key' ? '' : 'none'; S.ml.style.display = S.tab === 'moves' ? '' : 'none';
+    if (S.imp) { S.imp.style.display = S.tab === 'imp' ? '' : 'none'; S.sc.style.display = S.tab === 'imp' ? 'none' : ''; if (S.tab === 'imp' && !S.impDrawn) chsRevDrawImprove(); }
     if (S.cur) chsRevKeyCur();
   }
   /** The first sentence of the coach's explanation, so each key moment reads as one line. */
@@ -13902,7 +14127,8 @@ const ChessCore = (function () {
   }
   function chsRevGo(i, force) {
     const S = CHS.rev; if (!S) return; i = Math.max(0, Math.min(S.ucis.length, i)); const prev = S.cur;
-    if (i === prev && !force) return;
+    if (i === prev && !force && !S.an && !(S.asel >= 0)) return;
+    if (S.an || S.asel >= 0) { const wasAn = !!S.an; chsAnExit(S, true); if (wasAn) force = true; }
     if (i !== prev) S.showBest = false;
     S.cur = i; const B = S.B, fen = S.fens[i];
     if (!force && i === prev + 1) {
@@ -14644,6 +14870,677 @@ const ChessCore = (function () {
     const ply = G.ucis.length;
     if (w1 >= 82 && ply - (G.cAheadAt === undefined ? -99 : G.cAheadAt) >= 16) { G.cAheadAt = ply; chcPut('sad', chcLine('s_ahead', {})); }
     else if (w1 <= 18 && ply - (G.cBehindAt === undefined ? -99 : G.cBehindAt) >= 16) { G.cBehindAt = ply; chcPut('happy', chcLine('s_behind', {})); }
+  }
+
+  /* ---------------------------------------------------------------- Analysis board: try your own moves from any position of the reviewed game */
+  const chsAnLast = (prevFen, uci) => { try { const q = ChessRules.fromFen(prevFen), m = q.fromUci(uci); if (m) return [{ sq: m.from, cls: 'last' }, { sq: m.castle && m.kd !== undefined ? m.kd : m.to, cls: 'last' }]; } catch (e) {} return []; };
+  function chsAnPos(S) { return S.an ? S.an.pos : ChessRules.fromFen(S.fens[S.cur]); }
+  function chsAnTargets(pos, from) { return pos.moves().filter(m => m.from === from).filter((m, i, a) => !m.promo || m.promo === 'q'); }
+  function chsAnPaint(S) {
+    if (!S || !S.B) return; const B = S.B, A = S.an, pos = chsAnPos(S); let hl = [];
+    if (A) { if (A.ucis.length) hl = chsAnLast(A.fens[A.fens.length - 2], A.ucis[A.ucis.length - 1]); else if (S.cur > 0) hl = chsAnLast(S.fens[S.cur - 1], S.ucis[S.cur - 1]); }
+    else if (S.cur > 0) hl = chsAnLast(S.fens[S.cur - 1], S.ucis[S.cur - 1]);
+    if (pos.inCheck()) hl.push({ sq: pos.kingSq(pos.turn), cls: 'check' });
+    if (S.asel >= 0) hl.push({ sq: S.asel, cls: 'sel' });
+    B.setHl(hl); B.setDots((S.atg || []).map(m => ({ sq: m.to, cap: !!m.cap })));
+    if (A) B.setArrows(A.best ? [{ from: A.best.from, to: A.best.to, color: '#81b64c' }] : []);
+    { const mw = S.game.color === 'w', cw = (mw ? S.bot : S.top), cb = (mw ? S.top : S.bot); chsPaintCaps(cw && cw.querySelector('.chs-cap'), cb && cb.querySelector('.chs-cap'), pos.b); }
+  }
+  function chsAnClear(S) { S.asel = -1; S.atg = []; }
+  function chsAnExit(S, silent) {
+    if (!S) return; const A = S.an; if (A && A.busy) { A.tok++; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} }
+    S.an = null; chsAnClear(S); if (S.w) S.w.classList.remove('an'); if (S.B) { S.B.setDots([]); S.B.setArrows([]); }
+    chsAnDraw(S); if (!silent) chsRevGo(S.cur, true);
+  }
+  function chsAnTry(S, from, to, promo) {
+    let A = S.an; const wasIdle = !A;
+    if (!A) { const fen = S.fens[S.cur]; A = S.an = { base: S.cur, fens: [fen], ucis: [], sans: [], pos: ChessRules.fromFen(fen), tok: 0, busy: false, ev: null, best: null, prom: null }; S.w.classList.add('an'); S.showBest = false; }
+    const pos = A.pos, cands = pos.moves().filter(m => m.from === from && m.to === to); if (!cands.length) { if (wasIdle) { S.an = null; S.w.classList.remove('an'); } return; }
+    let m = cands[0];
+    if (cands.length > 1) { if (!promo) { A.prom = { from: from, to: to }; chsAnClear(S); chsAnPaint(S); chsAnDraw(S); return; } m = cands.find(x => x.promo === promo) || cands[0]; }
+    A.prom = null; if (A.busy) { A.tok++; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} A.busy = false; }
+    const san = pos.san(m), nx = pos.clone(); nx.play(m); const fen = nx.fen();
+    A.ucis.push(pos.uci(m)); A.sans.push(san); A.fens.push(fen); A.pos = nx; A.ev = null; A.best = null; chsAnClear(S);
+    S.B.setBadge(null, null, false); S.B.move(m, fen, true); FX.play(chsSoundFor(m, nx)); chsAnPaint(S); chsAnNote(S); chsAnDraw(S);
+  }
+  function chsAnUndo(S) {
+    const A = S.an; if (!A || !A.ucis.length) return; if (A.busy) { A.tok++; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} A.busy = false; }
+    A.ucis.pop(); A.sans.pop(); A.fens.pop(); A.pos = ChessRules.fromFen(A.fens[A.fens.length - 1]); A.ev = null; A.best = null; A.prom = null; chsAnClear(S);
+    S.B.setFen(A.fens[A.fens.length - 1]); FX.play('move'); chsAnPaint(S); chsAnNote(S); chsAnDraw(S);
+  }
+  function chsAnReset(S) {
+    const A = S.an; if (!A) return; if (A.busy) { A.tok++; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} A.busy = false; }
+    A.ucis = []; A.sans = []; A.fens = [A.fens[0]]; A.pos = ChessRules.fromFen(A.fens[0]); A.ev = null; A.best = null; A.prom = null; chsAnClear(S);
+    S.B.setFen(A.fens[0]); FX.play('move'); chsAnPaint(S); chsAnNote(S); chsAnDraw(S);
+  }
+  function chsAnBest(S) {
+    const A = S.an; if (!A || A.busy) return; if (S.busy) { toast('Still reviewing the game. Try again in a moment.'); return; }
+    if (!A.pos.moves().length) return; A.busy = true; const tok = ++A.tok, pos = A.pos, fen = A.fens[A.fens.length - 1]; A.ev = null; A.best = null; chsAnDraw(S);
+    let eng; try { eng = chsEngine('lite'); } catch (e) { A.busy = false; chsAnDraw(S); return; }
+    let cap = 0;
+    Promise.resolve(eng.start()).then(() => { if (!S.an || S.an !== A || A.tok !== tok) return null; cap = setTimeout(() => { try { eng.stop(); } catch (e) {} }, 4000); return eng.search({ fen: fen, go: 'depth 15', multipv: 1, limit: false }); }).then(r => {
+      clearTimeout(cap); if (!r) return; if (!S.an || S.an !== A || A.tok !== tok) return; A.busy = false; const l = r && r.lines && r.lines[0]; const m = l && l.pv && l.pv[0] ? pos.fromUci(l.pv[0]) : null;
+      if (l) { A.ev = { tx: ChessCore.scoreText(l, pos.turn).replace('-', '−'), san: m ? pos.san(m) : '', turn: pos.turn, win: ChessCore.lineWin(l) }; }
+      if (m) A.best = { from: m.from, to: m.to }; chsAnPaint(S); chsAnDraw(S);
+    }).catch(() => { clearTimeout(cap); if (S.an === A && A.tok === tok) { A.busy = false; toast('The chess engine could not check this position.'); chsAnDraw(S); } });
+  }
+  function chsAnNote(S) {
+    const A = S.an; if (!A) return; const n = S.note; n.className = 'chs-mnote an'; const st = A.pos.status();
+    n.innerHTML = '<span class="t"><b>Your own line.</b> ' + (A.ucis.length ? (st.over ? (st.why === 'checkmate' ? 'Checkmate!' : 'The game would be drawn here.') : 'This is not what was played in the game.') : 'Move any piece to try something different.') + '</span>';
+  }
+  function chsAnDraw(S) {
+    if (!S || !S.anbar || !S.anpanel) return; const A = S.an, hint = S.anbar, bar = S.anpanel; hint.innerHTML = ''; bar.innerHTML = '';
+    if (!A) { bar.style.display = 'none'; hint.style.display = ''; hint.className = 'rv-an idle'; hint.innerHTML = '<span class="h">' + chsIc('bulb') + 'Try it yourself: move any piece on the board to see what could have happened.</span>'; return; }
+    hint.style.display = 'none'; bar.style.display = '';
+    const hd = chsH('div', 'hd', '<b>Analysis board</b><span>from move ' + (Math.floor(A.base / 2) + 1) + (A.base % 2 ? '…' : '') + '</span>'); bar.append(hd);
+    if (A.sans.length) {
+      let t0 = ChessRules.fromFen(A.fens[0]), no = +(A.fens[0].split(' ')[5] || 1) || 1, white = t0.turn === 'w', out = [];
+      A.sans.forEach((sn, k) => { if (white) out.push(no + '. ' + sn); else { out.push((k === 0 ? no + '… ' : '') + sn); no++; } white = !white; });
+      bar.append(chsH('div', 'ln', chsEsc(out.join(' '))));
+    }
+    if (A.prom) { const row = chsH('div', 'pr', '<span>Promote to:</span>'); const W = A.pos.turn === 'w'; ['q', 'r', 'b', 'n'].forEach(k => { const b = chsH('button', null, '<img src="' + CH_SVG[(W ? 'w' : 'b') + k.toUpperCase()] + '">'); b.type = 'button'; b.addEventListener('click', () => { const p = A.prom; chsAnTry(S, p.from, p.to, k); }); row.append(b); }); bar.append(row); }
+    if (A.busy) bar.append(chsH('div', 'ev', '<span class="sp"></span>Checking the position…'));
+    else if (A.ev) bar.append(chsH('div', 'ev', '<b>' + A.ev.tx + '</b> <span>(plus is better for White)' + (A.ev.san ? ' · best move: <b>' + chsEsc(A.ev.san) + '</b>' : '') + '</span>'));
+    const row = chsH('div', 'bt'); const mk = (t, fn, ic, dis) => { const b = chsBtn(t, 'sm', fn, ic); if (dis) b.disabled = true; return b; };
+    const over = A.pos.status().over;
+    row.append(mk('Undo', () => chsAnUndo(S), 'undo', !A.ucis.length), mk('Reset', () => chsAnReset(S), null, !A.ucis.length), mk('Best move', () => chsAnBest(S), 'bulb', over || A.busy), mk('Back to game', () => chsAnExit(S, false), 'prev'));
+    bar.append(row);
+  }
+  function chsAnBind(S) {
+    const B = S.B; let drag = null;
+    const live = () => CHS.rev === S && CHS.view === 'review';
+    B.el.addEventListener('pointerdown', e => {
+      if (!live() || e.button === 2 || (e.button !== 0 && e.pointerType !== 'touch')) return;
+      const sq = B.sqAt(e.clientX, e.clientY); if (sq < 0) return; const A = S.an; if (A && A.prom) { A.prom = null; chsAnDraw(S); }
+      const pos = chsAnPos(S); if (pos.status().over) return;
+      if (S.asel >= 0 && S.atg.some(t => t.to === sq)) { const f = S.asel; chsAnTry(S, f, sq); return; }
+      const c = pos.b[sq];
+      if (c && ((c === c.toUpperCase()) === (pos.turn === 'w'))) {
+        S.asel = sq; S.atg = chsAnTargets(pos, sq); chsAnPaint(S);
+        const pc = B.pcs.get(sq); if (pc) { drag = { sq: sq, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, el: pc.el }; try { B.el.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }
+      } else if (S.asel >= 0) { chsAnClear(S); chsAnPaint(S); }
+    });
+    B.el.addEventListener('pointermove', e => {
+      if (!drag) return; if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
+      if (!drag.moved) { drag.moved = true; const g = drag.el.cloneNode(); g.className = 'chs-pc drag ' + (drag.el.classList.contains('pb') ? 'pb' : 'pw'); g.style.width = (B.el.clientWidth / 8) + 'px'; (document.fullscreenElement || document.body).append(g); drag.ghost = g; drag.el.style.opacity = '.3'; }
+      const w = B.el.clientWidth / 8; drag.ghost.style.left = (e.clientX - w / 2) + 'px'; drag.ghost.style.top = (e.clientY - w / 2) + 'px';
+    });
+    const end = e => {
+      if (!drag) return; const d = drag; drag = null; if (d.ghost) { d.ghost.remove(); d.el.style.opacity = ''; } if (!d.moved || !live()) return;
+      const sq = B.sqAt(e.clientX, e.clientY);
+      if (sq >= 0 && sq !== d.sq && S.atg.some(t => t.to === sq)) chsAnTry(S, d.sq, sq); else { if (sq !== d.sq) chsAnClear(S); chsAnPaint(S); }
+    };
+    B.el.addEventListener('pointerup', end); B.el.addEventListener('pointercancel', end);
+  }
+
+  /* ---------------------------------------------------------------- Learn chess: the course
+     Steps: say (explain), move (play a move on the board), quiz (pick an answer), pick (tap squares).
+     fen omitted = keep the board as it was. ok: list of UCI moves, 'any' (any legal move) or 'cap' (any capture).
+     pick: from = tap every square the piece on that square can legally move to, ans = the squares to tap (one square = tap once). */
+  const LRS = (text, o) => Object.assign({ t: 'say', text: text }, o || {});
+  const LRM = (q, fen, ok, o) => Object.assign({ t: 'move', q: q, fen: fen, ok: ok }, o || {});
+  const LRQ = (q, opts, a, why, o) => Object.assign({ t: 'quiz', q: q, opts: opts, a: a, why: why }, o || {});
+  const LRP = (q, fen, o) => Object.assign({ t: 'pick', q: q, fen: fen }, o || {});
+  const LRN_START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const LEARN_COURSE = [
+    { id: 'c1', title: 'The basics', blurb: 'The board, the pieces and how a game is won.', lessons: [
+      { id: 'l1', title: 'The board', blurb: 'Meet the 64 squares.', steps: [
+        LRS('A chess board is a square of 64 smaller squares, 8 across and 8 up, in two colours. The pieces live on these squares.', { fen: LRN_START }),
+        LRQ('How many squares are on a chess board?', ['32', '64', '81', '100'], 1, '8 rows of 8 squares makes 64.'),
+        LRS('Set the board up so that each player has a light square in the bottom right corner. A handy memory trick is "light on the right".', { hl: ['h1'] }),
+        LRQ('You are playing white. What colour is the square in your bottom right corner?', ['Light', 'Dark'], 0, 'Light on the right. If the board is the wrong way round, turn it.', { hl: ['h1'] })
+      ] },
+      { id: 'l2', title: 'Files, ranks and squares', blurb: 'Every square has a name.', steps: [
+        LRS('The columns are called files and are named with letters, a to h from left to right. The rows are called ranks and are numbered 1 to 8, starting from white\'s side.', { fen: LRN_START }),
+        LRS('A square is named by its file then its rank. This square is on the e file and the 4th rank, so it is called e4.', { hl: ['e4'] }),
+        LRP('Tap the square called e4.', LRN_START, { ans: ['e4'], why: 'e is the 5th file from the left, and 4 is the 4th rank up.' }),
+        LRP('Tap the square called g7.', null, { ans: ['g7'], why: 'g is the 7th file, and rank 7 is the row with the black pawns.' }),
+        LRQ('Which of these squares is in the bottom left corner for white?', ['a1', 'a8', 'h1', 'h8'], 0, 'The a file is on the left, and rank 1 is at the bottom.')
+      ] },
+      { id: 'l3', title: 'Setting up the pieces', blurb: 'Where every piece starts.', steps: [
+        LRS('The pawns go on the second rank. The back rank holds the other pieces: rooks in the corners, then knights, then bishops, then the queen and king in the middle.', { fen: LRN_START }),
+        LRS('The queen starts on her own colour, so the white queen is on a light square and the black queen is on a dark square. The king takes the square beside her.', { hl: ['d1', 'd8'] }),
+        LRP('Tap the white queen.', null, { ans: ['d1'], why: 'The white queen starts on d1, a light square.' }),
+        LRP('Tap the white king.', null, { ans: ['e1'], why: 'The white king starts on e1, next to the queen.' }),
+        LRQ('Which pieces stand in the corners?', ['Rooks', 'Knights', 'Bishops', 'Queens'], 0, 'The rooks stand in the four corners.')
+      ] },
+      { id: 'l4', title: 'How the game is won', blurb: 'Checkmate is the goal.', steps: [
+        LRS('Players take turns, one move each, and white always moves first. You cannot skip a turn.', { fen: LRN_START }),
+        LRS('The goal is to trap the other king. When a king is attacked it is in check. If it is in check and cannot get away, that is checkmate and the game is over.'),
+        LRQ('Who moves first?', ['White', 'Black', 'Whoever is younger'], 0, 'White always moves first, and then you take turns.'),
+        LRQ('What is the goal of chess?', ['Capture the most pieces', 'Checkmate the other king', 'Get a pawn to the end', 'Move all your pieces'], 1, 'Capturing pieces helps, but the game is won by checkmate.'),
+        LRQ('Can a king ever actually be captured?', ['Yes, it is just a piece', 'No, the game ends in checkmate first'], 1, 'A king is never captured. The game ends when it is checkmated.')
+      ] }
+    ] },
+    { id: 'c2', title: 'How the pieces move', blurb: 'Each piece has its own way of moving.', lessons: [
+      { id: 'l5', title: 'The rook', blurb: 'Straight lines.', steps: [
+        LRS('The rook moves in straight lines: forwards, backwards, left or right, as far as it likes. It cannot jump over pieces.', { fen: 'k7/8/8/8/3R4/8/8/7K w - - 0 1', show: 'd4' }),
+        LRM('Move the rook to d8.', 'k7/8/8/8/3R4/8/8/7K w - - 0 1', ['d4d8'], { right: 'The rook slid straight up the file.' }),
+        LRM('Capture the black pawn with your rook.', 'k7/8/8/8/3R2p1/8/8/7K w - - 0 1', ['d4g4'], { right: 'You capture by moving onto the enemy piece. The pawn is removed.' }),
+        LRQ('Can the rook go to d8 here?', ['Yes', 'No, its own pawn is in the way'], 1, 'A rook cannot jump over pieces, not even its own.', { fen: 'k7/8/3P4/8/3R4/8/8/7K w - - 0 1', hl: ['d8', 'd6'] }),
+        LRQ('Can a rook move diagonally?', ['Yes', 'No'], 1, 'A rook only moves in straight lines, along a file or a rank.')
+      ] },
+      { id: 'l6', title: 'The bishop', blurb: 'Diagonals.', steps: [
+        LRS('The bishop moves diagonally, as far as it likes. It cannot jump over pieces either.', { fen: 'k7/8/8/8/8/8/8/2B4K w - - 0 1', show: 'c1' }),
+        LRM('Move the bishop to h6.', 'k7/8/8/8/8/8/8/2B4K w - - 0 1', ['c1h6'], { right: 'It travelled along the diagonal in one move.' }),
+        LRM('Capture the black rook with your bishop.', 'k7/8/5r2/8/3B4/8/8/7K w - - 0 1', ['d4f6'], { right: 'The bishop takes the rook. A bishop is worth a little less than a rook, so that is a good trade.' }),
+        LRQ('A bishop starts on a light square. What colour squares can it reach for the whole game?', ['Only light squares', 'Only dark squares', 'Both'], 0, 'Diagonal moves never change the colour of the square, so each bishop stays on its own colour.')
+      ] },
+      { id: 'l7', title: 'The queen', blurb: 'The strongest piece.', steps: [
+        LRS('The queen is the strongest piece. She moves like a rook and a bishop together: in any straight line or diagonal, as far as she likes.', { fen: 'k7/8/8/8/3Q4/8/8/7K w - - 0 1', show: 'd4' }),
+        LRM('Move the queen to g7 along the diagonal.', 'k7/8/8/8/3Q4/8/8/7K w - - 0 1', ['d4g7'], { right: 'A diagonal move, like a bishop.' }),
+        LRM('Move the queen to d8 along the file.', 'k7/8/8/8/3Q4/8/8/7K w - - 0 1', ['d4d8'], { right: 'A straight move, like a rook.' }),
+        LRQ('Which two pieces\' moves make up the queen\'s move?', ['Rook and bishop', 'Rook and knight', 'Bishop and king'], 0, 'The queen is a rook and a bishop in one piece.')
+      ] },
+      { id: 'l8', title: 'The knight', blurb: 'The jumper.', steps: [
+        LRS('The knight moves in an L shape: two squares in one direction, then one square to the side. It is the only piece that can jump over others.', { fen: 'k7/8/8/8/3N4/8/8/7K w - - 0 1', show: 'd4' }),
+        LRP('Tap every square the knight on d4 can move to.', 'k7/8/8/8/3N4/8/8/7K w - - 0 1', { from: 'd4', why: 'Two squares one way and one the other way. A knight in the middle of the board has 8 squares.' }),
+        LRQ('Can the knight jump over the pawns around it?', ['Yes, it jumps', 'No, they block it'], 0, 'The knight is the only piece that jumps over other pieces.', { fen: 'k7/8/8/2PPP3/2PNP3/2PPP3/8/7K w - - 0 1', show: 'd4' }),
+        LRM('Capture the black rook with your knight.', 'k7/8/4r3/8/3N4/8/8/7K w - - 0 1', ['d4e6'], { right: 'A knight takes with its L shaped jump too.' })
+      ] },
+      { id: 'l9', title: 'The king', blurb: 'One step at a time.', steps: [
+        LRS('The king moves one square in any direction. He is the most important piece, but he moves slowly.', { fen: 'k7/8/8/8/3K4/8/8/8 w - - 0 1', show: 'd4' }),
+        LRM('Move the king to e5.', 'k7/8/8/8/3K4/8/8/8 w - - 0 1', ['d4e5'], { right: 'One step, diagonally.' }),
+        LRS('A king can never move onto a square that an enemy piece attacks. Here the black rook attacks the whole e file.', { fen: 'k3r3/8/8/8/3K4/8/8/8 w - - 0 1', hl: ['e3', 'e4', 'e5'], arrows: [['e8', 'e3']] }),
+        LRP('Tap every square the white king can safely move to.', 'k3r3/8/8/8/3K4/8/8/8 w - - 0 1', { from: 'd4', why: 'The three squares on the e file are attacked by the rook, so the king has five safe squares.' }),
+        LRQ('How many squares can a king move at a time?', ['One', 'Two', 'As many as he likes'], 0, 'A king moves one square at a time. The only time he moves two is when castling, which comes later.')
+      ] },
+      { id: 'l10', title: 'The pawn', blurb: 'Forward and diagonal.', steps: [
+        LRS('Pawns move forward one square. From their starting square they may move two. They never move backwards.', { fen: 'k7/8/8/8/8/8/4P3/7K w - - 0 1', show: 'e2' }),
+        LRP('Tap every square the pawn on e2 can move to.', 'k7/8/8/8/8/8/4P3/7K w - - 0 1', { from: 'e2', why: 'One step or two steps forward, because it is still on its starting square.' }),
+        LRS('Pawns are different when they capture. They capture one square diagonally forward, not straight ahead.', { fen: 'k7/8/8/3n4/4P3/8/8/7K w - - 0 1', arrows: [['e4', 'd5']] }),
+        LRM('Capture the knight with your pawn.', 'k7/8/8/3n4/4P3/8/8/7K w - - 0 1', ['e4d5'], { right: 'The pawn captured diagonally.' }),
+        LRQ('Pawns are blocked by a piece directly in front of them. Can they capture it?', ['Yes', 'No, they can only capture diagonally'], 1, 'A pawn cannot move or capture straight ahead.', { fen: 'k7/8/8/8/3n4/3P4/8/7K w - - 0 1', hl: ['d3', 'd4'] })
+      ] }
+    ] },
+    { id: 'c3', title: 'Special rules', blurb: 'Check, checkmate and a few special moves.', lessons: [
+      { id: 'l11', title: 'Capturing', blurb: 'Taking pieces.', steps: [
+        LRS('To capture, move your piece onto a square with an enemy piece. The enemy piece is removed from the board. You can never capture your own pieces.', { fen: '7k/8/8/3p4/8/5B2/8/K7 w - - 0 1', arrows: [['f3', 'd5']] }),
+        LRM('Capture the black pawn with your bishop.', '7k/8/8/3p4/8/5B2/8/K7 w - - 0 1', ['f3d5'], { right: 'The pawn is gone. Capturing is never forced, you choose when to do it.' }),
+        LRQ('Can you capture your own pieces?', ['Yes', 'No'], 1, 'You can only capture the other player\'s pieces.'),
+        LRQ('Are you forced to capture when you can?', ['Yes, always', 'No, it is your choice'], 1, 'Capturing is a choice. Sometimes it is a trap, so think first.')
+      ] },
+      { id: 'l12', title: 'Check', blurb: 'Your king is attacked.', steps: [
+        LRS('When a king is attacked, it is in check. You must get out of check on your move. There are three ways: move the king, block the attack, or capture the attacker.', { fen: '4k3/8/8/8/8/8/8/4RK2 b - - 0 1', hl: ['e8'], arrows: [['e1', 'e8']] }),
+        LRM('You are black and in check from the rook. Move your king to safety.', '4k3/8/8/8/8/8/8/4RK2 b - - 0 1', 'any', { right: 'The king stepped out of the rook\'s line. Any legal move had to deal with the check.' }),
+        LRM('White is in check from the black rook. Block it with your rook.', '4r2k/8/8/8/R7/8/8/4K3 w - - 0 1', ['a4e4'], { wrong: 'That also deals with the check, but this time block it by putting your rook between the king and the attacker.', right: 'The rook now stands in the way. That is blocking.' }),
+        LRM('Now capture the attacking rook with your queen.', '4r2k/8/8/8/Q7/8/8/4K3 w - - 0 1', ['a4e8'], { wrong: 'Try to take the rook that is giving check.', right: 'Capturing the attacker removes the check.' }),
+        LRQ('Which of these is NOT a way to get out of check?', ['Move the king', 'Block the attack', 'Capture the attacker', 'Ignore it and move another piece'], 3, 'You must always deal with the check right away.')
+      ] },
+      { id: 'l13', title: 'Checkmate', blurb: 'The end of the game.', steps: [
+        LRS('Checkmate is when the king is in check and has no way out: it cannot move to safety, the attack cannot be blocked, and the attacker cannot be captured. The game ends and the attacker wins.', { fen: '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1' }),
+        LRM('Find the checkmate. White to move.', '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1', ['a1a8'], { mate: true, wrong: 'Not quite. Look for a move that attacks the king where it cannot escape. Black\'s own pawns are blocking the king.', right: 'Checkmate! The king is attacked, and its own pawns block every escape.' }),
+        LRM('Another checkmate. White to move.', '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1', ['g1g7'], { mate: true, wrong: 'The king still has somewhere to go. Find the square that your queen attacks and that is protected by your king.', right: 'Checkmate! The queen is protected by the king, so black cannot take her.' }),
+        LRQ('The king is in check and cannot escape. What is this called?', ['Checkmate', 'Stalemate', 'A draw'], 0, 'That is checkmate, and the game is over.')
+      ] },
+      { id: 'l14', title: 'Stalemate and draws', blurb: 'When nobody wins.', steps: [
+        LRS('Stalemate is when the player to move is NOT in check but has no legal move. It is a draw, not a win. It is a classic way to throw away a won game.', { fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1', hl: ['h8'] }),
+        LRM('White to move. Be careful not to stalemate black. Find the checkmate.', '7k/8/6K1/8/8/8/5Q2/8 w - - 0 1', ['f2f8'], { mate: true, wrong: 'Careful. Check what black can do afterwards. If the king has no moves and is not in check, that is stalemate.', right: 'Checkmate! The king is in check, not just stuck.' }),
+        LRQ('Black is not in check, but has no legal moves. What is the result?', ['White wins', 'Black wins', 'A draw'], 2, 'That is stalemate, and it is a draw.'),
+        LRQ('Which of these is also a draw?', ['The same position coming up 5 times', 'Losing your queen', 'Moving first'], 0, 'If the same position appears five times, the game is drawn. Players can also agree a draw, and there are draws when neither side has enough pieces left to checkmate.')
+      ] },
+      { id: 'l15', title: 'Castling', blurb: 'Tuck the king away.', steps: [
+        LRS('Castling is a special move that moves two pieces at once: the king goes two squares towards a rook, and that rook jumps over to the other side of him. It keeps the king safe and wakes up the rook.', { fen: 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1', arrows: [['e1', 'g1'], ['h1', 'f1']] }),
+        LRM('Castle on the king side (the short side).', 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1', ['e1g1'], { right: 'Moving the king two squares to g1 makes the rook jump to f1.', wrong: 'Move the king two squares towards the rook on h1.' }),
+        LRM('Now castle on the queen side (the long side).', 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1', ['e1c1'], { right: 'On this side the king goes to c1 and the rook to d1.', wrong: 'Move the king two squares towards the rook on a1.' }),
+        LRQ('Which of these stops you from castling?', ['Your king has already moved', 'You have a pawn', 'It is the first move'], 0, 'You cannot castle if the king or that rook has moved, if there are pieces in between, if you are in check, or if the king would pass through an attacked square.'),
+        LRQ('Can you castle to get out of check?', ['Yes', 'No'], 1, 'You can never castle while in check.')
+      ] },
+      { id: 'l16', title: 'En passant and promotion', blurb: 'Two special pawn moves.', steps: [
+        LRS('Promotion: when a pawn reaches the far end of the board, it must turn into another piece, almost always a queen. This is why a pawn is more powerful than it looks.', { fen: '7k/P7/8/8/8/8/8/K7 w - - 0 1', arrows: [['a7', 'a8']] }),
+        LRM('Move the pawn to the last rank and promote it.', '7k/P7/8/8/8/8/8/K7 w - - 0 1', ['a7a8q', 'a7a8r', 'a7a8b', 'a7a8n'], { right: 'A brand new piece! Queens are usually the best choice.' }),
+        LRS('En passant is a special pawn capture. If a pawn moves two squares and lands right next to your pawn, you may capture it as if it had moved only one square. You must do it straight away or you lose the chance.', { fen: 'k7/8/8/3pP3/8/8/8/K7 w - d6 0 1', arrows: [['e5', 'd6']], hl: ['d5'] }),
+        LRM('Black just moved the d pawn two squares. Capture it en passant.', 'k7/8/8/3pP3/8/8/8/K7 w - d6 0 1', ['e5d6'], { right: 'Your pawn moved to d6, the square the black pawn skipped over, and the black pawn was removed.' }),
+        LRQ('How long do you have to capture en passant?', ['Only on the very next move', 'Any time later', 'Never, it is not allowed'], 0, 'It is only possible straight after the pawn has moved two squares.')
+      ] }
+    ] },
+    { id: 'c4', title: 'Getting stronger', blurb: 'Piece values, safety and your first tactics.', lessons: [
+      { id: 'l17', title: 'What pieces are worth', blurb: 'Trade wisely.', steps: [
+        LRS('Not all pieces are equally valuable. A pawn is worth 1 point, a knight 3, a bishop 3, a rook 5 and a queen 9. The king is priceless, because losing him loses the game.', { fen: LRN_START }),
+        LRQ('A rook is worth 5 points. Which trade is the best for you?', ['Your rook for a pawn', 'Your rook for a bishop and a knight', 'Your rook for a queen'], 2, 'A queen is worth 9, so winning her for a rook (5) is great. Giving up a rook for 6 points of pieces is a little better than even.'),
+        LRQ('Which is worth more?', ['A bishop', 'A knight', 'About the same'], 2, 'A knight and a bishop are both worth about 3 points.'),
+        LRQ('How many pawns is a queen worth?', ['3', '5', '9', '12'], 2, 'A queen is worth about 9 pawns.'),
+        LRS('Points are a guide. A checkmate is worth more than all of them, and sometimes a smaller piece in the right place matters more. But as a rule, win more points than you give.')
+      ] },
+      { id: 'l18', title: 'Keep your pieces safe', blurb: 'Do not leave pieces hanging.', steps: [
+        LRS('A piece is "hanging" when it is attacked and nobody protects it. Your opponent can take it for free. Before every move, check whether any of your pieces are hanging, and look for theirs.', { fen: '7k/8/8/n7/8/8/8/R3K3 w - - 0 1', arrows: [['a1', 'a5']], hl: ['a5'] }),
+        LRM('The black knight on a5 is hanging. Take it for free!', '7k/8/8/n7/8/8/8/R3K3 w - - 0 1', ['a1a5'], { right: 'Free knight, because nothing protected it.' }),
+        LRP('The queen attacks two black pieces. Tap the one that is NOT protected.', '6k1/p2n4/1b6/8/3Q4/8/8/6K1 w - - 0 1', { ans: ['d7'], why: 'The queen attacks both the bishop and the knight. The a7 pawn protects the bishop, but nothing protects the knight on d7, so it can be taken for free.', hang: 'd7' }),
+        LRQ('You are about to move a piece to a square where it can be captured for free. What should you do?', ['Do it anyway', 'Look for a safer square', 'Offer a draw'], 1, 'Always check whether a square is safe before moving there.')
+      ] },
+      { id: 'l19', title: 'Forks', blurb: 'Attack two things at once.', steps: [
+        LRS('A fork is when one piece attacks two or more enemy pieces at once. Your opponent can only save one of them, so you win the other. Knights are great at forks because their jumps are hard to see.', { fen: 'r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1' }),
+        LRM('Find the fork! Move the knight so it attacks the king and the rook.', 'r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1', ['d5c7'], { right: 'The knight on c7 gives check and attacks the rook on a8. Black must save the king, and you take the rook.', wrong: 'Look for a square from which the knight attacks both the king and the rook.' }),
+        LRQ('What is a fork?', ['One piece attacking two things at once', 'Two pieces taking one', 'A move that blocks a check'], 0, 'A fork attacks two targets with one piece.')
+      ] },
+      { id: 'l20', title: 'Pins and thinking ahead', blurb: 'A habit that wins games.', steps: [
+        LRS('A pin is when a piece cannot move because it would expose a more valuable piece behind it. Here the black knight is pinned to its king by the white rook: if it moved, the king would be in check, which is not allowed.', { fen: '4k3/4n3/8/8/8/8/8/4RK2 w - - 0 1', arrows: [['e1', 'e8']] }),
+        LRP('Tap the pinned piece.', '4k3/4n3/8/8/8/8/8/4RK2 w - - 0 1', { ans: ['e7'], why: 'The knight on e7 stands between the rook and the king, so it is pinned.' }),
+        LRS('Before every move, ask yourself three questions. What is my opponent threatening? What does my move attack? Does my move leave anything unprotected? This habit alone wins many games.'),
+        LRQ('Which of these is a good question to ask before every move?', ['What is my opponent threatening?', 'Can I move quickly?', 'Which piece have I not touched?'], 0, 'Always check what your opponent is threatening before you move.')
+      ] }
+    ] },
+    { id: 'c5', title: 'Openings and endgames', blurb: 'Start well and finish the game.', lessons: [
+      { id: 'l21', title: 'Three opening rules', blurb: 'How to start.', steps: [
+        LRS('In the opening, follow three simple rules. One: fight for the centre of the board, the middle four squares. Two: bring your knights and bishops out. Three: castle to get your king safe.', { fen: LRN_START, hl: ['d4', 'e4', 'd5', 'e5'] }),
+        LRQ('Which is a good first move for white?', ['e4, taking the centre', 'Ra3, moving a rook', 'h4, a side pawn'], 0, 'Moving a centre pawn opens lines for your queen and bishop and takes space in the middle.', { fen: LRN_START }),
+        LRQ('What should you usually move out before the queen?', ['Knights and bishops', 'The rooks', 'Nothing, move the queen first'], 0, 'Bring out your knights and bishops first. A queen that comes out early can be chased around by smaller pieces.'),
+        LRQ('Why castle early?', ['It keeps the king safe and brings a rook into play', 'It wins a pawn', 'It is required'], 0, 'Castling does two jobs at once.')
+      ] },
+      { id: 'l22', title: 'Your first opening', blurb: 'Play the Italian Game.', steps: [
+        LRS('Let us play a real opening called the Italian Game. It follows all three rules. Play along: you are white.', { fen: LRN_START }),
+        LRM('Move your king pawn two squares: e4.', LRN_START, ['e2e4'], { reply: 'e7e5', right: 'You took the centre. Black copied you.' }),
+        LRM('Bring out a knight: Nf3. It attacks the black pawn on e5.', null, ['g1f3'], { reply: 'b8c6', right: 'The knight develops and attacks. Black defends with a knight.' }),
+        LRM('Bring out the bishop to c4, aiming at the weak f7 square.', null, ['f1c4'], { reply: 'g8f6', right: 'That is the Italian Game! Your bishop looks at f7.' }),
+        LRM('Now castle your king to safety.', null, ['e1g1'], { right: 'Your king is safe and your rook is ready. A great start!', wrong: 'Move the king two squares towards the h1 rook. If it is not allowed, check that the bishop and knight have moved out of the way.' })
+      ] },
+      { id: 'l23', title: 'The endgame', blurb: 'Fewer pieces, new rules.', steps: [
+        LRS('When most pieces are gone, you are in the endgame. Pawns become very strong, because they can promote. The king, which had to hide before, now becomes a fighting piece. Bring him towards the action!', { fen: '8/8/8/4k3/8/4K3/4P3/8 w - - 0 1' }),
+        LRQ('In the endgame, what should your king usually do?', ['Hide in the corner', 'Come out and help', 'Stay still'], 1, 'With fewer pieces on the board, the king is much safer, and he is a strong piece.'),
+        LRM('Pawn to the end! Move the pawn up and promote it.', '8/P7/8/8/8/8/8/k1K5 w - - 0 1', ['a7a8q', 'a7a8r', 'a7a8b', 'a7a8n'], { right: 'A new piece! Pawns that get to the end are very powerful.' }),
+        LRQ('Why are pawns more valuable in the endgame?', ['They can promote to a queen', 'They move faster', 'They are protected by the king'], 0, 'A pawn that gets through becomes a queen, which can decide the game.')
+      ] },
+      { id: 'l24', title: 'Checkmating patterns', blurb: 'Finish the game.', steps: [
+        LRS('Many games end with a few classic checkmates. You have seen the back rank mate. Here is another: two rooks can mate a king by controlling one rank each, one after the other. It is called the ladder mate.', { fen: '7k/R7/8/8/8/8/8/1R5K w - - 0 1' }),
+        LRM('Find the ladder checkmate.', '7k/R7/8/8/8/8/8/1R5K w - - 0 1', ['b1b8'], { mate: true, right: 'Checkmate! One rook covered the 7th rank, the other gave check on the 8th.', wrong: 'One rook already covers the 7th rank. Use the other one to attack the king along the 8th rank.' }),
+        LRM('Another one. Find the checkmate.', '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1', ['a1a8'], { mate: true, right: 'The back rank mate again. Always give your king an escape square, called a luft, to stop this against you!' }),
+        LRQ('What is the best way to avoid a back rank mate?', ['Give your king an escape square by moving a pawn', 'Move your rooks forward', 'Do not castle'], 0, 'Moving one pawn in front of your king gives him room to breathe.')
+      ] },
+      { id: 'l25', title: 'How to keep improving', blurb: 'Habits of strong players.', steps: [
+        LRS('Congratulations, you know how chess works! Getting good is about habits. Here are the ones that help most.'),
+        LRS('Slow down: take a few seconds on every move. Check what your opponent is threatening, and check that your pieces are safe before you move.'),
+        LRS('Review your games: after a game, use the game review to find the moves that went wrong. Mistakes are how you learn.'),
+        LRS('Play a lot: playing against the computer and the coaches is the quickest way to get comfortable. Start easy and go up when you are winning.'),
+        LRQ('What is the best thing to do after a game?', ['Review it and learn from the mistakes', 'Forget about it', 'Start a new game straight away'], 0, 'The review shows you where things went wrong, so you do not repeat it.')
+      ] }
+    ] }
+  ];
+  /* ---------------------------------------------------------------- the chapter checks: a pool of questions per chapter, five are asked each time */
+  const LEARN_CHECKS = {
+    c1: [
+      LRQ('How many squares are on one row of the board?', ['6', '8', '10', '12'], 1, 'Each row has 8 squares, and there are 8 rows.'),
+      LRQ('How many pieces does each player start with?', ['8', '12', '16', '20'], 2, 'Each player starts with 16 pieces: 8 pawns and 8 other pieces.'),
+      LRQ('What are the columns of the board called?', ['Ranks', 'Files', 'Lines', 'Rows'], 1, 'The columns, a to h, are called files.'),
+      LRQ('What are the rows of the board called?', ['Ranks', 'Files', 'Lanes', 'Rings'], 0, 'The rows, numbered 1 to 8, are called ranks.'),
+      LRP('Tap the black king.', LRN_START, { ans: ['e8'], why: 'The black king starts on e8, opposite the white king.' }),
+      LRP('Tap the black queen.', LRN_START, { ans: ['d8'], why: 'The black queen starts on d8, on a dark square.' }),
+      LRP('Tap both white knights.', LRN_START, { ans: ['b1', 'g1'], why: 'The knights start on b1 and g1, next to the rooks.' }),
+      LRQ('Which square does the white king start on?', ['d1', 'e1', 'e2', 'd2'], 1, 'The white king starts on e1.'),
+      LRQ('Who makes the first move?', ['Black', 'White', 'The younger player'], 1, 'White always moves first.'),
+      LRQ('What wins the game?', ['Capturing the queen', 'Checkmate', 'Having more pawns', 'Moving the most'], 1, 'The game is won by checkmating the other king.'),
+      LRQ('A board is set up correctly when the bottom right square is...', ['Light', 'Dark'], 0, 'Remember: light on the right.', { fen: LRN_START, hl: ['h1'] }),
+      LRQ('How many pawns does each side start with?', ['6', '8', '10', '16'], 1, 'Each side has 8 pawns, one in front of every other piece.')
+    ],
+    c2: [
+      LRP('Tap every square the knight on b1 can move to.', 'k7/8/8/8/8/8/8/1N5K w - - 0 1', { from: 'b1', why: 'From b1 a knight can reach a3, c3 and d2.' }),
+      LRP('Tap every square the pawn on d2 can move to.', 'k7/8/8/8/8/8/3P4/7K w - - 0 1', { from: 'd2', why: 'It is still on its starting square, so it can move one or two steps.' }),
+      LRM('Capture the knight with your bishop.', 'k7/8/8/8/2n5/8/4B3/7K w - - 0 1', ['e2c4'], { right: 'Bishops capture along diagonals.', wrong: 'Bishops move diagonally. Which diagonal leads to the knight?' }),
+      LRM('Capture the rook with your queen.', '3r3k/8/8/8/8/8/8/K2Q4 w - - 0 1', ['d1d8'], { right: 'The queen went straight up the file.', wrong: 'Find the straight line from your queen to the rook.' }),
+      LRM('Capture the pawn with your knight.', 'k7/8/8/3p4/8/2N5/8/7K w - - 0 1', ['c3d5'], { right: 'A knight jumps in an L to capture.', wrong: 'Remember the L shape.' }),
+      LRM('Move the rook to a7.', '7k/8/8/8/8/8/8/R5K1 w - - 0 1', ['a1a7'], { right: 'Rooks go as far as they like in a straight line.' }),
+      LRQ('Which piece can jump over other pieces?', ['Bishop', 'Rook', 'Knight', 'Queen'], 2, 'Only the knight can jump.'),
+      LRQ('Which piece moves in an L shape?', ['Knight', 'Bishop', 'King', 'Pawn'], 0, 'The knight moves two squares one way and one square to the side.'),
+      LRQ('How does a bishop move?', ['In straight lines', 'Diagonally', 'In an L shape', 'One square only'], 1, 'The bishop moves diagonally.'),
+      LRQ('How do pawns capture?', ['Straight ahead', 'Diagonally forward', 'Backwards', 'Sideways'], 1, 'Pawns capture one square diagonally forward.'),
+      LRQ('Which piece is the strongest?', ['Rook', 'Queen', 'Bishop', 'King'], 1, 'The queen combines the moves of a rook and a bishop.'),
+      LRQ('How many squares can a king move at a time?', ['One', 'Two', 'Three', 'As many as he wants'], 0, 'The king moves one square in any direction.')
+    ],
+    c3: [
+      LRM('Checkmate in one. White to move.', 'k7/8/1K6/8/8/8/8/7R w - - 0 1', ['h1h8'], { mate: true, right: 'Checkmate! The king on b6 takes away the escape squares.', wrong: 'Find the move that attacks the king on the 8th rank.' }),
+      LRM('Castle on the king side.', '4k3/8/8/8/8/8/8/4K2R w K - 0 1', ['e1g1'], { right: 'The king moved two squares and the rook jumped over.', wrong: 'Move the king two squares towards the rook.' }),
+      LRM('Castle on the queen side.', '4k3/8/8/8/8/8/8/R3K3 w Q - 0 1', ['e1c1'], { right: 'The king goes to c1 and the rook to d1.', wrong: 'Move the king two squares towards the rook.' }),
+      LRM('Promote your pawn.', 'k7/6P1/8/8/8/8/8/K7 w - - 0 1', ['g7g8q', 'g7g8r', 'g7g8b', 'g7g8n'], { right: 'A pawn that reaches the last rank becomes a new piece.' }),
+      LRM('Capture the pawn en passant.', 'k7/8/8/2pP4/8/8/8/K7 w - c6 0 1', ['d5c6'], { right: 'You captured the pawn as if it had moved only one square.', wrong: 'The black pawn just moved two squares. Capture it as if it had moved one.' }),
+      LRM('Your king is in check. Get out of check.', 'k7/8/8/8/8/8/8/K6r w - - 0 1', 'any', { right: 'Any legal move had to get out of check.' }),
+      LRQ('Black is not in check and has no legal moves. What is it?', ['Checkmate', 'Stalemate', 'A win for white'], 1, 'No legal moves and not in check is stalemate, which is a draw.', { fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1' }),
+      LRQ('How many ways are there to get out of check?', ['One', 'Two', 'Three', 'Four'], 2, 'You can move the king, block the attack, or capture the attacker.'),
+      LRQ('Which piece can a pawn NOT become when it promotes?', ['Queen', 'Knight', 'King', 'Rook'], 2, 'A pawn can become a queen, rook, bishop or knight, but never a king.'),
+      LRQ('When can you castle?', ['Neither the king nor that rook has moved, and no pieces are between them', 'Any time', 'Only when in check'], 0, 'Castling needs an unmoved king and rook, a clear path, and the king must not be in or pass through check.'),
+      LRQ('When can you capture en passant?', ['Only straight after the enemy pawn moves two squares', 'Any time', 'Only with a queen'], 0, 'It is only allowed on the very next move.'),
+      LRQ('After checkmate, what happens?', ['The game continues', 'The game ends', 'The king is removed'], 1, 'Checkmate ends the game immediately.')
+    ],
+    c4: [
+      LRP('The white knight attacks two black pieces. Tap the one that is NOT protected.', '6k1/8/3p4/4p1b1/8/5N2/8/6K1 w - - 0 1', { ans: ['g5'], why: 'The pawn on e5 is protected by the d6 pawn. The bishop on g5 has no protection, so it can be taken for free.', hang: 'g5' }),
+      LRP('Tap the pinned piece.', '3k4/3n4/8/8/8/8/3R4/3K4 w - - 0 1', { ans: ['d7'], why: 'The knight stands between the rook and the king, so it cannot move.' }),
+      LRM('Find the fork. Attack the king and the queen with your knight.', 'q3k3/8/8/1N6/8/8/8/4K3 w - - 0 1', ['b5c7'], { right: 'A fork! The king must move and you win the queen.', wrong: 'Look for a square that attacks both e8 and a8.' }),
+      LRM('Take the free rook.', 'k7/8/3r4/8/8/8/8/3QK3 w - - 0 1', ['d1d6'], { right: 'Nothing was protecting the rook, so it was free.', wrong: 'Find the piece with no protection and take it.' }),
+      LRQ('How many points is a queen worth?', ['5', '7', '9', '12'], 2, 'A queen is worth 9 points.'),
+      LRQ('How many points is a rook worth?', ['3', '5', '7', '9'], 1, 'A rook is worth 5 points.'),
+      LRQ('Which is the best trade for you?', ['Your knight for a rook', 'Your rook for a knight', 'Your queen for a pawn'], 0, 'A knight is worth 3 and a rook is worth 5, so winning a rook for a knight is a good trade.'),
+      LRQ('What is a hanging piece?', ['A piece that is attacked and not protected', 'A piece in the corner', 'A piece that cannot move'], 0, 'A hanging piece can be captured for free.'),
+      LRQ('What is a fork?', ['One piece attacking two things at once', 'Two pieces attacking one thing', 'Moving a pawn two squares'], 0, 'A fork attacks two targets at the same time.'),
+      LRQ('What is a pin?', ['A piece that cannot move without exposing something more valuable', 'Capturing a pawn', 'A checkmate'], 0, 'A pinned piece is stuck in front of something more valuable.'),
+      LRQ('What should you check before every move?', ['What my opponent is threatening', 'How many moves I have left', 'Which side I started on'], 0, 'Always look at your opponent\'s threats before you move.'),
+      LRQ('Which piece is worth the most points (besides the king)?', ['Queen', 'Rook', 'Bishop', 'Knight'], 0, 'The queen is worth the most, 9 points.')
+    ],
+    c5: [
+      LRP('Tap the four squares in the middle of the board.', LRN_START, { ans: ['d4', 'e4', 'd5', 'e5'], why: 'The centre squares are d4, e4, d5 and e5.' }),
+      LRM('Develop a knight.', LRN_START, ['g1f3', 'b1c3'], { right: 'Knights come out towards the centre.', wrong: 'Bring a knight out. Knights are best on f3 or c3.' }),
+      LRM('Castle to get your king safe.', 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 5', ['e1g1'], { right: 'Castled. The king is safe and the rook is ready.', wrong: 'The path is clear. Move the king two squares towards the h1 rook.' }),
+      LRM('Find the checkmate with your two rooks.', '7k/1R6/8/8/8/8/8/R6K w - - 0 1', ['a1a8'], { mate: true, right: 'The ladder mate. One rook controls the 7th rank, the other gives check.', wrong: 'One rook controls the 7th rank. Use the other to give check on the 8th.' }),
+      LRQ('Which is a good first move?', ['e4', 'Ra3', 'h4'], 0, 'e4 takes the centre and opens lines for your pieces.', { fen: LRN_START }),
+      LRQ('What should come out before the queen?', ['Knights and bishops', 'Rooks', 'Nothing'], 0, 'Develop your knights and bishops before taking the queen out.'),
+      LRQ('Why do players castle early?', ['It protects the king and wakes up a rook', 'It wins material', 'It is compulsory'], 0, 'Castling does two jobs at once.'),
+      LRQ('In the endgame, what should your king usually do?', ['Come out and help', 'Hide', 'Stay at home'], 0, 'With fewer pieces, the king is safe enough to fight.'),
+      LRQ('Why can pawns be so powerful in the endgame?', ['They can promote', 'They can go backwards', 'They capture straight'], 0, 'A pawn that gets to the end becomes a queen.'),
+      LRQ('How do you stop a back rank checkmate?', ['Give your king an escape square', 'Move all your rooks', 'Never castle'], 0, 'Moving a pawn in front of your king gives him room.'),
+      LRQ('What is the best thing to do after a game?', ['Review it and learn from your mistakes', 'Forget it', 'Never play that opening again'], 0, 'The review shows where the game turned.'),
+      LRQ('Which of these is NOT an opening rule?', ['Move your queen out early', 'Control the centre', 'Develop your knights and bishops', 'Castle'], 0, 'Taking your queen out early lets your opponent chase her with smaller pieces.')
+    ]
+  };
+  /* ---------------------------------------------------------------- the coach's voice in lessons: hi (lesson start), right, wrong, done (lesson finished), pass / fail (chapter check) */
+  const COACH_LEARN = {
+    0: {
+      hi: ['Lesson time.', 'Let us begin.', 'Here is the next lesson.'],
+      right: ['Correct.', 'That is right.', 'Good.'],
+      wrong: ['Not quite.', 'That is not right. Try again.', 'Incorrect.'],
+      done: ['Lesson complete.', 'Well done. Lesson finished.'],
+      pass: ['Chapter check passed.', 'You passed the chapter check.'],
+      fail: ['You did not pass this time. Try again with new questions.', 'Not enough correct answers. Try again.']
+    },
+    1: {
+      hi: ['Yay, a lesson! Let us learn together!', 'Ooh, this one is fun! Ready?', 'Come on, I will help you the whole way!'],
+      right: ['Yes! You got it!', 'Hooray, that is right!', 'Wow, so good!', 'You are so smart!'],
+      wrong: ['Oops, not that one! Try again, you can do it!', 'Almost! Have another go!', 'Hmm, not quite. Think again!'],
+      done: ['You did it! Great lesson!', 'Yay, lesson finished! I am so proud!'],
+      pass: ['You passed! Hooray, I knew you could!', 'Chapter done! You are amazing!'],
+      fail: ['Aww, not this time. But we can try again!', 'So close! New questions are waiting for you!']
+    },
+    2: {
+      hi: ['Fall in, recruit! Time for training!', 'Eyes front! Today you learn something useful!', 'Pay attention, recruit!'],
+      right: ['Correct! Good work, recruit!', 'That is the way! Keep it up!', 'Outstanding!', 'Now THAT is how it is done!'],
+      wrong: ['Wrong! Try again, recruit!', 'No! Think! Again!', 'Not like that! Focus and try again!'],
+      done: ['Training complete! Dismissed, recruit!', 'Good work today. You earned your rest!'],
+      pass: ['Chapter passed! You are getting stronger, recruit!', 'Inspection passed! Well done!'],
+      fail: ['Failed inspection! Fresh questions are ready, try again!', 'Not good enough yet, recruit. Train and return!']
+    },
+    3: {
+      hi: ['Welcome to today\'s lesson. A fine topic!', 'Ah, a new topic to examine.', 'Let us begin our study.'],
+      right: ['Precisely correct.', 'Excellent. You have understood.', 'Quite right.', 'A fine answer.'],
+      wrong: ['Not quite. Reflect, and try again.', 'An understandable error. Look again.', 'Incorrect, but instructive. Try once more.'],
+      done: ['A lesson well studied.', 'Splendid. Class is dismissed.'],
+      pass: ['You have passed the chapter examination. Well done.', 'A successful examination.'],
+      fail: ['The examination was not passed. Study and try again with new questions.', 'Not this time. Review, and sit it again.']
+    },
+    4: {
+      hi: ['Okay chat, new lesson, let us go!', 'Alright, time to learn something new!', 'Lesson time, you got this!'],
+      right: ['Yes! That is the one!', 'Clean! Love it!', 'Chat, we got it right!', 'Nailed it!'],
+      wrong: ['Ooh, not that one, try again!', 'Close, but nope. Go again!', 'Hmm, nope. You got this, try again!'],
+      done: ['Lesson done! That was good!', 'And that is a wrap on the lesson!'],
+      pass: ['Chapter passed! Chat, we did it!', 'Boom, chapter check passed!'],
+      fail: ['Ooh, so close. Let us run it back with new questions!', 'Not this time, but we go again!']
+    },
+    5: {
+      hi: ['Hail, noble student! A new lesson awaits!', 'Come, brave friend! Let us learn!', 'Huzzah! Another lesson for our quest!'],
+      right: ['Well done, good sir! That is correct!', 'Huzzah! Truly right!', 'A noble answer!', 'By my sword, correct!'],
+      wrong: ['Alas, not so. Try once more!', 'Nay, noble friend. Think and try again!', 'Not quite, brave one. Try again!'],
+      done: ['The lesson is done, noble friend!', 'Well fought! The lesson is complete!'],
+      pass: ['The chapter is conquered! Huzzah!', 'Thou hast passed the trial! Well done!'],
+      fail: ['The trial was lost this day. But new questions await!', 'Alas! Rest, and try the trial again!']
+    },
+    6: {
+      hi: ['Great Scott, a new case to crack, partner!', 'Brian and I have a new lesson for you, rookie!', 'The game is afoot! A fresh lesson!'],
+      right: ['Elementary, my dear rookie! Correct!', 'Aha! Brian approves with a wag of the tail!', 'Splendid detective work!', 'Case closed on that one!'],
+      wrong: ['Hmm, a false lead! Try again, partner!', 'Not the culprit! Look again!', 'Brian sniffed it out, and that is not it! Try again!'],
+      done: ['Case closed! A fine lesson, rookie!', 'Brian gave a tiny nod. Lesson complete!'],
+      pass: ['Chapter passed! You are a real detective now!', 'Exam solved! Brian is wagging so hard!'],
+      fail: ['The trail went cold, but we have new clues! Try again!', 'No luck this time, partner. New questions await!']
+    }
+  };
+
+  /* ---------------------------------------------------------------- Learn chess: a path of short lessons, a lesson player and chapter checks */
+  const CHL = { data: null, err: false, seen: {}, last: {} };
+  try { CHL.seen = JSON.parse(localStorage.getItem('chl.seen') || '{}') || {}; } catch (e) { CHL.seen = {}; }
+  const chlPad = n => String(n).padStart(2, '0');
+  const chlDay = () => { const d = new Date(); return d.getFullYear() + '-' + chlPad(d.getMonth() + 1) + '-' + chlPad(d.getDate()); };
+  const chlDayNum = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000) : null; };
+  const chlSq = n => ChessRules.sqOf(n), chlName = i => ChessRules.sqName(i);
+  const chlPick = (id, kind) => { const L = (COACH_LEARN[id] || COACH_LEARN[0])[kind] || []; return L.length ? L[Math.floor(Math.random() * L.length)] : ''; };
+  const chlShuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  const chlIcon = {
+    check: '<svg viewBox="0 0 24 24" class="chsic"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" class="chsic"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" class="chsic"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>',
+    flame: '<svg viewBox="0 0 24 24" class="chsic"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>',
+    star: '<svg viewBox="0 0 24 24" class="chsic"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" class="chsic"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  const chlLessons = () => { const out = []; LEARN_COURSE.forEach((c, k) => c.lessons.forEach((l, j) => out.push({ k: k, j: j, ch: c, l: l, n: out.length + 1 }))); return out; };
+  const chlDone = id => !!(CHL.data && CHL.data.lessons.indexOf(id) >= 0);
+  const chlPassed = k => !!(CHL.data && CHL.data.chapters.indexOf(LEARN_COURSE[k].id) >= 0);
+  const chlChapOpen = k => k === 0 || chlPassed(k - 1);
+  const chlLessonOpen = (k, j) => chlChapOpen(k) && (j === 0 || chlDone(LEARN_COURSE[k].lessons[j - 1].id));
+  const chlChapAllDone = k => LEARN_COURSE[k].lessons.every(l => chlDone(l.id));
+  const chlNext = () => { for (const x of chlLessons()) if (chlLessonOpen(x.k, x.j) && !chlDone(x.l.id)) return x; return null; };
+  const chlStreak = () => { if (!CHL.data) return 0; const ld = chlDayNum(CHL.data.last), t = chlDayNum(chlDay()); return ld === null || t - ld >= 2 ? 0 : CHL.data.streak; };
+  const chlCoach = () => { try { return chcCid(); } catch (e) { return 0; } };
+
+  function chlLoad() {
+    return api('chessLearnGet', {}).then(r => { if (r && r.ok && r.learn) { CHL.data = r.learn; CHL.err = false; } else CHL.err = true; }).catch(() => { CHL.err = true; });
+  }
+  function chsLearnOpen() {
+    const root = CHS.root; if (!root) return;
+    if (G) { G.token++; G = null; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} }
+    CHS.view = 'learn'; root.innerHTML = ''; const w = chsH('div', 'lrn'); root.append(w); CHS.lrn = { w: w, run: null };
+    lbRoot.scrollTop = 0; w.append(chsH('div', 'lrn-load', 'Loading your lessons…'));
+    chlLoad().then(() => { if (CHS.lrn && CHS.lrn.w === w) chlPath(); });
+  }
+  function chlLeave() { CHS.lrn = null; CHS.view = 'home'; chsRender(); }
+
+  /* ---- the path */
+  const CHL_COL = ['#7fb347', '#3fa7e0', '#a56cd9', '#f29a2e', '#e5586e'];
+  const CHL_PIECE = { l1: 'wP', l2: 'wB', l3: 'wK', l4: 'wQ', l5: 'wR', l6: 'wB', l7: 'wQ', l8: 'wN', l9: 'wK', l10: 'wP', l11: 'bP', l12: 'wK', l13: 'wQ', l14: 'bK', l15: 'wR', l16: 'wP', l17: 'wQ', l18: 'wN', l19: 'wN', l20: 'wB', l21: 'wP', l22: 'wN', l23: 'wK', l24: 'wR', l25: 'wQ' };
+  function chlDrawTrail(col) {
+    const old = col.querySelector('.lrn-trail'); if (old) old.remove(); const nodes = Array.from(col.querySelectorAll('.lrn-node')); if (nodes.length < 2) return;
+    const cr = col.getBoundingClientRect(); if (!cr.width) return; const pts = nodes.map(n => { const r = n.querySelector('.c').getBoundingClientRect(); return [r.left - cr.left + r.width / 2, r.top - cr.top + r.height / 2]; });
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'lrn-trail'); svg.setAttribute('width', cr.width); svg.setAttribute('height', cr.height);
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], my = (a[1] + b[1]) / 2, p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + my + ' ' + b[0] + ' ' + my + ' ' + b[0] + ' ' + b[1]);
+      p.setAttribute('class', nodes[i - 1].classList.contains('done') ? 'walked' : ''); svg.append(p);
+    }
+    col.prepend(svg);
+    const cur = col.querySelector('.lrn-node.cur'), mas = col.querySelector('.lrn-mascot');
+    if (cur && mas) { const r = cur.querySelector('.c').getBoundingClientRect(), cx = r.left - cr.left + r.width / 2; mas.style.top = (r.top - cr.top - 4) + 'px'; mas.classList.toggle('right', cx < cr.width / 2); mas.classList.toggle('left', cx >= cr.width / 2); }
+  }
+  function chlPath(scrollToNext) {
+    const S = CHS.lrn; if (!S) return; const w = S.w; w.innerHTML = ''; S.run = null; CHS.view = 'learn';
+    const top = chsH('div', 'lrn-bar'); const back = chsBtn('Back', 'lrn-back', chlLeave, 'prev'); top.append(back, chsH('b', null, 'Learn chess'));
+    const sk = chlStreak(), chip = chsH('span', 'lrn-streak' + (sk ? ' on' : ''), chlIcon.flame + '<b>' + sk + '</b><em>day streak</em>'); chip.title = sk ? 'Days in a row you have finished a lesson' : 'Finish a lesson today to start a streak'; top.append(chip); w.append(top);
+    if (CHL.err || !CHL.data) {
+      const c = chsH('div', 'chs-card lrn-err', '<b>Could not load your lessons.</b><p>Check your connection and try again. If it keeps happening, the site may need its latest Code.gs.</p>'); const rt = chsBtn('Try again', 'g', () => { rt.disabled = true; chlLoad().then(() => chlPath()); }); c.append(rt); w.append(c); return;
+    }
+    const id = chlCoach(), nx = chlNext(), total = chlLessons().length, doneN = CHL.data.lessons.length;
+    const grid = chsH('div', 'lrn-grid'), main = chsH('div', 'lrn-main'), side = chsH('div', 'lrn-side2'); grid.append(main, side); w.append(grid);
+    /* sidebar: coach card, progress ring, streak, badges */
+    const hero = chsH('div', 'chs-card lrn-hero'), av = chsH('div', 'lrn-hav'); av.append(CoachArt.create(id, 96, 'happy', { still: chcStill() }));
+    const bub = chsH('div', 'lrn-hb'); bub.append(chsH('div', 'lrn-hn', chsEsc(CoachArt.info(id).name)));
+    if (nx) { bub.append(chsH('div', 'lrn-ht', (doneN ? chlPick(id, 'hi') : 'Welcome! I will teach you chess from the very beginning.') + ' Next up: <b>' + chsEsc(nx.l.title) + '</b>.')); const go = chsBtn(doneN ? 'Continue' : 'Start learning', 'g lrn-go', () => chlStartLesson(nx.k, nx.j)); bub.append(go); }
+    else if (CHL.data.chapters.length >= LEARN_COURSE.length) bub.append(chsH('div', 'lrn-ht', 'You finished the whole course! You can replay any lesson whenever you like.'));
+    else { const k = LEARN_COURSE.findIndex((c, i) => !chlPassed(i)); bub.append(chsH('div', 'lrn-ht', 'All the lessons in this chapter are done. Pass the chapter check to move on.')); bub.append(chsBtn('Take the chapter check', 'g lrn-go', () => chlStartCheck(k))); }
+    hero.append(av, bub); side.append(hero);
+    const R = 38, C = 2 * Math.PI * R, pc = chsH('div', 'chs-card lrn-pcard');
+    pc.innerHTML = '<svg viewBox="0 0 100 100" width="92" height="92" class="lrn-ring"><circle cx="50" cy="50" r="' + R + '" class="bg"/><circle cx="50" cy="50" r="' + R + '" class="fg" style="stroke-dasharray:' + (C * doneN / total).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 50 50)"/></svg><div class="lrn-pnum"><b>' + doneN + '</b><span class="lrn-pt">of ' + total + ' lessons done</span></div>';
+    pc.title = doneN + ' of ' + total + ' lessons'; side.append(pc);
+    side.append(chsH('div', 'chs-card lrn-skcard' + (sk ? ' on' : ''), '<div class="fl">' + chlIcon.flame + '</div><div><b>' + sk + ' day streak</b><span>' + (sk ? 'Finish a lesson each day to keep it going.' : 'Finish a lesson today to start a streak.') + '</span></div>'));
+    const bd = chsH('div', 'chs-card lrn-bdg'); bd.append(chsH('small', null, 'Chapter badges')); const row = chsH('div', 'row');
+    LEARN_COURSE.forEach((c, k) => { const b = chsH('span', 'b' + (chlPassed(k) ? ' on' : ''), chlPassed(k) ? chlIcon.star : chlIcon.lock); b.title = 'Chapter ' + (k + 1) + ': ' + c.title; row.append(b); }); bd.append(row); side.append(bd);
+    /* main: the path */
+    const path = chsH('div', 'lrn-path'); main.append(path); let nextEl = null; const cols = [];
+    LEARN_COURSE.forEach((c, k) => {
+      const open = chlChapOpen(k), passed = chlPassed(k), dn = c.lessons.filter(l => chlDone(l.id)).length;
+      const hd = chsH('div', 'lrn-chap' + (open ? '' : ' lk') + (passed ? ' ok' : '')); hd.style.setProperty('--cc', CHL_COL[k % 5]);
+      hd.append(chsH('div', 'lrn-cn', 'Chapter ' + (k + 1) + (passed ? ' · passed' : '')), chsH('b', null, chsEsc(c.title)), chsH('small', null, open ? chsEsc(c.blurb) + ' · ' + dn + '/' + c.lessons.length : 'Pass the check in chapter ' + k + ' to open this one.'));
+      if (open && !passed && !chlChapAllDone(k)) { const kn = chsBtn('I know this chapter', 'sm', () => chlStartCheck(k, true)); kn.title = 'Pass the chapter check to skip ahead'; hd.append(kn); }
+      path.append(hd);
+      const col = chsH('div', 'lrn-col'); col.style.setProperty('--cc', CHL_COL[k % 5]); path.append(col); cols.push(col);
+      c.lessons.forEach((l, j) => {
+        const done = chlDone(l.id), isOpen = chlLessonOpen(k, j), cur = nx && nx.l.id === l.id, num = chlLessons().find(x => x.l.id === l.id).n;
+        const off = [0, 44, 66, 44, 0, -44, -66, -44][j % 8];
+        const nd = chsH('button', 'lrn-node ' + (num % 2 ? 'lt' : 'dk') + (done ? ' done' : isOpen ? ' open' : ' lk') + (cur ? ' cur' : '')); nd.type = 'button'; nd.style.setProperty('--ox', off + 'px'); nd.setAttribute('aria-label', 'Lesson ' + num + ': ' + l.title + (done ? ', done' : isOpen ? '' : ', locked'));
+        nd.innerHTML = (cur ? '<span class="lrn-start">START</span>' : '') + '<span class="c"><img class="pic" alt="" src="' + CH_SVG[CHL_PIECE[l.id] || 'wP'] + '">' + (done ? '<span class="bdg ok">' + chlIcon.check + '</span>' : isOpen ? '' : '<span class="bdg lkb">' + chlIcon.lock + '</span>') + '</span><span class="t">' + chsEsc(l.title) + '</span>';
+        nd.addEventListener('click', () => { if (!isOpen) { toast(chlChapOpen(k) ? 'Finish the lesson before this one first.' : 'Pass the chapter check before this chapter to open it.'); return; } chlStartLesson(k, j); });
+        col.append(nd); if (cur) { nextEl = nd; const m = chsH('div', 'lrn-mascot'); m.append(CoachArt.create(id, 68, 'happy', { still: true })); col.append(m); }
+      });
+      const ready = open && !passed && chlChapAllDone(k);
+      const ck = chsH('button', 'lrn-node chk' + (passed ? ' done' : ready ? ' open' : ' lk') + (ready ? ' cur' : '')); ck.type = 'button'; ck.style.setProperty('--ox', '0px'); ck.setAttribute('aria-label', 'Chapter ' + (k + 1) + ' check' + (passed ? ', passed' : ready ? '' : ', locked'));
+      ck.innerHTML = (ready ? '<span class="lrn-start">CHECK</span>' : '') + '<span class="c">' + chlIcon.shield + (passed ? '<span class="bdg ok">' + chlIcon.check + '</span>' : open ? '' : '<span class="bdg lkb">' + chlIcon.lock + '</span>') + '</span><span class="t">Chapter check</span>';
+      ck.addEventListener('click', () => { if (!open) { toast('Pass the chapter before this one first.'); return; } if (!ready && !passed) { toast('Finish the lessons first, or use I know this chapter.'); return; } chlStartCheck(k, false); });
+      col.append(ck); if (ready) nextEl = ck;
+    });
+    const draw = () => cols.forEach(chlDrawTrail);
+    requestAnimationFrame(draw); setTimeout(draw, 250);
+    try { if (window.ResizeObserver) { let lw = 0; const ro = new ResizeObserver(() => { const nw = path.clientWidth; if (nw && nw !== lw) { lw = nw; draw(); } }); ro.observe(path); } } catch (e) {}
+    if (scrollToNext && nextEl) setTimeout(() => { try { nextEl.scrollIntoView({ block: 'center' }); } catch (e) {} }, 50);
+    FX.enter(w, { y: 6 });
+  }
+
+  /* ---- the player (lessons and checks use the same one) */
+  function chlStartLesson(k, j) {
+    const c = LEARN_COURSE[k], l = c.lessons[j], n = chlLessons().find(x => x.l.id === l.id).n;
+    chlIntro({ kind: 'lesson', k: k, j: j, title: 'Lesson ' + n + ': ' + l.title, sub: l.blurb, steps: l.steps, id: l.id, btn: 'Start' });
+  }
+  function chlPickCheck(k) {
+    const pool = LEARN_CHECKS[LEARN_COURSE[k].id], key = LEARN_COURSE[k].id; let seen = (CHL.seen[key] || []).filter(i => i < pool.length);
+    let rest = pool.map((q, i) => i).filter(i => seen.indexOf(i) < 0);
+    if (rest.length < 5) { const prev = CHL.last[key] || []; seen = []; rest = pool.map((q, i) => i).filter(i => prev.indexOf(i) < 0); if (rest.length < 5) rest = pool.map((q, i) => i); }
+    const chosen = chlShuffle(rest).slice(0, 5); seen = seen.concat(chosen); CHL.seen[key] = seen; CHL.last[key] = chosen;
+    try { localStorage.setItem('chl.seen', JSON.stringify(CHL.seen)); } catch (e) {}
+    return chosen.map(i => pool[i]);
+  }
+  function chlStartCheck(k, skip) {
+    const c = LEARN_COURSE[k];
+    chlIntro({ kind: 'check', k: k, title: 'Chapter ' + (k + 1) + ' check', sub: skip ? 'Pass this check to skip the chapter: ' + c.title : c.title, steps: chlPickCheck(k), id: c.id, btn: 'Start the check', note: '5 questions. Get 4 right to pass. You get different questions each time.' });
+  }
+  function chlMakeCoach(size) { const id = chlCoach(), a = chsH('div', 'lrn-av'); a.append(CoachArt.create(id, size || 84, 'idle', { still: chcStill() })); return { id: id, el: a, art: a.firstChild }; }
+  function chlIntro(spec) {
+    const S = CHS.lrn; if (!S) return; const w = S.w; w.innerHTML = ''; S.run = null;
+    const x = chsH('div', 'lrn-intro'); const co = chlMakeCoach(120); const c = chsH('div', 'chs-card lrn-icard');
+    c.append(co.el, chsH('div', 'lrn-it', chsEsc(spec.title)), chsH('div', 'lrn-is', chsEsc(spec.sub || '')), chsH('div', 'lrn-ib', chsEsc(chlPick(co.id, 'hi'))));
+    if (spec.note) c.append(chsH('div', 'lrn-in', spec.note));
+    const row = chsH('div', 'lrn-irow'); row.append(chsBtn('Back', '', () => chlPath()), chsBtn(spec.btn, 'g lrn-go', () => chlRun(spec))); c.append(row); x.append(c); w.append(x); chcSay(co.art, 'happy'); FX.enter(c, { y: 8 });
+  }
+
+  function chlRun(spec) {
+    const S = CHS.lrn; if (!S) return; const w = S.w; w.innerHTML = '';
+    const R = { spec: spec, i: 0, right: 0, wrong: 0, B: null, co: chlMakeCoach(84), tok: 0 }; S.run = R;
+    const top = chsH('div', 'lrn-top'); const x = chsH('button', 'lrn-x', chlIcon.x); x.type = 'button'; x.title = 'Leave'; x.addEventListener('click', () => { if (R.i > 0 && R.i < spec.steps.length && !confirm('Leave this ' + (spec.kind === 'check' ? 'check' : 'lesson') + '? You will start it again from the beginning.')) return; chlPath(); });
+    R.bar = chsH('div', 'lrn-pb', '<i></i>'); R.cnt = chsH('span', 'lrn-cnt'); top.append(x, R.bar, R.cnt); w.append(top);
+    const stage = chsH('div', 'lrn-stage nob'); R.stage = stage; w.append(stage);
+    R.bw = chsH('div', 'lrn-bw'); R.side = chsH('div', 'lrn-side'); stage.append(R.bw, R.side);
+    const crow = chsH('div', 'lrn-crow'); R.bub = chsH('div', 'lrn-bub'); crow.append(R.co.el, R.bub); R.body = chsH('div', 'lrn-body'); R.fb = chsH('div', 'lrn-fb'); R.act = chsH('div', 'lrn-act'); R.side.append(crow, R.body, R.fb, R.act);
+    chlStep(R);
+  }
+  function chlBoardOn(R, fen) {
+    if (!R.B) { R.B = chsMakeBoard({ flipped: false }); R.bw.append(R.B.el); R.B.el.addEventListener('pointerdown', e => { if (!R.tap || e.button === 2) return; const sq = R.B.sqAt(e.clientX, e.clientY); if (sq >= 0) R.tap(sq); }); }
+    R.stage.classList.remove('nob'); if (fen) { R.B.setFen(fen); } R.B.setHl([]); R.B.setDots([]); R.B.setArrows([]);
+    if (R.B.flipped) R.B.flip(false);
+  }
+  function chlDecor(R, st) {
+    const B = R.B; if (!B) return; const hl = (st.hl || []).map(n => ({ sq: chlSq(n), cls: 'last' })); B.setHl(hl);
+    B.setArrows((st.arrows || []).map(a => ({ from: chlSq(a[0]), to: chlSq(a[1]), color: '#81b64c' })));
+    if (st.show) { const pos = ChessRules.fromFen(B.fenNow), s = chlSq(st.show); B.setDots(pos.moves().filter(m => m.from === s).filter((m, i, a) => !m.promo || m.promo === 'q').map(m => ({ sq: m.to, cap: !!m.cap }))); } else B.setDots([]);
+  }
+  function chlSay(R, mood, line) { chcSay(R.co.art, mood); if (line != null) { R.bub.textContent = ''; R.bub.append(chsH('div', 'lrn-bt', line)); FX.anim(R.bub, [{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 160 }); } }
+  function chlFeed(R, good, text) {
+    R.body.querySelectorAll('.lrn-hint').forEach(x => x.remove()); R.fb.className = 'lrn-fb ' + (good ? 'good' : 'bad'); R.fb.innerHTML = ''; R.fb.append(chsH('b', null, chsEsc(chlPick(R.co.id, good ? 'right' : 'wrong'))), chsH('span', null, chsEsc(text || '')));
+    FX.anim(R.fb, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 180 }); chcSay(R.co.art, good ? 'cheer' : 'oops'); try { FX.play(good ? 'great' : 'illegal'); } catch (e) {}
+  }
+  function chlNextBtn(R, label) { R.act.innerHTML = ''; const b = chsBtn(label || 'Continue', 'g lrn-go', () => { R.i++; chlStep(R); }); R.act.append(b); try { b.focus({ preventScroll: true }); } catch (e) {} return b; }
+
+  function chlStep(R) {
+    const spec = R.spec, tot = spec.steps.length;
+    R.tap = null; R.body.innerHTML = ''; R.fb.className = 'lrn-fb'; R.fb.innerHTML = ''; R.act.innerHTML = '';
+    R.bar.firstChild.style.width = Math.round(R.i / tot * 100) + '%'; R.cnt.textContent = Math.min(R.i + 1, tot) + ' / ' + tot;
+    if (R.i >= tot) { chlFinish(R); return; }
+    const st = spec.steps[R.i], isCheck = spec.kind === 'check';
+    if (st.fen !== undefined && st.fen !== null) chlBoardOn(R, st.fen); else if (R.B) { if (isCheck) R.stage.classList.add('nob'); else R.stage.classList.remove('nob'); }
+    if (R.B) chlDecor(R, st);
+    if (st.t === 'say') {
+      chlSay(R, 'idle', st.text); const b = chlNextBtn(R, R.i === tot - 1 ? 'Finish' : 'Continue'); return void b;
+    }
+    if (st.t === 'quiz') {
+      chlSay(R, 'think', st.q); const opts = chlShuffle(st.opts.map((t, i) => ({ t: t, ok: i === st.a }))); let locked = false;
+      opts.forEach(o => {
+        const b = chsH('button', 'lrn-opt', chsEsc(o.t)); b.type = 'button';
+        b.addEventListener('click', () => {
+          if (locked || b.disabled) return;
+          if (o.ok) { locked = true; b.classList.add('ok'); R.body.querySelectorAll('.lrn-opt').forEach(x => x.disabled = true); R.right += isCheck && !R.missed ? 1 : 0; chlFeed(R, true, st.why); chlNextBtn(R); }
+          else if (isCheck) { locked = true; b.classList.add('no'); R.wrong++; R.body.querySelectorAll('.lrn-opt').forEach((x, i) => { x.disabled = true; if (opts[i].ok) x.classList.add('ok'); }); chlFeed(R, false, st.why); chlNextBtn(R); }
+          else { b.classList.add('no'); b.disabled = true; chlFeed(R, false, 'Not that one. Have another look.'); }
+        });
+        R.body.append(b);
+      }); R.missed = false; return;
+    }
+    if (st.t === 'pick') { chlPickStep(R, st, isCheck); return; }
+    if (st.t === 'move') { chlMoveStep(R, st, isCheck); return; }
+  }
+  function chlPickStep(R, st, isCheck) {
+    const B = R.B, pos = ChessRules.fromFen(B.fenNow);
+    const ans = (st.from ? pos.moves().filter(m => ChessRules.sqName(m.from) === st.from).map(m => ChessRules.sqName(m.to)) : st.ans).map(chlSq).filter((v, i, a) => a.indexOf(v) === i);
+    const single = ans.length === 1; chlSay(R, 'think', st.q); const marked = new Set(); let done = false;
+    const paint = () => B.setHl(Array.from(marked).map(s => ({ sq: s, cls: 'sel' })));
+    let chk = null;
+    const finish = () => {
+      done = true; R.tap = null; const miss = ans.filter(s => !marked.has(s)), extra = Array.from(marked).filter(s => ans.indexOf(s) < 0);
+      if (!miss.length && !extra.length) { B.setHl(ans.map(s => ({ sq: s, cls: 'last' }))); chlFeed(R, true, st.why); if (isCheck) R.right++; chlNextBtn(R); return; }
+      if (isCheck) { R.wrong++; B.setDots(ans.map(s => ({ sq: s, cap: false }))); B.setHl(extra.map(s => ({ sq: s, cls: 'check' }))); chlFeed(R, false, st.why); chlNextBtn(R); return; }
+      const msg = single ? 'That is not the right square. Have another look.' : (extra.length ? 'Some of those squares are not possible' + (miss.length ? ', and you missed ' + miss.length + '.' : '.') : 'You are missing ' + miss.length + ' more square' + (miss.length > 1 ? 's' : '') + '.');
+      chlFeed(R, false, msg + ' Try again.'); B.setHl(extra.map(s => ({ sq: s, cls: 'check' }))); marked.clear(); done = false;
+      setTimeout(() => { if (!done) paint(); }, 900); R.tap = tap;
+    };
+    const tap = sq => { if (done) return; if (single) { marked.clear(); marked.add(sq); paint(); finish(); return; } if (marked.has(sq)) marked.delete(sq); else marked.add(sq); paint(); if (chk) chk.disabled = marked.size === 0; try { FX.play('premove'); } catch (e) {} };
+    R.tap = tap;
+    if (!single) { chk = chsBtn('Check', 'g lrn-go', () => { if (!marked.size) return; finish(); }); chk.disabled = true; R.act.append(chk); R.body.append(chsH('div', 'lrn-hint', 'Tap the squares, then press Check.')); }
+    else R.body.append(chsH('div', 'lrn-hint', 'Tap a square on the board.'));
+  }
+  function chlMoveStep(R, st, isCheck) {
+    const B = R.B; let pos = ChessRules.fromFen(B.fenNow), sel = -1, busy = false, targets = [];
+    chlSay(R, 'think', st.q);
+    const okMove = m => { if (st.mate) { const q = pos.clone(); q.play(m); return q.status().why === 'checkmate'; } if (st.ok === 'any') return true; if (st.ok === 'cap') return !!m.cap; return st.ok.indexOf(pos.uci(m)) >= 0; };
+    const clearSel = () => { sel = -1; targets = []; B.setDots([]); B.setHl([]); };
+    const play = m => {
+      busy = true; R.tap = null; const after = pos.clone(); after.play(m); const fenAfter = after.fen();
+      if (okMove(m)) {
+        B.setDots([]); B.setHl([]); B.move(m, fenAfter, true); try { FX.play(chsSoundFor(m, after)); } catch (e) {}
+        const end = () => { if (isCheck) R.right++; chlFeed(R, true, st.right || 'Well done.'); chlNextBtn(R); };
+        if (st.reply) { const rm = after.fromUci(st.reply); setTimeout(() => { if (rm) { const a2 = after.clone(); a2.play(rm); B.move(rm, a2.fen(), true); try { FX.play(chsSoundFor(rm, a2)); } catch (e) {} } end(); }, 650); } else setTimeout(end, 350);
+      } else {
+        clearSel(); const stale = after.status().why === 'stalemate';
+        const msg = stale ? 'That is stalemate! The other side has no legal move and is not in check, so the game is a draw.' : (st.wrong || 'That is a legal move, but not the one we are looking for.');
+        if (isCheck) { R.wrong++; const best = Array.isArray(st.ok) ? pos.fromUci(st.ok[0]) : null; if (best) B.setArrows([{ from: best.from, to: best.to, color: '#81b64c' }]); chlFeed(R, false, msg); chlNextBtn(R); }
+        else { chlFeed(R, false, msg + ' Try again.'); busy = false; R.tap = tap; }
+      }
+    };
+    const promoPick = (cands) => {
+      busy = true; R.tap = null; R.body.innerHTML = ''; R.body.append(chsH('div', 'lrn-hint', 'Choose the piece your pawn becomes.'));
+      const row = chsH('div', 'lrn-prom'); const white = pos.turn === 'w';
+      ['q', 'r', 'b', 'n'].forEach(k => { const m = cands.find(x => x.promo === k); if (!m) return; const b = chsH('button', null, '<img src="' + CH_SVG[(white ? 'w' : 'b') + k.toUpperCase()] + '">'); b.type = 'button'; b.addEventListener('click', () => { R.body.innerHTML = ''; play(m); }); row.append(b); });
+      R.body.append(row);
+    };
+    const tap = sq => {
+      if (busy) return;
+      if (sel >= 0 && targets.some(t => t.to === sq)) { const c = targets.filter(t => t.to === sq); if (c.length > 1 && c[0].promo) promoPick(c); else play(c[0]); return; }
+      const pc = pos.b[sq]; if (pc && (pc === pc.toUpperCase()) === (pos.turn === 'w')) { sel = sq; targets = pos.moves().filter(m => m.from === sq); B.setHl([{ sq: sq, cls: 'sel' }]); B.setDots(targets.filter((m, i, a) => a.findIndex(y => y.to === m.to) === i).map(m => ({ sq: m.to, cap: !!m.cap }))); }
+      else clearSel();
+    };
+    R.tap = tap; R.body.append(chsH('div', 'lrn-hint', 'Tap a piece, then tap where it goes.'));
+  }
+
+  function chlFinish(R) {
+    const spec = R.spec, S = CHS.lrn; R.tap = null; R.bar.firstChild.style.width = '100%';
+    const w = S.w; w.innerHTML = ''; const x = chsH('div', 'lrn-intro'), c = chsH('div', 'chs-card lrn-icard'), co = chlMakeCoach(120);
+    let pass = true, line = '', title = '', sub = '';
+    if (spec.kind === 'check') { pass = R.right >= 4; title = pass ? 'Chapter check passed!' : 'Not this time'; sub = R.right + ' of ' + spec.steps.length + ' correct'; line = chlPick(co.id, pass ? 'pass' : 'fail'); }
+    else { title = 'Lesson complete!'; sub = spec.title; line = chlPick(co.id, 'done'); }
+    c.append(co.el, chsH('div', 'lrn-it', title), chsH('div', 'lrn-is', chsEsc(sub)), chsH('div', 'lrn-ib', chsEsc(line))); x.append(c); w.append(x);
+    chcSay(co.art, pass ? 'cheer' : 'sad'); try { FX.play(pass ? 'win' : 'lose'); } catch (e) {} FX.enter(c, { y: 8 });
+    const row = chsH('div', 'lrn-irow'); c.append(row);
+    if (!pass) { row.append(chsBtn('Back to the path', '', () => chlPath(true)), chsBtn('Try again with new questions', 'g lrn-go', () => chlStartCheck(spec.k, false))); return; }
+    const cont = chsBtn('Continue', 'g lrn-go', () => {
+      cont.disabled = true; const req = spec.kind === 'check' ? { chapter: spec.id, day: chlDay() } : { lesson: spec.id, day: chlDay() };
+      api('chessLearnSave', req).then(r => { if (r && r.ok && r.learn) { CHL.data = r.learn; chlPath(true); } else { cont.disabled = false; toast('Could not save your progress. Check your connection and try again.'); } }).catch(() => { cont.disabled = false; toast('Could not save your progress. Check your connection and try again.'); });
+    });
+    row.append(cont);
   }
 
 /*CHESSUI_END*/
@@ -15426,6 +16323,17 @@ function faceVals(co, mood, px, anim, tick, still) {
       opp: ["Brian is sniffing around their move:", "Aha, a clue about their move:", "Let us inspect the suspect move, partner:"]
     }
   };
+  /** One line from the coach to open the Improve tab ("" for Plain). */
+  const COACH_IMPROVE = {
+    0: [],
+    1: ["Let us see how we can get even better together!", "You did great! Here are some ideas to help you grow!", "Ooh, I have some tips for you!"],
+    2: ["Listen up, recruit! Here is how you get stronger!", "Training report! Pay attention!", "Here is what to drill next, soldier!"],
+    3: ["Let us review what this game can teach us.", "A few observations for your improvement.", "Let us study the lessons in this game."],
+    4: ["Okay chat, here is how we level up!", "Let me break down what to work on!", "Alright, here is the plan to get better!"],
+    5: ["Hark! Here is how thou canst grow in skill!", "Noble friend, here is thy path to glory!", "Listen well, and thou shalt improve!"],
+    6: ["Brian and I examined the case file! Here is how to crack the next one!", "Great Scott, partner, Brian has tips for you!", "Elementary! Brian and I have a few suggestions!"]
+  };
+  function coachImprove(id, seed) { return coachPick(COACH_IMPROVE[id] || [], 'imp' + seed + id); }
   /** The lead-in for a Why? answer ("" for Plain). kind: bad | good | opp. */
   function coachWhy(id, kind, seed) { const v = COACH_WHY[id] || COACH_WHY[0]; return coachPick(v[kind], String(seed) + kind + id); }
   /** Which mood a move rating puts the coach in. */
@@ -15922,8 +16830,14 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-22-a';
+  const BUILD = '2026-12-22-b';
   const CHANGELOG = [
+    { id: '2026-12-22-b', ts: '2026-12-22T03:00:00-05:00', title: 'Learn chess, the Improve tab, and the analysis board', items: [
+      'New: Learn chess. Open the Chess tab and pick Learn chess for a step by step course of 25 short lessons in 5 chapters, taught by the coach you picked (Inspector Gambit teaches with Brian). Lessons open in order, and each chapter ends with a 5 question check. Get 4 right to pass. Retries ask different questions.',
+      'Already know a chapter? Press I know this chapter and pass its check to skip ahead.',
+      'Your lessons and your daily streak are saved to your account, so they follow you to any device.',
+      'New: Improve tab in the game review. It shows how you did in the opening, middlegame and endgame, checks your opening, and picks the habits most worth working on, in your coach voice.',
+      'New: analysis board in the review. Move any piece for either side from any position to see what could have happened. Undo, Reset, or press Back to game. Best move checks the position with the engine only when you ask. It never changes your ratings.' ] },
     { id: '2026-12-22-a', ts: '2026-12-22T01:30:00-05:00', title: 'Gambit new look, material count, and a coach that explains', items: [
       'Inspector Gambit has a new look: a slimmer face, wavy hair, a new nose and a hat that covers his head.',
       'New: material count. Next to the pieces a player has taken it shows how far ahead they are, like +3. It works against the computer and coaches, with a friend, and in the game review.',
