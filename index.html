@@ -52,6 +52,7 @@
 <!-- BUILDA2_PATCHED -->
 <!-- BUILDA3_PATCHED -->
 <!-- BUILDA4_PATCHED -->
+<!-- BUILDA5_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -59,7 +60,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-23-b">
+  <meta name="build" content="2026-12-23-c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -684,6 +685,11 @@
     .gx2 { margin-top: 10px; }
     .gchat { border: 1px solid var(--border); border-radius: 8px; background: var(--input); overflow: hidden; }
     .gchatlog { max-height: 96px; overflow-y: auto; padding: 6px 9px; font-size: 12.5px; line-height: 1.45; }
+    .ppill.watching { background: #3b82f6; color: #fff; }
+    button.ppill.sptog { border: 0; cursor: pointer; font-family: inherit; background: color-mix(in srgb, #3ba55d 28%, transparent); color: #6fd38a; transition: filter .15s; } button.ppill.sptog:hover { filter: brightness(1.2); } button.ppill.sptog:disabled { opacity: .6; cursor: default; }
+    button.ppill.sptog.off { background: color-mix(in srgb, #ed4245 24%, transparent); color: #ff8a8c; }
+    .frwatch { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; } .frw { display: flex; align-items: center; gap: 8px; font-size: 13px; } .frw span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gchath { padding: 5px 9px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
     .gchatl b { font-weight: 600; } .gchatempty { color: var(--muted); }
     .gchatrow { display: flex; gap: 6px; padding: 5px; border-top: 1px solid var(--border); }
     .gchatrow input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); padding: 3px 6px; font: inherit; font-size: 13px; }
@@ -2598,6 +2604,8 @@
     .lbstage .gcard.poolcard { max-width: 920px; }
     .lbstage .gcard .ghead { font-size: 14.5px; }
     .lbstage .gx2 { margin-top: 14px; }
+    .lbtt { display: flex; gap: 4px; padding: 6px 8px 0; } .lbttb { flex: 1; border: 0; border-radius: 8px 8px 0 0; padding: 7px 8px; font: 700 12px inherit; font-family: inherit; cursor: pointer; background: transparent; color: var(--muted); border-bottom: 2px solid transparent; } .lbttb.on { color: var(--text); border-bottom-color: var(--accent); }
+    .lbtcsl { padding: 5px 12px; font-size: 13px; line-height: 1.45; word-break: break-word; } .lbtcsl b { font-weight: 700; }
     .lbstage .gchat { display: none; }   /* the table chat panel replaces the small chat inside the card */
     /* ---- restyled game screens ---- */
     .lbstage .tttwrap { width: 330px; }
@@ -4069,6 +4077,31 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     .chal-b:hover { filter: brightness(1.08); } .chal-b:disabled { opacity: .55; cursor: default; }
     .chal.res { border-color: rgba(255,255,255,.12); background: linear-gradient(180deg, #2a2d33, #23252a); } .chal.res .chal-eye { color: #9aa0aa; }
     @media (prefers-reduced-motion: reduce) { .chf .chs-brow, .lbplay .chal, .chal-ok, .lbplay.chalshow .lbright > :not(.chal), .chal-dots i { transition: none; animation: none; } }
+
+    /* the picture of the table while a challenge is open (every game except chess) */
+    .chalprev { width: min(470px, 100%); margin: 0 auto; padding: 16px 16px 14px; border-radius: 18px; background: linear-gradient(180deg, #2a2d33, #222428); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 14px; }
+    .cpv-top { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .cpv-pl { display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.08); color: #fff; font-size: 14px; }
+    .cpv-pl.wait { opacity: .6; border-style: dashed; animation: cpvw 1.6s ease-in-out infinite; }
+    @keyframes cpvw { 0%, 100% { opacity: .5; } 50% { opacity: .85; } }
+    .cpv-vs { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8d939e; font-weight: 800; }
+    .cpv-art { margin: 0 auto; transition: opacity .6s ease, filter .6s ease; opacity: .55; filter: saturate(.55); }
+    .cpv-rule { margin: 0; text-align: center; color: #9aa0aa; font-size: 12.5px; line-height: 1.45; }
+    .chalprev.st-declined, .chalprev.st-cancelled, .chalprev.st-expired { opacity: .6; }
+    .cpv-ttt { display: grid; grid-template-columns: repeat(3, 76px); gap: 6px; } .cpv-ttt i { height: 76px; border-radius: 10px; background: #1d1f24; display: grid; place-items: center; font: 800 34px/1 inherit; font-style: normal; color: #35e1ff; } .cpv-ttt i.o { color: #ff3fa4; }
+    .cpv-c4 { display: grid; grid-template-columns: repeat(7, 40px); gap: 6px; padding: 10px; border-radius: 14px; background: #2b55c7; } .cpv-c4 i { height: 40px; border-radius: 50%; background: #17203b; } .cpv-c4 i.r { background: #e5484d; } .cpv-c4 i.y { background: #f3c93a; }
+    .cpv-rps { display: flex; gap: 12px; } .cpv-tile { width: 100px; height: 108px; border-radius: 14px; background: #1d1f24; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #fff; } .cpv-tile b { font-size: 34px; color: #8db9ff; } .cpv-tile span { font-size: 12px; color: #aeb2ba; }
+    .cpv-bs { display: flex; gap: 18px; } .cpv-bsw { text-align: center; } .cpv-bsw small { display: block; margin-top: 6px; color: #9aa0aa; font-size: 11.5px; }
+    .cpv-bsg { display: grid; grid-template-columns: repeat(7, 22px); gap: 3px; padding: 7px; border-radius: 10px; background: #14304d; } .cpv-bsg i { height: 22px; border-radius: 4px; background: rgba(120,180,255,.13); } .cpv-bsg i.sh { background: #7e93ad; }
+    .cpv-ck { display: grid; grid-template-columns: repeat(8, 38px); border-radius: 8px; overflow: hidden; } .cpv-ck i { height: 38px; background: #e8d5b0; position: relative; } .cpv-ck i.d { background: #7a4a2a; }
+    .cpv-ck i.pr:after, .cpv-ck i.pw:after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #d8433f; box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); } .cpv-ck i.pw:after { background: #f1ece0; }
+    .cpv-felt { position: relative; width: 330px; height: 176px; border-radius: 16px; background: radial-gradient(ellipse at 50% 40%, #2c8a55, #1d6c40); border: 8px solid #5a3a22; } .cpv-felt i { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; box-shadow: inset -2px -3px 0 rgba(0,0,0,.25); } .cpv-felt i.cue { left: 22%; top: 50%; background: #f4f1e8; }
+    .cpv-tile + b { display: none; }
+    /* when the game starts, the table comes up out of the dim */
+    .lbplay.chalgo .lbstage .gb > :not(.chf) { animation: chalup .7s ease both; }
+    @keyframes chalup { from { opacity: .4; filter: saturate(.5); } to { opacity: 1; filter: none; } }
+    @media (max-width: 760px) { .cpv-ttt { grid-template-columns: repeat(3, 62px); } .cpv-ttt i { height: 62px; } .cpv-c4 { grid-template-columns: repeat(7, 32px); } .cpv-c4 i { height: 32px; } .cpv-ck { grid-template-columns: repeat(8, 30px); } .cpv-ck i { height: 30px; } .cpv-felt { width: 270px; height: 146px; } .cpv-bsg { grid-template-columns: repeat(7, 18px); } .cpv-bsg i { height: 18px; } }
+    @media (prefers-reduced-motion: reduce) { .cpv-art, .cpv-pl.wait, .lbplay.chalgo .lbstage .gb > :not(.chf) { animation: none; transition: none; } }
 /*CHALCSS_END*/
   </style>
 </head>
@@ -5605,10 +5638,10 @@ var POOL = (function () {
     }
     wrap.append(board, gh('i', 'c4foot l'), gh('i', 'c4foot r')); return wrap;
   }
-  const INVITE_MS = 120000;
+  const INVITE_MS = 120000, REMATCH_MS = 120000;
   const GAME_ERR = { not_your_turn: "It's not your turn.", bad_move: "That move isn't allowed.", column_full: 'That column is full.', already_picked: "You've already picked.", bad_word: 'Use 3 to 16 letters, A to Z only.',
     not_yours: "That isn't yours to play.", spectator: "You're watching this one. Challenge someone to play.", muted: "You're muted.", gone: 'That game was removed.', place_cue: 'Place the cue ball first.', bad_cue: "The cue ball can't go there.",
-    not_playing: 'This game is over.', game_over: 'This game has ended.', already_answered: 'Already answered.', bad_layout: "That fleet layout isn't valid.", already: "You're already ready.", not_ready: 'Both players need to be ready first.' };
+    not_playing: 'This game is over.', no_spectators: 'The players turned spectators off.', game_over: 'This game has ended.', already_answered: 'Already answered.', bad_layout: "That fleet layout isn't valid.", already: "You're already ready.", not_ready: 'Both players need to be ready first.' };
   const GAME_CMD_ERR = { slow: 'Slow down a little.', use_lobby: 'Challenges start from the Games tab now. Open a game there and pick who to play.', no_target: "I couldn't find that person. Pick a name from the list.", no_game: 'Pick a game: tictactoe, connect4, rps, hangman, pool, battleship, uno or gofish.', self: "You can't challenge yourself.", not_owner: 'Only the owner can do that.', confirm_needed: 'Please confirm to reset.', unknown: 'Unknown command. Type / to see them.', muted: "You're muted." };
   function gameOf(m) {
     const gb = m ? markBody(m.text, 'G') : null; if (gb === null) return null;
@@ -5699,14 +5732,15 @@ var POOL = (function () {
       c.el.classList.toggle('note', g.t === 'note'); c.el.classList.toggle('poolcard', g.t === 'pool');
       c.buildHead(g, view);
       if (g.mp && view === 'game' && g.st === 'play' && myIdx(g) >= 0) mpWantView(c, g);
-      if (view === 'game' && g.t === 'pool') {
+      const chalPrev = !!c.chalOn && g.t !== 'ch' && chalOk(g) && (view !== 'game' || g.st === 'declined' || g.st === 'cancelled' || g.st === 'expired');   /* the challenge screen's picture of the table (challenge_ui.js) */
+      if (view === 'game' && g.t === 'pool' && !chalPrev) {
         if (c.kind !== 'pool') { c.gb.innerHTML = ''; c.pool = PoolView(c); c.gb.append(c.pool.el); c.kind = 'pool'; if (c.onPool) c.onPool(c.pool); }
         c.pool.update(g);
       } else {
         if (c.pool) { c.pool.destroy(); c.pool = null; }
         c.kind = view; c.gb.innerHTML = '';
         if (view === 'open' || view === 'closed') mpBuildOpen(c, g, view);
-        else if (view !== 'game') c.buildInvite(g, view);
+        else if (view !== 'game' || chalPrev) c.buildInvite(g, view);
         else if (RENDER[g.t]) RENDER[g.t](c.gb, g, c);
       }
       c.el.classList.toggle('pview', c.kind === 'pool');   /* the Pool screen has its own header, so the plain card header is hidden */
@@ -5728,6 +5762,7 @@ var POOL = (function () {
       if (c.m.to === me.uid && g.st !== 'play') { const x = gh('button', 'gx', '✕'); x.type = 'button'; x.title = 'Dismiss'; x.addEventListener('click', ev => { ev.stopPropagation(); c.dismiss(); }); c.head.append(x); }
     };
     c.buildInvite = function (g, view) {
+      if (c.chalOn && g.t !== 'ch' && chalOk(g)) { chalPreview(c.gb, g); return; }
       if (g.t === 'ch' && c.el.classList.contains('fr') && RENDER.ch) { RENDER.ch(c.gb, g, c); return; }   /* the full chess screen: the real board, dimmed, with the challenge card beside it (challenge_ui.js) */
       const pi = myIdx(g), wrap = gh('div', 'inv');
       const t = gh('div'); t.append(gh('b', null, g.p[0].n), ' challenged ', gh('b', null, g.p[1].n), ' to ' + (GAME_NAME[g.t] || 'a game') + (g.rk ? ' — ranked, so it counts on the leaderboard.' : '.') + (g.t === 'ch' ? ' Clock: ' + (g.tcn && CHF_TC[g.tcn] ? CHF_TC[g.tcn] : 'none') + '.' : ''));
@@ -5775,10 +5810,20 @@ var POOL = (function () {
       }
       if (g.st === 'done' && pi >= 0 && g.mp) c.gf.append(gbtn('Play again', 'pri sm', () => gameAct(c, 'again')), gh('small', null, 'Back to an open table with the same players. The host presses Start.'));
       if (g.st === 'done' && pi >= 0 && !g.mp && !g.cx && g.p && g.p.length === 2 && !isSolo(g)) {
-        const rm = g.rm, other = g.p[1 - pi] && g.p[1 - pi].n || 'them', fresh = rm && Date.now() - rm.ts < 60000;
+        if (g.t === 'ch' && typeof lbCmd === 'function') {   /* chess starts a fresh challenge with the same clock and type, and the colours swap */
+          const oth = g.p[1 - pi] && g.p[1 - pi].n || '';
+          c.gf.append(gbtn('Rematch', 'pri sm', b => { b.disabled = true; lbCmd('/challenge @' + oth + ' chess' + (g.zn !== undefined ? ' 960' : g.rk ? ' ranked' : '') + (g.tcn ? ' ' + g.tcn : '') + (pi === 0 ? ' swap' : ''), () => {}); }));
+          return;
+        }
+        const rm = g.rm, other = g.p[1 - pi] && g.p[1 - pi].n || 'them', fresh = rm && Date.now() - rm.ts < REMATCH_MS;
         if (fresh && rm.u !== me.uid) c.gf.append(gh('small', 'grm', other + ' wants a rematch'), gbtn('Accept rematch', 'pri sm', () => gameAct(c, 'rematch')));
         else if (fresh) c.gf.append(gbtn('Waiting for ' + other + '…', 'sm', () => gameAct(c, 'rematch')));
         else c.gf.append(gbtn('Rematch', 'pri sm', () => gameAct(c, 'rematch')));
+        if (fresh) {   /* the request runs out on its own after two minutes; say how long is left, and put the plain Rematch button back when it does */
+          const tm = gh('small', 'grm exp'); c.gf.append(tm);
+          const tick = () => { const left = REMATCH_MS - (Date.now() - rm.ts); if (left <= 0) { clearInterval(iv); c.sig = ''; try { c.update(c.m); } catch (e) {} return; } tm.textContent = ' · open for ' + Math.floor(left / 60000) + ':' + String(Math.floor(left / 1000) % 60).padStart(2, '0'); };
+          const iv = setInterval(() => { if (!tm.isConnected) { clearInterval(iv); return; } tick(); }, 1000); tick();
+        }
       }
       if (priv && g.st === 'play') c.gf.append(gbtn('Close', 'sm', () => c.dismiss()));
       if (priv && g.st === 'done') c.gf.append(gbtn('Dismiss', 'sm', () => c.dismiss()));
@@ -6680,11 +6725,11 @@ var POOL = (function () {
       return r;
     }).catch(() => null);
   }
-  function watchable(c, g, view) { return view === 'game' && g.t !== 'note' && !c.m.to && g.p && (g.st === 'play' || g.st === 'done') && (g.mp || (g.p.length === 2 && g.p[1].u !== 'dealer')); }
+  function watchable(c, g, view) { return view === 'game' && g.t !== 'note' && !c.m.to && g.p && (g.st === 'play' || g.st === 'done') && (g.mp || (g.p.length === 2 && g.p[1].u !== 'dealer')) && !(g.ns && myIdx(g) < 0); }
   function spectateUpdate(c, g, view) {
     const ok = watchable(c, g, view), pi = myIdx(g);
     c.head.querySelectorAll('.gwatch').forEach(n => n.remove());
-    if (!ok) { c.cx.innerHTML = ''; c.chatBox = null; c.watching = false; return; }
+    if (!ok) { if (c.watching && g.ns && pi < 0) toast('The players turned spectators off.'); c.cx.innerHTML = ''; c.chatBox = null; c.watching = false; return; }
     if (watchWanted === c.id && pi < 0 && g.st === 'play') { watchWanted = 0; c.watching = true; setTimeout(() => quietAct(c, 'watch'), 0); }
     const n = Object.keys(g.sp || {}).length + (pi < 0 && c.watching && !(g.sp && g.sp[me.uid]) ? 1 : 0);
     if (n > 0) { const w = gh('span', 'gchip gwatch', '👁 ' + n + ' watching'); const sp = c.head.querySelector('.gsp'); c.head.insertBefore(w, sp); }
@@ -6692,20 +6737,20 @@ var POOL = (function () {
       const b = gbtn(c.watching ? 'Stop watching' : 'Watch', c.watching ? 'sm' : 'sm pri', () => { c.watching = !c.watching; if (c.watching) quietAct(c, 'watch'); c.sig = ''; c.update(c.m); });
       c.gf.append(b);
     }
-    const showChat = pi >= 0 || c.watching;
+    const showChat = !c.chalOn && (pi >= 0 || c.watching);   /* on the lobby game screen the chats live in the right-hand column (lbTableChat) */
     if (!showChat) { c.cx.style.display = 'none'; return; }
     c.cx.style.display = '';
     if (!c.chatBox) {
-      const box = gh('div', 'gchat'), log = gh('div', 'gchatlog'), row = gh('form', 'gchatrow'), inp = gh('input'); inp.maxLength = 120; inp.placeholder = pi >= 0 ? 'Say something to the table…' : 'Chat with the table…'; inp.autocomplete = 'off';
+      const box = gh('div', 'gchat'), log = gh('div', 'gchatlog'), row = gh('form', 'gchatrow'), inp = gh('input'); inp.maxLength = 120; inp.placeholder = pi >= 0 ? 'Say something to the table…' : 'Chat with the other spectators…'; inp.autocomplete = 'off';
       const send = gh('button', 'gbtn sm', 'Send'); send.type = 'submit';
       row.append(inp, send);
       row.addEventListener('submit', ev => { ev.preventDefault(); ev.stopPropagation(); const t = inp.value.trim(); if (!t) return; inp.value = ''; quietAct(c, 'chat', { t: t }).then(r => { if (!r || !r.ok) { inp.value = t; toast(GAME_ERR[r && r.error] || 'Could not send that.'); } }); });
       ['keydown', 'keyup', 'keypress'].forEach(k => inp.addEventListener(k, ev => ev.stopPropagation()));
-      box.append(log, row); c.cx.innerHTML = ''; c.cx.append(box); c.chatBox = { log: log, sig: '' };
+      box.append(log, row); if (pi < 0) box.insertBefore(gh('div', 'gchath', 'Spectator chat · only watchers see this'), log); c.cx.innerHTML = ''; c.cx.append(box); c.chatBox = { log: log, sig: '' };
     }
     const endedNow = g.st !== 'play', inpEl = c.chatBox.log.parentNode.querySelector('input'), sbEl = c.chatBox.log.parentNode.querySelector('button');
-    if (inpEl) { inpEl.disabled = endedNow; if (sbEl) sbEl.disabled = endedNow; inpEl.placeholder = endedNow ? 'This game has ended' : (pi >= 0 ? 'Say something to the table…' : 'Chat with the table…'); }
-    const lines = g.ch || [], sig = lines.length + ':' + (lines.length ? lines[lines.length - 1].ts : 0);
+    if (inpEl) { inpEl.disabled = endedNow; if (sbEl) sbEl.disabled = endedNow; inpEl.placeholder = endedNow ? 'This game has ended' : (pi >= 0 ? 'Say something to the table…' : 'Chat with the other spectators…'); }
+    const lines = (g.ch || []).filter(l => !!l.w === (pi < 0)), sig = lines.length + ':' + (lines.length ? lines[lines.length - 1].ts : 0);
     if (sig !== c.chatBox.sig) {
       c.chatBox.sig = sig; const log = c.chatBox.log, stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 12; log.textContent = '';
       if (!lines.length) log.append(gh('div', 'gchatempty', 'No chat yet.'));
@@ -9694,6 +9739,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       if (pi === 1) { btn.textContent = 'Accept'; btn.classList.add('pri'); btn.addEventListener('click', () => { btn.disabled = true; api('gameAction', { id: x.m.id, act: 'accept', args: {} }).then(r => { if (r && r.ok) { x.m.text = r.text; x.m.edited = r.edited; LB.arrive = x.m.id; lbOpenPlay(x.m.id); } else toast(GAME_ERR[r && r.error] || 'Could not accept that.'); }); }); }
       else { btn.textContent = 'View'; btn.addEventListener('click', () => lbOpenPlay(x.m.id)); }
     } else if (pi >= 0) { btn.textContent = g.st === 'done' ? 'Open' : 'Play'; if (g.st === 'play') btn.classList.add('pri'); btn.addEventListener('click', () => lbOpenPlay(x.m.id)); }
+    else if (g.ns && g.st === 'play') { btn.textContent = 'Private'; btn.disabled = true; btn.title = 'The players turned spectators off'; }
     else { btn.textContent = 'Watch'; btn.classList.add('pri'); btn.addEventListener('click', () => lbOpenPlay(x.m.id, true)); }
     row.append(btn); return row;
   }
@@ -9841,13 +9887,27 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const box = el('aside', null, 'lbtchat' + (st.open ? ' open' : '')), head = el('button', null, 'lbtch'), cnt = el('span', '', 'lbtcn'), list = el('div', null, 'lbtcl'), foot = el('div', null, 'lbtcf');
     head.type = 'button'; head.append(el('b', 'Table chat'), cnt, el('i', '▾', 'lbtcc'));
     const ta = document.createElement('textarea'); ta.rows = 1; ta.maxLength = 300; ta.placeholder = 'Say something to the table';
-    const sb = el('button', 'Send', 'gbtn pri sm'); sb.type = 'button'; foot.append(ta, sb); box.append(head, list, foot);
+    const sb = el('button', 'Send', 'gbtn pri sm'); sb.type = 'button'; foot.append(ta, sb);
+    const tabs = el('div', null, 'lbtt'), tabSp = el('button', 'Spectators', 'lbttb on'), tabPl = el('button', 'Players', 'lbttb'); tabSp.type = 'button'; tabPl.type = 'button'; tabs.append(tabSp, tabPl); tabs.style.display = 'none';   /* watchers get two tabs: their own chat, and the players' chat to read */
+    st.tab = 'sp'; [[tabSp, 'sp'], [tabPl, 'pl']].forEach(t => t[0].addEventListener('click', () => { st.tab = t[1]; tabSp.classList.toggle('on', t[1] === 'sp'); tabPl.classList.toggle('on', t[1] === 'pl'); st.sig = ''; render(); }));
+    box.append(head, tabs, list, foot);
     const replies = () => { const all = new Map(st.fetched); msgs.forEach(x => { if (x.thread === root) all.set(x.id, x); }); return Array.from(all.values()).sort((a, b) => a.id - b.id); };
     function render() {
       const gmm = msgs.get(root) || m, gmx = gmm ? gameOf(gmm) : null, ended = !!(gmx && gmx.st === 'done');   /* the chat closes when the game ends, but stays readable */
-      if (ended !== !!st.ended) { st.ended = ended; ta.disabled = ended || !!st.busy; sb.disabled = ended || !!st.busy; ta.value = ended ? '' : ta.value; ta.placeholder = ended ? 'This game has ended' : 'Say something to the table'; foot.classList.toggle('ended', ended); }
+      const watcher = !!(gmx && !gmx.mp && gmx.p && gmx.p.length === 2 && myIdx(gmx) < 0), onSp = watcher && st.tab !== 'pl', lock = ended || (watcher && !onSp);
+      tabs.style.display = watcher ? '' : 'none';
+      const lk = lock + '|' + onSp + '|' + watcher;
+      if (lk !== st.lk) { st.lk = lk; st.ended = lock; st.watcher = watcher; st.onSp = onSp; ta.disabled = lock || !!st.busy; sb.disabled = lock || !!st.busy; ta.value = lock ? '' : ta.value; ta.placeholder = ended ? 'This game has ended' : watcher && !onSp ? 'Only the players can chat here' : onSp ? 'Chat with the other spectators' : 'Say something to the table'; foot.classList.toggle('ended', lock); }
+      if (onSp) {   /* the spectators' own chat: lines kept in the game, shown only to watchers */
+        const ls = (gmx.ch || []).filter(l => l.w), ssig = 'sp|' + ls.length + ':' + (ls.length ? ls[ls.length - 1].ts : 0) + '|' + st.open;
+        cnt.textContent = ''; if (ssig === st.sig) return; st.sig = ssig;
+        const bottom = list.scrollHeight - list.scrollTop - list.clientHeight < 50; list.innerHTML = '';
+        if (!ls.length) list.append(el('div', 'No spectator chat yet. Only people watching can see it.', 'lbtce'));
+        ls.forEach(l => { const d = el('div', null, 'lbtcsl'); d.append(el('b', l.n + ': '), document.createTextNode(l.t)); list.append(d); });
+        if (bottom || !ls.length) list.scrollTop = list.scrollHeight; return;
+      }
       const rs = replies(); st.total = rs.length;
-      const sig = rs.map(x => x.id + ':' + (x.edited || 0)).join(',') + '|' + st.open;
+      const sig = rs.map(x => x.id + ':' + (x.edited || 0)).join(',') + '|' + st.open + '|' + watcher;
       if (st.open) st.seen = rs.length;
       const fresh = Math.max(0, rs.length - st.seen); cnt.textContent = !st.open && fresh ? fresh + ' new' : ''; cnt.classList.toggle('on', !st.open && fresh > 0);
       if (sig === st.sig) return; st.sig = sig;
@@ -9859,10 +9919,17 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     head.addEventListener('click', () => { if (!lbNarrow()) return; st.open = !st.open; box.classList.toggle('open', st.open); render(); if (st.open) setTimeout(() => { list.scrollTop = list.scrollHeight; }, 0); });
     function send() {
       if (st.busy) return;   /* a slow reply used to let Enter and the Send button both fire, so the same message went out twice */
-      if (st.ended) { toast('This game has ended.'); return; }
+      if (st.ended) { toast(st.watcher ? 'Only the players can chat here. Use the Spectators tab.' : 'This game has ended.'); return; }
       const text = ta.value.trim(); if (!text) return; if (isMuted() || isLocked()) return; if (!S.name) { openSettings(true); return; }
       st.busy = true; ta.disabled = true; sb.disabled = true;
       const done = () => { st.busy = false; ta.disabled = !!st.ended; sb.disabled = !!st.ended; };
+      if (st.onSp) {
+        api('gameAction', { id: root, act: 'chat', args: { t: text } }).then(r => {
+          done(); if (!r || !r.ok) { toast((r && GAME_ERR[r.error]) || 'That message did not send.'); return; }
+          ta.value = ''; const mm = msgs.get(root); if (mm) { mm.text = r.text; mm.edited = r.edited; } st.sig = ''; render(); list.scrollTop = list.scrollHeight; ta.focus();
+        }).catch(() => { done(); toast('That message did not send.'); });
+        return;
+      }
       api('sendMessage', { name: S.name, text: text, channel: m.channel, thread: root, color: S.color, avatar: S.avatar }).then(r => {
         done();
         if (!r || !r.ok) { if (r && r.error === 'muted') { me.mutedUntil = r.until; updateComposer(); toast("You're muted."); } else if (r && r.error === 'slowmode') toast('Slowmode is on. Wait ' + r.wait + ' more second' + (r.wait === 1 ? '' : 's') + '.'); else toast((r && r.error === 'game_over' && 'This game has ended.') || (r && SEND_ERR[r.error]) || 'That message did not send.'); return; }
@@ -9877,6 +9944,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
   }
   function lbOpenPlay(id, watch) {
     const m = msgs.get(id); if (!m) { toast('That game has not loaded yet.'); return; }
+    { const gw = watch ? gameOf(m) : null; if (gw && gw.ns && myIdx(gw) < 0) { toast('The players turned spectators off for this game.'); return; } }
     if (LB.tab === 'chat') { LB.tab = 'lobby'; lbSync(); }
     lbCloseModal(); lbClosePlay(true);
     if (watch) watchWanted = id;
@@ -9896,11 +9964,12 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     let chalRef = null;
     if (fr) {   /* the panels first, then the table chat underneath */
       const right = el('div', null, 'lbright'); right.append(fr.panels); if (chat) right.append(chat.el); cols.append(right);
-      const chal = g0 && g0.t === 'ch' && typeof chalMake === 'function' ? chalMake(card, wrap, arriving) : null; if (chal) { right.insertBefore(chal.el, right.firstChild); chalRef = chal; }
+      const chal = typeof chalMake === 'function' && chalOk(g0) ? chalMake(card, wrap, arriving) : null; if (chal) { card.chalOn = true; right.insertBefore(chal.el, right.firstChild); chalRef = chal; }
       card.onUpdate = (g, view) => { fr.update(g, view); if (chal) chal.update(g, view); };
     } else if (isPool) {   /* Pool has a right-hand column: the Potted, Shot log and How to shoot panels, then the table chat below them */
       const right = el('div', null, 'lbright'); if (chat) right.append(chat.el); cols.append(right);
       card.onPool = pv => { try { right.insertBefore(pv.side, right.firstChild); } catch (e) {} };
+      const pchal = typeof chalMake === 'function' && chalOk(g0) ? chalMake(card, wrap, arriving) : null; if (pchal) { card.chalOn = true; right.insertBefore(pchal.el, right.firstChild); chalRef = pchal; card.onUpdate = (g, view) => pchal.update(g, view); }
     } else if (chat) cols.append(chat.el);
     wrap.append(cols);
     card.update(m); LB.play = { id: id, card: card, wrap: wrap, chat: chat, fr: fr, chal: chalRef, stage: stage, fit: fit, fin: fin, scale: 1, full: false };
@@ -11301,6 +11370,16 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
     if (pi < 0) return [(g.p[g.turn] ? g.p[g.turn].n : 'Someone') + "'s turn", ''];
     return pi === g.turn ? ['Your turn', ''] : ['Waiting', 'sp'];
   }
+  function frWatchIds(g) { const sp = g.sp || {}, now = Date.now(); return Object.keys(sp).filter(k => now - sp[k] < 45000).sort(); }
+  function frWatchName(u) { const o = onlineUsers.find(x => x.uid === u); return u === me.uid ? (me.display || me.name || (o && o.name) || 'You') : o ? o.name : 'Someone'; }
+  /** The people watching this game right now, as a small panel. Nothing is shown while nobody watches. */
+  function frWatchPanel(g) {
+    const ids = frWatchIds(g); if (!ids.length) return null;
+    const pn = frPanel('Watching', ids.length), box = gh('div', 'frwatch');
+    ids.slice(0, 8).forEach(u => { const nm = frWatchName(u), r = gh('div', 'frw'); r.append(avatarEl({ uid: u, name: nm, color: colorOf(u), avatar: avatarOf(u) }, 22), gh('span', null, u === me.uid ? nm + ' (you)' : nm)); box.append(r); });
+    if (ids.length > 8) box.append(gh('span', 'pnone', 'and ' + (ids.length - 8) + ' more'));
+    pn.append(box); return pn;
+  }
   function frWatchers(g) { const sp = g.sp || {}, now = Date.now(); let n = 0; Object.keys(sp).forEach(k => { if (now - sp[k] < 45000) n++; }); return n; }
   /** Builds the header tags, header pills and the right-hand panels for one game card. */
   function frMake(card, g0) {
@@ -11308,13 +11387,19 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
     let last = '';
     const update = (g, view) => {
       if (!g) return;
-      const solo = isSolo(g), key = JSON.stringify([g.ml, g.lg, g.b, g.m, g.bq, g.do, g.sc, g.turn, g.st, g.p.map(p => p.u), g.bk, g.hc, g.gu, g.n, g.tr, g.bt, g.dir, g.sp ? frWatchers(g) : 0, view]) + me.uid;
+      const solo = isSolo(g), key = JSON.stringify([g.ml, g.lg, g.b, g.m, g.bq, g.do, g.sc, g.turn, g.st, g.p.map(p => p.u), g.bk, g.hc, g.gu, g.n, g.tr, g.bt, g.dir, g.sp ? frWatchIds(g).join(',') : 0, g.ns || 0, card.watching ? 1 : 0, view]) + me.uid;
       if (key === last) return; last = key;
       tags.innerHTML = ''; pills.innerHTML = '';
       tags.append(gh('span', 'ptag' + (g.rk ? ' rk' : ''), g.rk ? 'Ranked' : solo ? 'Solo' : g.mp ? g.p.length + ' players' : 'Casual'));
       const st = frStatus(g, view); pills.append(gh('span', 'ppill' + (st[1] ? ' ' + st[1] : ''), st[0]));
       if (!solo) { const n = frWatchers(g); pills.append(gh('span', 'ppill sp' + (n ? '' : ' none'), n + (n === 1 ? ' spectator' : ' spectators'))); }
+      if (!solo && myIdx(g) < 0 && card.watching && g.st === 'play') pills.insertBefore(gh('span', 'ppill watching', 'Watching'), pills.firstChild);
+      if (!solo && !g.mp && g.p.length === 2 && myIdx(g) >= 0 && (g.st === 'invite' || g.st === 'play')) {   /* the players can close their game to spectators, and open it again */
+        const tg = gh('button', 'ppill sptog' + (g.ns ? ' off' : ''), g.ns ? 'Spectators: off' : 'Spectators: on'); tg.type = 'button'; tg.title = g.ns ? 'Let people watch this game again' : 'Stop people from watching this game';
+        tg.addEventListener('click', ev => { ev.stopPropagation(); tg.disabled = true; gameAct(card, 'spec', { on: g.ns ? 1 : 0 }); }); pills.append(tg);
+      }
       panels.innerHTML = ''; frPanelsFor(g, view).forEach(p => panels.append(p));
+      if (!solo && g.sp && !g.ns) { const wp = frWatchPanel(g); if (wp) panels.append(wp); }
     };
     update(g0, 'game');
     const tm = setInterval(() => { if (!panels.isConnected) { clearInterval(tm); return; } last = ''; if (card.g) update(card.g, card.kind || 'game'); }, 6000);
@@ -15131,7 +15216,7 @@ const ChessCore = (function () {
     const oppP = g.p[1 - pi] || { n: 'Opponent' }, meP = g.p[pi] || { n: '' }, ucis = (g.m || '').split(' ').filter(String);
     const game = { id: c.id, moves: ucis, sf: g.zn !== undefined ? chfStartOf(g) : '', v960: g.zn !== undefined, color: pi === 1 ? 'b' : 'w', level: 0, result: g.w === 0 ? '1-0' : g.w === 1 ? '0-1' : '1/2-1/2', time: Date.now(), vsComputer: false, opp: oppP.n, meName: meP.n };
     let rating = null; if (g.el && g.el[pi]) { const r = g.el[pi]; rating = { from: r[0], to: r[0] + r[1], d: r[1] }; }
-    const rematchCmd = '/challenge @' + oppP.n + ' chess' + (g.zn !== undefined ? ' 960' : g.rk ? ' ranked' : '') + (g.tcn ? ' ' + g.tcn : '');
+    const rematchCmd = '/challenge @' + oppP.n + ' chess' + (g.zn !== undefined ? ' 960' : g.rk ? ' ranked' : '') + (g.tcn ? ' ' + g.tcn : '') + (pi === 0 ? ' swap' : '');   /* White last game: the challenger plays Black this time */
     setTimeout(() => {
       if (!v.wrap || !v.wrap.isConnected) return;
       chcEndCard({ kind: 'friend', head: (g.rk ? 'RATED' : 'CASUAL') + ' · CHESS WITH FRIENDS' + (g.zn !== undefined ? ' · CHESS960' : ''), result: result, title: e.title + (won ? '!' : ''), sub: e.sub, coach: chcCid(), coachOpp: false, game: game, rating: rating, names: { me: meP.n, opp: oppP.n },
@@ -17600,14 +17685,19 @@ function faceVals(co, mood, px, anim, tick, still) {
   /* ============================================================== chess challenge screen
      While a chess challenge is open, the game screen shows the real board (dimmed) with a status card beside it.
      When the other player accepts, the board lights up and the card fades into the usual game panels, so nothing jumps.
-     Only chess challenges seen in the full game screen use this. Every other game keeps its plain challenge card. */
+     Every game played one against one uses it (Tic-Tac-Toe, Connect Four, Rock-Paper-Scissors, Battleship, Checkers, Pool, Chess).
+     Chess shows its real board; the others show a small picture of their table (chalPreview). Open tables (Uno, Go Fish, table Blackjack) are a different flow and keep their own screen. */
+  function chalOk(g) { return !!g && g.t !== 'note' && !g.mp && Array.isArray(g.p) && g.p.length === 2; }
+  const CHAL_WORD = { ttt: 'tictactoe', c4: 'connect4', rps: 'rps', bs: 'battleship', ck: 'checkers', pool: 'pool', ch: 'chess' };
   function chalPre(g, view) {
-    return !!g && g.t === 'ch' && (view === 'invite' || view === 'expired' || g.st === 'invite' || g.st === 'declined' || g.st === 'cancelled' || g.st === 'expired');
+    return chalOk(g) && (view === 'invite' || view === 'expired' || g.st === 'invite' || g.st === 'declined' || g.st === 'cancelled' || g.st === 'expired');
   }
   /** Leave the game screen and land on the Chess page, optionally on one of its modes. */
   function chalGoChess(mode) {
     try { lbClosePlay(true); LB.tab = 'chess'; if (mode && typeof CHS !== 'undefined') CHS.mode = mode; lbRenderBar(); lbRender(); } catch (e) {}
   }
+  /** Leave the game screen and land on the Lobby. */
+  function chalGoLobby() { try { lbClosePlay(true); LB.tab = 'lobby'; lbRenderBar(); lbRender(); } catch (e) {} }
   function chalMake(card, wrap, arriving) {
     const el = gh('div', 'chal'), o = { el: el, pre: null, going: false, g: null, sig: '', gone: 0, arriving: !!arriving, first: true, t1: 0, t2: 0, t3: 0 };
     const reduced = () => { try { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
@@ -17632,16 +17722,23 @@ function faceVals(co, mood, px, anim, tick, still) {
       else {
         eye.textContent = 'Challenge ended';
         if (st === 'expired') { h.textContent = pi === 0 ? 'No answer from ' + B2 : 'This challenge ran out'; p.textContent = 'Challenges end on their own after 2 minutes.'; }
-        else if (st === 'declined') { h.textContent = pi === 0 ? B2 + ' declined' : pi === 1 ? 'You declined' : B2 + ' declined'; p.textContent = pi === 0 ? 'No problem. Try someone else, or play a coach.' : ''; }
+        else if (st === 'declined') { h.textContent = pi === 0 ? B2 + ' declined' : pi === 1 ? 'You declined' : B2 + ' declined'; p.textContent = pi === 0 ? (g.t === 'ch' ? 'No problem. Try someone else, or play a coach.' : 'No problem. Pick someone else from the lobby.') : ''; }
         else { h.textContent = pi === 0 ? 'You cancelled the challenge' : A + ' cancelled the challenge'; p.textContent = ''; }
-        if (pi === 0) acts.push(btn(st === 'expired' ? 'Challenge again' : 'Challenge someone else', 'g', () => chalGoChess('friend')));
-        acts.push(btn('Play a coach instead', 'n', () => chalGoChess('pcoach')), btn('Back to chess', 'n', () => chalGoChess()));
+        if (g.t === 'ch') {
+          if (pi === 0) acts.push(btn(st === 'expired' ? 'Challenge again' : 'Challenge someone else', 'g', () => chalGoChess('friend')));
+          acts.push(btn('Play a coach instead', 'n', () => chalGoChess('pcoach')), btn('Back to chess', 'n', () => chalGoChess()));
+        } else {
+          if (pi === 0 && st !== 'declined' && typeof lbCmd === 'function' && CHAL_WORD[g.t]) acts.push(btn('Challenge again', 'g', b => { b.disabled = true; lbCmd('/challenge @' + B2 + ' ' + CHAL_WORD[g.t] + (g.rk ? ' ranked' : ''), () => {}); }));
+          acts.push(btn('Back to lobby', 'n', () => chalGoLobby()));
+        }
       }
       el.append(eye, h); if (p.textContent) el.append(p);
       if (st !== 'go') {
         const chips = gh('div', 'chal-chips');
-        chips.append(chip('Clock', g.tcn && CHF_TC[g.tcn] ? CHF_TC[g.tcn] : 'No clock'), chip('Type', g.zn !== undefined ? 'Chess960' : g.rk ? 'Rated' : 'Casual'));
-        if (pi >= 0) chips.append(chip('You play', pi === 0 ? 'White' : 'Black'));
+        if (g.t === 'ch') {
+          chips.append(chip('Clock', g.tcn && CHF_TC[g.tcn] ? CHF_TC[g.tcn] : 'No clock'), chip('Type', g.zn !== undefined ? 'Chess960' : g.rk ? 'Rated' : 'Casual'));
+          if (pi >= 0) chips.append(chip('You play', pi === 0 ? 'White' : 'Black'));
+        } else chips.append(chip('Game', GAME_NAME[g.t] || 'Game'), chip('Type', g.rk ? 'Ranked' : 'Casual'));
         el.append(chips);
       } else {
         const ok = gh('div', 'chal-ok'); ok.innerHTML = CHECK; el.append(ok);
@@ -17680,7 +17777,7 @@ function faceVals(co, mood, px, anim, tick, still) {
       }, hold);
     };
     o.update = function (g, view) {
-      if (!g || g.t !== 'ch') return;
+      if (!chalOk(g)) return;
       o.g = g; const pre = chalPre(g, view), first = o.first; o.first = false;
       if (first && !pre && o.arriving) {       /* this player just pressed Accept somewhere else: show the screen they would have seen and let it open up */
         o.pre = false; wrap.classList.add('chalpre'); o.sig = ''; render(g, 'game', true); o.t1 = setTimeout(() => o.go(g), reduced() ? 0 : 160); return;
@@ -17692,6 +17789,32 @@ function faceVals(co, mood, px, anim, tick, still) {
       if (o.pre) { o.pre = false; o.go(g); }
     };
     return o;
+  }
+  /* ---- the picture of the table that stands in for the board while a challenge is open (every game except Chess, which shows its real board) ---- */
+  const CHAL_RULE = {
+    ttt: 'Three in a row wins. Take turns, one mark each.', c4: 'Drop discs and connect four in a line before your opponent does.', rps: 'Rock beats scissors, scissors beat paper, paper beats rock. First to the target wins.',
+    bs: 'Hide your fleet, then take turns firing at the other grid until one fleet is sunk.', ck: 'Jump over your opponent to capture. Reach the far row to become a king.', pool: 'Pot your group, then the 8-ball. Take your shots one at a time.'
+  };
+  function chalArt(g) {
+    const a = gh('div', 'cpv-art cpv-' + g.t), cell = (cls, txt) => gh('i', cls || '', txt || '');
+    if (g.t === 'ttt') { for (let i = 0; i < 9; i++) a.append(cell(i === 0 ? 'x' : i === 4 ? 'o' : i === 8 ? 'x' : '', i === 0 || i === 8 ? 'X' : i === 4 ? 'O' : '')); }
+    else if (g.t === 'c4') { const fill = { 35: 'r', 36: 'y', 28: 'r', 37: 'y', 29: 'r', 21: 'y' }; for (let i = 0; i < 42; i++) a.append(cell(fill[i] || '')); }
+    else if (g.t === 'rps') { ['Rock', 'Paper', 'Scissors'].forEach(w => { const t = gh('div', 'cpv-tile'); t.append(gh('b', null, w[0]), gh('span', null, w)); a.append(t); }); }
+    else if (g.t === 'bs') { [0, 1].forEach(k => { const grid = gh('div', 'cpv-bsg'); const ships = k ? { 3: 1, 4: 1, 5: 1, 20: 1, 27: 1, 34: 1, 41: 1 } : { 8: 1, 9: 1, 10: 1, 11: 1, 24: 1, 31: 1, 38: 1, 45: 1 }; for (let i = 0; i < 49; i++) grid.append(cell(ships[i] ? 'sh' : '')); const w = gh('div', 'cpv-bsw'); w.append(grid, gh('small', null, k ? 'Their fleet' : 'Your fleet')); a.append(w); }); }
+    else if (g.t === 'ck') { for (let i = 0; i < 64; i++) { const r = Math.floor(i / 8), c = i % 8, dark = (r + c) % 2 === 1; a.append(cell(dark ? 'd' + (r < 3 ? ' pr' : r > 4 ? ' pw' : '') : '')); } }
+    else if (g.t === 'pool') { const felt = gh('div', 'cpv-felt'); ['#e8d44d', '#2d6bd8', '#d83a3a', '#7a3dbd', '#e8832a', '#1f9b52', '#8a1f2b', '#151515'].forEach((c, i) => { const b = gh('i'); b.style.background = c; b.style.left = (58 + (i % 3) * 7 + (i > 4 ? 7 : 0)) + '%'; b.style.top = (30 + i * 5.5) + '%'; felt.append(b); }); const cue = gh('i', 'cue'); felt.append(cue); a.append(felt); }
+    else a.append(gh('div', 'cpv-tile'), gh('b', null, GAME_NAME[g.t] || 'Game'));
+    return a;
+  }
+  function chalPreview(box, g) {
+    const w = gh('div', 'chalprev st-' + g.st), top = gh('div', 'cpv-top');
+    g.p.forEach((p, i) => {
+      if (i) top.append(gh('span', 'cpv-vs', 'vs'));
+      const pl = gh('div', 'cpv-pl' + (i === 1 && g.st === 'invite' ? ' wait' : '')), av = avatarEl({ uid: p.u, name: p.n, color: colorOf(p.u), avatar: avatarOf(p.u) }, 40);
+      pl.append(av, gh('b', null, p.u === me.uid ? p.n + ' (you)' : p.n)); top.append(pl);
+    });
+    w.append(top, chalArt(g), gh('p', 'cpv-rule', CHAL_RULE[g.t] || ''));
+    box.append(w);
   }
 /*CHALJS_END*/
   /* ------------------------------------------------------------ @mentions */
@@ -18135,8 +18258,13 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-23-b';
+  const BUILD = '2026-12-23-c';
   const CHANGELOG = [
+    { id: '2026-12-23-c', ts: '2026-12-23T15:00:00-05:00', title: 'Challenges for every game, better rematches, and spectating', items: [
+      'The new challenge pop-up and waiting screen now work for Tic-Tac-Toe, Connect Four, Rock-Paper-Scissors, Battleship, Checkers and Pool, not just Chess. You see a picture of the table, a countdown, and clear messages if the other player accepts, declines or does not answer. Both players glide into the game together.',
+      'Rematch requests now stay open for 2 minutes and show a countdown. In Chess, Rematch is a proper button that sends a new challenge with the same clock and type, and the colours swap.',
+      'Spectating is easier to use: a Watching label while you watch, a list of who else is watching, and a Spectators switch in the game header so the two players can turn watching off and on. Games with spectators turned off say Private in the lobby.',
+      'Spectators now have their own chat, separate from the players. Watchers get a Spectators tab to talk and a Players tab to read what the players say.' ] },
     { id: '2026-12-23-b', ts: '2026-12-23T04:00:00-05:00', title: 'A new Chess home and a better challenge screen', items: [
       'The Chess home has been rebuilt. A green header shows your rating, progress to the next level and your record, with your coach beside it. Below are four big tabs: Characters, Play coaches, Friend and Learn chess. It fits on one screen with no scrolling.',
       'The Computer tab is gone. Play coaches now does it all: pick any of the eight characters, set their strength with the slider or a level card, choose your colour and press Play. Bobby has Sparring and Peak buttons.',
