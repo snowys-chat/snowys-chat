@@ -50,6 +50,7 @@
 <!-- BUILDZ_PATCHED -->
 <!-- BUILDA1_PATCHED -->
 <!-- BUILDA2_PATCHED -->
+<!-- BUILDA3_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -57,7 +58,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-22-f">
+  <meta name="build" content="2026-12-23-a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3579,6 +3580,18 @@ html.mobile .rv-kl { max-height: 260px; }
 .chc-bm b { color: #fff; font-size: 14px; } .chc-bm small { color: var(--cmu); font-size: 12px; } .chc-bm:hover { border-color: rgba(255,255,255,.2); } .chc-bm.on { border-color: #86c23d; background: linear-gradient(135deg,#34452a,#262f21); }
 .chc-fqn { width: min(92vw, 400px); padding: 20px; border-radius: 16px; background: #25272c; border: 2px solid var(--cln); }
 .chc-fqt { margin: 8px 0 16px; color: #e8e8e8; font-size: 15px; line-height: 1.5; } .chc-fqb { display: flex; gap: 10px; justify-content: flex-end; }
+/* ===== Play coaches and Teaching */
+.pco-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .pco-pre .chc-bm { flex: 0 0 auto; min-width: 58px; align-items: center; padding: 6px 10px; }
+.pco-stage .chc-hmid .chs-btn { margin-top: 8px; align-self: flex-start; }
+.cht-card { margin-top: 10px; padding: 11px 12px; border-radius: 12px; background: #1f2a19; border: 2px solid #86c23d; }
+.cht-t { color: #f1f1f1; font-size: 14px; line-height: 1.45; } .cht-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cht-mom { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.cht-m1 { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 9px 11px; border-radius: 11px; border: 2px solid var(--cln); background: #25272c; color: inherit; font: inherit; cursor: pointer; }
+button.cht-m1:hover { border-color: rgba(255,255,255,.2); } .cht-m1 b { color: #fff; font-size: 13px; } .cht-m1 span { color: var(--cmu); font-size: 12.5px; line-height: 1.4; }
+div.cht-m1 { cursor: default; color: var(--cmu); font-size: 13px; }
+.chh-modes { grid-template-columns: repeat(6, 1fr); } .chh-modes .chh-mode { grid-column: span 2; } .chh-modes .chh-mode:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 760px) { .chh-modes { grid-template-columns: 1fr; } .chh-modes .chh-mode, .chh-modes .chh-mode:nth-child(n+4) { grid-column: auto; } }
+.chc-gp { flex-wrap: wrap; } .cht-card { flex: 1 1 100%; }
 
 
 /* ---------------------------------------------------------------- Learn chess */
@@ -12961,7 +12974,7 @@ const ChessCore = (function () {
      Play the computer at any strength from 200 to 3190, with live move ratings, hints, takebacks, premoves and a full game review.
      Rules: ChessRules.  Engine and ratings: ChessCore.  Sounds and animation: FX.  Everything is saved to the account (record, settings, last 20 games). */
   const CHS = { loaded: false, loading: false, prof: null, set: null, games: [], fgames: [], starts: [200, 400, 800, 1200, 1600], root: null, view: 'home', g: null, eng: null, engKind: 'lite', openP: null, rev: null, saveT: 0, ready: false };
-  const CHS_DEF = { premove: false, sound: true, anim: true, hints: true, takebacks: true, evalbar: true, rate: true, vol: 0.8, level: 800, color: 'r', coach: 0, ctalk: true, fq: true };
+  const CHS_DEF = { premove: false, sound: true, anim: true, hints: true, takebacks: true, evalbar: true, rate: true, vol: 0.8, level: 800, color: 'r', coach: 0, ctalk: true, fq: true, teach: false, pelo: 1200 };
   const CHS_LV = [['Newcomer', 200], ['Beginner', 400], ['Casual', 800], ['Learner', 1200], ['Club', 1600], ['Strong', 2200], ['Master', 2800], ['Max', 3190]];
   const CHS_START = [[200, 'New to chess', 'I am just learning how the pieces move'], [400, 'Beginner', 'I know the rules and play now and then'], [800, 'Intermediate', 'I play regularly and know some tactics'], [1200, 'Advanced', 'I have played a lot and know openings'], [1600, 'Expert', 'I play in tournaments or study the game']];
   const CHS_LAB = { brilliant: ['#1baca6', '!!', 'Brilliant'], great: ['#5c8bb0', '!', 'Great'], best: ['#81b64c', '★', 'Best'], excellent: ['#96bc4b', '✓', 'Excellent'], good: ['#a3b18a', '✓', 'Good'], book: ['#a88865', 'B', 'Book'], inacc: ['#f7c631', '?!', 'Inaccuracy'], mistake: ['#e58f2a', '?', 'Mistake'], blunder: ['#ca3431', '??', 'Blunder'] };
@@ -13107,7 +13120,7 @@ const ChessCore = (function () {
   function chhModal(title, build) {
     const old = document.getElementById('chhModal'); if (old) old.remove();
     const back = chsH('div', 'chh-modal'); back.id = 'chhModal'; const card = chsH('div', 'chh-mcard chs'); card.append(chsH('h3', null, title)); build(card, () => back.remove());
-    back.append(card); back.addEventListener('mousedown', ev => { if (ev.target === back) back.remove(); }); document.body.append(back);
+    back.append(card); back.addEventListener('mousedown', ev => { if (ev.target === back) back.remove(); }); (document.fullscreenElement || document.body).append(back);
   }
   /** The people who are online right now and could play: everyone but me. */
   const chhPeople = () => (typeof onlineUsers !== 'undefined' ? onlineUsers : []).filter(u => u && u.uid && u.uid !== me.uid);
@@ -13176,6 +13189,7 @@ const ChessCore = (function () {
     const chipFor = key => {
       if (key === 'cpu') return '8 levels';
       if (key === 'coach') return '8 characters';
+      if (key === 'pcoach') return 'Teaching ' + (chsSet().teach === true ? 'on' : 'off');
       if (key === 'friend') { const n = chhPeople().length; return n ? n + ' online' : 'Live, with a clock'; }
       try { if (CHL && CHL.data) { const n = (CHL.data.lessons || []).length; return n >= 25 ? 'Course complete' : 'Lesson ' + (n + 1) + ' of 25'; } } catch (e) {}
       return '25 short lessons';
@@ -13189,11 +13203,11 @@ const ChessCore = (function () {
       b.addEventListener('click', () => { if (key === 'learn') { chsLearnOpen(); return; } if (CHS.mode === key) return; CHS.mode = key; modes.querySelectorAll('.chh-mode').forEach(x => x.classList.toggle('on', x === b)); show(); });
       return b;
     };
-    modes.append(mk('cpu', 'bK', 'Computer', 'Pick the strength'), mk('coach', 'wN', 'Characters', 'Pip, Gambit, Bobby and more'), mk('friend', 'wP', 'Friend', 'Live, with a clock'), mk('learn', 'wQ', 'Learn chess', 'Step by step lessons'));
-    { const nw = chsH('i', 'chh-new', 'NEW'); modes.children[3].append(nw); }
+    modes.append(mk('cpu', 'bK', 'Computer', 'Pick the strength'), mk('coach', 'wN', 'Characters', 'Pip, Gambit, Bobby and more'), mk('pcoach', 'wB', 'Play coaches', 'Your coach, your level'), mk('friend', 'wP', 'Friend', 'Live, with a clock'), mk('learn', 'wQ', 'Learn chess', 'Step by step lessons'));
+    { const nw = chsH('i', 'chh-new', 'NEW'); modes.children[4].append(nw); }
     // the lesson count is only known once the course has loaded once; fetch it quietly so the card can say which lesson is next
     try { if (CHL && !CHL.data && !CHL.homeTried) { CHL.homeTried = true; chlLoad().then(() => { const c = modes.querySelector('.chh-chip2[data-k="learn"]'); if (c && c.isConnected) c.textContent = chipFor('learn'); }); } } catch (e) {}
-    function show() { body.innerHTML = ''; if (CHS.mode === 'friend') chhFriend(body); else if (CHS.mode === 'coach') chhCoach(body, show); else chhCpu(body, show); FX.enter(body, { y: 6 }); }
+    function show() { body.innerHTML = ''; if (CHS.mode === 'friend') chhFriend(body); else if (CHS.mode === 'coach') chhCoach(body, show); else if (CHS.mode === 'pcoach') chhPlayCoach(body, show); else chhCpu(body, show); FX.enter(body, { y: 6 }); }
     show();
     // ----- right column: friends, the daily puzzle, recent games
     right.append(chhFriendsCard());
@@ -13528,7 +13542,8 @@ const ChessCore = (function () {
     const R = ChessRules, me_ = color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     const zn = v960 ? Math.floor(Math.random() * 960) : undefined, sf = v960 ? R.start960(zn) : R.START_FEN;
     chsApplyFx(); FX.preload();
-    G = { me: me_, level: level, sf: v960 ? sf : '', zn: zn, v960: !!v960, pos: R.fromFen(sf), fens: [sf], ucis: [], sans: [], ev: [], ratings: {}, premoves: [], sel: -1, targets: [], busy: false, over: null, token: 1, bg: null, bgP: null, hint: null, saved: false, clean: !chsSet().hints, dirty: chsSet().hints ? 'hints were on' : '', brl: 0, brlAny: 0, last: null, openName: '', brilliantUntil: 0, startedAt: Date.now(), cheat: false, pendingProm: null, colorPick: color, coach: ccoach, coachSeen: {}, coachGame: !!opts.coachGame, cstyle: opts.coachGame && COACH_PLAY[ccoach] ? COACH_PLAY[ccoach].style : 'none' };
+    G = { me: me_, level: level, sf: v960 ? sf : '', zn: zn, v960: !!v960, pos: R.fromFen(sf), fens: [sf], ucis: [], sans: [], ev: [], ratings: {}, premoves: [], sel: -1, targets: [], busy: false, over: null, token: 1, bg: null, bgP: null, hint: null, saved: false, clean: !chsSet().hints, dirty: chsSet().hints ? 'hints were on' : '', brl: 0, brlAny: 0, last: null, openName: '', brilliantUntil: 0, startedAt: Date.now(), cheat: false, pendingProm: null, colorPick: color, coach: ccoach, coachSeen: {}, coachGame: !!opts.coachGame, teach: !!(opts.teach && opts.coachGame), pcoach: !!(opts.pcoach && opts.coachGame), opts0: opts, cstyle: opts.coachGame && COACH_PLAY[ccoach] ? COACH_PLAY[ccoach].style : 'none' };
+    if (G.pcoach) { G.clean = false; G.dirty = 'a custom level was used'; }
     CHS.view = 'play'; chsBuildPlay(); chsOpenings().then(() => chsUpdateOpening());
     G.loading = true; chsStatus('Loading the chess engine…');
     chsEngine('lite').start().then(() => { G.loading = false; FX.play('start'); chsStatus(''); if (G.coachGame) chcGameSay('start'); chsAfterMove(true); }).catch(() => { chsStatus('The chess engine could not load. Check that the chess folder was uploaded next to index.html.'); });
@@ -13595,6 +13610,7 @@ const ChessCore = (function () {
     }
     if (s.hints || G.cheatOn) { const h = chsBtn('Hint', '', () => chsHint(), 'bulb'); h.classList.add('hint'); c.append(h); G.dom.hintBtn = h; }
     if (s.takebacks) { const t = chsBtn('Takeback', '', () => chsTakeback(), 'undo'); G.dom.tbBtn = t; c.append(t); }
+    if (G.teach) { const ak = chsBtn('Ask coach', 'g', () => chtAsk(), 'bulb'); G.dom.askBtn = ak; c.append(ak); }
     c.append(chsBtn('Flip', '', () => { G.B.flip(); chsDrawHl(); }, 'flip'));
     if (typeof LB !== 'undefined' && LB.owner) { const k = chsBtn('Best move', 'own', () => chsCheat(), 'cpu'); k.title = 'Owner only'; c.append(k); }
     c.append(chsBtn('Resign', 'r', () => { if (G.busy && !G.loading) { if (!confirm('Resign this game?')) return; } else if (!confirm('Resign this game?')) return; chsEnd({ over: true, result: G.me === 'w' ? '0-1' : '1-0', why: 'resign' }); }, 'flag'));
@@ -13604,6 +13620,7 @@ const ChessCore = (function () {
     if (!G || G.over) return;
     if (G.dom.tbBtn) G.dom.tbBtn.disabled = !(chsMyTurn() && G.ucis.length >= (G.me === 'w' ? 2 : 3));
     if (G.dom.hintBtn) G.dom.hintBtn.disabled = !chsMyTurn();
+    if (G.dom.askBtn) G.dom.askBtn.disabled = !chsMyTurn();
   }
   function chsAfterSettingChange(key) {
     if (!G) return; const s = chsSet();
@@ -13678,7 +13695,7 @@ const ChessCore = (function () {
   }
 
   /* ---- analysis of the position you are looking at (hints, evaluation bar, move ratings) */
-  function chsWantsBg() { const s = chsSet(); return s.hints || s.evalbar || s.rate || G.cheatOn || (typeof LB !== 'undefined' && LB.owner); }
+  function chsWantsBg() { const s = chsSet(); return s.hints || s.evalbar || s.rate || G.teach || G.cheatOn || (typeof LB !== 'undefined' && LB.owner); }
   function chsBg() {
     if (!G || G.over || !chsWantsBg()) return Promise.resolve(null);
     const tok = G.token, fen = G.pos.fen(), idx = G.ucis.length, turn = G.pos.turn;
@@ -13836,7 +13853,7 @@ const ChessCore = (function () {
     const st = G.pos.status(); if (st.over) { G.bg = null; chsEnd(st); return; }
     // rate the move
     let out = null; const t0 = performance.now();
-    if (s.rate) {
+    if (s.rate || G.teach) {
       try {
         const eng = chsEngine(); eng.stop();
         let before = G.ev[idx]; if (!before || before.depth < 12) { const cap0 = setTimeout(() => eng.stop(), 2500); const r = await eng.search({ fen: G.fens[idx], go: 'depth 15', multipv: 3, limit: false }); clearTimeout(cap0); before = { lines: r.lines, depth: r.depth, turn: G.fens[idx].split(' ')[1], fen: G.fens[idx] }; G.ev[idx] = before; }
@@ -13856,6 +13873,10 @@ const ChessCore = (function () {
     if (out) {
       if (out.label === 'brilliant') { G.brlAny++; if (G.clean) G.brl++; hold = chsBrilliant(m, piece); }
       else { G.B.setBadge(m.castle && m.kd !== undefined ? m.kd : m.to, out.label, true); if (out.label === 'great') FX.play('great'); else if (out.label === 'mistake') FX.play('mistake'); else if (out.label === 'blunder') FX.play('blunder'); }
+    }
+    if (G.teach && out && (out.label === 'inacc' || out.label === 'mistake' || out.label === 'blunder')) {       // teaching: stop here and explain before the coach replies
+      const act = await chtLesson(idx, out, 'auto'); if (tok !== G.token) return;
+      if (act === 'retry') return;
     }
     // the computer's reply
     const minWait = Math.max(0, 420 - (performance.now() - t0)); if (minWait) await chsSleep(minWait); if (tok !== G.token) return;
@@ -13900,23 +13921,27 @@ const ChessCore = (function () {
     chsApplyMove(cm, true); G.busy = false; chsDrawHl();
     const st = G.pos.status(); if (st.over) { chsEnd(st); return; } if (G.coachGame) chcGameMove('c'); chsAfterMove(false);
   }
-  function chsTakeback() {
-    if (!chsMyTurn() || G.ucis.length < (G.me === 'w' ? 2 : 3)) return;
-    chsDirty('you used a takeback');
+  /** Goes back so that only the first n moves remain (used by Takeback, and by Try again when a coach is teaching). */
+  function chsRewindTo(n) {
     G.token++; try { CHS.eng.stop(); } catch (e) {}
-    const keep = G.ucis.slice(0, G.ucis.length - 2), rep = ChessRules.replay(keep, G.sf || ChessRules.START_FEN);
+    const keep = G.ucis.slice(0, Math.max(0, n)), rep = ChessRules.replay(keep, G.sf || ChessRules.START_FEN);
     G.ucis = keep; G.sans = rep.sans; G.fens = rep.fens; G.pos = rep.pos;
     Object.keys(G.ratings).forEach(k => { if (+k >= keep.length) delete G.ratings[k]; }); G.ev.length = Math.min(G.ev.length, keep.length + 1); G.bg = null; G.hint = null; G.premoves = []; G.sel = -1; G.targets = [];
     const lm = keep.length ? G.pos.fromUci(keep[keep.length - 1]) : null; G.last = lm ? { from: lm.from, to: lm.to } : null;
     if (keep.length) { const q = ChessRules.fromFen(G.fens[keep.length - 1]), mm = q.fromUci(keep[keep.length - 1]); if (mm) G.last = { from: mm.from, to: mm.castle && mm.kd !== undefined ? mm.kd : mm.to }; }
     G.B.setBadge(null); if (G.fx) { try { G.fx.clear(); } catch (e) {} G.fx = null; }
     G.B.setFen(G.pos.fen()); FX.play('move'); chsBanner(''); chsDrawMoves(); chsDrawCaps(); chsUpdateOpening(); chsDrawHl(); chsEvalBar();
-    G.busy = false; G.mi = null; chsBg(); chsUpdateCtl(); if (G.coachGame) chcGameSay2('s_takeback', 'idle');
+    G.busy = false; G.mi = null; chsBg(); chsUpdateCtl();
+  }
+  function chsTakeback() {
+    if (!chsMyTurn() || G.ucis.length < (G.me === 'w' ? 2 : 3)) return;
+    chsDirty('you used a takeback');
+    chsRewindTo(G.ucis.length - 2); if (G.coachGame) chcGameSay2('s_takeback', 'idle');
   }
 
   /* ---- the end of the game */
   function chsEnd(st) {
-    if (!G || G.over) return; G.over = st; clearTimeout(G.cWT); G.busy = false; G.token++; try { CHS.eng.stop(); } catch (e) {}
+    if (!G || G.over) return; G.over = st; if (G.lessonDone) { try { G.lessonDone('end'); } catch (e) {} } clearTimeout(G.cWT); G.busy = false; G.token++; try { CHS.eng.stop(); } catch (e) {}
     G.premoves = []; G.sel = -1; G.targets = []; G.hint = null; chsDrawHl(); chsEvalBar(); chsDrawLines();
     const won = (st.result === '1-0' && G.me === 'w') || (st.result === '0-1' && G.me === 'b'), draw = st.result === '1/2-1/2';
     const why = { checkmate: 'by checkmate', resign: 'by resignation', stalemate: 'by stalemate', insufficient: 'by insufficient material', fifty: 'by the fifty-move rule', threefold: 'by repetition' }[st.why] || '';
@@ -13928,8 +13953,8 @@ const ChessCore = (function () {
     { const gg = G; setTimeout(() => { if (G === gg && gg.over) { try { chcEndComputer(gg, st, won, draw, why); } catch (e) {} } }, 650); }
     if (G.coachGame) chcGameSay('end', won ? 'won' : draw ? 'draw' : 'lost');
     if (G.ucis.length) {
-      const g = G; api('chessSaveGame', { moves: (g.v960 ? 'z' + g.zn + ' ' : '') + g.ucis.join(' '), result: st.result, level: g.level, color: g.me, opening: (ChessCore.openingOf(g.fens) || {}).name || '', brl: g.clean ? g.brl : 0, clean: !!g.clean, coach: g.coachGame ? g.coach : 0 }).then(r => {
-        if (r && r.ok) { CHS.games = r.games || CHS.games; g.savedId = r.id; if (CHS.prof) { if (g.coachGame && g.coach > 0) { if (r.crec) CHS.prof.crec = r.crec; } else { CHS.prof.games++; if (won) CHS.prof.wins++; else if (draw) CHS.prof.draws++; else CHS.prof.losses++; } } }
+      const g = G; api('chessSaveGame', { moves: (g.v960 ? 'z' + g.zn + ' ' : '') + g.ucis.join(' '), result: st.result, level: g.level, color: g.me, opening: (ChessCore.openingOf(g.fens) || {}).name || '', brl: g.clean ? g.brl : 0, clean: !!g.clean, coach: g.coachGame ? g.coach : 0, practice: !!g.pcoach }).then(r => {
+        if (r && r.ok) { CHS.games = r.games || CHS.games; g.savedId = r.id; if (CHS.prof && !g.pcoach) { if (g.coachGame && g.coach > 0) { if (r.crec) CHS.prof.crec = r.crec; } else { CHS.prof.games++; if (won) CHS.prof.wins++; else if (draw) CHS.prof.draws++; else CHS.prof.losses++; } } }
       }).catch(() => {});
     }
   }
@@ -14812,7 +14837,7 @@ const ChessCore = (function () {
     const done = off => { try { localStorage.setItem('chsFqSeen', '1'); } catch (e) {} chsSaveSet(off ? { fqseen: true, fq: false } : { fqseen: true }); ov.remove(); };
     card.append(chsH('div', 'chs-eyebrow', 'About Bobby'), chsH('p', 'chc-fqt', 'Quick note \u2014 Bobby is a made-up coach. Most of what he says is original, written for this game. A few of his lines are famous sayings of chess champion Bobby Fischer, and you can turn those off any time in settings.'));
     const row = chsH('div', 'chc-fqb'); row.append(chsBtn('Got it', 'g', () => done(false)), chsBtn('Turn off', '', () => done(true))); card.append(row);
-    ov.addEventListener('mousedown', e => { if (e.target === ov) done(false); }); document.body.append(ov); FX.enter(card, { y: 8 });
+    ov.addEventListener('mousedown', e => { if (e.target === ov) done(false); }); (document.fullscreenElement || document.body).append(ov); FX.enter(card, { y: 8 });
   }
   /* ---------------------------------------------------------------- the picker */
   const CHC_SCENES = [['Happy', 'happy', 'good'], ['Thinking', 'think', 'think'], ['Wow', 'wow', 'bril'], ['Oops', 'oops', 'bad'], ['Sad', 'sad', 'clost'], ['Cheer', 'cheer', 'endwon'],
@@ -14843,7 +14868,7 @@ const ChessCore = (function () {
       const use = chsBtn(sel === chcCid() ? 'This is your coach' : 'Use ' + inf.name.replace(/^(Professor|Sergeant|Sir|Inspector) /, '') + ' as my coach', 'g', () => { chsSaveSet({ coach: sel }); if (sel === 7) chcFqNotice(); if (onPick) onPick(sel); close(); }); use.disabled = sel === chcCid(); prev.append(use);
     }
     paint(); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
-    document.body.append(ov); FX.enter(card, { y: 8 });
+    (document.fullscreenElement || document.body).append(ov); FX.enter(card, { y: 8 });
   }
   /** A row for the settings card: your coach and a Change button. */
   function chcCoachRow(after) {
@@ -14892,6 +14917,21 @@ const ChessCore = (function () {
 
   /* ---------------------------------------------------------------- the end-of-game card */
   /** o: { kind, head, result: 'won'|'lost'|'draw', title, sub, coach, game: { sf, moves, color, ... }, rating: {from,to,d}|null, onRematch, onLobby, names: {me, opp} } */
+  /** After a teaching game: the coach goes back over the two or three moments that decided it (your biggest slips, and your best move). */
+  function chtMoments(host, mv, openAt, game, cid, cl_) {
+    try {
+      const fens = ChessRules.replay(game.moves, game.sf || ChessRules.START_FEN).fens, bad = { blunder: 3, mistake: 2, inacc: 1 }, wp = x => (x.m.wpBefore || 0) - (x.m.wpAfter || 0);
+      const picks = mv.filter(x => bad[x.m.label]).sort((a, b) => wp(b) - wp(a)).slice(0, 3).sort((a, b) => a.i - b.i);
+      const box = chsH('div', 'cht-mom'); box.append(chsH('div', 'chs-eyebrow', 'Coach: the moments that decided it'));
+      if (!picks.length) box.append(chsH('div', 'cht-m1', chsEsc(coachLine(cid, 'q_best', {}, '') || 'No real mistakes. That was a clean game.')));
+      picks.forEach(x => {
+        const fact = chsWho(chsCoach({ fens: fens }, x.m, x.i + 1), true) || '', num = Math.floor(x.i / 2) + 1 + (x.i % 2 ? '…' : '.'), L = CHS_LAB[x.m.label];
+        const b = chsH('button', 'cht-m1', '<b><i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i> ' + num + ' ' + chsEsc(x.m.san) + '</b><span>' + chsEsc(fact) + '</span>'); b.type = 'button';
+        b.addEventListener('click', () => openAt(x.i + 1)); box.append(b);
+      });
+      host.parentNode.insertBefore(box, host.nextSibling);
+    } catch (e) {}
+  }
   function chcEndCard(o) {
     const old = document.getElementById('chcEnd'); if (old) old.remove();
     const ov = chsH('div', 'chh-modal chc-ov'); ov.id = 'chcEnd'; const card = chsH('div', 'chc-end chs ' + o.result); ov.append(card);
@@ -14920,14 +14960,14 @@ const ChessCore = (function () {
     const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     document.addEventListener('keydown', onKey, true);
     const game = o.game, canReview = !!(game && game.moves && game.moves.length);
-    const openAt = idx => { const g2 = Object.assign({}, game); chsReviewOpen(g2); close(); if (idx !== undefined) setTimeout(() => { const S = CHS.rev; if (S && S.cur !== idx) chsRevGo(idx); }, 60); };
+    const openAt = idx => { const g2 = Object.assign({}, game); if (o.beforeReview) { try { o.beforeReview(); } catch (e) {} } chsReviewOpen(g2); close(); if (idx !== undefined) setTimeout(() => { const S = CHS.rev; if (S && S.cur !== idx) chsRevGo(idx); }, 60); };
     const bRev = chsBtn('Review game', 'g', () => openAt(), 'eye'); bRev.disabled = !canReview;
     const bRe = chsBtn('Rematch', '', () => { close(); if (o.onRematch) o.onRematch(); }, 'undo'); if (!o.onRematch) bRe.disabled = true;
     const bLo = chsBtn('Return to chess lobby', '', () => { close(); if (o.onLobby) o.onLobby(); }, 'x');
     const bPg = chsBtn('Copy PGN', '', () => chsCopyPgn({ sf: game.sf, ucis: game.moves, white: game.color === 'w' ? (o.names && o.names.me) : (o.names && o.names.opp), black: game.color === 'w' ? (o.names && o.names.opp) : (o.names && o.names.me), result: game.result })); bPg.disabled = !canReview;
     acts.append(bRev, bRe, bLo, bPg);
     x.addEventListener('click', close); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
-    document.body.append(ov); FX.enter(card, { y: 14, scale: 0.97, ms: 260 });
+    (document.fullscreenElement || document.body).append(ov); FX.enter(card, { y: 14, scale: 0.97, ms: 260 });
     // the numbers come from the same background review the full review uses, so opening it afterwards is instant
     function fill(res) {
       if (closed) return; const cl_ = res.cl, mine = game.color, theirs = mine === 'w' ? 'b' : 'w';
@@ -14939,6 +14979,7 @@ const ChessCore = (function () {
       const slip = mv.filter(x => bad[x.m.label]).sort((a, b) => bad[b.m.label] - bad[a.m.label] || wp(b) - wp(a))[0];
       const setRow = (row, x, none) => { const v = row.querySelector('.v'); if (!x) { v.textContent = none; row.disabled = true; return; } const L = CHS_LAB[x.m.label], num = Math.floor(x.i / 2) + 1 + (x.i % 2 ? '…' : '.'); v.innerHTML = '<i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i> ' + num + ' ' + chsEsc(x.m.san) + ' <small>' + L[2] + '</small>'; row.addEventListener('click', () => openAt(x.i + 1)); };
       setRow(rBest, best, 'None this game'); setRow(rSlip, slip, 'None. Clean game!');
+      if (o.teach) chtMoments(rows, mv, openAt, game, cid, cl_);
     }
     if (canReview && game.moves.length >= 2) {
       sub = chsAnalyse({ sf: game.sf || '', moves: game.moves, evSeed: game.evSeed }, 'lite');
@@ -14952,9 +14993,10 @@ const ChessCore = (function () {
     const oppName = coachOpp ? coachName(g.coach) : 'Computer', mine = (typeof me !== 'undefined' && (me.display || me.name)) || 'You';
     const game = { id: g.savedId || '', sf: g.sf || '', moves: g.ucis.slice(), color: g.me, level: g.level, result: st.result, time: Date.now(), vsComputer: true, coach: coachOpp ? g.coach : 0, meName: mine, evSeed: g.ev };
     return chcEndCard({
-      kind: 'computer', head: (coachOpp ? 'GAME VS ' + oppName.toUpperCase() : 'VS COMPUTER') + ' · ' + chsEloText(g.level) + ' · UNRATED', result: result, title: draw ? 'Draw' : won ? 'You won!' : 'You lost', sub: draw ? 'The game is drawn ' + why + '.' : (won ? 'Well played ' : oppName + ' won ') + why + '.',
+      kind: 'computer', head: (coachOpp ? (g.pcoach ? 'PRACTICE VS ' : 'GAME VS ') + oppName.toUpperCase() : 'VS COMPUTER') + ' · ' + chsEloText(g.level) + ' · UNRATED', result: result, title: draw ? 'Draw' : won ? 'You won!' : 'You lost', sub: draw ? 'The game is drawn ' + why + '.' : (won ? 'Well played ' : oppName + ' won ') + why + '.',
       coach: coachOpp ? g.coach : chcCid(), coachOpp: coachOpp, game: game, names: { me: mine, opp: oppName },
-      onRematch: () => { chsStart(g.level, g.colorPick || g.me, g.v960, g.coachGame ? { coach: g.coach, coachGame: true } : undefined); },
+      teach: !!g.teach,
+      onRematch: () => { chsStart(g.level, g.colorPick || g.me, g.v960, g.coachGame ? { coach: g.coach, coachGame: true, teach: !!g.teach, pcoach: !!g.pcoach } : undefined); },
       onLobby: () => chsLeave()
     });
   }
@@ -14971,8 +15013,67 @@ const ChessCore = (function () {
       if (!v.wrap || !v.wrap.isConnected) return;
       chcEndCard({ kind: 'friend', head: (g.rk ? 'RATED' : 'CASUAL') + ' · CHESS WITH FRIENDS' + (g.zn !== undefined ? ' · CHESS960' : ''), result: result, title: e.title + (won ? '!' : ''), sub: e.sub, coach: chcCid(), coachOpp: false, game: game, rating: rating, names: { me: meP.n, opp: oppP.n },
         onRematch: typeof lbCmd === 'function' ? () => { lbCmd(rematchCmd, () => {}); } : null,
+        beforeReview: () => { lbClosePlay(true); LB.tab = 'chess'; lbRenderBar(); lbRender(); },
         onLobby: () => { lbClosePlay(true); LB.tab = 'chess'; lbRenderBar(); lbRender(); } });
     }, 900);
+  }
+
+  /* ---------------------------------------------------------------- Teaching (Play coaches, Teaching switch on)
+     When you make an inaccuracy, mistake or blunder the coach stops before replying, says what went wrong and what was better, and you pick:
+     Show me (an arrow on the better move), Try again (take that move back, free) or Keep going. Ask coach explains your last move on request. */
+  const CHT_BAD = { inacc: 1, mistake: 1, blunder: 1 };
+  function chtFact(idx, r) { try { return chsWho(chsCoach({ fens: G.fens }, r, idx + 1), true) || ''; } catch (e) { return ''; } }
+  function chtShowMe(idx, r, on) {
+    if (!G) return false;
+    if (on) {
+      let bm = null; try { bm = ChessRules.fromFen(G.fens[idx]).fromUci(r.best); } catch (e) {} if (!bm) return false;
+      G.showMe = { busy: G.busy, last: G.last }; G.busy = true; G.last = null; G.B.setBadge(null); G.B.setFen(G.fens[idx]); G.hint = { from: bm.from, to: bm.to }; chsDrawHl(); return true;
+    }
+    if (G.showMe) { G.busy = G.showMe.busy; G.last = G.showMe.last; G.showMe = null; G.hint = null; G.B.setFen(G.fens[G.fens.length - 1]); chsDrawHl(); }
+    return false;
+  }
+  function chtClose() {
+    if (!G) return; const c = G.cpanel && G.cpanel.querySelector('.cht-card'); chtShowMe(0, null, false); if (c) c.remove(); G.lessonOpen = false;
+  }
+  /** The teaching card under the coach: text, then Show me / Try again / Keep going. Resolves with 'retry' or 'keep' ('end' if the game ended). */
+  function chtLesson(idx, r, mode) {
+    return new Promise(res => {
+      if (!G || !G.cpanel) { res('keep'); return; }
+      chtClose();
+      const bad = !!CHT_BAD[r.label], fact = chtFact(idx, r), lead = coachWhy(G.coach, bad ? 'bad' : 'good', 'g' + idx + ':' + G.ucis.length);
+      const txt = ((lead ? lead + ' ' : '') + (fact || (bad ? 'There was a better move.' : 'A fine move.'))).trim();
+      const card = chsH('div', 'cht-card'), row = chsH('div', 'cht-b'); card.append(chsH('div', 'cht-t', chsEsc(txt)), row);
+      const finish = act => { chtClose(); G.lessonDone = null; res(act); };
+      G.lessonDone = finish; G.lessonOpen = true;
+      let shown = false;
+      if (r.best && r.best !== r.uci && (bad || mode === 'ask')) {
+        const sm = chsBtn('Show me', '', () => { shown = !shown; if (shown && !chtShowMe(idx, r, true)) shown = false; else if (!shown) chtShowMe(idx, r, false); sm.lastChild.textContent = shown ? 'Hide' : 'Show me'; }, 'eye'); sm.classList.add('sm'); row.append(sm);
+      }
+      const ta = chsBtn('Try again', '', () => { chtClose(); G.lessonDone = null; chsRewindTo(idx); if (G.coachGame) chcGameSay2('s_takeback', 'idle'); res('retry'); }, 'undo'); ta.classList.add('sm'); row.append(ta);
+      const kg = chsBtn('Keep going', 'g', () => finish('keep'), 'x'); kg.classList.add('sm'); row.append(kg);
+      G.cpanel.append(card); FX.enter(card, { y: 6 });
+      const mood = bad ? (coachMood(G.coach, 'q_' + r.label, r.label) || 'oops') : 'happy'; chcSay(G.cav, mood);
+      chsUpdateCtl();
+    });
+  }
+  /** Ask coach: explains your last move. Before your first move (or if it was not rated) the coach points at the best move instead. */
+  function chtAsk() {
+    if (!G || !G.teach || G.over) return;
+    if (G.lessonOpen) { if (G.lessonDone) G.lessonDone('keep'); return; }
+    if (!chsMyTurn()) return;
+    const par = G.me === 'w' ? 0 : 1; let idx = G.ucis.length - 1; while (idx >= 0 && idx % 2 !== par) idx--;
+    const r = idx >= 0 ? G.ratings[idx] : null;
+    if (r) { chtLesson(idx, r, 'ask'); return; }
+    const l = G.bg && G.bg.lines && G.bg.lines[0];
+    if (!l) { chsBg(); chsBanner('<b>Looking at the position…</b> press Ask coach again in a second.'); return; }
+    const u = l.pv[0], m = G.pos.fromUci(u); if (!m) return;
+    chtClose();
+    const lead = coachWhy(G.coach, 'good', 'ask' + G.ucis.length), card = chsH('div', 'cht-card'), row = chsH('div', 'cht-b');
+    card.append(chsH('div', 'cht-t', chsEsc(((lead ? lead + ' ' : '') + 'A good move here is ' + G.pos.san(m) + '. ' + ChessCore.explain(G.pos, u, G.bg.lines)).trim())), row);
+    const sm = chsBtn('Show me', '', () => { if (G.hint) { G.hint = null; sm.lastChild.textContent = 'Show me'; } else { G.hint = { from: m.from, to: m.to }; sm.lastChild.textContent = 'Hide'; } chsDrawHl(); }, 'eye'); sm.classList.add('sm');
+    const kg = chsBtn('Keep going', 'g', () => { G.hint = null; chsDrawHl(); chtClose(); G.lessonDone = null; }, 'x'); kg.classList.add('sm'); row.append(sm, kg);
+    G.lessonOpen = true; G.lessonDone = () => { G.hint = null; chsDrawHl(); chtClose(); G.lessonDone = null; };
+    G.cpanel.append(card); FX.enter(card, { y: 6 }); chcSay(G.cav, 'think');
   }
 
   /* ---------------------------------------------------------------- Play a coach */
@@ -15031,6 +15132,45 @@ const ChessCore = (function () {
     const go = chsBtn('Play', 'g chh-go', () => { const lvl = pick === 0 ? plain : pick === 7 ? BOBBY_MODES[bobbyMode()].lvl : COACH_PLAY[pick].lvl; chsStart(lvl, color, vb.checked, { coach: pick, coachGame: true }); }); bot.append(go);
     chhOptsRow(bot, again);
     opts.append(chsH('div', 'chs-foot', 'Games against a character are unrated. They never change your rating and keep their own record.'));
+  }
+  /* ---------------------------------------------------------------- Play coaches: your own coach, at the Elo you choose, with Teaching off or on */
+  const PCO_PRESETS = [400, 800, 1200, 1600, 2000, 2400, 2800, 3190];
+  function chhPlayCoach(body, again) {
+    const s = chsSet(); let elo = Math.max(200, Math.min(3190, Number(s.pelo) || 1200)), color = s.color || 'r';
+    body.append(chsH('div', 'chs-eyebrow', 'Your coach'));
+    const stage = chsH('div', 'chc-hstage pco-stage'), opts = chsH('div', 'chc-hopts'); body.append(stage, opts);
+    let avEl = null;
+    function paintStage() {
+      stage.innerHTML = ''; const cid = chcCid(), inf = CoachArt.info(cid);
+      avEl = CoachArt.create(cid, 120, 'idle', { still: chcStill() }); const av = chsH('div', 'chc-hav2'); av.append(avEl);
+      const bub = chsH('div', 'chc-bub', chsEsc(coachEv(cid, 'start', 'pc') || 'Ready when you are.'));
+      const mid = chsH('div', 'chc-hmid'); mid.append(chsH('div', 'chc-pname', '<b>' + chsEsc(inf.name) + '</b><span>' + chsEsc(inf.role) + '</span>'), bub);
+      const ch = chsBtn('Change coach', '', () => chcPicker(() => { paintStage(); }), 'swap'); ch.classList.add('sm'); mid.append(ch);
+      stage.append(av, mid); setTimeout(() => chcSay(avEl, 'happy'), 120); setTimeout(() => chcSay(avEl, 'idle'), 1700);
+      if (cid === 7) chcFqNotice();
+      const sl = chsH('input', 'chs-range'); sl.type = 'range'; sl.min = 200; sl.max = 3190; sl.step = 10; sl.value = elo;
+      const big = chsH('div', 'chc-strength'), pre = chsH('div', 'pco-pre');
+      const paint = () => {
+        big.innerHTML = '<b>' + elo + (elo < 1320 ? '<sup>*</sup>' : '') + '</b><span>' + chsLevelName(elo) + '. ' + chhBlurb(elo) + '</span>'; sl.style.setProperty('--p', ((elo - 200) / (3190 - 200) * 100) + '%');
+        pre.innerHTML = ''; PCO_PRESETS.forEach(v => { const b = chsH('button', 'chc-bm' + (Math.abs(v - elo) < 10 ? ' on' : ''), '<b>' + v + '</b>'); b.type = 'button'; b.addEventListener('click', () => { elo = v; sl.value = v; paint(); chsSaveSet({ pelo: elo }); }); pre.append(b); });
+      };
+      sl.addEventListener('input', () => { elo = Number(sl.value); paint(); }); sl.addEventListener('change', () => chsSaveSet({ pelo: elo })); paint();
+      const tr = chsH('div', 'chs-track chh-track'); tr.append(sl); stage.append(big, tr, pre);
+    }
+    paintStage();
+    const sw = chsH('div', 'chh-sw2'); sw.append(chsSwitch('teach', 'Teaching', 'Your coach stops when you make a mistake and explains what went wrong and what was better. You can try the move again. Off, you just play them. Ask coach is there either way you turn it on.')); opts.append(sw);
+    opts.append(chsH('div', 'chs-eyebrow', 'Play as'));
+    const pa = chsH('div', 'chh-pa'); opts.append(pa);
+    [['w', 'White'], ['r', 'Random'], ['b', 'Black']].forEach(a => {
+      const d = chsH('button', 'chh-pb' + (a[0] === color ? ' on' : '')); d.type = 'button';
+      if (a[0] === 'r') { const r = chsH('span', 'chh-rnd'); r.append(chhTile('wK', 'chh-img'), chhTile('bK', 'chh-img')); d.append(r); } else d.append(chhTile(a[0] === 'w' ? 'wK' : 'bK', 'chh-tile'));
+      d.append(chsH('span', null, a[1])); d.addEventListener('click', () => { color = a[0]; pa.querySelectorAll('.chh-pb').forEach(x => x.classList.remove('on')); d.classList.add('on'); chsSaveSet({ color: color }); }); pa.append(d);
+    });
+    const sw2 = chsH('div', 'chh-sw2'); sw2.append(chsSwitch('ctalk', 'Coach talks during the game', 'Your coach comments on moves in a speech bubble. Their face reacts either way.')); opts.append(sw2);
+    const bot = chsH('div', 'chh-bot'); opts.append(bot);
+    bot.append(chsBtn('Play', 'g chh-go', () => { chsStart(elo, color, false, { coach: chcCid(), coachGame: true, pcoach: true, teach: chsSet().teach === true }); }));
+    chhOptsRow(bot, again);
+    opts.append(chsH('div', 'chs-foot', 'Practice games are unrated and do not change your record. They are saved so you can review them.'));
   }
   /** The record against each coach, for the right-hand column of the Chess home. */
   function chcRecordCard() {
@@ -16683,7 +16823,7 @@ const CO = [
   cheer:E('laugh','aa',[0,0],1,[-10,0],[-10,0],'sparkle flagup tilt6 conf',{l:[24,58],r:'mirror'},'jump')},
   blurb:'A lovable, endlessly optimistic detective who is sure he is a tactical genius. His gadgets pop out crooked, a malfunctioning spring is always to blame, and his trusty hound, Brian, somehow nudges him to the right answer.',t1:'Bumbling',t2:'Super confident',
   l:['Do not worry, I have this entirely under control! Let me scan your game with my backpack of gadgets.','Splendid! Exactly the move I would have suggested. Probably.','Incredible! A queen sacrifice! I had no idea that would work. I mean, I knew all along!','Aha! The problem is the rook! …No wait, it is the knight on e5. It is unprotected and can be captured for free. Nf3 fixes it. Nobody panic!','We did it! You won, and my gadgets helped. Accuracy 97.0, hooray!','Do not fret! We lost, but I have a brilliant plan. Your biggest slip was 5… Nxd5. Next time, we win!']},
- {id:7,name:'Bobby',role:'The no-nonsense grandmaster',
+ {id:7,name:'Bobby',role:'The Soviet Killer',
   sk:'#f0cdb0',skL:'#fbe3cf',skD:'#cf9f80',hr:'#5b3d2b',hrL:'#80593f',hrD:'#37241a',cl:'#7d6f4f',clL:'#a89a76',clD:'#4f4630',ir:'#4e3219',irL:'#a67c4a',bg1:'#8fb0c4',bg2:'#2f4858',ol:'#2a1a12',bc:'#3b2a20',mc:'#7a3a2a',lp:'#d99a88',lpD:'#b87565',
   bw:4.4,bwo:0,bo:0,ex:14,ey:74,es:[.97,.86],iris:1,my:101.5,msx:.9,lw:3.1,gap:0,by:3.4,human:1,shx:46,
   X:{
@@ -17628,8 +17768,15 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-22-f';
+  const BUILD = '2026-12-23-a';
   const CHANGELOG = [
+    { id: '2026-12-23-a', ts: '2026-12-23T01:30:00-05:00', title: 'Play coaches: your coach, your level, and lessons', items: [
+      'New tab on the Chess home: Play coaches. Play the coach you picked in settings at any level from 200 to 3190, with a slider and quick presets. They stay fully in character.',
+      'New Teaching switch, off by default and only on this screen. When it is on, your coach stops after an inaccuracy, mistake or blunder and explains what went wrong and what was better. Then choose Show me (an arrow on the better move), Try again (take it back, free) or Keep going.',
+      'With Teaching on you also get an Ask coach button in the game. Press it any time to hear why your last move was good or bad.',
+      'After a Teaching game your coach goes back over the two or three moments that decided it. Tap one to jump to it in the review.',
+      'Practice games are unrated and do not change your record against a character. They are saved so you can review them.',
+      'Bobby now goes by The Soviet Killer.' ] },
     { id: '2026-12-22-f', ts: '2026-12-22T22:30:00-05:00', title: 'Meet Bobby, and the Coach tab is now Characters', items: [
       'New character: Bobby, a blunt grandmaster from a 1970s tournament hall. He plays at two strengths: Sparring (2200) and Peak (2785). Pick him on the Characters tab, or choose him as your coach in settings.',
       'Bobby plays set opening lines: 1.e4 with the Ruy Lopez Exchange or the Sozin Sicilian as White, and the Najdorf or a King Indian or Grunfeld set-up as Black.',
