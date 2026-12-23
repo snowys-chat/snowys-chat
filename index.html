@@ -48,6 +48,7 @@
 <!-- BUILDX_PATCHED -->
 <!-- BUILDY_PATCHED -->
 <!-- BUILDZ_PATCHED -->
+<!-- BUILDA1_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -55,7 +56,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-22-d">
+  <meta name="build" content="2026-12-22-e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3319,7 +3320,7 @@ html.nomotion .gpill { animation: none; }
     .fxring { position: absolute; z-index: 4; border-radius: 50%; box-sizing: border-box; }
     .fxflash { position: absolute; z-index: 4; background: #fff; }
     .fxspark { position: absolute; z-index: 7; pointer-events: none; filter: drop-shadow(0 0 4px #7ff0e8); }
-    .chs-prom { position: absolute; z-index: 20; width: 12.5%; height: 37.5%; display: flex; flex-direction: column; background: #fff; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.5); overflow: hidden; }
+    .chs-prom { position: absolute; z-index: 20; width: 12.5%; height: 50%; display: flex; flex-direction: column; background: #fff; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.5); overflow: hidden; }
     .chs-prom button { flex: 1; background: #f0f0f0; border: 0; padding: 0; cursor: pointer; } .chs-prom button:hover { background: #cde6a9; } .chs-prom img { width: 100%; height: 100%; display: block; }
     .chs-banner { display: none; border-radius: 14px; padding: 13px 15px; background: rgba(255,255,255,.06); border: 1px solid var(--cln); font-size: 13px; line-height: 1.4; color: #d6d9de; }
     .chs-banner b { display: block; color: #fff; font-size: 15px; margin-bottom: 2px; }
@@ -3770,17 +3771,21 @@ html:not(.mobile) .rv .rv-imp { flex: 1 1 0; min-height: 0; max-height: none; }
 .chpz-card .chpz-row { display: flex; gap: 14px; align-items: center; } .chpz-side { min-width: 0; } .chpz-side b { display: block; font-size: 14px; color: #fff; } .chpz-side small { display: block; color: var(--cmu); font-size: 12px; margin: 2px 0 10px; line-height: 1.35; }
 .chpz-bd { display: grid; grid-template-columns: repeat(8, 1fr); border-radius: 8px; overflow: hidden; border: 2px solid #1c1d21; user-select: none; -webkit-user-select: none; }
 .chpz-bd.mini { width: 132px; height: 132px; flex: none; } .chpz-bd.mini.done { opacity: .55; filter: grayscale(.4); }
-.chpz-sq { position: relative; aspect-ratio: 1 / 1; cursor: pointer; } .chpz-sq.l { background: #eeeed2; } .chpz-sq.d { background: #7a9a55; }
+.chpz-sq { position: relative; aspect-ratio: 1 / 1; } .chpz-sq.sl { background: #eeeed2; } .chpz-sq.sd { background: #7a9a55; }
 .chpz-pc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.chpz-sq.sel { box-shadow: inset 0 0 0 100px rgba(255,235,59,.5); } .chpz-sq.last { box-shadow: inset 0 0 0 100px rgba(255,235,59,.28); } .chpz-sq.chk { box-shadow: inset 0 0 0 100px rgba(224,85,91,.55); }
-.chpz-sq.hint { box-shadow: inset 0 0 0 100px rgba(80,170,255,.55); animation: chpzh 1s ease-in-out infinite; } @keyframes chpzh { 50% { opacity: .55; } }
-.chpz-sq.dot::after { content: ""; position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; border-radius: 50%; background: rgba(0,0,0,.25); }
-.chpz-sq.cap::after { content: ""; position: absolute; inset: 6%; border-radius: 50%; border: 4px solid rgba(0,0,0,.25); }
-.chpz-mc { width: 520px; } .chpz-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; } .chpz-title b { display: block; font-size: 18px; color: #fff; } .chpz-title span { font-size: 12.5px; color: var(--cmu); }
-.chpz-host .chpz-bd { width: 100%; max-width: 440px; margin: 0 auto; border-width: 3px; transition: box-shadow .2s; } .chpz-host .chpz-bd.bad { box-shadow: 0 0 0 3px #e0555b; animation: chpzs .4s; } .chpz-host .chpz-bd.won { box-shadow: 0 0 0 3px #86c23d, 0 0 30px rgba(134,194,61,.5); }
-@keyframes chpzs { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
-.chpz-coach { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 60px; } .chpz-cav { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; } .chpz-say { flex: 1; background: rgba(255,255,255,.06); border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.4; color: #e6e8eb; } .chpz-say b { color: #fff; }
-.chpz-acts { display: flex; gap: 8px; margin-top: 12px; }
+.chpz-streak { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cln); }
+.chpz-sn { display: flex; align-items: center; gap: 6px; color: var(--cmu); font-size: 12.5px; min-width: 0; } .chpz-sn b { font-size: 18px; color: #fff; } .chpz-sn span { white-space: nowrap; }
+.chpz-fl { width: 18px; height: 18px; color: #5a5d66; flex: none; } .chpz-sn.on .chpz-fl, .chpz-fchip.on .chpz-fl { color: #ff9f2e; filter: drop-shadow(0 0 5px rgba(255,159,46,.55)); }
+.chpz-dots { display: flex; gap: 5px; } .chpz-dot { background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--cmu); font-size: 9.5px; font-weight: 700; }
+.chpz-dot i { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.14); display: block; transition: transform .12s; } .chpz-dot:hover i { transform: scale(1.15); }
+.chpz-dot.ok i { background: #86c23d; border-color: #a6e063; box-shadow: 0 0 6px rgba(134,194,61,.5); } .chpz-dot.now i { border-color: #fff; } .chpz-dot.now:not(.ok) i { border-style: dashed; }
+/* the puzzle screen */
+.chpz-view .lrn-top { align-items: center; } .chpz-tt { flex: 1; min-width: 0; } .chpz-tt b { display: block; font-size: 18px; color: #fff; } .chpz-tt span { font-size: 13px; color: var(--cmu); }
+.chpz-fchip { display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 17px; background: rgba(255,255,255,.06); border: 1px solid var(--cln); color: var(--cmu); } .chpz-fchip b { color: #fff; font-size: 15px; } .chpz-fchip .chpz-fl { width: 17px; height: 17px; }
+.chpz-info { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; } .chpz-it { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8bc34a; font-weight: 800; } .chpz-is { font-size: 15px; line-height: 1.45; color: var(--ctx); } .chpz-is b { color: #fff; } .chpz-tries { font-size: 12.5px; color: var(--cmu); }
+.chpz-act { flex-wrap: wrap; } .chpz-act .chs-btn { flex: 1 1 120px; }
+.chpz-coins { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14); } .chpz-coins b { font-size: 18px; color: #ffd24a; } .chpz-coins span { font-size: 13px; opacity: .85; }
+
 @media (max-width: 1000px) { .chh2-grid { grid-template-columns: 1fr; } .chh2 .chh-modes { grid-template-columns: repeat(2, 1fr); } .chh2 .chh-ban { flex-wrap: wrap; } .chh2 .chh-st { order: 3; } }
 @media (max-width: 760px) { .chh2 .chh-split { grid-template-columns: 1fr; } .chh2 .chh-bub { display: none; } .chh2 .chh-cw { margin-left: 0; } .chh2 .chh-ban { padding: 14px; gap: 14px; } .chh2 .chh-bl { width: auto; flex: 1; } .chh2 .chh-st div { min-width: 0; padding: 8px 10px; } .chh2 .chh-avw, .chh2 .chh-cav { width: 84px; height: 84px; } .chh2 .chh-rate b { font-size: 40px; } .chh2 .chh-main { padding: 16px; } .chh2 .chh-big { font-size: 46px; } .chpz-mc { width: 100%; } }
 @media (max-width: 520px) { .chh2 .chh-modes { grid-template-columns: 1fr; } }
@@ -10882,7 +10887,7 @@ return { layers: layers, demoBalls: demoBalls, VW: VW, VH: VH, M: M, KEY: KEY, V
     g: () => 'Won a game', d: () => 'Daily bonus', w: () => 'Solved the Wordle', b: () => 'Shop purchase', x: () => 'Bought XP',
     j: r => r.a >= 0 ? 'Blackjack win' : 'Blackjack loss', s: r => 'Sent to ' + (r.n || 'someone'), r: r => 'Received from ' + (r.n || 'someone'),
     f: r => 'Sending fee from ' + (r.n || 'someone'), o: r => r.a >= 0 ? 'Added by the owner' : 'Taken by the owner',
-    k: r => r.a >= 0 ? 'Slots, net win' : 'Slots, net loss', q: () => 'Daily challenge'
+    k: r => r.a >= 0 ? 'Slots, net win' : 'Slots, net loss', q: () => 'Daily challenge', z: () => 'Daily chess puzzle'
   };
   /** Sends coins to another person. */
   function coinSend(uid, name) {
@@ -13031,6 +13036,7 @@ const ChessCore = (function () {
     if (CHS.view === 'play' && G) return;                           // a game in progress keeps its own screen
     if (CHS.view === 'review' && CHS.rev) return;
     if (CHS.view === 'learn' && CHS.lrn) return;
+    if (CHS.view === 'puzzle' && CHS.pz) return;
     root.innerHTML = ''; if (CHS.view !== 'home' || CHS.homeOnce === false) lbRoot.scrollTop = 0;
     if (!CHS.prof || !CHS.prof.set) { chsAssess(root); return; }
     chsHome(root);
@@ -15727,120 +15733,375 @@ const ChessCore = (function () {
     row.append(cont);
   }
 
+  /* Daily puzzles: [FEN, type]. Types: m1/m2/m3 mate in 1/2/3, win = win material, def = stop a mate in one. Every entry was checked with PzRules
+     (puzzle_rules.js) when the list was built: the mating or winning move exists and nothing here is already over. The list cycles day by day. */
+  const CHPZ_LIST = [["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1","m1"],["rn3k2/8/7R/p6N/2B1r3/P3P3/P2K2P1/8 w - - 4 26","win"],["r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4","m1"],["2kr2n1/Rpp1b3/2Bp4/4p1p1/4PP2/1PN4P/2KP4/2B5 b - - 0 20","def"],["6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1","m1"],["r3k3/p6p/2p5/p6P/3P3B/7Q/3K1Pr1/rN3BN1 w q - 0 22","m3"],["4kb1r/7p/nr1q1pp1/4p3/6PP/3P4/P2Q2PR/2KR1BN1 b k - 0 18","win"],["4k2r/2p1pp1p/2P2B1b/6p1/Q1P5/5p1B/2KP3P/8 b k - 0 20","def"],["2q2b2/2p1pN2/4k1pn/1p5p/1P5P/8/4PPPB/rN1QKB1R w K - 1 19","m3"],["rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2","m1"],["b4knr/5pp1/P6p/4N3/8/3P4/3KP2P/1R3B1R w - - 1 22","win"],["7k/R7/8/8/8/8/8/1R4K1 w - - 0 1","m1"],["4k3/8/4K3/2p5/2n4p/5P2/6R1/6N1 b - - 1 36","def"],["2b2k2/5P2/3p4/rp2p3/1b2K3/3PB1Pq/2P1P2R/3Q4 b - - 1 23","m1"],["4kbnr/5ppp/4p3/1N1p2B1/1np5/8/1P3P1P/Q4KNR w k - 0 16","m3"],["r1b1k1nr/2pp1p1p/np6/Q7/4P3/4P2P/P1P3KR/R4BN1 w k - 1 15","win"],["8/2pk4/q3n3/5pR1/1K6/r4P2/P1P4P/5R2 w - - 0 27","def"],["rnb5/2ppkp2/p6n/1P1P2N1/7q/6P1/RPP1P3/3QKBb1 b - - 2 19","m3"],["1r2kbn1/3p4/b4p2/4p1p1/8/B3P2R/3P1PP1/4K1N1 b - - 1 16","m2"],["r1bk4/3p4/n1p2n1Q/4bP2/8/1PP3P1/P4K2/2R5 b - - 0 21","win"],["1nbq1b1r/r3p2R/2p3k1/8/3Pp3/1PP5/4Q1P1/1NB1K1N1 w - - 1 16","m2"],["6n1/1n6/6p1/2p5/P7/1P2k3/7r/3RK3 w - - 2 31","def"],["1n2kbnr/6p1/3p1p2/7p/8/3P1NPP/3PPP2/1rQ1K2R b k - 1 19","m1"],["2Qqk1nr/3p1ppp/8/p7/2P3B1/2N4P/r4PP1/2B1K1NR w K - 2 17","m3"],["rnb2b2/1p1pk3/6p1/p1q3N1/P7/8/2PP4/RNBQ1K2 w - - 0 17","win"],["2b5/1ppn1k1p/6p1/B5b1/6K1/4q1P1/R1P4P/5BNR w - - 0 19","def"],["3qkb2/R1p1pp2/3p4/6r1/3PQ3/4P3/1rP2P1R/2B1K1N1 w - - 0 20","m3"],["4kr2/3b3R/2p2n2/6p1/1P6/1P4P1/4P3/RN2K3 w - - 2 32","m2"],["r4rk1/5p2/2nb1P1p/4p3/8/5P1P/6BR/3K2N1 b - - 1 26","win"],["2r5/p1p1R3/5p2/5k2/P7/1p5K/2PP1q2/1RB5 b - - 1 29","m2"],["5k2/2B5/8/1b6/1P1np3/3q2P1/P7/R1K5 w - - 1 31","def"],["1n2kbnr/6p1/5p2/3p3p/3N4/3P2PP/3PPP2/1rQ1K2R b k - 1 20","m1"],["4k1n1/5pp1/2n5/1Q1p3r/8/b5P1/2PKPP2/1R3B2 w - - 0 19","m3"],["8/2k3b1/n7/2p5/P1P5/P3P1P1/7r/2B3K1 b - - 5 47","win"],["1rb1k1nR/6R1/1p3p2/4p3/2p5/5P2/3b2B1/5KN1 b - - 1 20","def"],["8/8/6p1/6P1/pPpk1p2/8/3pp3/6K1 b - - 1 47","m3"],["5k2/8/7p/1qpp3P/8/2b1P3/6P1/2BK2R1 b - - 1 31","m2"],["8/p1P2k2/8/P7/5P2/3BP2K/r7/8 w - - 0 39","win"],["r1b5/8/p7/2P3p1/8/8/2N2k2/R6K b - - 3 36","m2"],["7k/2R5/1p6/r3p3/p3P1p1/K2P4/P6P/5R2 b - - 0 29","def"],["1nbqk3/1p2b3/8/r1p5/5Pp1/8/2PPP2P/1NBQKB1R b K f3 0 13","m1"],["rk4nr/p6p/8/B5p1/P1P5/4R3/7P/4KB2 w - - 1 23","m3"],["r3kBnr/p3pp1p/1p6/2p5/6P1/NP2PK2/n1P4P/3R2NR w - - 1 15","win"],["4kbnq/p7/2pp2p1/5bK1/PP1P1p2/N7/2P5/R1B3N1 w - - 0 23","def"],["1nb5/2k2pp1/p7/4p3/r7/7N/1BPP1P1P/3RK2R b K - 1 20","m3"],["2r5/8/R7/2P2bp1/8/8/2N2k2/7K b - - 0 38","m2"],["4k2r/2p2p1p/R7/8/7N/5P1P/5K2/8 w - - 1 26","win"],["3qk1r1/3bp1bQ/2p2p2/1p1P4/3P4/2K5/R1n2PPP/6NR w - - 0 18","m2"],["rn1k4/Q5p1/6p1/8/P1p5/4K2R/2PP4/8 b - - 0 29","def"],["8/4n1k1/7r/5p2/4B3/1P5N/2p1PP2/4K2R b - - 1 26","m1"],["4kbnr/4pp1p/1p4p1/R1Qq2P1/4p3/8/1P1P1P1P/2B1K1NR w Kk - 2 15","m3"],["5rnr/p1ppk2p/1p6/8/6Q1/1PN5/P1qP1P2/R3K1NR w Q - 0 16","win"],["r1b2k2/p1qpp3/8/1p1K1n2/8/8/PP1PP1r1/RNBQ1B2 w - - 2 19","def"],["rnq2kn1/1bpp3P/2N5/p7/1b6/8/PB2P3/1R1Q2K1 w - - 3 27","m3"],["8/1b1pnkp1/8/5r2/2P5/1P4B1/r3P3/RNK5 b - - 1 24","m2"],["8/8/3P2kn/P7/7p/3b1B1N/5P2/2K5 w - - 4 33","win"],["rnb1k3/p2p4/4p1pn/6P1/1B2P3/8/P5P1/2Q2K2 w q - 0 20","m2"],["4k2r/4p2p/4P3/5pp1/PP1P2n1/2Q5/4K3/8 b - - 2 35","def"],["8/4n1k1/8/5B2/8/1P5r/2p1PP2/4K2R b - - 0 27","m1"],["1n2kbn1/4pp2/Q7/2P3p1/8/3q1P2/3P1P1r/1NB1KBNR w K - 0 22","m3"],["3k2nr/p7/3N2p1/5p1p/1r3P1P/8/P3P3/R1B2K2 w - - 0 23","win"],["6r1/p1p1kpb1/8/4p3/8/P2PK2P/RPPB2q1/1N6 w - - 2 21","def"],["7R/1p1pkpp1/2p1p3/7n/1b2q2P/8/2PP1KP1/1NB2BNR b - - 0 14","m3"],["8/R7/1p4k1/8/8/3r4/4KP2/1qB2B2 b - - 0 26","m2"],["4k3/3b2r1/1p1b4/7R/3P1p2/5K2/4P1P1/RN3B2 b - - 0 23","win"],["2q3k1/4Q3/2pp1n2/6p1/8/6R1/3PPP2/4K3 w - - 1 25","m2"],["3q1kn1/r1p2p2/4p3/p2pK3/1p1P4/1r6/P1P1B2P/RNBQ3R w - - 0 17","def"],["2rk1bn1/3bp3/1pQ5/8/1P6/N7/P1P1P3/2KR4 w - - 3 20","m1"],["r2k2n1/p6r/1pqp2p1/8/PP2P3/6P1/3PQP2/RNB1K3 b Q b3 0 20","m3"],["4kb1r/p2n4/3pb3/7p/5B2/5P2/qQ4PP/2K4R b k - 1 27","win"],["2b5/3r4/R1n4Q/3pkp2/P7/2PP1P2/8/5K2 b - - 0 29","def"],["5r2/7p/2pBk3/8/2P1p1PN/8/r2P4/Q3K3 w - - 0 22","m3"],["2q3k1/8/3p1Q2/2p3p1/8/6R1/3PPP2/4K3 w - - 0 26","m2"],["4q1nr/1pp2k1p/5pp1/n2N4/3P4/6P1/2P1PP1P/B1Q2K1R b - - 0 21","win"],["rn1q2k1/p7/8/4p3/PP4P1/N7/3r1P1P/2B1K1NR b K - 1 19","m2"],["1rb4r/p2pn2p/1p3p2/8/Pk2P1P1/7P/1PQ2P2/R3K2R b - - 0 20","def"],["2rk1bn1/3b4/1pQ5/4p3/1P6/8/P1P1P3/1NKR4 w - e6 0 21","m1"],["1n2kb1r/2p1pp2/1p6/5qnQ/1P1P3P/4P1K1/2rB4/RN5R b k - 2 18","m3"],["1k6/3P4/5pp1/r1p5/5P2/P7/2K5/8 w - - 0 29","win"],["7k/Q6p/2p1PP2/1p5p/8/b7/2K5/8 b - - 0 34","def"],["r4b1r/p1Q1p1pp/4k3/3p4/P4KP1/8/4P3/5R2 w - - 1 22","m3"],["3k2r1/3p1K2/6pb/8/2P2P2/7P/3PB3/1RB3b1 b - - 0 27","m2"],["2q1k1nr/1p1n4/r7/p2p4/P2P2p1/R7/QP2PP1P/4KB1R b Kk - 1 16","win"],["4kbn1/1pp1p3/2n3p1/1K6/4pP2/RP5b/8/1N3B2 b - - 1 24","m2"],["5b1r/4R3/5k1p/6p1/1Q2P3/3K4/5P1n/2B5 b - - 0 23","def"],["8/6R1/3k1p2/1R6/3K4/r7/2P2r2/8 w - - 0 28","m1"],["3r3r/7p/4kp2/p5b1/P1P5/2K3P1/4B3/Rb4N1 b - - 0 24","m3"],["r7/p1pbpk2/8/8/1P4n1/4PPP1/8/N1B1KB1r b - - 0 18","win"],["2r2k2/2R3b1/5N2/n2B4/8/8/P1P2PP1/3K4 b - - 0 24","def"],["1B3R2/2pqp1k1/3p4/8/1P4nr/r7/3N4/RN4K1 b - - 3 25","m3"],["8/8/5k2/2pRp2b/2p1Pn2/2P4P/1r3P2/5K2 b - - 1 31","m2"],["8/n5k1/3p4/2p5/8/1P4P1/2K1RP2/7q w - - 2 33","win"],["2b1kb2/n1q5/1p1p2K1/2p1p3/2P5/8/N2PP1PP/R1B2B1R b - - 1 25","m2"],["4kbnr/2Q1pp1p/8/8/3N2p1/6PP/1P3K2/5B2 b k - 0 21","def"],["8/8/3k1pR1/1R6/3K4/r7/2P2r2/8 b - - 1 28","m1"],["4k2r/2p4p/1p1p4/n7/q1PPP3/8/P4P1P/RN3K1R b k c3 0 16","m3"],["4kb2/8/3p1n2/5pp1/p1P5/2B4P/5K2/8 b - - 1 39","win"],["4k3/1p6/8/p7/4P3/7r/r7/2R1K3 w - - 0 30","def"],["2Q5/2p1k1p1/p7/4p3/4P2n/P1P4K/3r4/6R1 w - - 4 29","m3"],["2b1kb2/n1q5/1p1p2K1/2p5/2P1p3/2N5/3PP1PP/R1B2B1R b - - 1 26","m2"],["4kbr1/5pp1/n7/5n1p/8/2PP3P/4P2P/2KQ1BR1 w - - 2 24","win"],["2r2b2/4p1pr/1p2Q3/7k/P7/N1P5/4K3/2B2B2 w - - 0 22","m2"],["8/2k3rp/1p6/1p1p4/N2P4/P2P3n/7P/R6K w - - 1 37","def"],["rnb5/8/p3k3/6B1/2p5/P2R4/1Q3K2/8 w - - 0 29","m1"],["2kqQ1nr/p5bp/8/8/2p4R/2NP2P1/PrP2P2/1RB1KB2 w - - 2 19","m3"],["6n1/3bk3/4p1K1/2n1P3/1R6/8/8/7B w - - 7 36","win"],["4k3/2rp4/b1p2Q2/2B5/4p3/2K1P3/8/8 b - - 0 30","def"],["r4k1r/p1p4p/1p5n/3Q4/8/8/PP1B4/R4KN1 w - - 4 22","m3"],["4k1q1/p3p3/8/1rpp4/5Q2/2P5/1P3P2/1b2KB1R w - - 2 23","m2"],["1nb1kr2/R4p2/4p1p1/1pp5/8/1PP2PP1/4P3/3QKB1q w - - 0 20","win"],["3k4/p3p3/4q3/1BppQ3/8/2P5/1P3P2/1b2K2R w - - 3 25","m2"],["rR3b1r/p1p1p3/k6p/2B3p1/p7/4K1P1/5P1P/R7 b - - 0 28","def"],["rnb2k2/pp3pp1/2p5/8/P7/4P1K1/8/3Q1BN1 w - - 0 19","m1"],["rn1k4/1R1b1pb1/8/2pKB3/2P5/8/4r2P/1N3B1R b - - 0 19","m3"],["8/6p1/6k1/R3p3/b1P1p3/6P1/1b3K2/6Nr b - - 0 31","win"],["2R5/4kp1r/3r1np1/1P1pKP2/8/4b3/3N2P1/6R1 w - - 0 29","def"],["1k6/8/1P2b1p1/8/1b2PP2/6p1/3r2R1/5K2 b - - 3 37","m3"],["1r1q2n1/4k3/B1p5/p3P3/R3P3/2p3pN/2P5/1Q2K3 b - - 0 23","m2"],["5b1r/2p1pk2/2B5/1P5p/P1P2PnP/5P1R/3N4/2BK4 b - - 2 24","win"],["3k1br1/1r2pp2/Qp1p1np1/8/P6K/4PN1B/3P3P/7R w - - 1 22","m2"],["5bn1/4pp1r/3Q2p1/5k1p/7P/3KPPP1/5R2/2N5 b - - 2 23","def"],["r1bk3r/2p1np1p/8/p1n3B1/8/2P5/PP2QP2/1R2K3 w - - 0 17","m1"],["4kbnr/5p1p/8/6p1/3Q1PP1/2R1p3/4r3/N2K3R w k - 0 27","m3"],["2b2bnr/p7/p4k1p/8/P7/4P3/6NP/2B1K2R w K - 0 23","win"],["3qkb1N/1rp1p3/n7/pp1Q3p/P4P2/7B/1PP1K3/R2R4 b - - 2 23","def"],["2k2r2/5p2/4p3/4p2p/2p4R/P7/2P2PK1/3R2N1 w - - 0 23","m3"],["3k1br1/1pp1ppp1/8/4P3/6K1/R1p5/2P2Q2/2B5 w - - 2 21","m2"],["4kb2/3pp3/1q5n/7P/8/N3P1r1/4K3/2B3NR b - - 2 23","win"],["3k1br1/1pp1ppp1/8/4P3/6K1/R7/1pP2Q2/8 w - - 0 22","m2"],["2b1k2r/2p3bp/8/5p2/2n1nK1P/N4P2/8/R5NR w k - 0 19","def"],["4kbnr/2ppp1pp/8/R7/2B1pP2/8/6PP/1NB1K2R w Kk - 0 15","m1"],["r1bq1bn1/3pQ3/n5k1/pBp5/2N5/1P6/P1PP1P2/1RB1K2R w K - 1 16","m3"],["3qk3/3n4/5n2/R1p2p2/5P1R/1PQbP3/5K2/8 b - - 0 26","win"],["r4bnr/1BR1pppp/8/6B1/3k4/1P6/2P1PP1N/4K1NR b K - 2 16","def"],["8/6Np/2qk4/8/6P1/4p2P/4B3/4K2R b - - 2 32","m3"],["q3kbn1/3R2p1/3p4/8/3p4/8/1PPP1P2/1bB1KR2 b - - 1 15","m2"],["r2q4/1b3k2/p1pp4/4p3/4Pp1R/NP1P4/P5P1/R4KN1 w - e6 0 18","win"],["r3q3/2pk4/2n5/1BPK2p1/1p5p/7P/PP4PR/4R3 w - - 3 26","m2"],["2r2b1r/2p1q2p/p6p/3p1p2/P1P1kP2/N3P3/Q2P4/R2K2N1 b - - 1 20","def"],["2k3n1/p7/bpp5/5pN1/7r/8/P1PP2P1/R2K4 b - - 1 20","m1"],["1r4n1/p2kp3/2p2p1b/8/P2r4/K2P4/5PP1/RN3B2 b - - 2 24","m3"],["1n1k1br1/1pp1p3/3p3n/7p/1P3P1P/5R1b/2PPP3/rN1QK3 b - - 0 17","win"],["3r4/1p1pn3/r1n1pp2/p7/P5P1/N3PP1k/1R2Q3/4K3 b - - 4 30","def"],["4kr2/8/5bp1/2p5/7p/N2P3b/R1P1P1R1/5K2 b - - 1 29","m3"],["2bq4/3pp1b1/1N3k2/8/1Q6/3P3p/rP3P2/4KBR1 w - - 0 21","m2"],["r7/1r3k2/8/3p4/3PNPR1/p7/4PK2/8 w - - 2 33","win"],["1nb5/1pppk3/2r5/2P3N1/5K2/2QP2N1/4P3/8 w - - 5 35","m2"],["4k3/1R6/8/R3p2p/8/4P3/b7/5K2 b - - 0 28","def"],["r3kbnr/7p/np2B3/8/8/2P1Bp2/3Q4/1N2K2R w - - 1 24","m1"],["Qn2k2r/4p3/6pb/p7/N5b1/q6N/5P1P/3RKB1R b K - 0 18","m3"],["3r2nr/3k2pp/8/p3bp2/8/6P1/PP1NBK1P/1RBR4 w - - 0 20","win"],["2R5/3p3k/8/1P6/8/1n2Pp2/1qP2P1P/3K4 w - - 5 32","def"],["2b1k2r/rp5Q/2p2R2/n3p3/P2p3P/N1P5/1B5n/R3K3 w - - 0 22","m3"],["1n2k2r/2p5/5Bp1/8/3q2b1/6P1/P4P2/RN2K1NR b - - 1 18","m1"],["r3k3/p1p2pR1/2n4n/4p3/b1P5/2K1P3/1P5P/2B5 w - - 1 20","win"],["1rb2k2/p2pppp1/8/1P6/1p1P4/P7/1P2PP1R/R1B2K2 w - - 0 14","m1"],["3kr3/8/3P4/R7/B1p5/5P1N/4p3/4K3 b - - 4 40","def"],["4kb2/N4n2/3p4/1q3pp1/4PP2/7b/PPPP3P/R1B1KR2 b Q - 0 15","m1"],["8/5B2/2k5/4p1p1/2r5/P5PP/1p2PP1R/3K4 b - - 4 32","m3"],["2k5/4q2p/3p4/3P4/1P2p1P1/P3P3/2b2KP1/R7 b - - 0 34","win"],["8/2ppkp2/4p3/8/5P2/8/2r1P1bR/qN1K1BN1 w - - 0 18","def"],["4k3/r1p5/p2p4/4p3/2P1K3/3P4/PP3q1P/NR1R4 b - - 3 24","m3"],["5k2/2N5/1p6/p7/P1P5/7R/4r2r/2K5 b - - 4 32","m1"],["8/p2p4/2n2p2/2k5/K3RNrP/8/5P2/8 w - - 0 33","win"],["rn2k3/1R6/p7/2R2pB1/2p5/5n1N/8/3K4 w q - 0 29","m1"],["7r/8/p3P2k/P4p2/1R6/4P3/8/4K1R1 b - - 0 37","def"],["r1n1k2r/p7/n3B2p/2p3B1/8/2PQ4/5P2/1N2K3 w kq - 0 22","m1"],["1r3bnr/p6Q/b2kp1p1/q7/3pP1P1/7N/2PN1P1P/R2K2R1 b - - 0 14","m3"],["7k/2p5/3pp3/1p6/4P1q1/2PPR3/1B5P/1N5K b - - 1 34","win"],["r2qk3/p2ppp2/n1p5/8/1P1P2Q1/2n3PR/P1P2P2/RN2K1N1 b q - 0 15","def"],["r1b4r/3pq1pp/5p1n/2B5/1RP2k2/1P3N2/2BP2PP/3Q1K1R w - - 3 21","m3"],["3k1r2/1b1p1ppp/8/2B5/2R5/8/4R3/2K5 w - - 3 26","m1"],["1nb5/4k3/8/1p4r1/6p1/R7/2PKP1B1/8 w - - 0 27","win"],["r1bk4/p1pp2Q1/p1n5/8/P4p1P/2P5/8/2B1K2R w K - 0 17","m1"],["3n4/pp4pN/3k4/3p3p/P6P/b4P1b/2P4P/6KR w - - 1 28","def"],["r2k1b2/4p1p1/p1Q3b1/1PB5/P5r1/4P3/1P3P2/R3K3 w Q - 1 21","m1"],["8/2k3p1/7n/1p6/4P1Q1/rPPq3b/P4K2/4R3 b - - 3 25","m3"],["3k4/1p5p/n5p1/8/1n1KP2P/8/1r2B2P/3R4 w - - 6 30","win"],["4kb2/4p3/1B2P3/R7/8/1PPP2n1/8/6K1 b - - 0 32","def"],["Bn1q1bnr/p3p2p/3k4/5Q2/N1P5/p7/P3PP1P/R3K1NR w KQ - 2 15","m3"],["2n5/1b1k2p1/2p1p3/8/3K3P/4B3/8/4n2R b - - 0 37","win"],["rnbk4/3p1p1Q/pp1P4/2p5/8/NPP5/4PP1P/R3KB1r b Q - 1 15","def"],["rq5r/2pp1kp1/1p1P4/1p5R/8/5P2/P1Q2PP1/RN2K3 w Q - 1 18","m3"],["2b2Bn1/r1pk4/8/8/3pp2r/1PP5/5KPP/1N4NR b - - 0 16","win"],["2k5/2n5/3p4/4p3/2P1P3/5P1N/2p3q1/4KR2 w - - 0 29","def"],["8/7r/R5n1/2K1k1p1/8/3P2p1/4P3/5R2 w - - 0 39","m3"],["2b5/p4k2/8/4R3/P3P3/2N5/q7/5KNR b - - 0 26","win"],["1r2kbN1/5pR1/5p2/p7/P4n2/Rp2p3/1p6/3K4 w - - 0 27","def"],["2b5/3pn2r/1P6/6kp/4KR2/4P3/7R/2B3N1 w - - 0 26","m3"],["1rk5/8/p2p4/5P2/5R2/3P3N/2b1K1P1/b4B2 w - - 0 22","win"],["1r2k3/6Q1/n3p2p/1p2p3/P3b3/5RK1/2P4P/8 b - - 0 34","def"],["6n1/3qpQb1/8/2k4B/4Pp1P/5K2/8/6rR b - - 1 24","m3"],["1rb1k2r/p2n1ppp/2p1p3/8/P4N2/RP6/3NP2P/2B1KB1n w k - 3 14","win"],["2k3n1/2p1pp2/6pb/2N5/3P4/5NP1/RP5K/8 b - - 4 27","def"],["4R3/2pp2kp/7R/8/4N1n1/2P5/r2r4/4K3 b - - 2 23","m3"],["r7/5p2/2k5/7p/p2K1P1P/8/8/3R4 b - - 1 37","win"],["2r5/7p/5np1/8/P2p1knP/8/RP1P2P1/1N5K w - - 0 31","def"],["rnbq4/2p3p1/5k1p/pP6/P7/R1p3PB/4NP1P/4K2R b K - 0 16","m3"],["2r1k3/4ppb1/8/3R4/2r5/5P2/3P4/3QK1N1 b - - 0 21","win"],["r7/1b4k1/npp4p/p3P3/3P4/3q1p2/P1B2B1P/R3KR2 w Q - 4 22","def"],["4k1n1/8/br1pq3/p7/2P4p/P1K1P3/7P/RNBR4 b - - 1 26","m3"],["2q2bn1/3ppk1r/6pp/1B3p2/8/2P2P1P/1P1P1KP1/1NBQ2R1 b - - 2 15","win"],["4k3/5pp1/8/3NN3/8/R7/8/1n3K2 b - - 0 31","def"],["4r2r/5p2/1k5n/5n2/P7/2P2N2/P2RQ3/5K2 w - - 4 32","m3"],["r3kb1r/p2np3/5np1/5p1p/R6B/3K2PN/1PP2P1P/1N4R1 b kq - 2 14","win"],["1n3k2/r7/2p5/1p1p1P1B/2PP4/1P2b3/4P2R/4K3 w - - 1 33","def"],["2b1kbnr/1N2pppp/3p4/8/4P2P/4P3/5PP1/Q2K2NR w k - 0 14","m3"],["8/4kp2/3p4/7r/6B1/8/p1P5/6K1 b - - 1 28","win"],["3k4/8/7p/2p1P3/rb2p2P/8/6r1/3K2NR w - - 0 29","def"],["2bq1b2/1p1n2k1/2P5/4p1p1/4K1Pp/P7/P2BP1PP/2R2BR1 b - - 3 19","m3"],["r2n4/2pp1k1p/b4n2/8/1P6/B3P3/2P2r1P/1N1K2NR b - - 1 18","win"],["8/R7/3pkp2/8/2ppP3/3N1P2/8/5K2 w - - 1 36","m3"],["rn3k2/6rp/6Q1/ppN5/8/PPP4P/4KP2/8 w - - 1 28","win"],["5k2/3R1n2/2rp4/5p2/3P4/4q3/8/2Q2K2 b - - 1 28","m3"],["5r2/7p/n2k4/3P3P/6Q1/8/1P6/4K1N1 w - - 0 28","win"],["rn2k3/1R6/p1p4Q/3pp3/P2P4/2P4b/R3Pr2/1N2K3 w q - 0 23","m3"],["B7/8/3k4/p5r1/8/2N5/2P5/2N1K3 w - - 0 35","win"],["r1b1r3/p1np2pn/1p6/1Pp1p3/1P3k2/7Q/PN3P2/R4KNR w - - 2 20","m3"],["rnb5/p2p1kb1/1p4pp/4p3/P1P5/4P3/RBPP1P2/1N1Q1K2 w - - 2 18","win"],["1nb1k1B1/3pB3/5R2/r3p3/4P3/1qP4P/3P1P1P/1N2K3 b - - 0 18","m3"],["r7/p5pp/n5k1/8/P3R3/6PN/2r2P2/2B2KR1 w - - 1 23","win"],["1n2kb2/4p3/6r1/2P3np/3qB3/R2p4/2PPP2P/2BQ1K2 b - - 3 25","m3"],["r4bnr/p1p3k1/4b3/1K2p1pp/8/6P1/PB1P1P1P/RN4NR b - - 2 16","win"],["1r6/1p1k3b/p4q2/8/P1p1R3/1P6/7K/6NR b - - 1 29","m3"],["r1b1k3/3p2P1/p3pp2/1p6/1B1R4/5P2/8/3K2N1 w - b6 0 26","win"],["2b1k3/1qR5/pp6/5n2/2K3P1/P1P5/4P1P1/1N3BN1 b - - 0 26","m3"],["rnbq4/p1pp2p1/5k2/7R/2p5/P7/RP1P1PP1/1NB1K1N1 b - - 0 16","win"],["2b1kb1r/2p4p/1p3nP1/6B1/r7/2P4q/P2PPK2/RN1Q4 b k - 0 18","m3"],["r1b1k1nr/ppp3p1/7p/5p2/3P1P2/n7/6PP/RNB1KB1R b KQkq - 0 11","win"],["r5nr/pp2k1np/5pp1/P2Q4/P6K/5b2/4P1P1/2R1NB2 w - - 1 23","m3"]];
+
+/*PZRULES_BEGIN*/
+/* Pure puzzle logic (no page code), so the same checks run in the page and in node when the puzzle list is built and verified.
+   Types: m1 / m2 / m3 = mate in 1 / 2 / 3, win = win material (a move that wins at least a minor piece), def = stop a mate in one. */
+var PzRules = (function () {
+  const R = typeof ChessRules !== 'undefined' ? ChessRules : require('./chess_rules.js');
+  const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+  const val = c => (c ? VAL[c.toLowerCase()] : 0);
+  const capVal = (p, m) => (m.ep ? 1 : val(p.b[m.to]));
+  function mates1(p) { const o = []; for (const m of p.moves()) { const q = p.clone(); q.play(m); const s = q.status(); if (s.over && s.why === 'checkmate') o.push(m); } return o; }
+  const hasMate1 = p => { for (const m of p.moves()) { const q = p.clone(); q.play(m); const s = q.status(); if (s.over && s.why === 'checkmate') return true; } return false; };
+  /** Does playing m (a legal move) force checkmate within `left` of our moves, whatever the replies? Returns the replies, or null.
+      Beyond the first move, the attacker is only searched with checking moves when the mate is more than one move away. */
+  function forceMate(p, m, left) {
+    const q = p.clone(); q.play(m); const s0 = q.status();
+    if (left === 1) return s0.over && s0.why === 'checkmate' ? [] : null;
+    if (s0.over) return null;
+    const rs = q.moves(); if (!rs.length) return null;
+    for (const r of rs) {
+      const q2 = q.clone(); q2.play(r); if (q2.status().over) return null;
+      if (left === 2) { if (!hasMate1(q2)) return null; continue; }
+      let ok = false;
+      for (const m2 of q2.moves()) { const q3 = q2.clone(); q3.play(m2); if (!q3.inCheck(q3.turn)) continue; if (forceMate(q2, m2, left - 1)) { ok = true; break; } }
+      if (!ok) return null;
+    }
+    return rs;
+  }
+  /** The first move found that forces mate in `left`, or null. Checking moves are tried first. */
+  function solveMate(p, left) {
+    const ms = p.moves(), chk = [], rest = [];
+    for (const m of ms) { const q = p.clone(); q.play(m); (q.inCheck(q.turn) ? chk : rest).push(m); }
+    for (const m of chk.concat(left === 1 ? rest : [])) if (forceMate(p, m, left)) return m;
+    if (left > 1) for (const m of rest) if (forceMate(p, m, left)) return m;
+    return null;
+  }
+  /* ---- win material */
+  /** Best material we can take on our next move from this position (the side to move), counting a recapture of the capturing piece. */
+  function bestGain(q) {
+    let best = 0;
+    for (const c of q.moves()) {
+      if (!c.cap && !c.ep) continue; let g = capVal(q, c);
+      const a = q.clone(); a.play(c); if (a.status().over) { g = a.status().why === 'checkmate' ? 99 : g; best = Math.max(best, g); continue; }
+      for (const r of a.moves()) if (r.to === c.to && (r.cap || r.ep)) { g -= val(c.piece); break; }
+      if (g > best) best = g;
+    }
+    return best;
+  }
+  /** Net material after our move m, their best reply and our next capture. null if the move ends the game. */
+  function winNet(p, m) {
+    const gain0 = capVal(p, m), q = p.clone(); q.play(m); const s = q.status(); if (s.over) return s.why === 'checkmate' ? 99 : null;
+    let worst = Infinity;
+    for (const r of q.moves()) {
+      const loss = capVal(q, r), q2 = q.clone(); q2.play(r); if (q2.status().over) return null;
+      const net = gain0 - loss + bestGain(q2); if (net < worst) worst = net; if (worst < 3) return worst;
+    }
+    return worst === Infinity ? null : worst;
+  }
+  const winOk = (p, m) => { const n = winNet(p, m); return n !== null && n >= 3; };
+  /* ---- stop the mate */
+  function flipTurn(p) { const f = p.fen().split(' '); f[1] = f[1] === 'w' ? 'b' : 'w'; f[3] = '-'; return R.fromFen(f.join(' ')); }
+  function threatens(p) { try { const f = flipTurn(p); return !p.inCheck(p.turn) && hasMate1(f); } catch (e) { return false; } }
+  function defOk(p, m) { const q = p.clone(); q.play(m); const s = q.status(); if (s.over) return s.why !== 'checkmate'; return !hasMate1(q); }
+  /* ---- one entry point for the page and the checks */
+  /** Is move m a correct answer to puzzle type t with `left` mating moves to go? */
+  function accepts(t, p, m, left) {
+    if (t === 'win') return winOk(p, m);
+    if (t === 'def') return defOk(p, m);
+    return !!forceMate(p, m, left);
+  }
+  /** One move that solves the position (for hints and the Show me button). */
+  function solution(t, p, left) {
+    if (t === 'win') { let b = null, bn = -1; for (const m of p.moves()) { const n = winNet(p, m); if (n !== null && n >= 3 && n > bn) { b = m; bn = n; } } return b; }
+    if (t === 'def') { for (const m of p.moves()) if (defOk(p, m)) return m; return null; }
+    return solveMate(p, left);
+  }
+  const depthOf = t => (t === 'm3' ? 3 : t === 'm2' ? 2 : t === 'm1' ? 1 : 0);
+  return { VAL: VAL, mates1: mates1, hasMate1: hasMate1, forceMate: forceMate, solveMate: solveMate, bestGain: bestGain, winNet: winNet, winOk: winOk, threatens: threatens, defOk: defOk, accepts: accepts, solution: solution, depthOf: depthOf, flipTurn: flipTurn };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = PzRules;
+/*PZRULES_END*/
+
 /*PUZZLE_BEGIN*/
-  /* ===================================================================== Daily puzzle: one checkmate puzzle a day on the Chess home.
-     The list below cycles day by day (60 days). Everything is checked in the page with ChessRules, so any move that really mates counts. Your streak is kept in this browser. */
-  /* Daily puzzles: [FEN, moves to mate]. Checked with the rules engine: mate in 1 has a mating move, mate in 2 has a first move that forces mate whatever Black or White replies. */
-  const CHPZ_LIST = [["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",1],["r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",1],["6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",1],["rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",1],["7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",1],["2b2k2/5P2/3p4/rp2p3/1b2K3/3PB1Pq/2P1P2R/3Q4 b - - 1 23",1],["1r2kbn1/3p4/b4p2/4p1p1/8/B3P2R/3P1PP1/4K1N1 b - - 1 16",2],["1nbq1b1r/r3p2R/2p3k1/8/3Pp3/1PP5/4Q1P1/1NB1K1N1 w - - 1 16",2],["1n2kbnr/6p1/3p1p2/7p/8/3P1NPP/3PPP2/1rQ1K2R b k - 1 19",1],["4kr2/3b3R/2p2n2/6p1/1P6/1P4P1/4P3/RN2K3 w - - 2 32",2],["2r5/p1p1R3/5p2/5k2/P7/1p5K/2PP1q2/1RB5 b - - 1 29",2],["1n2kbnr/6p1/5p2/3p3p/3N4/3P2PP/3PPP2/1rQ1K2R b k - 1 20",1],["5k2/8/7p/1qpp3P/8/2b1P3/6P1/2BK2R1 b - - 1 31",2],["r1b5/8/p7/2P3p1/8/8/2N2k2/R6K b - - 3 36",2],["1nbqk3/1p2b3/8/r1p5/5Pp1/8/2PPP2P/1NBQKB1R b K f3 0 13",1],["2r5/8/R7/2P2bp1/8/8/2N2k2/7K b - - 0 38",2],["3qk1r1/3bp1bQ/2p2p2/1p1P4/3P4/2K5/R1n2PPP/6NR w - - 0 18",2],["8/4n1k1/7r/5p2/4B3/1P5N/2p1PP2/4K2R b - - 1 26",1],["8/1b1pnkp1/8/5r2/2P5/1P4B1/r3P3/RNK5 b - - 1 24",2],["rnb1k3/p2p4/4p1pn/6P1/1B2P3/8/P5P1/2Q2K2 w q - 0 20",2],["8/4n1k1/8/5B2/8/1P5r/2p1PP2/4K2R b - - 0 27",1],["8/R7/1p4k1/8/8/3r4/4KP2/1qB2B2 b - - 0 26",2],["2q3k1/4Q3/2pp1n2/6p1/8/6R1/3PPP2/4K3 w - - 1 25",2],["2rk1bn1/3bp3/1pQ5/8/1P6/N7/P1P1P3/2KR4 w - - 3 20",1],["2q3k1/8/3p1Q2/2p3p1/8/6R1/3PPP2/4K3 w - - 0 26",2],["rn1q2k1/p7/8/4p3/PP4P1/N7/3r1P1P/2B1K1NR b K - 1 19",2],["2rk1bn1/3b4/1pQ5/4p3/1P6/8/P1P1P3/1NKR4 w - e6 0 21",1],["3k2r1/3p1K2/6pb/8/2P2P2/7P/3PB3/1RB3b1 b - - 0 27",2],["4kbn1/1pp1p3/2n3p1/1K6/4pP2/RP5b/8/1N3B2 b - - 1 24",2],["8/6R1/3k1p2/1R6/3K4/r7/2P2r2/8 w - - 0 28",1],["8/8/5k2/2pRp2b/2p1Pn2/2P4P/1r3P2/5K2 b - - 1 31",2],["2b1kb2/n1q5/1p1p2K1/2p1p3/2P5/8/N2PP1PP/R1B2B1R b - - 1 25",2],["8/8/3k1pR1/1R6/3K4/r7/2P2r2/8 b - - 1 28",1],["2b1kb2/n1q5/1p1p2K1/2p5/2P1p3/2N5/3PP1PP/R1B2B1R b - - 1 26",2],["2r2b2/4p1pr/1p2Q3/7k/P7/N1P5/4K3/2B2B2 w - - 0 22",2],["rnb5/8/p3k3/6B1/2p5/P2R4/1Q3K2/8 w - - 0 29",1],["4k1q1/p3p3/8/1rpp4/5Q2/2P5/1P3P2/1b2KB1R w - - 2 23",2],["3k4/p3p3/4q3/1BppQ3/8/2P5/1P3P2/1b2K2R w - - 3 25",2],["rnb2k2/pp3pp1/2p5/8/P7/4P1K1/8/3Q1BN1 w - - 0 19",1],["1r1q2n1/4k3/B1p5/p3P3/R3P3/2p3pN/2P5/1Q2K3 b - - 0 23",2],["3k1br1/1r2pp2/Qp1p1np1/8/P6K/4PN1B/3P3P/7R w - - 1 22",2],["r1bk3r/2p1np1p/8/p1n3B1/8/2P5/PP2QP2/1R2K3 w - - 0 17",1],["3k1br1/1pp1ppp1/8/4P3/6K1/R1p5/2P2Q2/2B5 w - - 2 21",2],["3k1br1/1pp1ppp1/8/4P3/6K1/R7/1pP2Q2/8 w - - 0 22",2],["4kbnr/2ppp1pp/8/R7/2B1pP2/8/6PP/1NB1K2R w Kk - 0 15",1],["q3kbn1/3R2p1/3p4/8/3p4/8/1PPP1P2/1bB1KR2 b - - 1 15",2],["r3q3/2pk4/2n5/1BPK2p1/1p5p/7P/PP4PR/4R3 w - - 3 26",2],["2k3n1/p7/bpp5/5pN1/7r/8/P1PP2P1/R2K4 b - - 1 20",1],["2bq4/3pp1b1/1N3k2/8/1Q6/3P3p/rP3P2/4KBR1 w - - 0 21",2],["1nb5/1pppk3/2r5/2P3N1/5K2/2QP2N1/4P3/8 w - - 5 35",2],["r3kbnr/7p/np2B3/8/8/2P1Bp2/3Q4/1N2K2R w - - 1 24",1],["1n2k2r/2p5/5Bp1/8/3q2b1/6P1/P4P2/RN2K1NR b - - 1 18",1],["1rb2k2/p2pppp1/8/1P6/1p1P4/P7/1P2PP1R/R1B2K2 w - - 0 14",1],["4kb2/N4n2/3p4/1q3pp1/4PP2/7b/PPPP3P/R1B1KR2 b Q - 0 15",1],["5k2/2N5/1p6/p7/P1P5/7R/4r2r/2K5 b - - 4 32",1],["rn2k3/1R6/p7/2R2pB1/2p5/5n1N/8/3K4 w q - 0 29",1],["r1n1k2r/p7/n3B2p/2p3B1/8/2PQ4/5P2/1N2K3 w kq - 0 22",1],["3k1r2/1b1p1ppp/8/2B5/2R5/8/4R3/2K5 w - - 3 26",1],["r1bk4/p1pp2Q1/p1n5/8/P4p1P/2P5/8/2B1K2R w K - 0 17",1],["r2k1b2/4p1p1/p1Q3b1/1PB5/P5r1/4P3/1P3P2/R3K3 w Q - 1 21",1]];
+  /* ===================================================================== Daily puzzle: one puzzle a day, played on the real chess board.
+     The list (puzzle_data.js) cycles day by day. Every answer is checked in the page with PzRules (puzzle_rules.js), so any move that really
+     works counts, not only the one written down. The streak is kept in this browser; the coins are kept by the server, once a day. */
+  const CHPZ_INFO = {
+    m1: ['Mate in 1', 'Find checkmate in one move.'],
+    m2: ['Mate in 2', 'Find checkmate in two moves.'],
+    m3: ['Mate in 3', 'Find checkmate in three moves.'],
+    win: ['Win material', 'Find the move that wins material. Nothing is free to take, so look for a fork or a trap.'],
+    def: ['Stop the mate', 'Your opponent is threatening checkmate. Find the move that stops it.']
+  };
+  const chpzNorm = e => ({ fen: e[0], t: typeof e[1] === 'number' ? 'm' + e[1] : e[1] });
   const chpzNum = () => { const n = chlDayNum(chlDay()); return n === null ? 0 : n; };
   const chpzKey = () => 'puz_' + ((typeof me !== 'undefined' && me.uid) || 'x');
-  function chpzToday() { const n = chpzNum(), i = ((n % CHPZ_LIST.length) + CHPZ_LIST.length) % CHPZ_LIST.length; return { i: i, fen: CHPZ_LIST[i][0], depth: CHPZ_LIST[i][1], day: chlDay() }; }
-  function chpzState() { const s = store.get(chpzKey(), null) || {}; return { day: s.day || '', solved: !!s.solved, streak: Number(s.streak) || 0, last: s.last || '' }; }
+  function chpzPick(i) { const n = CHPZ_LIST.length; i = ((Math.floor(i) % n) + n) % n; const e = chpzNorm(CHPZ_LIST[i]); return { i: i, fen: e.fen, t: e.t }; }
+  const chpzToday = () => chpzPick(chpzNum());
+  function chpzState() {
+    const s = store.get(chpzKey(), null) || {};
+    return { day: s.day || '', solved: !!s.solved, streak: Number(s.streak) || 0, last: s.last || '', hist: Array.isArray(s.hist) ? s.hist.filter(x => typeof x === 'number') : [] };
+  }
   function chpzStreak() { const s = chpzState(), ld = chlDayNum(s.last); return ld === null || chpzNum() - ld >= 2 ? 0 : s.streak; }
   function chpzSolvedToday() { const s = chpzState(); return s.solved && s.day === chlDay(); }
   function chpzMarkSolved() {
     if (chpzSolvedToday()) return chpzStreak();
     const s = chpzState(), ld = chlDayNum(s.last), t = chpzNum(), streak = ld !== null && t - ld === 1 ? s.streak + 1 : 1;
-    store.set(chpzKey(), { day: chlDay(), solved: true, streak: streak, last: chlDay() }); return streak;
+    const hist = s.hist.filter(x => x !== t).concat(t).slice(-60);
+    store.set(chpzKey(), { day: chlDay(), solved: true, streak: streak, last: chlDay(), hist: hist }); return streak;
   }
   const chpzPiece = c => (CH_SVG_BASE_OR())[(c === c.toUpperCase() ? 'w' : 'b') + c.toUpperCase()];
   function CH_SVG_BASE_OR() { return typeof CH_SVG_BASE !== 'undefined' ? CH_SVG_BASE : CH_SVG; }
-  /** A board for a Pos, with the side to move at the bottom. opts: { sel, dots, from, to, hint, check } return { el, sqEls } */
-  function chpzBoard(pos, o) {
-    o = o || {}; const flip = pos.turn === 'b', bd = chsH('div', 'chpz-bd'), els = {};
+  const chpzFlame = '<svg class="chpz-fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.4 2.2c.3 2.6-.8 4.2-2.2 5.8C8.7 9.7 7 11.5 7 14.4 7 17.6 9.2 20 12 20s5-2.2 5-5.1c0-1.9-.9-3.4-1.9-4.6-.3 1-.9 1.8-1.7 2.2.4-2.8-.3-6.4-1-10.3z" fill="currentColor"/></svg>';
+  /** A small still board for a Pos, with the side to move at the bottom (used on the lobby card). */
+  function chpzBoard(pos) {
+    const flip = pos.turn === 'b', bd = chsH('div', 'chpz-bd mini');
     for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
-      const r = flip ? i : 7 - i, f = flip ? 7 - j : j, sq = r * 8 + f, d = chsH('div', 'chpz-sq ' + ((r + f) % 2 ? 'l' : 'd')); d.dataset.sq = sq; els[sq] = d;
+      const r = flip ? i : 7 - i, f = flip ? 7 - j : j, sq = r * 8 + f, d = chsH('div', 'chpz-sq ' + ((r + f) % 2 ? 'sl' : 'sd'));
       const c = pos.b[sq]; if (c) { const im = chsH('img', 'chpz-pc'); im.src = chpzPiece(c); im.alt = ''; im.draggable = false; d.append(im); }
-      if (o.sel === sq) d.classList.add('sel'); if (o.from === sq || o.to === sq) d.classList.add('last'); if (o.hint === sq) d.classList.add('hint');
-      if (o.dots && o.dots.indexOf(sq) >= 0) d.classList.add(c ? 'cap' : 'dot');
-      if (o.check === sq) d.classList.add('chk');
       bd.append(d);
     }
-    return { el: bd, sqs: els };
+    return bd;
   }
-  const chpzMates1 = p => { const o = []; for (const m of p.moves()) { const q = p.clone(); q.play(m); const s = q.status(); if (s.over && s.why === 'checkmate') o.push(m); } return o; };
-  /** Does this move (already legal) force mate on the next move, whatever the reply? Returns the replies or null. */
-  function chpzForces(pos, m) {
-    const q = pos.clone(); q.play(m); if (q.status().over) return null; const rs = q.moves(); if (!rs.length) return null;
-    for (const r of rs) { const q2 = q.clone(); q2.play(r); if (q2.status().over || !chpzMates1(q2).length) return null; }
-    return rs;
+  /** The last seven days, oldest first: { n, solved, today }. */
+  function chpzDots() {
+    const t = chpzNum(), s = chpzState(), out = [];
+    for (let k = 6; k >= 0; k--) { const n = t - k; out.push({ n: n, today: k === 0, solved: k === 0 ? chpzSolvedToday() : s.hist.indexOf(n) >= 0, wd: 'SMTWTFS'.charAt(new Date(n * 86400000).getUTCDay()) }); }
+    return out;
   }
-  function chpzSolution(pos, left) {
-    if (left === 1) { const a = chpzMates1(pos); return a.length ? a[0] : null; }
-    for (const m of pos.moves()) if (chpzForces(pos, m)) return m; return null;
-  }
-  /** The small card in the right-hand column of the Chess home. */
+  /** The card in the right-hand column of the Chess home. */
   function chpzCard() {
-    const pz = chpzToday(), pos = ChessRules.fromFen(pz.fen), done = chpzSolvedToday(), st = chpzStreak();
+    const pz = chpzToday(), pos = ChessRules.fromFen(pz.fen), done = chpzSolvedToday(), st = chpzStreak(), inf = CHPZ_INFO[pz.t];
     const c = chsH('div', 'chh-card chpz-card');
-    c.append(chsH('div', 'chh-ch', '<span class="chs-eyebrow">Daily puzzle</span><em>' + (pz.depth === 1 ? 'Mate in 1' : 'Mate in 2') + '</em>'));
-    const row = chsH('div', 'chpz-row'), b = chpzBoard(pos, {}); b.el.classList.add('mini'); if (done) b.el.classList.add('done'); row.append(b.el);
+    c.append(chsH('div', 'chh-ch', '<span class="chs-eyebrow">Daily puzzle</span><em>' + inf[0] + '</em>'));
+    const row = chsH('div', 'chpz-row'), b = chpzBoard(pos); if (done) b.classList.add('done'); row.append(b);
     const side = chsH('div', 'chpz-side');
-    side.append(chsH('b', null, done ? 'Solved today' : (pos.turn === 'w' ? 'White' : 'Black') + ' to move'), chsH('small', null, done ? (st > 1 ? st + ' days in a row. A new puzzle comes tomorrow.' : 'A new puzzle comes tomorrow.') : 'Find the checkmate' + (st ? ' · ' + st + ' day streak' : '')));
-    const go = chsBtn(done ? 'Play again' : 'Solve', done ? '' : 'g', () => chpzOpen()); go.classList.add('sm'); side.append(go); row.append(side); c.append(row);
+    side.append(chsH('b', null, done ? 'Solved today' : (pos.turn === 'w' ? 'White' : 'Black') + ' to move'), chsH('small', null, done ? 'A new puzzle comes tomorrow.' : 'Earn 25 coins for solving it'));
+    const go = chsBtn(done ? 'Practice more' : 'Solve', done ? '' : 'g', () => chpzOpen({ mode: 'daily' })); go.classList.add('sm'); side.append(go); row.append(side); c.append(row);
+    const sr = chsH('div', 'chpz-streak'), dots = chsH('div', 'chpz-dots');
+    sr.append(chsH('div', 'chpz-sn' + (st > 0 ? ' on' : ''), chpzFlame + '<b>' + st + '</b><span>' + (st > 0 ? 'day streak' : 'Start a streak') + '</span>'));
+    chpzDots().forEach(d => {
+      const b2 = chsH('button', 'chpz-dot' + (d.solved ? ' ok' : '') + (d.today ? ' now' : ''), '<i></i><span>' + d.wd + '</span>'); b2.type = 'button';
+      b2.title = d.today ? (d.solved ? 'Today: solved' : 'Today: not solved yet') : (d.solved ? 'Solved. Tap to practise this puzzle again.' : 'Missed. Tap to practise this puzzle.');
+      b2.addEventListener('click', () => chpzOpen(d.today ? { mode: 'daily' } : { mode: 'day', n: d.n })); dots.append(b2);
+    });
+    sr.append(dots); c.append(sr);
+    chpzRetryPending();
     return c;
   }
-  function chpzOpen() {
-    const old = document.getElementById('chpzModal'); if (old) old.remove();
-    const pz = chpzToday(), start = ChessRules.fromFen(pz.fen); let pos = start.clone(), left = pz.depth, sel = null, locked = false, tries = 0, hintN = 0, lastMove = null, closed = false;
+
+  /* ---- coins: asked once the puzzle is solved; if the network fails it is tried again when the Chess home is next drawn */
+  const chpzPendKey = () => 'puzpend_' + ((typeof me !== 'undefined' && me.uid) || 'x');
+  function chpzClaim() {
+    return api('puzzleReward', {}).then(x => {
+      store.set(chpzPendKey(), '');
+      if (x && x.ok) { try { if (LB && x.wallet) { LB.wallet = x.wallet; lbRenderBar(); } } catch (e) {} }
+      return x;
+    }).catch(() => { store.set(chpzPendKey(), chlDay()); return null; });
+  }
+  function chpzRetryPending() {
+    if (CHS.pzRetried) return; CHS.pzRetried = true;
+    const p = store.get(chpzPendKey(), ''); if (p && p === chlDay() && chpzSolvedToday()) chpzClaim().then(x => { if (x && x.ok) toast('+' + x.amount + ' coins for today\'s puzzle'); });
+  }
+
+  /* ---- the screen */
+  const chpzTargets = (pos, from) => pos.moves().filter(m => m.from === from).filter((m, i, a) => !m.promo || m.promo === 'q');
+  function chpzLeave() { const S = CHS.pz; if (S) S.tok++; CHS.pz = null; CHS.view = 'home'; chsRender(); }
+  function chpzOpen(o) {
+    o = o || {}; const root = CHS.root; if (!root) return;
+    if (G) { G.token++; G = null; try { if (CHS.eng) CHS.eng.stop(); } catch (e) {} }
+    let mode = o.mode || 'daily'; if (mode === 'daily' && chpzSolvedToday()) mode = 'practice';
     const cid = (() => { try { return chcCid(); } catch (e) { return 0; } })();
-    const back = chsH('div', 'chh-modal'); back.id = 'chpzModal'; const card = chsH('div', 'chh-mcard chs chpz-mc'); back.append(card);
-    const head = chsH('div', 'chpz-head'), title = chsH('div', 'chpz-title', '<b>Daily puzzle</b><span>' + (pz.depth === 1 ? 'Mate in 1' : 'Mate in 2') + ' · ' + (start.turn === 'w' ? 'White' : 'Black') + ' to move</span>');
-    const x = chsH('button', 'chs-x', chsIc('x') || '×'); x.type = 'button'; x.title = 'Close'; head.append(title, x); card.append(head);
-    const boardHost = chsH('div', 'chpz-host'); card.append(boardHost);
-    const coach = chsH('div', 'chpz-coach'), av = chsH('div', 'chpz-cav'), say = chsH('div', 'chpz-say'); let art = null;
-    try { art = CoachArt.create(cid, 56, 'idle', { still: chcStill() }); av.append(art); } catch (e) {} coach.append(av, say); card.append(coach);
-    const acts = chsH('div', 'chpz-acts'); card.append(acts);
-    const mood = (m, line) => { if (art) { try { chcSay(art, m); } catch (e) {} } if (line !== undefined) say.textContent = line; };
-    const ln = (key, fb) => { try { return coachLine(cid, key, {}, fb) || ''; } catch (e) { return ''; } };
-    function paint() {
-      const dots = sel !== null ? pos.moves().filter(m => m.from === sel).map(m => m.to) : [];
-      const ks = pos.inCheck(pos.turn) ? pos.kingSq(pos.turn) : -1;
-      const b = chpzBoard(pos, { sel: sel, dots: dots, from: lastMove && lastMove.from, to: lastMove && lastMove.to, check: ks });
-      boardHost.innerHTML = ''; boardHost.append(b.el);
-      b.el.addEventListener('click', e => { const d = e.target.closest('.chpz-sq'); if (d) click(Number(d.dataset.sq)); });
+    const S = { mode: mode, tok: 0, cid: cid, pi: mode === 'practice' ? (o.i !== undefined ? o.i : chpzNum() + 1 + Math.floor(Math.random() * 40)) : 0, day: mode === 'day' ? o.n : 0, B: null, art: null, helped: false };
+    CHS.view = 'puzzle'; CHS.pz = S; root.innerHTML = ''; lbRoot.scrollTop = 0;
+    const w = chsH('div', 'lrn chpz-view'); S.w = w; root.append(w);
+    const top = chsH('div', 'lrn-top'), x = chsH('button', 'lrn-x', chlIcon.x); x.type = 'button'; x.title = 'Return to chess lobby'; x.addEventListener('click', chpzLeave);
+    S.ttl = chsH('div', 'chpz-tt'); S.flame = chsH('div', 'chpz-fchip'); top.append(x, S.ttl, S.flame); w.append(top);
+    const stage = chsH('div', 'lrn-stage'); w.append(stage); S.bw = chsH('div', 'lrn-bw'); S.side = chsH('div', 'lrn-side'); stage.append(S.bw, S.side);
+    const crow = chsH('div', 'lrn-crow'), av = chsH('div', 'lrn-av'); try { S.art = CoachArt.create(cid, 84, 'idle', { still: chcStill() }); av.append(S.art); } catch (e) {}
+    S.bub = chsH('div', 'lrn-bub'); crow.append(av, S.bub);
+    S.info = chsH('div', 'chs-card chpz-info'); S.fb = chsH('div', 'lrn-fb'); S.act = chsH('div', 'lrn-act chpz-act');
+    S.side.append(crow, S.info, S.fb, S.act);
+    if (!CHS.pzKey) { CHS.pzKey = true; document.addEventListener('keydown', e => { if (e.key === 'Escape' && CHS.view === 'puzzle' && CHS.pz && !e.defaultPrevented) chpzLeave(); }); }
+    chpzLoad(S); FX.enter(w, { y: 8, ms: 200 });
+  }
+  const chpzMood = (S, m) => { if (S.art) { try { chcSay(S.art, m); } catch (e) {} } };
+  const chpzLn = (S, kind) => { try { return chlPick(S.cid, kind) || ''; } catch (e) { return ''; } };
+  const chpzMd = (S, key, fb) => { try { return coachMood(S.cid, key) || fb; } catch (e) { return fb; } };
+  function chpzSay(S, mood, line) {
+    chpzMood(S, mood);
+    if (line != null) { S.bub.textContent = ''; S.bub.append(chsH('div', 'lrn-bt', line)); try { FX.anim(S.bub, [{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 160 }); } catch (e) {} }
+  }
+  function chpzFeed(S, good, head, text) {
+    S.fb.className = 'lrn-fb ' + (good ? 'good' : 'bad'); S.fb.innerHTML = ''; S.fb.append(chsH('b', null, chsEsc(head)), chsH('span', null, chsEsc(text || '')));
+    try { FX.anim(S.fb, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 180 }); } catch (e) {}
+  }
+  function chpzLoad(S) {
+    S.tok++;
+    const e = S.mode === 'daily' ? chpzToday() : S.mode === 'day' ? chpzPick(S.day) : chpzPick(S.pi);
+    S.entry = e; S.start = ChessRules.fromFen(e.fen); S.restart = null;
+    chpzReset(S, true);
+  }
+  function chpzReset(S, first) {
+    S.tok++; const e = S.entry, inf = CHPZ_INFO[e.t];
+    S.pos = S.start.clone(); S.left = PzRules.depthOf(e.t) || 1; S.tries = 0; S.hintN = 0; S.sel = -1; S.targets = []; S.last = null; S.bad = -1; S.hintSq = -1; S.busy = false; S.over = false; S.solved = false; S.prom = null;
+    if (first) S.helped = false;
+    const flip = S.pos.turn === 'b';
+    if (!S.B) { S.B = chsMakeBoard({ flipped: flip }); S.bw.append(S.B.el); chpzBind(S); } else if (S.B.flipped !== flip) S.B.flip(flip);
+    S.B.setFen(e.fen); S.B.setArrows([]); S.B.setBadge(null); chpzDraw(S);
+    const wt = S.pos.turn === 'w' ? 'White' : 'Black';
+    S.ttl.innerHTML = '<b>' + (S.mode === 'daily' ? 'Daily puzzle' : 'Practice puzzle') + '</b><span>' + inf[0] + '</span>';
+    const st = chpzStreak(); S.flame.className = 'chpz-fchip' + (st > 0 ? ' on' : ''); S.flame.innerHTML = chpzFlame + '<b>' + st + '</b>'; S.flame.title = st ? st + ' day streak' : 'No streak yet';
+    S.info.innerHTML = ''; S.info.append(chsH('div', 'chpz-it', chsEsc(inf[0])), chsH('div', 'chpz-is', '<b>' + wt + ' to move.</b> ' + chsEsc(inf[1])));
+    S.triesEl = chsH('div', 'chpz-tries', ''); S.info.append(S.triesEl); chpzTriesText(S);
+    S.fb.className = 'lrn-fb'; S.fb.innerHTML = '';
+    chpzSay(S, first ? 'think' : 'think', wt + ' to move. ' + inf[1]);
+    chpzActs(S);
+  }
+  function chpzTriesText(S) { if (S.triesEl) S.triesEl.textContent = S.tries ? (S.tries === 1 ? '1 wrong try' : S.tries + ' wrong tries') : (S.mode === 'daily' ? 'Solve it to earn 25 coins and keep your streak.' : 'Practice puzzle: no coins, take your time.'); }
+  function chpzActs(S) {
+    S.act.innerHTML = '';
+    if (S.over) {
+      if (S.solved) {
+        const nx = chsBtn('Next puzzle', 'g lrn-go', () => { S.mode = 'practice'; S.pi = S.entry.i + 1; chpzLoad(S); });
+        S.act.append(nx, chsBtn('Return to chess lobby', '', chpzLeave)); try { nx.focus({ preventScroll: true }); } catch (e) {}
+      } else {
+        S.act.append(chsBtn('Try again', 'g lrn-go', () => { chpzReset(S, false); }), chsBtn('Next puzzle', '', () => { S.mode = 'practice'; S.pi = S.entry.i + 1; chpzLoad(S); }), chsBtn('Return to chess lobby', '', chpzLeave));
+      }
+      return;
     }
-    function wrong(msg, before) {
-      tries++; locked = true; mood('oops', msg + (ln('learn_bad', 'q_mistake') ? ' ' + ln('learn_bad', 'q_mistake') : ''));
-      const hb = boardHost.firstChild; if (hb) { hb.classList.add('bad'); }
-      try { FX.play('lose'); } catch (e) {}
-      setTimeout(() => { if (closed) return; pos = before; lastMove = null; sel = null; locked = false; paint(); }, 750);
+    const hint = chsBtn('Hint', '', () => chpzHint(S), 'bulb'), re = chsBtn('Start over', '', () => { if (!S.busy) chpzReset(S, false); }, 'undo');
+    S.act.append(hint, re);
+    if (S.tries >= 3) { const sm = chsBtn('Show me', 'g', () => chpzShow(S)); sm.classList.add('chpz-show'); S.act.append(sm); }
+  }
+  const chpzSolCache = S => { const f = S.pos.fen(); if (!S.sc || S.sc.f !== f) S.sc = { f: f, m: PzRules.solution(S.entry.t, S.pos, S.left) }; return S.sc.m; };
+  function chpzHint(S) {
+    if (S.busy || S.over) return; const m = chpzSolCache(S); if (!m) return;
+    S.hintN = S.hintN >= 2 ? 1 : S.hintN + 1; S.sel = -1; S.targets = [];
+    if (S.hintN === 1) { S.hintSq = m.from; S.B.setArrows([]); chpzSay(S, 'think', 'Look at the highlighted piece.'); }
+    else { S.hintSq = m.from; S.B.setArrows([{ from: m.from, to: m.to, color: '#81b64c' }]); chpzSay(S, 'think', 'Move it along the arrow.'); }
+    chpzDraw(S);
+  }
+  function chpzDraw(S) {
+    const B = S.B, hl = [];
+    if (S.last) hl.push({ sq: S.last.from, cls: 'last' }, { sq: S.last.to, cls: 'last' });
+    if (S.hintSq >= 0) hl.push({ sq: S.hintSq, cls: 'sel' });
+    if (S.sel >= 0) hl.push({ sq: S.sel, cls: 'sel' });
+    try { if (S.pos.inCheck(S.pos.turn)) hl.push({ sq: S.pos.kingSq(S.pos.turn), cls: 'check' }); } catch (e) {}
+    if (S.bad >= 0) hl.push({ sq: S.bad, cls: 'check' });
+    B.setHl(hl); B.setDots(S.targets.map(t => ({ sq: t.to, cap: !!t.cap })));
+  }
+  /* ---- moving: tap two squares or drag a piece */
+  function chpzBind(S) {
+    const B = S.B; let drag = null;
+    B.el.addEventListener('pointerdown', e => {
+      if (e.button === 2 || S.over || S.busy) return;
+      if (S.prom) { chpzCancelProm(S); return; }
+      const sq = B.sqAt(e.clientX, e.clientY); if (sq < 0) return;
+      if (S.sel >= 0 && S.targets.some(t => t.to === sq)) { chpzTry(S, S.sel, sq); return; }
+      const c = S.pos.b[sq];
+      if (c && (c === c.toUpperCase()) === (S.pos.turn === 'w')) {
+        S.sel = sq; S.targets = chpzTargets(S.pos, sq); S.hintSq = -1; chpzDraw(S);
+        const pc = B.pcs.get(sq);
+        if (pc) { drag = { sq: sq, sx: e.clientX, sy: e.clientY, moved: false, ghost: null, el: pc.el }; try { B.el.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }
+      } else { S.sel = -1; S.targets = []; chpzDraw(S); }
+    });
+    B.el.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
+      if (!drag.moved) { drag.moved = true; const g = drag.el.cloneNode(); g.className = 'chs-pc drag ' + (drag.el.classList.contains('pb') ? 'pb' : 'pw'); g.style.width = (B.el.clientWidth / 8) + 'px'; (document.fullscreenElement || document.body).append(g); drag.ghost = g; drag.el.style.opacity = '.3'; }
+      const w = B.el.clientWidth / 8; drag.ghost.style.left = (e.clientX - w / 2) + 'px'; drag.ghost.style.top = (e.clientY - w / 2) + 'px';
+    });
+    const end = e => {
+      if (!drag) return; const d = drag; drag = null;
+      if (d.ghost) { d.ghost.remove(); d.el.style.opacity = ''; }
+      if (!d.moved) return;
+      const sq = B.sqAt(e.clientX, e.clientY);
+      if (sq >= 0 && sq !== d.sq && S.targets.some(t => t.to === sq) && !S.busy && !S.over) chpzTry(S, d.sq, sq);
+      else { if (sq !== d.sq) { S.sel = -1; S.targets = []; } chpzDraw(S); }
+    };
+    B.el.addEventListener('pointerup', end); B.el.addEventListener('pointercancel', end);
+  }
+  function chpzTry(S, from, to) {
+    const cands = S.pos.moves().filter(m => m.from === from && m.to === to); if (!cands.length) return;
+    S.sel = -1; S.targets = []; S.hintSq = -1; S.B.setArrows([]);
+    if (cands.length > 1 && cands[0].promo) { chpzDraw(S); chpzPromo(S, cands); return; }
+    chpzMove(S, cands[0]);
+  }
+  function chpzPromo(S, cands) {
+    const B = S.B, to = cands[0].to, p = B.pct(to), white = S.pos.turn === 'w', box = chsH('div', 'chs-prom'); S.prom = box;
+    const down = p.y < 50; box.style.left = p.x + '%'; box.style.top = (down ? p.y : p.y - 37.5) + '%';
+    const order = ['q', 'n', 'r', 'b']; if (!down) order.reverse();
+    order.forEach(k => {
+      const b = chsH('button', null, '<img src="' + CH_SVG[(white ? 'w' : 'b') + k.toUpperCase()] + '">'); b.type = 'button';
+      b.addEventListener('pointerdown', ev => ev.stopPropagation());
+      b.addEventListener('click', ev => { ev.stopPropagation(); box.remove(); S.prom = null; chpzMove(S, cands.find(m => m.promo === k)); });
+      box.append(b);
+    });
+    B.el.append(box);
+  }
+  function chpzCancelProm(S) { if (S.prom) { S.prom.remove(); S.prom = null; chpzDraw(S); } }
+  const chpzLater = (S, ms, fn) => { const tk = S.tok; setTimeout(() => { if (CHS.pz === S && S.tok === tk) fn(); }, ms); };
+  const chpzIsMate = t => t.charAt(0) === 'm';
+  /** Plays a move on the board and in S.pos (with its sound). Returns the position after it. */
+  function chpzPlay(S, m) {
+    const after = S.pos.clone(); after.play(m); S.last = { from: m.from, to: m.to }; S.bad = -1;
+    S.B.move(m, after.fen(), true); try { FX.play(chsSoundFor(m, after)); } catch (e) {}
+    S.pos = after; chpzDraw(S); return after;
+  }
+  function chpzMove(S, m) {
+    S.busy = true; const e = S.entry, t = e.t, before = S.pos, left = S.left, mate = chpzIsMate(t), prevLast = S.last;
+    const rs = mate ? PzRules.forceMate(before, m, left) : null; const ok = mate ? !!rs : PzRules.accepts(t, before, m, 1);
+    const net = t === 'win' && ok ? PzRules.winNet(before, m) : 0;
+    const after = chpzPlay(S, m), st = after.status();
+    if (!ok) {
+      S.tries++; chpzTriesText(S);
+      const msg = t === 'win' ? 'That does not win material by force.' : t === 'def' ? 'That does not stop the mate.' : left === 1 ? (st.over && st.why !== 'checkmate' ? 'That ends the game, but not with checkmate.' : 'That is not checkmate.') : 'That does not force checkmate.';
+      S.bad = m.to; chpzDraw(S); chpzFeed(S, false, chpzLn(S, 'wrong') || 'Not that one', msg); chpzSay(S, chpzMd(S, 'learn_bad', 'oops'), msg); try { FX.play('lose'); } catch (x) {}
+      const bf = before.fen();
+      chpzLater(S, 850, () => { S.pos = ChessRules.fromFen(bf); S.last = prevLast; S.bad = -1; S.B.setFen(bf); chpzDraw(S); S.busy = false; S.fb.className = 'lrn-fb'; chpzActs(S); });
+      return;
     }
-    function solved() {
-      locked = true; const st = chpzMarkSolved(); paint(); const hb = boardHost.firstChild; if (hb) hb.classList.add('won');
-      mood('cheer', ln('learn_pass', 'cwon') || 'Checkmate!'); try { FX.play('win'); } catch (e) {}
-      say.innerHTML = ''; say.append(chsH('b', null, 'Checkmate! ' + (st > 1 ? st + ' days in a row.' : 'Come back tomorrow for a new one.')), chsH('span', null, ' ' + (ln('learn_pass', 'cwon') || '')));
-      acts.innerHTML = ''; const d = chsBtn('Done', 'g', () => close()); d.classList.add('sm'); acts.append(d);
+    if (mate && left > 1) {
+      S.fb.className = 'lrn-fb'; chpzSay(S, 'happy', 'Good. Now see what they do.');
+      const r = rs.find(x => x.cap) || rs[0];
+      chpzLater(S, 650, () => { chpzPlay(S, r); S.left = left - 1; S.busy = false; chpzSay(S, 'think', S.left === 1 ? 'Now deliver checkmate.' : 'Keep going. Find the next move.'); });
+      return;
     }
-    function attempt(m) {
-      const before = pos.clone(); lastMove = { from: m.from, to: m.to }; pos.play(m); sel = null; try { FX.play('move'); } catch (e) {}
-      const s = pos.status();
-      if (left === 1) { if (s.over && s.why === 'checkmate') { paint(); solved(); } else { paint(); wrong(s.over ? 'That ends the game, but not with checkmate.' : 'That is not checkmate.', before); } return; }
-      const rs = chpzForces(before, m);
-      if (!rs) { paint(); wrong('That does not force checkmate.', before); return; }
-      locked = true; paint(); mood('happy', 'Good. Now see what they do.');
-      setTimeout(() => {
-        if (closed) return; const r = rs.find(x => x.cap) || rs[0]; pos.play(r); lastMove = { from: r.from, to: r.to }; left = 1; locked = false; paint(); mood('think', 'Now deliver checkmate.');
-      }, 650);
+    chpzSolved(S, m, net);
+  }
+  function chpzSolved(S, m, net) {
+    S.over = true; S.solved = true; S.busy = false; const t = S.entry.t, tr = chpzIsMate(t);
+    const line = chpzLn(S, 'right');
+    const headline = tr ? 'Checkmate!' : t === 'win' ? 'That wins material.' : 'That stops the mate.';
+    const detail = t === 'win' ? 'You come out about ' + Math.max(1, net) + ' point' + (net === 1 ? '' : 's') + ' ahead by force.' : t === 'def' ? 'Their threat is gone.' : (S.mode === 'daily' && !S.helped ? '' : 'Nicely done.');
+    chpzFeed(S, true, headline, detail.trim()); chpzSay(S, chpzMd(S, 'learn_good', 'cheer'), headline + (line ? ' ' + line : '')); try { FX.play('win'); } catch (e) {}
+    chpzActs(S);
+    if (S.mode === 'daily' && !S.helped) {
+      const st = chpzMarkSolved(); S.flame.className = 'chpz-fchip on'; S.flame.innerHTML = chpzFlame + '<b>' + chpzStreak() + '</b>';
+      const cl = chsH('div', 'chpz-coins', '<span>Adding your coins</span>'); S.fb.append(cl);
+      chpzClaim().then(x => {
+        if (!cl.isConnected) { if (x && x.ok) toast('+' + x.amount + ' coins'); return; }
+        if (x && x.ok) { cl.innerHTML = '<b>+' + x.amount + ' coins</b>' + (x.bonus ? '<span>' + x.base + ' for solving, plus ' + x.bonus + ' for a ' + x.streak + ' day streak</span>' : '<span>Come back tomorrow for the next one</span>'); try { FX.play('coin'); } catch (e) {} }
+        else if (x && x.error === 'claimed') cl.innerHTML = '<span>Today\'s coins were already added.</span>';
+        else cl.innerHTML = '<span>Could not add the coins just now. They will be added the next time you open Chess.</span>';
+      });
+    } else if (S.mode === 'daily' && S.helped) {
+      S.fb.append(chsH('div', 'chpz-coins', '<span>You saw the answer first, so this one does not count for coins or your streak.</span>'));
     }
-    function click(sq) {
-      if (locked || closed) return; const c = pos.b[sq], mine = c && (c === c.toUpperCase()) === (pos.turn === 'w');
-      if (mine) { sel = sel === sq ? null : sq; paint(); return; }
-      if (sel === null) return;
-      const ms = pos.moves().filter(m => m.from === sel && m.to === sq); if (!ms.length) { sel = null; paint(); return; }
-      attempt(ms.find(m => m.promo === 'q') || ms[0]);
-    }
-    const hintBtn = chsBtn('Hint', '', () => {
-      if (locked) return; const m = chpzSolution(pos, left); if (!m) return; hintN = hintN >= 2 ? 1 : hintN + 1; mood('think', hintN === 1 ? 'Look at the glowing piece.' : 'Move it to the marked square.');
-      paint(); const q = boardHost.querySelector('.chpz-sq[data-sq="' + (hintN === 1 ? m.from : m.to) + '"]'); if (q) q.classList.add('hint');
-    }, 'bulb'); hintBtn.classList.add('sm');
-    const resetBtn = chsBtn('Start over', '', () => { if (locked && left === 1 && chpzSolvedToday()) { return; } pos = start.clone(); left = pz.depth; sel = null; lastMove = null; locked = false; hintN = 0; paint(); mood('think', ''); }, 'undo'); resetBtn.classList.add('sm');
-    acts.append(hintBtn, resetBtn);
-    function close() { if (closed) return; closed = true; back.remove(); document.removeEventListener('keydown', onKey, true); if (typeof CHS !== 'undefined' && CHS.view === 'home' && (typeof G === 'undefined' || !G)) { try { chsRender(); } catch (e) {} } }
-    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-    document.addEventListener('keydown', onKey, true); x.addEventListener('click', close); back.addEventListener('mousedown', e => { if (e.target === back) close(); });
-    document.body.append(back); paint(); mood('think', (start.turn === 'w' ? 'White' : 'Black') + ' to move. ' + (pz.depth === 1 ? 'Find checkmate in one move.' : 'Find checkmate in two moves.'));
-    FX.enter(card, { y: 10, scale: 0.98, ms: 220 });
+  }
+  /** "Show me": plays the whole answer on the board. It does not count as solved. */
+  function chpzShow(S) {
+    if (S.busy || S.over) return; S.busy = true; S.helped = true; S.over = false; S.sel = -1; S.targets = []; S.hintSq = -1; S.B.setArrows([]);
+    const t = S.entry.t, mate = chpzIsMate(t); S.act.innerHTML = ''; S.fb.className = 'lrn-fb';
+    chpzSay(S, 'think', 'Here is the answer.');
+    const step = () => {
+      const m = PzRules.solution(t, S.pos, S.left); if (!m) { fin(); return; }
+      const rs = mate && S.left > 1 ? PzRules.forceMate(S.pos, m, S.left) : null; const left = S.left;
+      chpzPlay(S, m);
+      if (rs && rs.length) { const r = rs.find(x => x.cap) || rs[0]; chpzLater(S, 900, () => { chpzPlay(S, r); S.left = left - 1; chpzLater(S, 900, step); }); } else chpzLater(S, 600, fin);
+    };
+    const fin = () => {
+      S.over = true; S.solved = false; S.busy = false;
+      const msg = mate ? 'And that is checkmate.' : t === 'win' ? 'That move wins material, because it attacks more than they can defend.' : 'That move stops their checkmate.';
+      chpzFeed(S, true, 'The answer', msg); chpzSay(S, 'idle', msg); chpzActs(S);
+    };
+    chpzLater(S, 500, step);
   }
 /*PUZZLE_END*/
 
@@ -17259,8 +17520,15 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-22-d';
+  const BUILD = '2026-12-22-e';
   const CHANGELOG = [
+    { id: '2026-12-22-e', ts: '2026-12-22T19:30:00-05:00', title: 'Puzzles on the real board, coins and a promotion fix', items: [
+      'Fixed: you can now promote a pawn to a bishop. The piece picker was one square too short, so the bishop button was cut off.',
+      'The daily puzzle now opens as a full chess screen with the real board. Drag a piece or tap it, see the legal moves, watch pieces slide, hear the sounds and get comments from your coach.',
+      'Solving the daily puzzle earns 25 coins once a day, with bonus coins at 3, 7 and 30 days in a row. The Chess lobby shows your streak and the last 7 days.',
+      'After a few wrong tries a Show me button plays the answer on the board.',
+      'Practice mode: keep going with extra puzzles after the daily one, or tap a past day to play that puzzle again. Practice gives no coins.',
+      'More puzzle types: mate in 3, win material and stop the mate, as well as mate in 1 and 2. There are over 200 puzzles now.' ] },
     { id: '2026-12-22-d', ts: '2026-12-22T17:30:00-05:00', title: 'A new Chess lobby and a daily puzzle', items: [
       'The Chess tab has a new look. A banner shows your rating, how close you are to the next level, your record and your coach, who says hello. Tap the little arrows on your coach to switch, and the gear for sound, animations and volume.',
       'Four ways to play sit in a row: Computer, Coach, Friend and Learn chess. Learn chess shows which lesson is next.',
