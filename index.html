@@ -53,6 +53,7 @@
 <!-- BUILDA3_PATCHED -->
 <!-- BUILDA4_PATCHED -->
 <!-- BUILDA5_PATCHED -->
+<!-- BUILDA6_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -60,7 +61,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-23-c">
+  <meta name="build" content="2026-12-23-d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3737,6 +3738,53 @@ html:not(.mobile) .rv .rv-imp { flex: 1 1 0; min-height: 0; max-height: none; }
 .rv-an .pr { display: flex; align-items: center; gap: 8px; color: var(--cmu); } .rv-an .pr button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--cln); background: rgba(255,255,255,.07); cursor: pointer; display: grid; place-items: center; padding: 0; } .rv-an .pr img { width: 34px; height: 34px; }
 .rv.an .rv-coach { opacity: .5; }
 .chs-mnote.an { border-color: rgba(129,182,76,.45); }
+
+/* ---------------------------------------------------------------- Openings trainer */
+.opn-intro { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+.opn-iav { flex: none; width: 84px; height: 84px; }
+.opn-itx b { display: block; color: #fff; font-size: 17px; margin-bottom: 4px; }
+.opn-itx p { margin: 0 0 6px; color: var(--ctx); line-height: 1.45; font-size: 14.5px; }
+.opn-itx small { color: var(--cmu); font-size: 12.5px; line-height: 1.4; display: block; }
+.opn-search { width: 100%; box-sizing: border-box; height: 44px; border-radius: 12px; border: 1px solid var(--cln); background: #25272c; color: #fff; padding: 0 14px; font-size: 15px; margin-bottom: 6px; }
+.opn-gh { margin: 22px 0 10px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--cdim); font-weight: 800; }
+.opn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.opn-card { position: relative; display: flex; flex-direction: column; gap: 8px; text-align: left; cursor: pointer; padding: 14px 16px; font: inherit; color: inherit; }
+.opn-card:hover { border-color: rgba(134,194,61,.55); }
+.opn-card.fun { border-color: rgba(255,179,71,.35); }
+.opn-cn { color: #fff; font-weight: 800; font-size: 16px; }
+.opn-cb { color: var(--cmu); font-size: 13px; line-height: 1.4; flex: 1; }
+.opn-cm { display: block; height: 6px; border-radius: 9px; background: rgba(255,255,255,.09); overflow: hidden; } .opn-cm i { display: block; height: 100%; background: #86c23d; border-radius: 9px; }
+.opn-cf { display: flex; justify-content: space-between; color: var(--cdim); font-size: 12px; } .opn-cf em { font-style: normal; color: var(--cmu); }
+.opn-tag { position: absolute; top: 10px; right: 12px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: #ffb347; background: rgba(255,179,71,.12); border: 1px solid rgba(255,179,71,.4); border-radius: 99px; padding: 2px 8px; }
+.opn-none { padding: 40px 0; text-align: center; color: var(--cmu); }
+.opn-head p { margin: 0 0 8px; color: var(--ctx); line-height: 1.45; }
+.opn-warn { background: rgba(255,179,71,.1); border: 1px solid rgba(255,179,71,.4); color: #ffd9a0; border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 14px; line-height: 1.4; }
+.opn-src { font-size: 13px; color: var(--cmu); } .opn-src a { color: #8cc7ff; }
+.opn-ctl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 14px 0; }
+.opn-seg { display: inline-flex; border: 1px solid var(--cln); border-radius: 12px; overflow: hidden; }
+.opn-seg button { background: #25272c; color: var(--cmu); border: 0; padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.opn-seg button + button { border-left: 1px solid var(--cln); }
+.opn-seg button.on { background: #86c23d; color: #14210a; }
+.opn-desc { flex: 1 1 260px; color: var(--cmu); font-size: 13.5px; line-height: 1.4; }
+.opn-all { width: 100%; margin-bottom: 12px; height: 48px; }
+.opn-lines { display: flex; flex-direction: column; gap: 8px; }
+.opn-line { display: flex; align-items: center; gap: 12px; background: #25272c; border: 1px solid var(--cln); border-radius: 12px; padding: 10px 12px; }
+.opn-lt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.opn-lt b { color: #fff; font-size: 14.5px; } .opn-lt code { color: var(--ctx); font-size: 12.5px; white-space: normal; word-break: break-word; } .opn-lt small { color: var(--cmu); font-size: 12.5px; line-height: 1.35; }
+.opn-chip { flex: none; font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 3px 10px; background: rgba(255,255,255,.07); color: var(--cmu); }
+.opn-chip.learned { background: rgba(63,167,224,.15); color: #8cc7ff; } .opn-chip.practised { background: rgba(165,108,217,.16); color: #cfa6f2; } .opn-chip.known { background: rgba(134,194,61,.18); color: #a6e063; }
+.opn-foot { margin-top: 16px; color: var(--cdim); font-size: 12.5px; }
+.opn-lh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; } .opn-lh b { color: #fff; font-size: 16px; } .opn-lh span { color: var(--ctx); font-size: 14px; } .opn-lh em { font-style: normal; color: var(--cdim); font-size: 12.5px; }
+.opn-mh { display: flex; align-items: baseline; gap: 10px; } .opn-mh b { color: #fff; font-size: 19px; } .opn-mh span { color: var(--cdim); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+.opn-facts { margin: 6px 0 0; padding-left: 18px; color: var(--ctx); font-size: 14px; line-height: 1.5; }
+.opn-facts1 { display: block; color: var(--cmu); margin-top: 4px; }
+.opn-sw { margin-top: 8px; background: rgba(255,179,71,.1); border: 1px solid rgba(255,179,71,.4); color: #ffd9a0; border-radius: 12px; padding: 9px 12px; font-size: 13.5px; line-height: 1.4; }
+.opn-end { background: #25272c; border: 1px solid var(--cln); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; } .opn-end b { color: #fff; } .opn-end code { color: var(--ctx); font-size: 13px; word-break: break-word; } .opn-end p { margin: 0; color: var(--ctx); font-size: 14px; } .opn-end small { color: var(--cmu); font-size: 12.5px; }
+.opn-rev { background: rgba(202,52,49,.1); border: 1px solid rgba(202,52,49,.4); border-radius: 12px; padding: 12px 14px; color: #ffd0cd; } .opn-rev p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; } .opn-rev b { color: #fff; }
+.opn-sum { color: #a6e063; font-weight: 700; }
+.opn-head, .opn-intro { margin-bottom: 12px; }
+@media (max-width: 640px) { .opn-intro { flex-direction: column; text-align: center; } .opn-line { flex-wrap: wrap; } .opn-seg button { padding: 10px 12px; } }
+.lrn-opn { display: flex; flex-direction: column; gap: 8px; } .lrn-opn b { color: #fff; font-size: 16px; } .lrn-opn span { color: var(--cmu); font-size: 13.5px; line-height: 1.4; }
 
 /* ---- the new Chess home (banner, four ways to play, the panel, the daily column) */
 .chh.chh2 { display: block; }
@@ -16074,7 +16122,7 @@ const ChessCore = (function () {
   }
   function chlPath(scrollToNext) {
     const S = CHS.lrn; if (!S) return; const w = S.w; w.innerHTML = ''; S.run = null; CHS.view = 'learn';
-    const top = chsH('div', 'lrn-bar'); const back = chsBtn('Back', 'lrn-back', chlLeave, 'prev'); top.append(back, chsH('b', null, 'Learn chess'));
+    const top = chsH('div', 'lrn-bar'); const back = chsBtn('Back', 'lrn-back', chlLeave, 'prev'); top.append(back, chsH('b', null, 'Learn chess'), chsBtn('Opening trainer', 'sm', () => opnHome()));
     const sk = chlStreak(), chip = chsH('span', 'lrn-streak' + (sk ? ' on' : ''), chlIcon.flame + '<b>' + sk + '</b><em>day streak</em>'); chip.title = sk ? 'Days in a row you have finished a lesson' : 'Finish a lesson today to start a streak'; top.append(chip); w.append(top);
     if (CHL.err || !CHL.data) {
       const c = chsH('div', 'chs-card lrn-err', '<b>Could not load your lessons.</b><p>Check your connection and try again. If it keeps happening, the site may need its latest Code.gs.</p><p style="opacity:.6;font-size:12px">Details: ' + String(CHL.why || 'none').replace(/[<>&]/g, '') + '</p>'); const rt = chsBtn('Try again', 'g', () => { rt.disabled = true; chlLoad().then(() => chlPath()); }); c.append(rt); w.append(c); return;
@@ -16088,6 +16136,7 @@ const ChessCore = (function () {
     else if (CHL.data.chapters.length >= LEARN_COURSE.length) bub.append(chsH('div', 'lrn-ht', 'You finished the whole course! You can replay any lesson whenever you like.'));
     else { const k = LEARN_COURSE.findIndex((c, i) => !chlPassed(i)); bub.append(chsH('div', 'lrn-ht', 'All the lessons in this chapter are done. Pass the chapter check to move on.')); bub.append(chsBtn('Take the chapter check', 'g lrn-go', () => chlStartCheck(k))); }
     hero.append(av, bub); side.append(hero);
+    const oc = chsH('div', 'chs-card lrn-opn'); oc.append(chsH('b', null, 'Opening trainer'), chsH('span', null, 'Learn real opening lines move by move, with your coach explaining why. Practise them and test yourself.')); oc.append(chsBtn('Open the trainer', 'g lrn-go', () => opnHome())); side.append(oc);
     const R = 38, C = 2 * Math.PI * R, pc = chsH('div', 'chs-card lrn-pcard');
     pc.innerHTML = '<svg viewBox="0 0 100 100" width="92" height="92" class="lrn-ring"><circle cx="50" cy="50" r="' + R + '" class="bg"/><circle cx="50" cy="50" r="' + R + '" class="fg" style="stroke-dasharray:' + (C * doneN / total).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 50 50)"/></svg><div class="lrn-pnum"><b>' + doneN + '</b><span class="lrn-pt">of ' + total + ' lessons done</span></div>';
     pc.title = doneN + ' of ' + total + ' lessons'; side.append(pc);
@@ -16271,6 +16320,316 @@ const ChessCore = (function () {
       api('chessLearnSave', req).then(r => { if (r && r.ok && r.learn) { CHL.data = r.learn; chlPath(true); } else { cont.disabled = false; toast('Could not save your progress. Check your connection and try again.'); } }).catch(() => { cont.disabled = false; toast('Could not save your progress. Check your connection and try again.'); });
     });
     row.append(cont);
+  }
+
+  /* ---------------------------------------------------------------- Openings trainer data. Lines come from the Lichess openings database (CC0), Chess.com and Wikipedia; every move was checked for legality and with Stockfish. */
+  const OPN = {"v":1,"groups":[["open","Open games (1.e4 e5)"],["semi","Semi-open games (1.e4, other replies)"],["closed","Queen's pawn and closed games (1.d4)"],["trap","Traps and attacks"],["fun","Fun gambits (not sound)"]],"list":[{"id":"italian","name":"Italian Game","side":"w","group":"open","blurb":"White develops quickly and aims the bishop at Black's f7 pawn.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Giuoco Pianissimo, Italian Four Knights","m":"e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3","e":19,"mate":0,"sw":[],"note":"Both sides develop calmly with no early hurry."},{"n":"Giuoco Pianissimo, Canal Variation","m":"e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 Bg5","e":7,"mate":0,"sw":[],"note":"White develops the bishop to g5 and attacks the f6 knight."},{"n":"Giuoco Pianissimo","m":"e4 e5 Nf3 Nc6 Bc4 Nf6 O-O Bc5 Nc3 d6 d3","e":-10,"mate":0,"sw":[],"note":"A quiet set-up: pieces out first, then d3 to support e4."},{"n":"Giuoco Pianissimo","m":"e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 O-O O-O d3","e":8,"mate":0,"sw":[],"note":"Both sides castle early, and then White plays d3."},{"n":"Classical Variation, Albin Gambit","m":"e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3","e":-46,"mate":0,"sw":[],"note":"c3 prepares d4 to build a big centre."},{"n":"Deutz Gambit","m":"e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4","e":-33,"mate":0,"sw":[],"note":"d4 strikes in the centre at once and offers Black the pawn."},{"n":"Giuoco Pianissimo, Dubois Variation","m":"e4 e5 Nf3 Nc6 Bc4 Bc5 d3 f5 Ng5 f4","e":119,"mate":0,"sw":[],"note":"Black attacks with the f-pawn early, which also weakens the black king."},{"n":"Two Knights Defense, Fritz Variation","m":"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4","e":12,"mate":0,"sw":[],"note":"Black jumps the knight to d4 instead of recapturing on d5."},{"n":"Two Knights Defense, Pincus Variation","m":"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d4 Bb4+","e":155,"mate":0,"sw":[[9,-139],[10,-106],[11,-141]],"note":"White opens the centre with d4 instead of playing Nxf7; Black checks with the bishop."}]},{"id":"ruy","name":"Ruy Lopez","side":"w","group":"open","blurb":"White pressures the knight that defends e5 and builds long-term central pressure.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Berlin Defense","m":"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O","e":34,"mate":0,"sw":[],"note":"Black develops and counterattacks e4."},{"n":"Berlin Defense, Rio Gambit Accepted","m":"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4","e":27,"mate":0,"sw":[],"note":"Black takes the e4 pawn at once."},{"n":"Exchange Variation","m":"e4 e5 Nf3 Nc6 Bb5 a6 Bxc6","e":29,"mate":0,"sw":[],"note":"White doubles the c-pawns at the cost of the bishop."},{"n":"Steinitz Defense","m":"e4 e5 Nf3 Nc6 Bb5 d6 d4","e":59,"mate":0,"sw":[],"note":"A solid pawn defence of e5."},{"n":"Morphy Defense, Caro Variation","m":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5","e":46,"mate":0,"sw":[],"note":"Black asks the bishop another question with ...b5."},{"n":"Morphy Defense, Neo-Arkhangelsk","m":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bc5","e":44,"mate":0,"sw":[],"note":"Black develops the bishop to c5."},{"n":"Open Variation","m":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3","e":48,"mate":0,"sw":[],"note":"If Black takes e4, White opens the centre with d4 and gets active play."},{"n":"Closed, Marshall Attack","m":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5","e":72,"mate":0,"sw":[],"note":"Marshall Attack: Black strikes with ...d5 and offers a pawn for activity."},{"n":"Closed, Breyer Defense","m":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8","e":58,"mate":0,"sw":[],"note":"The Breyer: Black retreats the knight to b8 to reroute it via d7."},{"n":"Closed, Chigorin Defense","m":"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5","e":57,"mate":0,"sw":[],"note":"The Chigorin: the knight goes to a5 to attack the bishop and prepare ...c5."}]},{"id":"scotch","name":"Scotch Game","side":"w","group":"open","blurb":"White opens the centre at once with d4.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Scotch Game","m":"e4 e5 Nf3 Nc6 d4 exd4","e":39,"mate":0,"sw":[],"note":"The standard Scotch start: both pawns traded in the centre."},{"n":"Göring Gambit, Main Line","m":"e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Nxc3 Bb4","e":-21,"mate":0,"sw":[],"note":"The Göring Gambit: White offers a pawn for quick development."},{"n":"Göring Gambit, Double Pawn Sacrifice","m":"e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Bc4","e":-29,"mate":0,"sw":[],"note":"White offers two pawns for rapid development."},{"n":"Göring Gambit, Bardeleben Variation","m":"e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Bc4 Nf6 Nxc3 Bb4","e":4,"mate":0,"sw":[],"note":"White keeps developing while the pawns are on offer."},{"n":"Haxo Gambit","m":"e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5","e":19,"mate":0,"sw":[],"note":"White develops the bishop and aims at f7."},{"n":"Cochrane Variation","m":"e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 bxc3 Ba5 e5","e":-94,"mate":0,"sw":[],"note":"White is a pawn down here and pushes e5 to gain time and activity."},{"n":"Hanneken Variation","m":"e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bb4+ c3 dxc3 O-O cxb2 Bxb2 Nf6 Ng5 O-O e5 Nxe5","e":58,"mate":0,"sw":[],"note":"A very sharp line, with castling and a pawn sacrifice."},{"n":"Cochrane-Shumov Defense","m":"e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 Ng5 Nh6 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ g6 Qxc5 d5","e":7,"mate":0,"sw":[],"note":"A forcing run of captures on f7 that ends with the white queen winning the bishop on c5."},{"n":"Lolli Variation","m":"e4 e5 Nf3 Nc6 d4 Nxd4 Nxd4 exd4 Qxd4","e":82,"mate":0,"sw":[],"note":"Black trades knights to open the centre."},{"n":"Napoleon Gambit","m":"e4 e5 Nf3 Nc6 d4 Nxd4 Nxd4 exd4 Bc4","e":23,"mate":0,"sw":[],"note":"White gives up a pawn for activity."}]},{"id":"petrov","name":"Petrov's Defense","side":"b","group":"open","blurb":"Black answers 2.Nf3 by counterattacking e4 instead of defending e5.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Petrov's Defense","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4","e":49,"mate":0,"sw":[],"note":"The first moves of the Petrov."},{"n":"Classical Attack","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4","e":51,"mate":0,"sw":[],"note":"White builds a big centre with d4."},{"n":"Classical Attack, Closed Variation","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 Nf6","e":51,"mate":0,"sw":[],"note":"Black retreats the knight instead of defending it with a pawn."},{"n":"Classical Attack, Chigorin Variation","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6 Re1","e":44,"mate":0,"sw":[],"note":"Black develops and prepares castling."},{"n":"Classical Attack, Jaenisch Variation","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4","e":39,"mate":0,"sw":[],"note":"White attacks along the centre with c4."},{"n":"Classical Attack, Browne Attack","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4 Nb4 cxd5","e":45,"mate":0,"sw":[],"note":"The Browne Attack."},{"n":"Classical Attack, Chigorin, Main Line","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4 Nb4 Be2","e":40,"mate":0,"sw":[],"note":"White retreats the bishop after ...Nb4."},{"n":"Classical Attack, Krause Variation","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 Re1 Bg4 c3 f5 c4","e":-16,"mate":0,"sw":[],"note":"White puts pressure on the e-file."},{"n":"Classical Attack, Berger Variation","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6 Re1 Bg4 c3 f5 Nbd2","e":27,"mate":0,"sw":[],"note":"Black plays ...f5 to support the knight on e4."},{"n":"Classical Attack, Marshall Trap","m":"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 Bg4 cxd5 f5 Re1 Bxh2+","e":-60,"mate":0,"sw":[[18,-263]],"note":"This is a trap line: White makes a plausible move, and Black has a tactical shot."}]},{"id":"french","name":"French Defense","side":"b","group":"semi","blurb":"Black builds a solid centre with ...e6 and ...d5, then hits back at White's pawns.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Exchange Variation","m":"e4 e6 d4 d5 exd5 exd5 Nf3","e":28,"mate":0,"sw":[],"note":"White simplifies the centre."},{"n":"Exchange Variation","m":"e4 e6 d4 d5 exd5 exd5 Nc3","e":15,"mate":0,"sw":[],"note":"Another way to develop after the exchange."},{"n":"Advance Variation, Paulsen Attack","m":"e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3","e":44,"mate":0,"sw":[],"note":"White gains space and develops."},{"n":"Tarrasch Variation","m":"e4 e6 d4 d5 Nd2","e":24,"mate":0,"sw":[],"note":"White protects e4 with the knight and keeps c3 free."},{"n":"Rubinstein Variation","m":"e4 e6 d4 d5 Nc3 dxe4","e":58,"mate":0,"sw":[],"note":"Black releases the centre pressure."},{"n":"Classical Variation","m":"e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7","e":40,"mate":0,"sw":[],"note":"White attacks the f6 knight with Bg5, and Black breaks the pin with ...Be7."},{"n":"Classical Variation","m":"e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7","e":38,"mate":0,"sw":[],"note":"Black takes e4 first."},{"n":"Classical Variation","m":"e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7","e":45,"mate":0,"sw":[],"note":"White advances e5, then trades the g5 bishop for the e7 bishop."},{"n":"Classical Variation","m":"e4 e6 d4 d5 Nc3 a6 Nf3 Nf6 e5 Nfd7 Bg5","e":17,"mate":0,"sw":[],"note":""},{"n":"Winawer Variation","m":"e4 e6 d4 d5 Nc3 Bb4","e":43,"mate":0,"sw":[],"note":"Black pins the knight and may double the c-pawns."}]},{"id":"caro","name":"Caro-Kann Defense","side":"b","group":"semi","blurb":"Black plays ...c6 and ...d5, a solid set-up that keeps the c8-bishop free to develop.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Advance Variation, Short Variation","m":"e4 c6 d4 d5 e5 Bf5 Nf3","e":47,"mate":0,"sw":[],"note":"White develops the knight without committing a pawn."},{"n":"Classical Variation","m":"e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5","e":29,"mate":0,"sw":[],"note":"The main line of the Classical Variation."},{"n":"Classical Variation","m":"e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7","e":37,"mate":0,"sw":[],"note":"White attacks with the h-pawn; Black answers with ...h6 and develops."},{"n":"Karpov Variation","m":"e4 c6 d4 d5 Nd2 dxe4 Nxe4 Nd7","e":58,"mate":0,"sw":[],"note":"The Karpov Variation: Black develops the knight to d7 and supports a later ...Ngf6."},{"n":"Bronstein-Larsen Variation","m":"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6","e":84,"mate":0,"sw":[],"note":"The Bronstein-Larsen Variation: Black takes back with the g-pawn, accepting doubled f-pawns for an open g-file and active pieces."},{"n":"Gurgenidze System","m":"e4 c6 d4 d5 Nc3 g6","e":62,"mate":0,"sw":[],"note":"Black prepares a kingside fianchetto."},{"n":"Panov Attack","m":"e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6","e":16,"mate":0,"sw":[],"note":"Black supports d5 with ...e6."},{"n":"Panov Attack","m":"e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 e6 c5","e":45,"mate":0,"sw":[],"note":"White gains space on the queenside with c5."},{"n":"Exchange Variation","m":"e4 c6 d4 d5 exd5 cxd5 Bf4","e":24,"mate":0,"sw":[],"note":"White develops the bishop before playing e3."},{"n":"Two Knights Attack","m":"e4 c6 Nc3 d5 Nf3","e":21,"mate":0,"sw":[],"note":"White develops the knight before committing a pawn."}]},{"id":"scand","name":"Scandinavian Defense","side":"b","group":"semi","blurb":"Black strikes at e4 on move one with ...d5.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Classical Variation","m":"e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5","e":76,"mate":0,"sw":[],"note":""},{"n":"Grünfeld Variation","m":"e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Ne5 c6 g4","e":31,"mate":0,"sw":[],"note":""},{"n":"Bronstein Variation","m":"e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6","e":89,"mate":0,"sw":[],"note":""},{"n":"Gubinsky-Melts Defense","m":"e4 d5 exd5 Qxd5 Nc3 Qd6","e":77,"mate":0,"sw":[],"note":""},{"n":"Anderssen Counterattack","m":"e4 d5 exd5 Qxd5 Nc3 Qa5 d4 e5","e":85,"mate":0,"sw":[],"note":""},{"n":"Anderssen Counterattack, Collijn Variation","m":"e4 d5 exd5 Qxd5 Nc3 Qa5 d4 e5 Nf3 Bg4","e":95,"mate":0,"sw":[],"note":""},{"n":"Anderssen Counterattack, Orthodox Attack","m":"e4 d5 exd5 Qxd5 Nc3 Qa5 d4 e5 dxe5 Nc6 Nf3 Bb4 Bd2","e":102,"mate":0,"sw":[],"note":""},{"n":"Icelandic-Palme Gambit","m":"e4 d5 exd5 Nf6 c4 e6","e":62,"mate":0,"sw":[],"note":""},{"n":"Kiel Variation","m":"e4 d5 exd5 Nf6 d4 Nxd5 c4 Nb4","e":101,"mate":0,"sw":[],"note":""}]},{"id":"sicilian","name":"Sicilian Defense","side":"b","group":"semi","blurb":"Black fights for the centre from the side with ...c5, which gives sharp, unbalanced games.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Open Sicilian","m":"e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6","e":40,"mate":0,"sw":[],"note":""},{"n":"Najdorf Variation","m":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6","e":50,"mate":0,"sw":[],"note":"Najdorf: the Black pawn on a6 prepares ...e5 or ...b5."},{"n":"Najdorf, Adams Attack","m":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3","e":25,"mate":0,"sw":[],"note":"Adams Attack: White plays h3 to take the g4 square away from Black's pieces."},{"n":"Najdorf, English Attack","m":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3","e":53,"mate":0,"sw":[],"note":"English Attack: White develops quickly and prepares a kingside pawn storm."},{"n":"Najdorf, English Attack","m":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be7 f3","e":47,"mate":0,"sw":[],"note":""},{"n":"Najdorf, Scheveningen Variation","m":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e6 O-O Nbd7","e":51,"mate":0,"sw":[],"note":"Scheveningen set-up: Black plays ...e6 and keeps a flexible pawn structure."},{"n":"Dragon, Yugoslav Attack","m":"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6","e":73,"mate":0,"sw":[],"note":"Yugoslav Attack: White plans to castle queenside and attack with the kingside pawns."},{"n":"Alapin Variation","m":"e4 c5 c3","e":20,"mate":0,"sw":[],"note":"White avoids the main theory with c3."},{"n":"Taimanov Variation","m":"e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6","e":44,"mate":0,"sw":[],"note":""},{"n":"Smith-Morra Gambit","m":"e4 c5 d4 cxd4 c3","e":-29,"mate":0,"sw":[],"note":"White offers a pawn for a lead in development."}]},{"id":"london","name":"London System","side":"w","group":"closed","blurb":"White develops the c1-bishop to f4 early, then builds a compact pawn centre.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"London System","m":"d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 Nbd2 e6 c3","e":23,"mate":0,"sw":[],"note":""},{"n":"London System, with e6","m":"d4 d5 Nf3 e6 Bf4 Nf6","e":19,"mate":0,"sw":[],"note":""},{"n":"London System, Poisoned Pawn Variation","m":"d4 Nf6 Nf3 d5 Bf4 c5 e3 Qb6 Nc3","e":24,"mate":0,"sw":[],"note":""},{"n":"London System, Pterodactyl Variation","m":"d4 g6 Nf3 Bg7 Bf4 c5 c3 cxd4 cxd4 Qa5+","e":48,"mate":0,"sw":[],"note":""}]},{"id":"qga","name":"Queen's Gambit","side":"w","group":"closed","blurb":"White offers the c-pawn to pull Black's d-pawn away from the centre.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Queen's Gambit Accepted","m":"d4 d5 c4 dxc4","e":33,"mate":0,"sw":[],"note":""},{"n":"Accelerated Mannheim Variation","m":"d4 d5 c4 dxc4 Qa4+","e":19,"mate":0,"sw":[],"note":""},{"n":"Central Variation, Alekhine System","m":"d4 d5 c4 dxc4 e4 Nf6","e":55,"mate":0,"sw":[],"note":""},{"n":"Central Variation, Greco Variation","m":"d4 d5 c4 dxc4 e4 b5","e":82,"mate":0,"sw":[],"note":""},{"n":"Central Variation, McDonnell Defense","m":"d4 d5 c4 dxc4 e4 e5","e":24,"mate":0,"sw":[],"note":""},{"n":"McDonnell Defense, Somov Gambit","m":"d4 d5 c4 dxc4 e4 e5 Bxc4","e":-58,"mate":0,"sw":[],"note":""},{"n":"Queen's Gambit Declined: Baltic Defense","m":"d4 d5 c4 Bf5","e":53,"mate":0,"sw":[],"note":""},{"n":"Queen's Gambit Declined: Austrian Defense","m":"d4 d5 c4 c5","e":58,"mate":0,"sw":[],"note":""}]},{"id":"qgd","name":"Queen's Gambit Declined","side":"b","group":"closed","blurb":"Black declines the pawn with ...e6 and keeps a firm hold on d5.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Queen's Gambit Declined","m":"d4 d5 c4 e6","e":27,"mate":0,"sw":[],"note":""},{"n":"Queen's Gambit Declined","m":"d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Nf3","e":28,"mate":0,"sw":[],"note":""},{"n":"Queen's Gambit Declined","m":"d4 d5 c4 e6 Nf3 Nf6 Nc3 dxc4 Bg5 Be7","e":51,"mate":0,"sw":[],"note":""},{"n":"Exchange Variation","m":"d4 Nf6 c4 e6 Nc3 d5 cxd5","e":32,"mate":0,"sw":[],"note":""},{"n":"Tarrasch Defense","m":"d4 d5 c4 e6 Nc3 c5 cxd5 exd5","e":22,"mate":0,"sw":[],"note":""},{"n":"Ragozin Defense","m":"d4 Nf6 c4 e6 Nf3 d5 Nc3 Bb4","e":26,"mate":0,"sw":[],"note":""},{"n":"Orthodox Defense","m":"d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 Nbd7","e":40,"mate":0,"sw":[],"note":""}]},{"id":"slav","name":"Slav Defense","side":"b","group":"closed","blurb":"Black supports d5 with ...c6 and keeps the c8-bishop free.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Slav Defense","m":"d4 d5 c4 c6 Nc3 dxc4","e":52,"mate":0,"sw":[],"note":""},{"n":"Slav Gambit, Alekhine Attack","m":"d4 d5 c4 c6 Nc3 dxc4 e4","e":28,"mate":0,"sw":[],"note":""},{"n":"Exchange Variation","m":"d4 d5 c4 c6 cxd5","e":43,"mate":0,"sw":[],"note":""},{"n":"Exchange Variation, Boor Attack","m":"d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 f3","e":-19,"mate":0,"sw":[],"note":""},{"n":"Alapin Variation","m":"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4","e":18,"mate":0,"sw":[],"note":""},{"n":"Winawer Countergambit","m":"d4 d5 c4 c6 Nc3 e5","e":47,"mate":0,"sw":[],"note":""},{"n":"Bonet Gambit","m":"d4 d5 c4 c6 Nf3 Nf6 Bg5","e":-31,"mate":0,"sw":[],"note":""},{"n":"Semi-Slav, Meran Variation","m":"d4 d5 c4 c6 Nc3 Nf6 e3 e6 Nf3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 a6 e4 c5","e":32,"mate":0,"sw":[],"note":""}]},{"id":"kid","name":"King's Indian Defense","side":"b","group":"closed","blurb":"Black lets White build a big pawn centre and then attacks it.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Normal Variation","m":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6","e":60,"mate":0,"sw":[],"note":""},{"n":"Fianchetto Variation","m":"d4 Nf6 c4 g6 Nf3 Bg7 g3","e":24,"mate":0,"sw":[],"note":""},{"n":"Sämisch Variation","m":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3","e":59,"mate":0,"sw":[],"note":""},{"n":"Four Pawns Attack","m":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4","e":57,"mate":0,"sw":[],"note":""},{"n":"Four Pawns Attack","m":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O f4","e":41,"mate":0,"sw":[],"note":""},{"n":"Averbakh Variation","m":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5","e":53,"mate":0,"sw":[],"note":""},{"n":"Orthodox Variation","m":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2","e":44,"mate":0,"sw":[],"note":""},{"n":"Petrosian Variation","m":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5","e":35,"mate":0,"sw":[],"note":""},{"n":"Orthodox Variation","m":"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O","e":35,"mate":0,"sw":[],"note":""}]},{"id":"fried","name":"Fried Liver Attack","side":"w","group":"trap","blurb":"A sharp White attack in the Two Knights, with a knight sacrifice on f7.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"],["Wikipedia: Fried Liver Attack","https://en.wikipedia.org/wiki/Fried_Liver_Attack"]],"lines":[{"n":"Fried Liver Attack","m":"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7","e":123,"mate":0,"sw":[[9,-139]],"note":"White sacrifices a knight to drag the king out."},{"n":"Fried Liver Attack, main line (Wikipedia)","m":"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3","e":100,"mate":0,"sw":[[9,-139]],"note":"The main line from the Wikipedia article: White keeps attacking the king after the queen check."},{"n":"Lolli Attack","m":"e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d4","e":14,"mate":0,"sw":[[9,-139],[10,-106]],"note":"White opens the centre with d4 instead of playing Nxf7. Wikipedia notes that Fischer thought this very strong."}]},{"id":"legal","name":"Légal's Mate","side":"w","group":"trap","blurb":"A classic trap: White gives up the queen for a quick mate with three minor pieces.","src":[["Wikipedia: Légal Trap","https://en.wikipedia.org/wiki/Legal_Trap"]],"lines":[{"n":"Légal Trap (Italian version)","m":"e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#","e":900,"mate":1,"sw":[[11,-9839]],"note":"The trap: White sacrifices the queen. If Black takes it, White mates in two more moves with three minor pieces."},{"n":"Légal's original game","m":"e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#","e":900,"mate":1,"sw":[[9,-9822]],"note":"The original game, played by Légal himself."}]},{"id":"alien","name":"Alien Gambit","side":"w","group":"fun","blurb":"A Caro-Kann gambit where White throws a knight at f7. Engines do not like it, so it is a surprise weapon, not a sound opening.","src":[["Lichess openings database","https://github.com/lichess-org/chess-openings"],["Chess.com blog: Alien Gambit","https://www.chess.com/blog/vitualis/caro-kann-alien-gambit-target-the-weak-f7-square-quick-wins-96"]],"lines":[{"n":"Alien Gambit","m":"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7","e":-107,"mate":0,"sw":[[10,-106]],"note":"White sacrifices a knight on f7. Engines say Black is better with correct play."}]},{"id":"martian","name":"Martian Gambit","side":"w","group":"fun","blurb":"A Caro-Kann gambit where White throws a knight at e6. Engines do not like it, so it is a surprise weapon, not a sound opening.","src":[["Chess.com: Martian Gambit","https://www.chess.com/openings/Caro-Kann-Defense-Classical-Martian-Gambit"],["Lichess openings database","https://github.com/lichess-org/chess-openings"]],"lines":[{"n":"Martian Gambit","m":"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6","e":-98,"mate":0,"sw":[[12,-130]],"note":"White sacrifices a knight on e6. Engines say Black is better with correct play."},{"n":"Martian Gambit (Chess.com continuation)","m":"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5","e":-80,"mate":0,"sw":[[12,-130]],"note":"The usual continuation given on Chess.com: Black takes the knight and White plays Ne5."}]}],"ideas":{"e4":"Takes the centre with a pawn and opens lines for the queen and the f1-bishop.","e4 e5":"Black claims the same central space and opens lines for the queen and the f8-bishop.","e4 e5 Nf3":"Develops a knight and attacks the e5 pawn.","e4 e5 Nf3 Nc6":"Defends e5 and develops a piece in one move.","e4 e5 Nf3 Nc6 Bc4":"The Italian Game: the bishop eyes f7, a square that only the king defends this early.","e4 e5 Nf3 Nc6 Bc4 Bc5":"Black copies the idea: this bishop eyes f2, which only the white king defends.","e4 e5 Nf3 Nc6 Bc4 Bc5 d3":"The quiet Giuoco Pianissimo (\"very quiet game\"): d3 supports e4 and opens the c1-bishop, keeping the position flexible.","e4 e5 Nf3 Nc6 Bc4 Nf6":"The Two Knights Defense: Black develops and attacks e4 instead of copying the bishop move.","e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3":"Develops another piece and adds a defender to e4.","e4 e5 Nf3 Nc6 Bc4 Bc5 O-O":"White castles first and keeps c3 and d4 in reserve.","e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5":"The Knight Attack: the bishop and the knight both point at f7.","e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5":"Black's standard reply: the pawn attacks the bishop and opens lines for Black's pieces.","e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5":"White takes the pawn. Black now has to decide how to get it back.","e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5":"Black recaptures with the knight, which now stands on d5 in front of White's bishop.","e4 e5 Nf3 Nc6 Bb5":"The Ruy Lopez: the bishop attacks the knight that defends e5, so the pressure on e5 builds up over time.","e4 e5 Nf3 Nc6 Bb5 Nf6":"The Berlin Defense: Black develops and counterattacks e4 straight away.","e4 e5 Nf3 Nc6 Bb5 a6":"The Morphy Defense: Black asks the bishop what it intends to do.","e4 e5 Nf3 Nc6 Bb5 a6 Bxc6":"The Exchange Variation: White doubles Black's c-pawns, trading the bishop for a better pawn structure.","e4 e5 Nf3 Nc6 Bb5 d6":"The Steinitz Defense: a solid pawn defence of e5.","e4 e5 Nf3 Nc6 Bb5 a6 Ba4":"The bishop keeps its pressure on the c6 knight by stepping back along the same diagonal.","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6":"Black develops and counterattacks e4.","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O":"White castles first. If Black takes the e4 pawn, White opens the centre with d4.","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7":"The Closed Ruy Lopez: Black develops the bishop and prepares to castle, keeping e5 defended.","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1":"Defends e4, so Black cannot simply take it, and prepares the d4 push.","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5":"Black drives the bishop back again and gains space on the queenside.","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3":"The bishop retreats to the b3 diagonal, where it still aims at f7.","e4 e5 Nf3 Nc6 d4":"The Scotch: White opens the centre at once and challenges the e5 pawn.","e4 e5 Nf3 Nc6 d4 exd4":"Black takes the pawn; White is heading for an open game.","e4 e5 Nf3 Nc6 d4 exd4 c3":"The Göring Gambit: White offers a pawn for quick development and central control.","e4 e5 Nf3 Nc6 d4 exd4 Bc4":"White develops the bishop toward f7 instead of recapturing the pawn right away.","e4 e5 Nf3 Nc6 d4 Nxd4":"Black captures with the knight straight away.","e4 e5 Nf3 Nf6":"The Petrov: Black counterattacks the e4 pawn instead of just defending e5.","e4 e5 Nf3 Nf6 Nxe5":"White takes the pawn. Black cannot simply grab back on e4; the white knight on e5 needs to be dealt with first.","e4 e5 Nf3 Nf6 Nxe5 d6":"Black attacks the knight on e5 before taking anything back.","e4 e5 Nf3 Nf6 Nxe5 d6 Nf3":"The knight retreats to its natural square.","e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4":"Black wins the pawn back, so material is level.","e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4":"White builds a centre and gains space (the Classical Attack).","e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5":"Black supports the knight on e4 with a pawn.","e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3":"White develops and attacks the knight on e4.","e4 e6":"The French Defense: ...e6 prepares ...d5 and builds a solid centre, though it closes in the c8-bishop.","e4 e6 d4":"White takes the centre with two pawns.","e4 e6 d4 d5":"Black challenges the e4 pawn immediately.","e4 e6 d4 d5 exd5":"The Exchange Variation: White resolves the tension and the pawn structure becomes symmetrical.","e4 e6 d4 d5 e5":"The Advance Variation: White gains space and takes the f6 square away from Black's knight.","e4 e6 d4 d5 e5 c5":"Black attacks the base of White's pawn chain at d4.","e4 e6 d4 d5 Nd2":"The Tarrasch Variation: the knight avoids the ...Bb4 pin and keeps the c-pawn free to move.","e4 e6 d4 d5 Nc3":"White defends e4 with a developing move.","e4 e6 d4 d5 Nc3 dxe4":"The Rubinstein Variation: Black takes on e4 to release the central tension.","e4 e6 d4 d5 Nc3 Nf6":"The Classical Variation: Black develops and attacks e4 once more.","e4 e6 d4 d5 Nc3 Nf6 Bg5":"White attacks the f6 knight, the piece that attacks e4.","e4 e6 d4 d5 Nc3 Bb4":"The Winawer Variation: Black pins the c3 knight and may double White's pawns by taking it.","e4 c6":"The Caro-Kann: ...c6 prepares ...d5 without blocking the c8-bishop, unlike in the French.","e4 c6 d4":"White takes the centre with two pawns.","e4 c6 d4 d5":"Black challenges the e4 pawn.","e4 c6 d4 d5 e5":"The Advance Variation: White gains space.","e4 c6 d4 d5 e5 Bf5":"Black develops the bishop outside the pawn chain before playing ...e6.","e4 c6 d4 d5 Nd2":"Another way to defend e4; it avoids ...g6 ideas against Nc3 and keeps c3 free for a pawn.","e4 c6 d4 d5 Nd2 dxe4 Nxe4":"White regains the pawn. Wikipedia notes that 3.Nc3 and 3.Nd2 usually transpose here.","e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5":"The Classical Variation: Black develops the bishop outside the pawn chain, with an attack on the knight.","e4 c6 d4 d5 Nc3":"White defends e4 with a developing move.","e4 c6 d4 d5 Nc3 dxe4":"Black takes the pawn; White will recapture with the knight.","e4 c6 d4 d5 Nc3 dxe4 Nxe4":"White regains the pawn with a centralised knight. Black can now choose between Bf5 and Nf6.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6":"Black develops the knight and attacks the knight on e4.","e4 c6 d4 d5 exd5":"White takes the pawn.","e4 c6 d4 d5 exd5 cxd5":"Black recaptures with the c-pawn, keeping a pawn on d5.","e4 c6 d4 d5 exd5 cxd5 c4":"The Panov Attack: White attacks the d5 pawn and fights for the centre.","e4 d5":"The Scandinavian: Black attacks the e4 pawn at once.","e4 d5 exd5":"White takes the pawn.","e4 d5 exd5 Qxd5":"Black recaptures with the queen, which comes out very early.","e4 d5 exd5 Qxd5 Nc3":"White develops with an attack on the queen.","e4 d5 exd5 Qxd5 Nc3 Qa5":"The queen steps out of the attack to a5.","e4 d5 exd5 Qxd5 Nc3 Qd6":"Another retreat square for the queen.","e4 d5 exd5 Nf6":"Black develops and threatens to take back on d5 with the knight.","e4 c5":"The Sicilian: Black fights for the d4 square from the side and keeps the position unbalanced.","e4 c5 Nf3":"White develops a knight and prepares d4.","e4 c5 Nf3 Nc6":"Black develops and controls d4.","e4 c5 Nf3 d6":"Black supports a later ...Nf6 and keeps e5 under control.","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6":"Black attacks e4, forcing White to defend it.","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3":"White develops a piece and defends e4.","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6":"The Najdorf: ...a6 stops White's knight or bishop from using b5 and prepares ...b5 or ...e5.","e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6":"The Dragon: Black fianchettoes the bishop to g7.","e4 c5 c3":"The Alapin: White prepares d4 with a pawn so as to keep a pawn centre.","e4 c5 Nf3 e6":"Black opens the diagonal for the bishop and prepares ...d5 or ...Nc6.","e4 c5 d4 cxd4 c3":"The Smith-Morra Gambit: White offers a pawn for quick development.","d4 d5 Nf3 Nf6 Bf4":"The London System: the bishop comes out before e3 can lock it in.","d4 d5 Nf3 Nf6 Bf4 c5":"Black challenges the d4 pawn.","d4 d5 Nf3 Nf6 Bf4 c5 e3":"White supports d4 and opens the f1-bishop.","d4 d5 c4":"The Queen's Gambit: White attacks d5 with a flank pawn. If Black takes, White can win the pawn back.","d4 d5 c4 dxc4":"The Queen's Gambit Accepted: Black takes the pawn.","d4 d5 c4 e6":"Declined: Black defends d5 with a pawn and keeps a firm hold on the centre, though the c8-bishop is shut in.","d4 d5 c4 c6":"The Slav: Black supports d5 with a pawn but keeps the c8-bishop free.","d4 Nf6 c4 g6":"Black prepares to fianchetto the bishop and does not commit a pawn to the centre yet.","d4 Nf6 c4 g6 Nc3 Bg7":"The bishop takes the long diagonal.","d4 Nf6 c4 g6 Nc3 Bg7 e4":"White builds a big pawn centre; Black will attack it later.","d4 Nf6 c4 g6 Nc3 Bg7 e4 d6":"Black prepares ...e5 and opens a square for support of the centre fight.","e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7":"The Fried Liver Attack: the knight takes f7 and attacks both the queen and the rook. White gives up a knight to drag the black king into the open.","e4 e5 Nf3 Nc6 Bc4 d6":"Black defends e5 with a pawn (the Semi-Italian) and prepares to pin the f3 knight.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3":"White develops the second knight and protects e4.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4":"Black pins the f3 knight to the queen. This is a sound idea in general, but here it has a tactical flaw.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3":"White asks the bishop what it wants to do.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5":"Black keeps the pin. Wikipedia marks this as the mistake that allows the trap.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5":"The Légal sacrifice: the pinned knight jumps away and leaves the queen to be taken. If Black takes it, White mates in two more moves.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5 Bxd1":"Black takes the queen, which loses to a forced mate. Wikipedia says Black should have played 6...Nxe5 or 6...dxe5 instead.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5 Bxd1 Bxf7+":"Check! The bishop takes f7, and the black king has only one legal move.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5 Bxd1 Bxf7+ Ke7":"The only legal move.","e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#":"Checkmate, delivered with three minor pieces: two knights and a bishop.","e4 e5 Nf3 d6":"Black defends e5 with a pawn (the Philidor set-up).","e4 e5 Nf3 d6 Bc4 Bg4":"Black pins the f3 knight to the queen straight away.","e4 e5 Nf3 d6 Bc4 Bg4 Nc3":"White develops the second knight.","e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6":"Black misses the danger. Wikipedia marks this move as a mistake.","e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5":"The Légal sacrifice: the pinned knight takes e5 and leaves the queen to be taken.","e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1":"Black takes the queen, and White now has a forced mate.","e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+":"Check! Black has only one legal reply.","e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7":"The only legal move.","e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#":"Checkmate, delivered with three minor pieces: two knights and a bishop.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5":"The Alien Gambit: the knight jumps to g5 to attack the f7 pawn.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6":"Black attacks the knight on g5 with the h-pawn.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7":"White sacrifices the knight on f7, forking the queen and the rook. The king can simply take it, so this relies on Black going wrong. Stockfish rates the position as better for Black.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5":"The Classical Variation: Black develops the bishop outside the pawn chain, with an attack on the knight.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5":"The Martian Gambit: the knight escapes the bishop's attack and eyes f7 and h7.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6":"Black keeps the bishop and defends the h7 pawn.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3":"White brings the other knight into the game.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6":"Black attacks the knight on g5 with the h-pawn.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6":"White sacrifices the knight on e6 and attacks the queen. Stockfish rates the result as better for Black, so this is a surprise weapon.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6":"Black takes the knight with the f-pawn, which is the usual reply according to Chess.com.","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5 Bg6 N1f3 h6 Ne6 fxe6 Ne5":"The other knight comes to e5, the continuation Chess.com gives."},"voice":{"0":{"start":["Opening study: {n}.","We will study the {n}."],"why":["The reason:","Here is why."],"trap":["Note this moment.","Be careful here."],"unsound":["This is not sound against best play. Study it as a surprise weapon."],"review":["Review the lines you missed.","These lines need another look."],"slip":["That is not the book move.","Not the book move."]},"1":{"start":["Ooh, we get to learn the {n}! Yay!","The {n}! This one is fun, let us go!"],"why":["Here is the cool part!","Do you know why? I will tell you!"],"trap":["Ooh, watch this one!","Careful, careful!"],"unsound":["This one is a sneaky surprise, not a super safe opening! Fun though!"],"review":["Let us look at the ones that tricked you!","These ones need a little more practice!"],"slip":["Oops, that is not the book move!","Not the one in the book, but good try!"]},"2":{"start":["Fall in, recruit! Today we drill the {n}!","Attention! The {n}. Learn it well!"],"why":["Listen up, here is the reason!","Pay attention. Here is why!"],"trap":["Eyes open, recruit! Danger ahead!","Mind this move, recruit!"],"unsound":["Not sound, recruit! Use it as a surprise attack, not as your main plan!"],"review":["Drill these again, recruit!","You missed these. Back to training!"],"slip":["That is not the book move, recruit!","Wrong move! Study the book move!"]},"3":{"start":["Today we shall study the {n}.","A fine subject: the {n}."],"why":["The reasoning is as follows.","Consider why."],"trap":["Observe this moment carefully.","Here a tactic is hidden."],"unsound":["Objectively unsound, but instructive as a surprise weapon."],"review":["Let us review the lines you missed.","These lines deserve further study."],"slip":["That is not the book move.","A reasonable idea, but not the book move."]},"4":{"start":["Okay chat, we are doing the {n}!","The {n}, let us go chat!"],"why":["Okay so here is why, chat.","Chat, here is the idea."],"trap":["Ooh, chat, watch this!","This is the spicy part!"],"unsound":["Chat, this one is not sound, it is pure chaos. Surprise weapon only!"],"review":["Okay, let us run back the ones we missed!","Chat, we got these wrong, go again!"],"slip":["Ooh, not the book move!","Hmm, that is not book, chat!"]},"5":{"start":["Hail! Today we ride the {n}!","Noble friend, let us master the {n}!"],"why":["Hear the reason, brave one!","Mark well why this is done!"],"trap":["Beware, noble friend, a trap lies here!","Take care on this square!"],"unsound":["A bold stroke, but not sound! Use it as a surprise attack, noble friend!"],"review":["Return to the lines that bested you!","These battles need another try!"],"slip":["Alas, that is not the book move!","Nay, not the book move!"]},"6":{"start":["Great Scott, a new case: the {n}!","The {n}, partner! Brian is already sniffing for clues!"],"why":["Here is the clue, partner!","Elementary! Here is the reason."],"trap":["Aha! A suspicious move! Watch closely!","Brian growled. Something is hiding here!"],"unsound":["A risky gambit, not sound at all. A surprise tool, rookie, not a main case!"],"review":["A few cold trails to revisit, partner!","These cases are still unsolved!"],"slip":["A false lead! That is not the book move!","Not the book move, partner!"]}}};
+
+  /* ---------------------------------------------------------------- Openings trainer (inside Learn chess).
+     Lines and names come from OPN (opn_data.js). The "why" text is the same for every coach; the coach only changes how it is said. */
+  const OPS = { prog: null, mode: 'learn', side: null };
+  function opnProg() { if (!OPS.prog) { try { OPS.prog = JSON.parse(localStorage.getItem('opn.prog') || '{}') || {}; } catch (e) { OPS.prog = {}; } } return OPS.prog; }
+  function opnSave() { try { localStorage.setItem('opn.prog', JSON.stringify(OPS.prog || {})); } catch (e) {} }
+  const opnKey = (o, i) => o.id + ':' + i;
+  function opnMark(o, i, kind) { const p = opnProg(), k = opnKey(o, i), r = p[k] || (p[k] = { l: 0, p: 0, t: 0 }); r[kind] = (r[kind] || 0) + 1; r.d = chlDay(); opnSave(); }
+  function opnState(o, i) { const r = opnProg()[opnKey(o, i)]; if (!r) return 'new'; if (r.t) return 'known'; if (r.p) return 'practised'; if (r.l) return 'learned'; return 'new'; }
+  const OPN_STATE = { new: 'New', learned: 'Learned', practised: 'Practised', known: 'Test passed' };
+  const opnKnown = o => o.lines.filter((l, i) => opnState(o, i) === 'known').length;
+  const opnPick = a => a[Math.floor(Math.random() * a.length)];
+  const opnById = id => OPN.list.find(o => o.id === id);
+  function opnV(id, kind, name) { const v = (OPN.voice[id] || OPN.voice[0]); const a = v[kind] || OPN.voice[0][kind] || ['']; return opnPick(a).replace('{n}', name || ''); }
+  const OPN_PN = { P: 'pawn', N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king' };
+  const opnCap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const opnSan0 = s => String(s).replace(/[+#!?]/g, '');
+  const opnMoveLabel = (k, san) => (Math.floor(k / 2) + 1) + (k % 2 ? '...' : '.') + ' ' + san;
+  function opnLineText(l, n) { const t = l.m.split(' '); let s = ''; for (let i = 0; i < t.length && i < (n || 99); i++) s += (i % 2 === 0 ? (i / 2 + 1) + '.' : '') + t[i] + ' '; return s.trim() + (n && t.length > n ? ' ...' : ''); }
+  function opnVerdict(l) {
+    if (l.mate) return 'The line ends in checkmate.';
+    const a = Math.abs(l.e) / 100, who = l.e > 0 ? 'White' : 'Black';
+    const t = a < 0.4 ? 'roughly equal' : a < 1.2 ? 'slightly better for ' + who : a < 2.5 ? 'clearly better for ' + who : 'winning for ' + who;
+    return 'Stockfish 17.1 (a short search) rates the end of this line as ' + t + '.';
+  }
+  const opnUnsound = o => o.group === 'fun';
+  /** Plain facts about a move, worked out from the rules (nothing guessed). */
+  function opnFacts(pos, m, san) {
+    const nm = ChessRules.sqName, pc = m.piece.toUpperCase(), f = [];
+    if (m.castle) f.push('Castles ' + (m.castle === 'k' ? 'kingside' : 'queenside') + ': the king gets safer and a rook comes toward the centre.');
+    else f.push((pc === 'P' ? 'Pawn' : opnCap(OPN_PN[pc])) + ' from ' + nm(m.from) + ' to ' + nm(m.to) + '.');
+    if (m.cap) f.push('Captures the ' + OPN_PN[m.cap.toUpperCase()] + ' on ' + nm(m.to) + '.');
+    const after = pos.clone(); after.play(m);
+    const white = m.piece === m.piece.toUpperCase();
+    if ((pc === 'N' || pc === 'B') && (white ? ['b1', 'g1', 'c1', 'f1'] : ['b8', 'g8', 'c8', 'f8']).indexOf(nm(m.from)) >= 0) f.push('Develops the ' + OPN_PN[pc] + ' so it joins the game.');
+    if (pc === 'P' && ['d4', 'e4', 'd5', 'e5'].indexOf(nm(m.to)) >= 0) f.push('Puts a pawn on a central square.');
+    try {
+      const me = pos.turn, opp = me === 'w' ? 'b' : 'w', dfd = [];
+      for (let sq = 0; sq < 64; sq++) { const p = pos.b[sq]; if (!p || sq === m.from || p.toUpperCase() === 'K' || (p === p.toUpperCase()) !== (me === 'w')) continue; if (pos.attacked(sq, opp) && !pos.attacked(sq, me) && after.attacked(sq, me)) dfd.push(OPN_PN[p.toUpperCase()] + ' on ' + nm(sq)); }
+      if (dfd.length) f.push('Defends the ' + dfd.slice(0, 2).join(' and the ') + ', which was under attack.');
+    } catch (e) {}
+    if (/#$/.test(san)) f.push('Checkmate.'); else if (/\+$/.test(san)) f.push('Gives check.');
+    if (pc !== 'P' && pc !== 'K' && !m.castle) {
+      try {
+        const q = after.clone(); q.turn = pos.turn;
+        const att = q.moves().filter(x => x.from === m.to && x.cap && x.cap.toUpperCase() !== 'K').map(x => OPN_PN[x.cap.toUpperCase()] + ' on ' + nm(x.to)).filter((v, i, a) => a.indexOf(v) === i);
+        if (att.length) f.push('Now attacks the ' + att.slice(0, 3).join(', the ') + '.');
+      } catch (e) {}
+    }
+    return f;
+  }
+  function opnSteps(line) {
+    const p = ChessRules.fromFen(ChessRules.START_FEN), out = [], sans = line.m.split(' ');
+    sans.forEach((s, i) => { const m = p.fromSan(s); const before = p.clone(); p.play(m); out.push({ san: s, m: m, before: before, fen: p.fen(), path: sans.slice(0, i + 1).join(' '), i: i }); });
+    return out;
+  }
+  /** The book moves that follow a given path, over every line of the opening. */
+  function opnKids(o, tokens) {
+    const res = [];
+    o.lines.forEach((l, j) => { const t = l.m.split(' '); if (t.length > tokens.length && tokens.every((x, i) => t[i] === x)) res.push({ san: t[tokens.length], j: j }); });
+    return res;
+  }
+
+  /* ---- the opening list */
+  function opnHome() {
+    const S = CHS.lrn; if (!S) return; const w = S.w; w.innerHTML = ''; S.run = null; CHS.view = 'learn';
+    const top = chsH('div', 'lrn-bar'); top.append(chsBtn('Back', 'lrn-back', () => chlPath(), 'prev'), chsH('b', null, 'Opening trainer')); w.append(top);
+    const total = OPN.list.reduce((a, o) => a + o.lines.length, 0), known = OPN.list.reduce((a, o) => a + opnKnown(o), 0);
+    const intro = chsH('div', 'chs-card opn-intro'); const av = chsH('div', 'opn-iav'), id = chlCoach(); av.append(CoachArt.create(id, 84, 'happy', { still: chcStill() }));
+    const tx = chsH('div', 'opn-itx'); tx.append(chsH('b', null, chsEsc(CoachArt.info(id).name) + ' will teach you the openings'), chsH('p', null, 'Learn a line move by move, practise it, then test yourself. Your coach explains why each move is played. ' + OPN.list.length + ' openings, ' + total + ' lines. You have passed the test on ' + known + '.'));
+    tx.append(chsH('small', null, 'Every line comes from a published source and was checked with the chess rules and Stockfish. Lines stop where the sources stop, so a line can end earlier than real theory does.'));
+    intro.append(av, tx); w.append(intro);
+    const search = chsH('input', 'opn-search'); search.type = 'search'; search.placeholder = 'Search openings'; search.setAttribute('aria-label', 'Search openings'); w.append(search);
+    const host = chsH('div', 'opn-groups'); w.append(host);
+    const draw = () => {
+      host.innerHTML = ''; const q = search.value.trim().toLowerCase();
+      OPN.groups.forEach(g => {
+        const items = OPN.list.filter(o => o.group === g[0] && (!q || o.name.toLowerCase().indexOf(q) >= 0)); if (!items.length) return;
+        host.append(chsH('div', 'opn-gh', chsEsc(g[1])));
+        const grid = chsH('div', 'opn-grid');
+        items.forEach(o => {
+          const kn = opnKnown(o), c = chsH('button', 'chs-card opn-card' + (opnUnsound(o) ? ' fun' : '')); c.type = 'button';
+          c.innerHTML = '<span class="opn-cn">' + chsEsc(o.name) + '</span><span class="opn-cb">' + chsEsc(o.blurb) + '</span><span class="opn-cm"><i style="width:' + Math.round(kn / o.lines.length * 100) + '%"></i></span><span class="opn-cf">' + kn + ' of ' + o.lines.length + ' lines passed<em>' + (o.side === 'w' ? 'White' : 'Black') + '</em></span>';
+          if (opnUnsound(o)) c.insertAdjacentHTML('afterbegin', '<span class="opn-tag">Not sound</span>');
+          c.addEventListener('click', () => opnOpen(o.id)); grid.append(c);
+        });
+        host.append(grid);
+      });
+      if (!host.children.length) host.append(chsH('div', 'opn-none', 'No openings match that search.'));
+    };
+    search.addEventListener('input', draw); draw(); FX.enter(w, { y: 6 });
+  }
+
+  /* ---- one opening */
+  function opnOpen(id) {
+    const o = opnById(id), S = CHS.lrn; if (!o || !S) return; const w = S.w; w.innerHTML = ''; S.run = null; CHS.view = 'learn';
+    if (!OPS.side || OPS.sideFor !== id) { OPS.side = o.side; OPS.sideFor = id; }
+    const top = chsH('div', 'lrn-bar'); top.append(chsBtn('Back', 'lrn-back', () => opnHome(), 'prev'), chsH('b', null, chsEsc(o.name))); w.append(top);
+    const head = chsH('div', 'chs-card opn-head'); head.append(chsH('p', null, chsEsc(o.blurb)));
+    if (opnUnsound(o)) head.append(chsH('div', 'opn-warn', 'This is not a sound opening. Stockfish rates it as better for the other side. Learn it as a surprise weapon and learn how to beat it.'));
+    const src = chsH('div', 'opn-src'); src.append(chsH('span', null, 'Sources: '));
+    o.src.forEach((s, i) => { const a = chsH('a', null, chsEsc(s[0])); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; src.append(a); if (i < o.src.length - 1) src.append(document.createTextNode(' · ')); });
+    head.append(src); w.append(head);
+    const ctl = chsH('div', 'opn-ctl'); const modes = [['learn', 'Learn'], ['practice', 'Practise'], ['test', 'Test']];
+    const seg = chsH('div', 'opn-seg'), seg2 = chsH('div', 'opn-seg');
+    const redraw = () => { seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === OPS.mode)); seg2.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === OPS.side)); desc.textContent = ({ learn: 'The coach walks you through the line one move at a time and explains each move.', practice: 'You play your side. A wrong move gets an explanation, and a Why button explains the book move.', test: 'No hints. Mistakes are collected and the coach reviews them at the end.' })[OPS.mode]; };
+    modes.forEach(m => { const b = chsH('button', null, m[1]); b.type = 'button'; b.dataset.k = m[0]; b.addEventListener('click', () => { OPS.mode = m[0]; redraw(); }); seg.append(b); });
+    [['w', 'Play White'], ['b', 'Play Black']].forEach(m => { const b = chsH('button', null, m[1]); b.type = 'button'; b.dataset.k = m[0]; b.addEventListener('click', () => { OPS.side = m[0]; redraw(); }); seg2.append(b); });
+    const desc = chsH('div', 'opn-desc'); ctl.append(seg, seg2, desc); w.append(ctl);
+    const list = chsH('div', 'opn-lines');
+    o.lines.forEach((l, i) => {
+      const st = opnState(o, i), row = chsH('div', 'opn-line'); const t = chsH('div', 'opn-lt');
+      t.append(chsH('b', null, chsEsc(l.n)), chsH('code', null, chsEsc(opnLineText(l, 12))), chsH('small', null, chsEsc(l.note || '')));
+      const go = chsBtn('Start', 'sm g', () => opnRun(o, [i], OPS.mode, OPS.side)); const chip = chsH('span', 'opn-chip ' + st, OPN_STATE[st]);
+      row.append(t, chip, go); list.append(row);
+    });
+    const all = chsBtn('Go through all ' + o.lines.length + ' lines', 'g opn-all', () => opnRun(o, o.lines.map((l, i) => i), OPS.mode, OPS.side)); w.append(all, list);
+    w.append(chsH('div', 'opn-foot', 'Names are the ones used by the source. The engine rating is a short search, so treat it as a guide, not a verdict.'));
+    redraw(); FX.enter(w, { y: 6 });
+  }
+
+  /* ---- the trainer */
+  function opnRun(o, idxs, mode, side) {
+    const S = CHS.lrn; if (!S) return; const w = S.w; w.innerHTML = '';
+    const R = { o: o, idxs: idxs, mode: mode, side: side || o.side, n: 0, tok: 0, co: chlMakeCoach(84), done: [] }; S.run = R;
+    const top = chsH('div', 'lrn-top'); const x = chsH('button', 'lrn-x', chlIcon.x); x.type = 'button'; x.title = 'Leave'; x.addEventListener('click', () => { R.tok++; opnOpen(o.id); });
+    R.bar = chsH('div', 'lrn-pb', '<i></i>'); R.cnt = chsH('span', 'lrn-cnt'); top.append(x, R.bar, R.cnt); w.append(top);
+    const stage = chsH('div', 'lrn-stage'); R.stage = stage; w.append(stage);
+    R.bw = chsH('div', 'lrn-bw'); R.side$ = chsH('div', 'lrn-side'); stage.append(R.bw, R.side$);
+    const crow = chsH('div', 'lrn-crow'); R.bub = chsH('div', 'lrn-bub'); crow.append(R.co.el, R.bub); R.body = chsH('div', 'lrn-body'); R.fb = chsH('div', 'lrn-fb'); R.act = chsH('div', 'lrn-act'); R.side$.append(crow, R.body, R.fb, R.act);
+    R.B = chsMakeBoard({ flipped: R.side === 'b' }); R.bw.append(R.B.el);
+    R.B.el.addEventListener('pointerdown', e => { if (!R.tap || e.button === 2) return; const sq = R.B.sqAt(e.clientX, e.clientY); if (sq >= 0) R.tap(sq); });
+    opnLine(R);
+  }
+  function opnReset(R) { R.tap = null; R.body.innerHTML = ''; R.fb.className = 'lrn-fb'; R.fb.innerHTML = ''; R.act.innerHTML = ''; R.B.setHl([]); R.B.setDots([]); R.B.setArrows([]); }
+  function opnLine(R) {
+    const o = R.o; R.tok++; R.li = R.idxs[R.n]; R.line = o.lines[R.li]; R.steps = opnSteps(R.line); R.k = 0; R.mist = []; R.alt = false;
+    R.bar.firstChild.style.width = Math.round(R.n / R.idxs.length * 100) + '%'; R.cnt.textContent = (R.n + 1) + ' / ' + R.idxs.length;
+    opnReset(R); R.B.setFen(ChessRules.START_FEN);
+    const head = chsH('div', 'opn-lh', '<b>' + chsEsc(o.name) + '</b><span>' + chsEsc(R.line.n) + '</span><em>' + ({ learn: 'Learn', practice: 'Practise', test: 'Test' })[R.mode] + ' · you play ' + (R.side === 'w' ? 'White' : 'Black') + '</em>');
+    R.head = head; R.side$.insertBefore(head, R.side$.firstChild);
+    const old = R.side$.querySelectorAll('.opn-lh'); if (old.length > 1) old[1].remove();
+    const intro = opnV(R.co.id, 'start', o.name);
+    if (R.mode === 'learn') opnLearnShow(R, -1, intro); else opnDrillStart(R, intro);
+  }
+  const opnSay = (R, mood, text) => { chcSay(R.co.art, mood); R.bub.textContent = ''; R.bub.append(chsH('div', 'lrn-bt', text)); FX.anim(R.bub, [{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 160 }); };
+  const opnMine = (R, k) => (k % 2 === 0) === (R.side === 'w');
+  function opnSwing(R, k) { const sw = (R.line.sw || []).find(x => x[0] === k); return sw ? sw : null; }
+  function opnExplain(R, st) {
+    const idea = OPN.ideas[st.path] || '', facts = opnFacts(st.before, st.m, st.san), sw = opnSwing(R, st.i);
+    return { idea: idea, facts: facts, sw: sw };
+  }
+  function opnPlayStep(R, st, animate) {
+    const after = st.before.clone(); after.play(st.m); R.B.move(st.m, after.fen(), animate); try { FX.play(chsSoundFor(st.m, after)); } catch (e) {}
+    R.B.setHl([{ sq: st.m.from, cls: 'last' }, { sq: st.m.to, cls: 'last' }]);
+  }
+  function opnBodyFor(R, st, ex, who) {
+    R.body.innerHTML = '';
+    const h = chsH('div', 'opn-mh', '<b>' + chsEsc(opnMoveLabel(st.i, st.san)) + '</b><span>' + who + '</span>'); R.body.append(h);
+    const ul = chsH('ul', 'opn-facts'); ex.facts.forEach(f => ul.append(chsH('li', null, chsEsc(f)))); R.body.append(ul);
+    if (ex.sw) R.body.append(chsH('div', 'opn-sw', 'Engine note: on its own this move costs the side that plays it about ' + (Math.abs(ex.sw[1]) / 100).toFixed(1) + ' pawns of evaluation. That is why it is a gambit, a trap, or the weaker choice.'));
+  }
+
+  /* ---- Learn: walk through the line */
+  function opnLearnShow(R, k, lead) {
+    const tok = R.tok; opnReset(R); R.k = k; const steps = R.steps;
+    if (k < 0) {
+      opnSay(R, 'happy', lead + ' ' + (opnUnsound(R.o) ? opnV(R.co.id, 'unsound') : R.o.blurb));
+      R.body.append(chsH('div', 'lrn-hint', 'Press Next to see the first move.'));
+    } else {
+      const st = steps[k], ex = opnExplain(R, st), mine = opnMine(R, k), who = mine ? 'Your move' : 'The reply';
+      if (ex.idea) opnSay(R, ex.sw ? 'wow' : 'think', (ex.sw ? opnV(R.co.id, 'trap') + ' ' : opnV(R.co.id, 'why') + ' ') + ex.idea);
+      else opnSay(R, ex.sw ? 'wow' : 'idle', (ex.sw ? opnV(R.co.id, 'trap') + ' ' : '') + ex.facts.join(' '));
+      opnBodyFor(R, st, ex, who);
+      R.B.setHl([{ sq: st.m.from, cls: 'last' }, { sq: st.m.to, cls: 'last' }]);
+    }
+    const back = chsBtn('Back', '', () => { if (R.k < 0) return; if (R.k === 0) { R.B.setFen(ChessRules.START_FEN); opnLearnShow(R, -1, opnV(R.co.id, 'start', R.o.name)); } else { R.B.setFen(steps[R.k - 1].fen); opnLearnShow(R, R.k - 1); } }); back.disabled = k < 0;
+    const last = k === steps.length - 1;
+    const nx = chsBtn(last ? 'Finish the line' : 'Next', 'g lrn-go', () => {
+      if (R.tok !== tok) return;
+      if (last) { opnLineDone(R, 'learn'); return; }
+      const st = steps[R.k + 1]; R.k++; opnPlayStep(R, st, true); opnLearnShow(R, R.k);
+    });
+    R.act.append(back, nx); try { nx.focus({ preventScroll: true }); } catch (e) {}
+  }
+  /* ---- Practise and Test */
+  function opnDrillStart(R, lead) {
+    opnReset(R); R.k = 0; R.ask = 0;
+    opnSay(R, 'happy', lead + (R.mode === 'test' ? ' This is a test: no hints. ' : ' ') + (opnUnsound(R.o) ? opnV(R.co.id, 'unsound') : 'Play the moves of the ' + R.line.n + '.'));
+    const go = chsBtn(R.side === 'w' ? 'Start' : 'Start (White moves first)', 'g lrn-go', () => opnDrillNext(R)); R.act.append(go); try { go.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function opnDrillNext(R, keep) {
+    const tok = R.tok, kh = keep ? R.fb.innerHTML : '', kc = keep ? R.fb.className : ''; opnReset(R); if (keep) { R.fb.className = kc; R.fb.innerHTML = kh; }
+    if (R.k >= R.steps.length) { opnLineDone(R, R.mode); return; }
+    const st = R.steps[R.k];
+    if (!opnMine(R, R.k)) {
+      setTimeout(() => {
+        if (R.tok !== tok) return; opnPlayStep(R, st, true); R.k++;
+        const ex = opnExplain(R, st);
+        if (R.mode === 'practice' && ex.idea) { R.fb.className = 'lrn-fb good'; R.fb.innerHTML = ''; R.fb.append(chsH('b', null, chsEsc(opnMoveLabel(st.i, st.san))), chsH('span', null, chsEsc(ex.idea))); }
+        const showIdea = R.mode === 'practice' && ex.idea;
+        setTimeout(() => { if (R.tok === tok) opnDrillNext(R, showIdea); }, showIdea ? 450 : 600);
+      }, R.k === 0 ? 300 : 650);
+      opnSay(R, 'think', R.mode === 'test' ? 'Your opponent is thinking.' : 'Your opponent replies.');
+      return;
+    }
+    opnSay(R, 'think', (R.mode === 'test' ? 'Your move.' : 'Your move: play the book move.'));
+    R.body.append(chsH('div', 'lrn-hint', 'Tap a piece, then tap where it goes.'));
+    opnAskMove(R, st, tok);
+  }
+  function opnAskMove(R, st, tok) {
+    const pos = st.before; let sel = -1, targets = [], busy = false, tries = 0;
+    const clearSel = () => { sel = -1; targets = []; R.B.setDots([]); R.B.setHl([]); };
+    if (R.mode === 'practice') {
+      const sh = chsBtn('Show me', '', () => { R.B.setArrows([{ from: st.m.from, to: st.m.to, color: '#81b64c' }]); opnShowWhy(R, st, true); }); R.act.append(sh);
+    }
+    const attempt = m => {
+      busy = true; R.tap = null; const san = pos.san(m), book = opnSan0(san) === opnSan0(st.san);
+      let alt = null; if (!book) alt = opnKids(R.o, R.steps.slice(0, R.k).map(s => s.san)).find(c => opnSan0(c.san) === opnSan0(san));
+      if (book || alt) {
+        R.B.setDots([]); R.B.setHl([]);
+        if (alt) { R.alt = true; R.li = alt.j; R.line = R.o.lines[alt.j]; const ns = opnSteps(R.line); R.steps = ns; st = ns[R.k]; R.head.querySelector('span').textContent = R.line.n; }
+        opnPlayStep(R, st, true); R.k++;
+        if (R.mode === 'practice') { R.fb.className = 'lrn-fb good'; R.fb.innerHTML = ''; R.fb.append(chsH('b', null, chsEsc(chlPick(R.co.id, 'right'))), chsH('span', null, alt ? 'That is also a book move: it is the start of the ' + chsEsc(R.line.n) + '. We will follow that line.' : 'Book move.')); const wy = chsBtn('Why?', '', () => opnShowWhy(R, st, false)); R.act.append(wy); chcSay(R.co.art, 'cheer'); try { FX.play('great'); } catch (e) {} }
+        const hold = R.mode === 'practice' ? 1300 : 350;
+        const cont = () => { if (R.tok === tok) opnDrillNext(R); };
+        if (R.mode === 'practice') { const nx = chsBtn('Continue', 'g lrn-go', () => { clearTimeout(R.cT); cont(); }); R.act.append(nx); try { nx.focus({ preventScroll: true }); } catch (e) {} } else setTimeout(cont, hold);
+        return;
+      }
+      /* not a book move */
+      R.mist.push({ k: R.k, played: san, book: st.san, st: st });
+      if (R.mode === 'test') {
+        R.B.setDots([]); R.B.setHl([]); opnPlayStep(R, st, true); R.k++; setTimeout(() => { if (R.tok === tok) opnDrillNext(R); }, 600); return;
+      }
+      clearSel(); tries++; opnWrong(R, st, pos, m, san, tries, tok, () => { busy = false; R.tap = tap; });
+    };
+    const tap = sq => {
+      if (busy) return;
+      if (sel >= 0 && targets.some(t => t.to === sq)) { const c = targets.filter(t => t.to === sq); attempt(c.find(x => x.promo === 'q') || c[0]); return; }
+      const pc = pos.b[sq]; if (pc && (pc === pc.toUpperCase()) === (pos.turn === 'w')) { sel = sq; targets = pos.moves().filter(m => m.from === sq); R.B.setHl([{ sq: sq, cls: 'sel' }]); R.B.setDots(targets.filter((m, i, a) => a.findIndex(y => y.to === m.to) === i).map(m => ({ sq: m.to, cap: !!m.cap }))); }
+      else clearSel();
+    };
+    R.tap = tap;
+  }
+  function opnShowWhy(R, st, showMove) {
+    const ex = opnExplain(R, st); R.fb.className = 'lrn-fb good'; R.fb.innerHTML = '';
+    R.fb.append(chsH('b', null, showMove ? 'The book move is ' + chsEsc(st.san) : 'Why ' + chsEsc(st.san) + '?'), chsH('span', null, chsEsc(ex.idea || ex.facts.join(' '))));
+    if (ex.idea) R.fb.append(chsH('small', 'opn-facts1', chsEsc(ex.facts.join(' '))));
+  }
+  /* A wrong move in Practice: say so, compare it with the book move using the engine, and explain the book move. */
+  function opnWrong(R, st, pos, m, san, tries, tok, reopen) {
+    R.fb.className = 'lrn-fb bad'; R.fb.innerHTML = ''; R.fb.append(chsH('b', null, chsEsc(opnV(R.co.id, 'slip'))), chsH('span', null, 'Checking your move ' + chsEsc(san) + ' against the book move ' + chsEsc(st.san) + ' with the engine...'));
+    chcSay(R.co.art, coachMood(R.co.id, 'learn_bad') || 'oops'); try { FX.play('illegal'); } catch (e) {}
+    const ex = opnExplain(R, st), tail = () => (ex.idea ? ' The book move ' + st.san + ': ' + ex.idea : ' The book move is ' + st.san + '.');
+    const finish = text => {
+      if (R.tok !== tok) return; R.fb.innerHTML = ''; R.fb.append(chsH('b', null, chsEsc(opnV(R.co.id, 'slip'))), chsH('span', null, chsEsc(text + tail())));
+      if (tries >= 2) { R.B.setArrows([{ from: st.m.from, to: st.m.to, color: '#81b64c' }]); }
+      reopen();
+    };
+    opnJudge(pos, m, st.m).then(j => {
+      let t = 'Your move was ' + san + '. ';
+      if (j.diff <= 35) t += 'The engine rates it about as good as the book move, so it is a fine alternative, just not the line we are learning.';
+      else if (j.diff <= 100) t += 'The engine prefers the book move by about ' + (j.diff / 100).toFixed(1) + ' of a pawn.';
+      else t += 'The engine says it gives away about ' + (Math.min(j.diff, 1000) / 100).toFixed(1) + ' pawns compared with the book move.';
+      if (j.reply) t += ' After ' + san + ' its best reply would be ' + j.reply + '.';
+      finish(t);
+    }).catch(() => finish('Your move was ' + san + '. I could not run the engine check just now.'));
+  }
+  const opnScore = l => l.mate != null ? (l.mate > 0 ? 10000 - l.mate : -10000 - l.mate) : (l.cp || 0);
+  function opnJudge(pos, um, bm) {
+    const eng = chsEngine('lite'), fen = pos.fen();
+    const one = m => eng.search({ fen: fen, moves: [pos.uci(m)], go: 'depth 10', multipv: 1 }).then(r => ({ s: -opnScore(r.lines[0] || {}), pv: r.lines[0] ? r.lines[0].pv : [] }));
+    const run = one(um).then(a => one(bm).then(b => {
+      let reply = ''; try { const q = pos.clone(); q.play(um); const rm = q.fromUci(a.pv[0]); if (rm) reply = q.san(rm); } catch (e) {}
+      return { diff: b.s - a.s, reply: reply };
+    }));
+    return Promise.race([run, new Promise((res, rej) => setTimeout(() => rej(new Error('slow')), 9000))]);
+  }
+
+  /* ---- line finished */
+  function opnLineDone(R, kind) {
+    R.tok++; const o = R.o, line = R.line, clean = R.mist.length === 0; opnReset(R); R.tap = null;
+    if (kind === 'learn') opnMark(o, R.li, 'l'); else if (kind === 'practice' && clean) opnMark(o, R.li, 'p'); else if (kind === 'test' && clean) opnMark(o, R.li, 't');
+    R.done.push({ li: R.li, clean: clean, kind: kind });
+    const sound = kind === 'test' ? (clean ? 'learn_pass' : 'learn_fail') : 'learn_good';
+    chcSay(R.co.art, coachMood(R.co.id, sound) || (clean ? 'cheer' : 'oops')); try { FX.play(clean ? 'win' : 'lose'); } catch (e) {}
+    let say;
+    if (kind === 'learn') say = chlPick(R.co.id, 'done') + ' That was the ' + line.n + '.';
+    else if (kind === 'practice') say = clean ? chlPick(R.co.id, 'done') + ' You played the whole ' + line.n + ' without a slip.' : 'You finished the line with ' + R.mist.length + ' slip' + (R.mist.length > 1 ? 's' : '') + '. Practise it again to clear it.';
+    else say = clean ? chlPick(R.co.id, 'pass') + ' Test passed.' : chlPick(R.co.id, 'fail') + ' ' + R.mist.length + ' mistake' + (R.mist.length > 1 ? 's' : '') + ' in the test.';
+    opnSay(R, clean ? 'cheer' : 'oops', say);
+    R.body.innerHTML = '';
+    R.body.append(chsH('div', 'opn-end', '<b>' + chsEsc(line.n) + '</b><code>' + chsEsc(opnLineText(line)) + '</code>' + (line.note ? '<p>' + chsEsc(line.note) + '</p>' : '') + '<small>' + chsEsc(opnVerdict(line)) + '</small>'));
+    if (kind === 'test' && !clean) {
+      const rv = chsH('div', 'opn-rev'); rv.append(chsH('b', null, chsEsc(opnV(R.co.id, 'review'))));
+      R.mist.forEach(mi => { const ex = opnExplain(R, mi.st); rv.append(chsH('p', null, '<b>' + chsEsc(opnMoveLabel(mi.k, mi.played)) + '</b> You played ' + chsEsc(mi.played) + '. The book move is ' + chsEsc(mi.book) + '. ' + chsEsc(ex.idea || ex.facts.join(' ')))); });
+      R.body.append(rv);
+    }
+    const more = R.n < R.idxs.length - 1;
+    if (more) R.act.append(chsBtn('Next line', 'g lrn-go', () => { R.n++; opnLine(R); }));
+    else if (R.idxs.length > 1) { const c = R.done.filter(d => d.clean).length; R.body.append(chsH('div', 'opn-sum', 'All ' + R.idxs.length + ' lines done. ' + (kind === 'learn' ? '' : c + ' clean.'))); }
+    if (kind === 'learn') R.act.append(chsBtn('Practise this line', more ? '' : 'g lrn-go', () => { R.mode = 'practice'; opnLine(R); }));
+    else if (!clean) R.act.append(chsBtn('Try this line again', more ? '' : 'g lrn-go', () => opnLine(R)));
+    else if (kind === 'practice') R.act.append(chsBtn('Test this line', more ? '' : 'g lrn-go', () => { R.mode = 'test'; opnLine(R); }));
+    R.act.append(chsBtn('Back to the list', '', () => opnOpen(R.o.id)));
+    R.bar.firstChild.style.width = Math.round((R.n + 1) / R.idxs.length * 100) + '%';
   }
 
   /* Daily puzzles: [FEN, type]. Types: m1/m2/m3 mate in 1/2/3, win = win material, def = stop a mate in one. Every entry was checked with PzRules
@@ -18258,8 +18617,12 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-23-c';
+  const BUILD = '2026-12-23-d';
   const CHANGELOG = [
+    { id: '2026-12-23-d', ts: '2026-12-23T15:30:00-05:00', title: 'Opening trainer in Learn chess', items: [
+      'Learn chess now has an Opening trainer. Pick an opening, then Learn it move by move, Practise it, or take a Test. It starts with 17 openings and 122 lines, including the Italian, Ruy Lopez, Scotch, Petrov, French, Caro-Kann, Scandinavian, Sicilian, London, Queens Gambit, Slav and Kings Indian, plus the Fried Liver, Legal mate, and the Alien and Martian Gambits.',
+      'Your coach explains why each move is played, in their own voice. In Practise, a wrong move gets an explanation and an engine check, and a Why button explains any book move. The Test has no hints and the coach reviews your mistakes at the end.',
+      'Every line comes from a published source (the Lichess openings database, Chess.com or Wikipedia) and was checked with the chess rules and Stockfish. Lines stop where the sources stop, and each opening links to its sources. The Alien and Martian Gambits are marked as not sound.' ] },
     { id: '2026-12-23-c', ts: '2026-12-23T15:00:00-05:00', title: 'Challenges for every game, better rematches, and spectating', items: [
       'The new challenge pop-up and waiting screen now work for Tic-Tac-Toe, Connect Four, Rock-Paper-Scissors, Battleship, Checkers and Pool, not just Chess. You see a picture of the table, a countdown, and clear messages if the other player accepts, declines or does not answer. Both players glide into the game together.',
       'Rematch requests now stay open for 2 minutes and show a countdown. In Chess, Rematch is a proper button that sends a new challenge with the same clock and type, and the colours swap.',
