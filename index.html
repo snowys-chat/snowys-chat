@@ -64,6 +64,7 @@
 <!-- BUILDA14_PATCHED -->
 <!-- BUILDA15_PATCHED -->
 <!-- DMUI_PATCHED -->
+<!-- BUILDA16_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -71,7 +72,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-24-d">
+  <meta name="build" content="2026-12-24-e">
+  <!-- PRECONNECT_PATCHED -->
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -4505,6 +4509,50 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     html.mobile .pp-kbd { display: none; }
     html.mobile .pp-b.img img { max-width: 70vw; }
 /*DMCSS_END*/
+/*QOL2CSS_BEGIN*/
+    /* ---- drafts, chat search, drag and drop, jump, saved, shortcuts, settings search ---- */
+    .pp-dr { color: #ff7b7e; font-weight: 600; font-style: normal; }
+    .pp-sbar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--bg2); color: var(--muted); }
+    .pp-sbar input { flex: 1; min-width: 0; background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px; outline: none; }
+    .pp-sbar input:focus { border-color: var(--accent); }
+    .pp-sbar .st { font-size: 12px; white-space: nowrap; }
+    .pp-sbar button { border: 0; background: none; color: var(--muted); cursor: pointer; display: flex; padding: 4px; border-radius: 6px; }
+    .pp-sbar button:hover { background: var(--hover); color: var(--text); }
+    .pp-sres { max-height: 38%; overflow-y: auto; border-bottom: 1px solid var(--border); background: var(--bg2); }
+    .pp-sres .r { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--text); padding: 9px 16px; cursor: pointer; font: inherit; font-size: 14px; }
+    .pp-sres .r:hover { background: var(--hover); }
+    .pp-sres .r b { margin-right: 8px; font-size: 13px; }
+    .pp-sres .r small { color: var(--muted); font-size: 11px; }
+    .pp-sres .r .sn { display: block; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pp-sres mark { background: rgba(250, 204, 21, .35); color: inherit; border-radius: 3px; padding: 0 1px; }
+    .pp-sres .none { padding: 14px 16px; color: var(--muted); font-size: 13px; }
+    .pp-m.pp-hl .pp-b { animation: pphl 2.4s ease-out; }
+    @keyframes pphl { 0%, 30% { box-shadow: 0 0 0 3px rgba(250, 204, 21, .75); } 100% { box-shadow: 0 0 0 3px rgba(250, 204, 21, 0); } }
+    .pp-chat { position: relative; }
+    .pp-chat.drop:after { content: "Drop an image to send it"; position: absolute; inset: 8px; z-index: 20; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--accent); border-radius: 14px; background: rgba(88, 101, 242, .16); color: var(--text); font-weight: 700; font-size: 16px; pointer-events: none; backdrop-filter: blur(2px); }
+    #dndBtn, #savedBtn { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 0 8px 2px; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+    #dndBtn:hover, #savedBtn:hover { background: var(--hover); color: var(--text); }
+    #dndBtn.on { color: #ff7b7e; }
+    #dndBtn svg, #savedBtn svg { width: 18px; height: 18px; flex: none; }
+    #markAll { margin-left: auto; margin-right: 2px; }
+    .pp-saved { max-height: 60vh; overflow-y: auto; margin: 4px -4px 0; padding: 0 4px; }
+    .pp-saved .none { color: var(--muted); padding: 18px 4px; font-size: 14px; text-align: center; }
+    .pp-saved .sv { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; background: var(--bg2); }
+    .pp-saved .sv .h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .pp-saved .sv .h small { color: var(--muted); font-size: 12px; }
+    .pp-saved .sv .t { margin: 6px 0 8px; font-size: 14px; white-space: pre-wrap; word-break: break-word; max-height: 160px; overflow: auto; }
+    .pp-saved .sv .t img { max-width: 100%; max-height: 160px; border-radius: 8px; display: block; }
+    .pp-saved .sv .b { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pp-keys .k { display: flex; gap: 14px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .pp-keys .k:last-child { border-bottom: 0; }
+    .pp-keys .kk { flex: 0 0 150px; color: var(--muted); white-space: nowrap; }
+    .pp-keys kbd { font: inherit; font-size: 12px; background: var(--input); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--text); margin-right: 3px; }
+    html.mobile .pp-keys .kk { flex-basis: 110px; }
+    .setsearch { position: sticky; top: -1px; z-index: 5; margin: 0 0 8px; padding: 6px 0; background: var(--bg2); }
+    .setsearch input { width: 100%; box-sizing: border-box; background: var(--input); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 15px; outline: none; }
+    .setsearch input:focus { border-color: var(--accent); }
+    #settings .qhide { display: none !important; }
+/*QOL2CSS_END*/
   </style>
 </head>
 <body>
@@ -4846,7 +4894,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
   let me = { uid: '', admin: false, owner: false, mutedUntil: 0 };
   let onlineUsers = [], knownNames = [], smoothUntil = 0, staged = null;
   const sendQueue = [], pendingJobs = [], recentSent = new Map();
-  let replyTo = null, lastKey = 0, onlineSig = '', pendingNew = 0, divId = 0, unread = 0, flashTimer = null;
+  let replyTo = null, lastKey = 0, onlineSig = '', pendingNew = 0, divId = 0, divTxt = 'NEW', unread = 0, flashTimer = null;
   const baseTitle = 'Chat';
   /* Polls and games are messages whose text starts with a printable marker (older ones used an invisible \u0001). */
   function markBody(text, kind) {
@@ -5334,7 +5382,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     if (id === channel && loaded) { if (jumpId) tryJump(jumpId); return; }
     channel = id; store.set('channel', id);
     msgs.clear(); lastId = 0; lastMsg = null; loaded = false; editSince = null; editing = null; pendingRender = false;
-    divId = 0; pendingNew = 0; autoStick = true; pendingJump = jumpId || 0;
+    divId = 0; divTxt = 'NEW'; pendingNew = 0; autoStick = true; pendingJump = jumpId || 0;
     delete unreadCounts[id]; clearReply(); $('#jump').classList.remove('on');
     list.innerHTML = ''; list.append(skelMsgs(26));
     chSig = ''; renderChannels(); pollNow();
@@ -5716,6 +5764,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     if (!isGame && !m.pending && chFlag('pins') && !(currentChannel() || {}).games) t.append(tool('pin', (SR.pinIds || []).indexOf(m.id) >= 0 ? 'Unpin message' : 'Pin message', () => pinMsg(m, (SR.pinIds || []).indexOf(m.id) >= 0), 'admin-only'));
     if (!isGame && !m.bot && !m.pending && m.uid !== me.uid) t.append(tool('flag', 'Report message', () => openReport(m)));
     if (!m.bot) t.append(tool('mute', 'Manage user', b => userMenu(b, m.uid, m.name, userInfo(m.uid, m)), 'admin-only'));
+    if (!m.pending) t.append(tool('more', 'More actions', b => qolMsgMenu(b, m)));
     t.append(tool('trash', 'Delete message', b => showMenu(b, [{ label: 'Delete this message', fn: () => deleteMsg(m) }]), 'admin-only'));
     e.append(t); renderReacts(e, m);
     e.addEventListener('click', () => { const was = e.classList.contains('sel'); document.querySelectorAll('.msg.sel').forEach(x => x.classList.remove('sel')); if (!was) e.classList.add('sel'); });
@@ -5724,7 +5773,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
   function addDom(m, prev, animate) {
     if (m.thread) { socialOnMsg(m); return; }
     if (!prev || dayKey(prev.time) !== dayKey(m.time)) list.append(el('div', dayLabel(m.time), 'daysep'));
-    if (m.id === divId) { const d = el('div', null, 'newdiv'); d.append(el('span', 'NEW')); list.append(d); }
+    if (m.id === divId) { const d = el('div', null, 'newdiv'); d.append(el('span', divTxt)); list.append(d); }
     const node = buildMsg(m, prev); if (animate) node.classList.add('enter');
     list.append(node); lastMsg = m;
   }
@@ -18646,6 +18695,9 @@ function faceVals(co, mood, px, anim, tick, still) {
     userx: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/>',
     star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
     swords: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4"/><path d="M7 17l-3 3"/><path d="M3 19l2 2"/>',
+    bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    kbd: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
     search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
     back: '<polyline points="15 18 9 12 15 6"/>',
     send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
@@ -18691,6 +18743,29 @@ function faceVals(co, mood, px, anim, tick, still) {
     const h = Math.floor(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
     const dd = Math.floor(h / 24); return dd === 1 ? 'yesterday' : dd + ' days ago';
   };
+  /* last seen is only accurate to about 10 minutes, so it is always shown as a rough time */
+  const ppLastOn = t => {
+    const m = Math.floor((Date.now() - t) / 60000);
+    if (m < 60) return 'Last online less than an hour ago';
+    const h = Math.floor(m / 60); if (h < 24) return 'Last online about ' + h + (h === 1 ? ' hour ago' : ' hours ago');
+    const d = Math.floor(h / 24); return d === 1 ? 'Last online yesterday' : 'Last online ' + d + ' days ago';
+  };
+  /* drafts stay on this device, one per friend */
+  const ppDrafts = {
+    all() { try { return JSON.parse(localStorage.getItem('ppDrafts') || '{}') || {}; } catch (e) { return {}; } },
+    get(uid) { const d = this.all()[uid]; return d ? d.t : ''; },
+    set(uid, text) {
+      try {
+        const a = this.all(); if (text && text.trim()) a[uid] = { t: text, at: Date.now() }; else delete a[uid];
+        const ks = Object.keys(a); if (ks.length > 40) ks.sort((x, y) => a[x].at - a[y].at).slice(0, ks.length - 40).forEach(k => delete a[k]);
+        localStorage.setItem('ppDrafts', JSON.stringify(a));
+      } catch (e) {}
+    }
+  };
+  /* do not disturb: silences sounds, pop-up notifications and friend toasts on this device until a set time */
+  function ppDndUntil() { try { return Number(localStorage.getItem('ppDnd') || 0) || 0; } catch (e) { return 0; } }
+  function ppDndOn() { return ppDndUntil() > Date.now(); }
+  function ppDndSet(t) { try { if (t) localStorage.setItem('ppDnd', String(t)); else localStorage.removeItem('ppDnd'); } catch (e) {} try { ppDndPaint(); } catch (e) {} }
   const ppShort = t => {
     if (!t) return '';
     const n = new Date(), d = new Date(t);
@@ -18723,7 +18798,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     else if (l && l.on && l.np) { c.classList.add('mu'); c.append(ppIc('head'), el('span', l.np)); }
     else if (l && l.on === 'idle') { c.classList.add('idle'); c.append(el('i'), el('span', 'Idle')); }
     else if (l && l.on) { c.classList.add('on'); c.append(el('i'), el('span', 'Online')); }
-    else { c.classList.add('off'); c.append(el('i'), el('span', 'Offline')); }
+    else { c.classList.add('off'); c.append(el('i'), el('span', l && l.ls ? ppLastOn(l.ls) : 'Offline')); }
     return c;
   }
   function ppStatusText(uid) { const l = ppLive(uid); if (!l || !l.st) return ''; return ((l.st.e ? l.st.e + ' ' : '') + (l.st.t || '')).trim(); }
@@ -18944,8 +19019,9 @@ function faceVals(co, mood, px, anim, tick, still) {
     const st = ppState(f.uid), r = el('div', null, 'pp-row' + (PP.chat === f.uid ? ' on' : '')); r.dataset.uid = f.uid;
     const tx = el('div', null, 'tx'); tx.append(el('b', f.name));
     const pv = el('span', null, f.unread && !f.mute ? 'un' : '');
-    const ty = ppTypingFor(f.uid);
+    const ty = ppTypingFor(f.uid), dr = PP.chat === f.uid ? '' : ppDrafts.get(f.uid);
     if (ty) pv.append(el('em', 'typing…', 'ty'));
+    else if (dr) { pv.append(el('b', 'Draft: ', 'pp-dr'), el('em', dr.replace(/\s+/g, ' ').slice(0, 60))); }
     else if (f.last) {
       if (f.last.mine) { if (f.seen) { const c = ppIc('checks'); c.style.color = '#a3abff'; pv.append(c); } pv.append(el('em', 'You: ' + f.last.t)); }
       else pv.append(el('em', f.last.t));
@@ -19098,17 +19174,18 @@ function faceVals(co, mood, px, anim, tick, still) {
 
   /* privacy settings */
   function peSettings() {
-    const s = PP.snap, pr = s ? s.pr : { rc: 1, ao: 1 };
+    const s = PP.snap, pr = s ? s.pr : { rc: 1, ao: 1, ls: 1 };
     ppModal((m, close) => {
       m.append(el('h2', 'People settings'), el('p', 'Who can see what, for your friends.', 'd'));
       const sw = (title, sub, on, key) => {
         const r = el('div', null, 'pp-sw'); const t = el('div'); t.append(document.createTextNode(title), el('small', sub));
         const tg = el('button', null, 'pp-tg' + (on ? ' on' : '')); tg.type = 'button'; tg.setAttribute('role', 'switch'); tg.setAttribute('aria-checked', on ? 'true' : 'false');
-        tg.addEventListener('click', () => { const v = !tg.classList.contains('on'); tg.classList.toggle('on', v); tg.setAttribute('aria-checked', v ? 'true' : 'false'); if (PP.snap) PP.snap.pr[key === 'receipts' ? 'rc' : 'ao'] = v ? 1 : 0; const o = {}; o[key] = v; api('dmPrefs', o).then(() => pollNow()).catch(() => toast('Could not save that.')); });
+        tg.addEventListener('click', () => { const v = !tg.classList.contains('on'); tg.classList.toggle('on', v); tg.setAttribute('aria-checked', v ? 'true' : 'false'); if (PP.snap) PP.snap.pr[key === 'receipts' ? 'rc' : key === 'lastSeen' ? 'ls' : 'ao'] = v ? 1 : 0; const o = {}; o[key] = v; api('dmPrefs', o).then(() => pollNow()).catch(() => toast('Could not save that.')); });
         r.append(t, tg); return r;
       };
       m.append(el('div', 'Privacy', 'pp-lbl'));
       m.append(sw('Seen receipts', 'Show friends when you have read their message, and see when they read yours. Turning it off hides both ways.', !!pr.rc, 'receipts'));
+      m.append(sw('Show when I was last online', 'Let friends see a rough last online time when you are offline, and see theirs. Turning it off hides both ways.', pr.ls === undefined ? true : !!pr.ls, 'lastSeen'));
       m.append(sw('Share my activity', 'Let friends see when you win a game or practice openings.', !!pr.ao, 'activity'));
       const n = el('div', null, 'pp-note'); n.style.marginTop = '14px'; n.append(ppIc('lock'), el('span', 'Chats are only shown to you and your friend, and are deleted after 30 days. Site admins cannot read them in the site. The owner of the Google Sheet that stores the site could technically open the sheet, so do not send anything secret.')); m.append(n);
       const f = el('div', null, 'pp-foot'); f.append(ppBtn('Done', 'p', '', close)); m.append(f);
@@ -19150,20 +19227,20 @@ function faceVals(co, mood, px, anim, tick, still) {
   function dmNotify(old, snap) {
     const first = PP.firstSnap; PP.firstSnap = false; if (first || !old) return;
     const away = document.hidden || !document.hasFocus(), viewing = document.body.classList.contains('peopleOn') && PP.tab === 'messages';
-    let ding = false;
+    let ding = false; const dnd = ppDndOn();
     snap.f.forEach(f => {
       const o = old.f.find(x => x.uid === f.uid), prev = o ? o.unread : 0;
       if (f.unread > prev && !f.mute) {
         const here = viewing && PP.chat === f.uid && !away;
         if (!here) {
           ding = true;
-          if (away) { unread++; desktopNotify({ name: f.name + ' (message)', text: 'Open the chat to read it.' }); }
+          if (away) { unread++; if (!dnd) desktopNotify({ name: f.name + ' (message)', text: 'Open the chat to read it.' }); }
         }
       }
     });
     const nr = snap.pi.filter(p => !old.pi.some(x => x.uid === p.uid));
-    nr.forEach(p => { ding = true; toast(p.name + ' wants to be your friend.'); if (away) { unread++; desktopNotify({ name: 'Friend request', text: p.name + ' wants to be your friend.' }); } });
-    if (ding && S.sound) ping();
+    nr.forEach(p => { ding = true; if (!dnd) toast(p.name + ' wants to be your friend.'); if (away) { unread++; if (!dnd) desktopNotify({ name: 'Friend request', text: p.name + ' wants to be your friend.' }); } });
+    if (ding && S.sound && !dnd) ping();
     if (ding && away) updateTitle();
   }
 
@@ -19175,6 +19252,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     c.append(el('b', has ? 'Pick a chat' : 'Nobody to message yet'), document.createTextNode(has ? 'Choose a friend on the left to start talking.' : 'Add a friend and your chats will show up here.'));
   }
   function chatLeave() {
+    try { chatSearchClose(); } catch (e) {}
     if (PP.C) { clearTimeout(PP.C.readT); }
     PP.chat = null; PP.C = null; PP.ghost = false;
     if (peParts) { peRoot.classList.remove('chatOpen'); }
@@ -19219,14 +19297,22 @@ function faceVals(co, mood, px, anim, tick, still) {
     emo.addEventListener('click', () => showEmojiPicker(emo, e => { ta.value += e; ta.focus(); grow(); }, false));
     const snd = el('button', null, 'ib send'); snd.type = 'button'; snd.title = 'Send'; snd.append(ppIc('send'));
     const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; };
-    ta.addEventListener('input', () => { grow(); const C = PP.C; if (C && ta.value.trim()) { C.typing = Date.now(); heat(6000); if (Date.now() - C.lastTypeSend > 2200) { C.lastTypeSend = Date.now(); pollNow(); } } });
+    ta.addEventListener('input', () => { grow(); try { ppDrafts.set(PP.chat, ta.value); } catch (e) {} const C = PP.C; if (C && ta.value.trim()) { C.typing = Date.now(); heat(6000); if (Date.now() - C.lastTypeSend > 2200) { C.lastTypeSend = Date.now(); pollNow(); } } });
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); chatSend(); } else if (e.key === 'Escape' && PP.C && PP.C.reply) { PP.C.reply = null; chatReplyDraw(); } });
     ta.addEventListener('paste', e => { const it = Array.from((e.clipboardData || {}).items || []).find(x => x.type && x.type.indexOf('image/') === 0); if (it) { e.preventDefault(); chatStage(it.getAsFile()); } });
     snd.addEventListener('click', chatSend);
     comp.append(att, file, ta, emo, snd);
+    { const dr = ppDrafts.get(PP.chat); if (dr) { ta.value = dr; setTimeout(grow, 0); } }
     c.append(th, msgs, rep, stage, comp);
     msgs.addEventListener('scroll', () => { if (PP.C) { PP.C.sticky = msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 80; if (PP.C.sticky) jump.classList.remove('on'); } }, { passive: true });
     msgs.append(typ); msgs.parentNode.insertBefore(jump, rep);
+    { let dn = 0;
+      const hasFiles = e => !!(e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') >= 0);
+      c.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); dn++; c.classList.add('drop'); });
+      c.addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); try { e.dataTransfer.dropEffect = 'copy'; } catch (x) {} });
+      c.addEventListener('dragleave', e => { if (!hasFiles(e)) return; dn = Math.max(0, dn - 1); if (!dn) c.classList.remove('drop'); });
+      c.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); dn = 0; c.classList.remove('drop'); const fl = Array.from(e.dataTransfer.files || []).find(f => f.type && f.type.indexOf('image/') === 0); if (fl) chatStage(fl); else toast('Only images can be sent.'); });
+    }
     msgs.addEventListener('click', e => { const im = e.target.closest && e.target.closest('.pp-b.img img'); if (im) { const lb = $('#lightbox'); const lbi = lb && lb.querySelector('img'); if (lbi) { lbi.src = im.src; lb.classList.add('on'); } } });
   }
   function chatHeader() {
@@ -19237,13 +19323,14 @@ function faceVals(co, mood, px, anim, tick, still) {
     t.append(el('h3', f.name));
     if (l && l.play) t.append(el('div', 'Playing ' + l.play.game + (l.play.vs ? ' vs ' + l.play.vs : ''), 's pl'));
     else if (sm) t.append(el('div', '“' + sm + '”', 's'));
-    else t.append(el('div', l && l.on ? (l.on === 'idle' ? 'Idle' : 'Online') : 'Offline', 's'));
+    else t.append(el('div', l && l.on ? (l.on === 'idle' ? 'Idle' : 'Online') : (l && l.ls ? ppLastOn(l.ls) : 'Offline'), 's'));
     t.addEventListener('click', () => openProfile(PP.chat, t));
     th.append(back, ppAv(f, 44, st), t);
     if (l && l.play) th.append(ppBtn('Go to games', 'go sm', 'swords', () => goGames()));
     else th.append(ppBtn('Challenge', 'sm', 'swords', () => challengeOpen(PP.chat)));
+    const sch = ppBtn('', 'ic sm g', 'search', () => chatSearchToggle()); sch.title = 'Search this chat';
     const more = ppBtn('', 'ic sm g', 'more', (b, ev) => friendMenu(PP.chat, b, null)); more.title = 'More';
-    th.append(more);
+    th.append(sch, more);
     const ta = peParts.chat.querySelector('textarea'); if (ta) ta.placeholder = 'Message ' + f.name;
   }
   function inboxSoft() { if (!peParts || PP.tab !== 'messages') return; peInbox(); }
@@ -19308,7 +19395,13 @@ function faceVals(co, mood, px, anim, tick, still) {
     });
     box.insertBefore(frag, typ);
     box.insertBefore(typ, null);
-    if (keepBottom) chatScroll(); else { box.scrollTop = prevT + (box.scrollHeight - prevH) * 0; if (incoming) { const j = $('#ppJump'); if (j) j.classList.add('on'); } }
+    const nw = (first && C.newFrom) ? box.querySelector('.pp-new') : null;
+    if (nw) {
+      C.sticky = false;
+      const go = () => { const br = box.getBoundingClientRect(), nr = nw.getBoundingClientRect(); box.scrollTop += nr.top - br.top - 56; };
+      go(); requestAnimationFrame(go); setTimeout(go, 80);
+      const j = $('#ppJump'); if (j && box.scrollHeight - box.scrollTop - box.clientHeight > 120) j.classList.add('on');
+    } else if (keepBottom) chatScroll(); else { box.scrollTop = prevT + (box.scrollHeight - prevH) * 0; if (incoming) { const j = $('#ppJump'); if (j) j.classList.add('on'); } }
     chatReplyDraw();
   }
   function chatMore(btn) {
@@ -19366,6 +19459,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     a.push(['Reply', 'reply', () => chatReply(m)]);
     if (!img) a.push(['Copy text', 'copy', () => { try { navigator.clipboard.writeText(m.text); toast('Copied.'); } catch (e) { toast('Could not copy.'); } }]);
     if (mine && !img) a.push(['Edit', 'edit', () => chatEdit(m)]);
+    a.push(['Save message', 'bookmark', () => savedAddDm(m)]);
     return a;
   }
   function msgMenu(m, anchor, ev) {
@@ -19435,13 +19529,13 @@ function faceVals(co, mood, px, anim, tick, still) {
       const tmp = { id: C.tmp--, time: Date.now(), from: me.uid, text: txt, replyTo: reply > 0 ? reply : 0, reactions: {}, edited: 0, state: 'sending' };
       C.pend.push(tmp); C.sticky = true; chatDraw(); chatDeliver(tmp);
     };
-    ta.value = ''; ta.style.height = 'auto'; C.reply = null; chatReplyDraw();
+    ta.value = ''; ta.style.height = 'auto'; ppDrafts.set(C.uid, ''); C.reply = null; chatReplyDraw();
     if (C.stage) {
       const st = C.stage; st.state = 'up'; chatStageDraw();
       prepareImage(st.file).then(f => { if (f.size > MAX_UP) throw new Error('big'); return toBase64(f); }).then(data => api('dmUpload', { data: data }, 90000)).then(r => {
         if (C.stage !== st) return; C.stage = null; try { URL.revokeObjectURL(st.preview); } catch (e) {} chatStageDraw();
         if (r && r.ok) finish((text ? text + ' ' : '') + r.url);
-        else { toast(ppErr[r && r.error] || 'The image did not upload.'); if (text) ta.value = text; }
+        else { toast(ppErr[r && r.error] || 'The image did not upload.'); if (text) { ta.value = text; ppDrafts.set(C.uid, text); } }
       }).catch(e => { if (C.stage === st) { C.stage = null; chatStageDraw(); } toast(e && e.message === 'big' ? ppErr.too_big : 'The image did not upload. Check your connection.'); });
     } else finish(text);
   }
@@ -19458,6 +19552,65 @@ function faceVals(co, mood, px, anim, tick, still) {
     }).catch(() => { if (PP.C !== C) return; tmp.state = 'failed'; chatDraw(); toast('Could not reach the server.'); });
   }
   function chatRetry(m) { m.state = 'sending'; m.time = Date.now(); chatDraw(); chatDeliver(m); }
+
+  /* ---------- search inside one chat ---------- */
+  function chatLoadAll(done) {
+    const C = PP.C; if (!C) return; if (!C.more) { done(); return; }
+    if (C.loadingAll) { C.loadingAll.push(done); return; }
+    C.loadingAll = [done]; let pages = 0;
+    const finish = () => { const cbs = C.loadingAll || []; C.loadingAll = null; if (PP.C === C) { const box = $('#ppMsgs'), h = box ? box.scrollHeight : 0, t = box ? box.scrollTop : 0; const wasSticky = C.sticky; chatDraw(false); if (box && !wasSticky) box.scrollTop = t + (box.scrollHeight - h); } cbs.forEach(f => { try { f(); } catch (e) {} }); };
+    const step = () => {
+      if (PP.C !== C) { C.loadingAll = null; return; }
+      if (!C.more || pages++ >= 15) { finish(); return; }
+      const ids = Array.from(C.msgs.keys()).filter(k => k > 0); const first = ids.length ? Math.min.apply(null, ids) : 0;
+      api('dmHistory', { with: C.uid, before: first }).then(r => {
+        if (PP.C !== C) { C.loadingAll = null; return; }
+        if (!r || !r.ok) { finish(); return; }
+        r.msgs.forEach(m => { if (!C.msgs.has(m.id)) C.msgs.set(m.id, m); }); C.more = !!r.more; step();
+      }).catch(() => finish());
+    };
+    step();
+  }
+  function chatSearchClose() { const b = $('#ppSBar'), r = $('#ppSRes'); if (b) b.remove(); if (r) r.remove(); }
+  function chatSearchToggle() {
+    const C = PP.C, th = $('#ppTh'); if (!C || !th) return;
+    if ($('#ppSBar')) { chatSearchClose(); return; }
+    const bar = el('div', null, 'pp-sbar'); bar.id = 'ppSBar';
+    const inp = document.createElement('input'); inp.type = 'search'; inp.placeholder = 'Search this chat'; inp.setAttribute('aria-label', 'Search this chat'); inp.maxLength = 60;
+    const stat = el('span', null, 'st');
+    const x = el('button'); x.type = 'button'; x.title = 'Close search'; x.append(ppIc('x', 16)); x.addEventListener('click', chatSearchClose);
+    bar.append(ppIc('search', 16), inp, stat, x);
+    const res = el('div', null, 'pp-sres'); res.id = 'ppSRes'; res.style.display = 'none';
+    th.after(bar); bar.after(res);
+    let t = 0, token = 0;
+    const run = () => {
+      const q = inp.value.trim().toLowerCase(); res.innerHTML = '';
+      if (q.length < 2) { res.style.display = 'none'; stat.textContent = ''; return; }
+      const hits = Array.from(C.msgs.values()).filter(m => m.id > 0 && String(m.text).replace(DM_IMG, '').toLowerCase().indexOf(q) >= 0).sort((a, b) => b.time - a.time);
+      res.style.display = '';
+      if (!hits.length) res.append(el('div', C.more ? 'Nothing yet. Still checking older messages…' : 'No messages match.', 'none'));
+      hits.slice(0, 40).forEach(m => {
+        const row = el('button', null, 'r'); row.type = 'button';
+        const txt = String(m.text).replace(DM_IMG, 'Photo').replace(/\s+/g, ' '); const i = txt.toLowerCase().indexOf(q);
+        const from = Math.max(0, i - 30), snip = (from ? '…' : '') + txt.slice(from, from + 110);
+        const sp = el('span', null, 'sn'); const li = snip.toLowerCase().indexOf(q);
+        if (li >= 0) { sp.append(document.createTextNode(snip.slice(0, li)), el('mark', snip.slice(li, li + q.length)), document.createTextNode(snip.slice(li + q.length))); } else sp.append(document.createTextNode(snip));
+        row.append(el('b', m.from === me.uid ? 'You' : ppInfo(m.from).name), el('small', ppShort(m.time)), sp);
+        row.addEventListener('click', () => {
+          res.style.display = 'none'; const n = $('#ppMsgs .pp-m[data-id="' + m.id + '"]'); if (!n) { toast('That message is not on screen.'); return; }
+          C.sticky = false; n.scrollIntoView({ block: 'center', behavior: 'smooth' }); n.classList.remove('pp-hl'); void n.offsetWidth; n.classList.add('pp-hl'); setTimeout(() => n.classList.remove('pp-hl'), 2400);
+        });
+        res.append(row);
+      });
+      if (hits.length > 40) res.append(el('div', 'Showing the newest 40. Type more to narrow it down.', 'none'));
+      stat.textContent = C.more ? 'Checking older…' : hits.length + (hits.length === 1 ? ' match' : ' matches');
+    };
+    inp.addEventListener('input', () => {
+      clearTimeout(t); t = setTimeout(() => { run(); if (C.more && inp.value.trim().length >= 2) { const my = ++token; chatLoadAll(() => { if (my === token && $('#ppSBar') && PP.C === C) run(); }); } }, 140);
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); chatSearchClose(); } });
+    setTimeout(() => inp.focus(), 0);
+  }
 
   /* ---------- quick jump (Ctrl+K while People is open) ---------- */
   let palEl = null;
@@ -19596,6 +19749,189 @@ function faceVals(co, mood, px, anim, tick, still) {
   }
   window.openFeedbackAdmin = feedbackAdmin;
 /*DMJS_END*/
+/*QOL2JS_BEGIN*/
+  /* ========================================================================== everyday chat: saved messages, do not disturb, shortcuts, mark all read, settings search */
+  ICONS.more = '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>';
+  ICONS.bookmark = '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>';
+  ICONS.checks = '<polyline points="1 13 5 17 12 8"/><polyline points="9 17 10 18 22 6"/>';
+  ICONS.kbd = '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>';
+
+  /* a line in a channel that shows where you stopped reading last time */
+  function qolFirstLoad(r) {
+    if (divId) return;
+    const s0 = seen[channel]; if (!s0) return;
+    const m = (r.msgs || []).filter(x => x.id > s0 && x.uid !== me.uid && !x.thread && !x.to && !gameOf(x)).sort((a, b) => a.id - b.id)[0];
+    if (m) { divId = m.id; divTxt = 'NEW SINCE YOUR LAST VISIT'; }
+  }
+
+  /* ---------- do not disturb ---------- */
+  (function () {
+    const _ping = ping, _dn = desktopNotify;
+    ping = function () { if (ppDndOn()) return; return _ping.apply(this, arguments); };
+    desktopNotify = function () { if (ppDndOn()) return; return _dn.apply(this, arguments); };
+  })();
+  function ppDndLabel() {
+    const u = ppDndUntil(); if (u <= Date.now()) return '';
+    const d = new Date(u), t = fmtTime(u); return dayKey(u) === dayKey(Date.now()) ? 'Until ' + t : 'Until tomorrow ' + t;
+  }
+  function ppDndPaint() {
+    const b = $('#dndBtn'); if (!b) return; const on = ppDndOn();
+    b.classList.toggle('on', on); const sp = b.querySelector('span'); if (sp) { sp.textContent = 'Do not disturb'; if (on) { const sm = el('small', ppDndLabel()); sm.style.cssText = 'display:block;font-size:11px;opacity:.85'; sp.append(sm); } }
+    if (on) { clearTimeout(ppDndPaint.t); ppDndPaint.t = setTimeout(ppDndPaint, Math.min(ppDndUntil() - Date.now() + 500, 2147483000)); }
+  }
+  function ppDndOpen() {
+    ppModal((m, close) => {
+      m.append(el('h2', 'Do not disturb'), el('p', 'Pauses message sounds, pop-up notifications and friend request alerts on this device. Messages still arrive and unread counts still show.', 'd'));
+      const next8 = () => { const d = new Date(); d.setHours(8, 0, 0, 0); if (d.getTime() <= Date.now() + 30 * 60000) d.setDate(d.getDate() + 1); return d.getTime(); };
+      const opts = [['For 1 hour', () => Date.now() + 3600000], ['For 8 hours', () => Date.now() + 8 * 3600000], ['Until ' + (new Date(next8()).getDate() === new Date().getDate() ? '8 AM' : 'tomorrow 8 AM'), next8]];
+      opts.forEach(o => { const b = ppBtn(o[0], 'wide', '', () => { ppDndSet(o[1]()); close(); toast('Do not disturb is on. ' + ppDndLabel() + '.'); }); b.style.cssText = 'width:100%;justify-content:center;margin-bottom:8px'; m.append(b); });
+      if (ppDndOn()) { const off = ppBtn('Turn off now (' + ppDndLabel().toLowerCase() + ')', 'r', '', () => { ppDndSet(0); close(); toast('Do not disturb is off.'); }); off.style.cssText = 'width:100%;justify-content:center;margin-bottom:8px'; m.append(off); }
+      const f = el('div', null, 'pp-foot'); f.append(ppBtn('Close', '', '', close)); m.append(f);
+    }, { w: 380 });
+  }
+
+  /* ---------- saved messages ---------- */
+  function savedErr(r) { return r && r.error === 'full' ? 'You can save up to 50 messages. Remove some first.' : r && r.error === 'bad' ? 'That message cannot be saved.' : 'Could not save that. Try again.'; }
+  function savedSend(payload) {
+    api('savedAdd', payload).then(r => { if (r && r.ok) toast(r.dup ? 'Already in your saved messages.' : 'Saved. Find it under Saved in the sidebar.'); else toast(savedErr(r)); }).catch(() => toast('Could not reach the server.'));
+  }
+  function savedAddCh(m) { savedSend({ kind: 'ch', ref: channel + ':' + m.id, text: String(m.text).slice(0, 1000), name: m.name, time: m.time, where: '#' + channelName(channel) }); }
+  function savedAddDm(m) { const f = ppInfo(PP.chat), who = m.from === me.uid ? 'You' : f.name; savedSend({ kind: 'dm', ref: PP.chat + ':' + m.id, text: String(m.text).slice(0, 1000), name: who, time: m.time, where: 'Chat with ' + f.name }); }
+  function savedGo(o, close) {
+    const i = o.ref.lastIndexOf(':'), a = o.ref.slice(0, i), id = Number(o.ref.slice(i + 1));
+    if (o.kind === 'dm') { const f = PP.snap && ppFriend(a); if (!f) { toast('You are not friends with them anymore.'); return; } close(); peopleOpen('messages', a); return; }
+    if (!channels.some(c => c.id === a)) { toast('That channel does not exist anymore.'); return; }
+    close(); switchChannel(a, id);
+  }
+  function savedOpen() {
+    ppModal((m, close) => {
+      m.append(el('h2', 'Saved messages'), el('p', 'Only you can see these. Messages are copied here, so they stay even after the original is deleted. Up to 50.', 'd'));
+      const box = el('div', null, 'pp-saved'); box.append(el('div', 'Loading…', 'none')); m.append(box);
+      const f = el('div', null, 'pp-foot'); f.append(ppBtn('Close', 'p', '', close)); m.append(f);
+      const draw = list => {
+        box.innerHTML = '';
+        if (!list.length) { box.append(el('div', 'Nothing saved yet. Open the three dots on any message and choose Save message.', 'none')); return; }
+        list.forEach(o => {
+          const row = el('div', null, 'sv'), hd = el('div', null, 'h'); hd.append(el('b', o.name || 'Message'), el('small', (o.where ? o.where + ' · ' : '') + (o.msgTime ? new Date(o.msgTime).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '')));
+          const img = (String(o.text).match(DM_IMG) || [])[0], tx = el('div', null, 't');
+          if (img) { const im = el('img'); im.src = img; im.alt = 'Photo'; im.loading = 'lazy'; tx.append(im); const cap = String(o.text).replace(img, '').trim(); if (cap) tx.append(el('div', cap)); }
+          else textInto(tx, o.text);
+          const bt = el('div', null, 'b');
+          const go = ppBtn('Go to message', 'sm g', '', () => savedGo(o, close)), cp = ppBtn('Copy', 'sm g', '', () => { try { navigator.clipboard.writeText(o.text); toast('Copied.'); } catch (e) { toast('Could not copy.'); } });
+          const rm = ppBtn('Remove', 'sm g', '', () => { rm.disabled = true; api('savedRemove', { id: o.id }).then(r => { if (r && r.ok) { row.remove(); if (!box.querySelector('.sv')) draw([]); } else { rm.disabled = false; toast('Could not remove that.'); } }).catch(() => { rm.disabled = false; toast('Could not reach the server.'); }); });
+          bt.append(go, cp, rm); row.append(hd, tx, bt); box.append(row);
+        });
+      };
+      api('savedList').then(r => { if (r && r.ok) draw(r.list); else box.innerHTML = '', box.append(el('div', 'Could not load your saved messages.', 'none')); }).catch(() => { box.innerHTML = ''; box.append(el('div', 'Could not reach the server.', 'none')); });
+    }, { w: 520 });
+  }
+
+  /* ---------- the three dots on a channel message ---------- */
+  function qolMsgMenu(b, m) {
+    const poll = !!pollOf(m), game = !!gameOf(m), items = [];
+    if (!poll && !game) items.push({ label: 'Copy text', fn: () => { try { navigator.clipboard.writeText(m.text); toast('Copied.'); } catch (e) { toast('Could not copy.'); } } });
+    if (!poll && !game && !m.bot) items.push({ label: 'Save message', fn: () => savedAddCh(m) });
+    if (m.uid === me.uid && !poll && !game) items.push({ label: 'Edit message', fn: () => startEdit(m) });
+    if ((m.uid === me.uid && !poll && !game) || me.admin) items.push({ label: 'Delete message', fn: () => confirmBox('Delete this message?', 'It is removed for everyone and cannot be brought back.', 'Delete', () => deleteMsg(m)) });
+    if (items.length) showMenu(b, items);
+  }
+
+  /* ---------- mark everything as read ---------- */
+  function qolMarkAll() {
+    Object.keys(lastLatest || {}).forEach(id => { seen[id] = Math.max(seen[id] || 0, lastLatest[id] || 0); });
+    if (lastId) seen[channel] = Math.max(seen[channel] || 0, lastId);
+    store.set('seen', seen); unreadCounts = {}; chSig = ''; renderChannels(); unread = 0; updateTitle();
+    let n = 0; const s = PP.snap;
+    if (s) s.f.forEach(f => { if (f.unread && f.last) { n++; api('dmRead', { with: f.uid, upTo: f.last.id }).catch(() => {}); } });
+    if (n) setTimeout(pollNow, 400);
+    toast('Everything is marked as read.');
+  }
+
+  /* ---------- keyboard shortcuts ---------- */
+  function shortcutsOpen() {
+    ppModal((m, close) => {
+      m.append(el('h2', 'Keyboard shortcuts'));
+      const rows = [
+        ['Ctrl K', 'Search messages in this channel. Inside People it jumps to a friend or chat.'],
+        ['Alt + Up / Down', 'Go to the previous or next channel. Inside People Messages it moves between chats.'],
+        ['?', 'Show this list'],
+        ['Enter', 'Send your message'],
+        ['Shift + Enter', 'New line'],
+        ['Up arrow', 'Edit your last message (with an empty message box)'],
+        ['Esc', 'Cancel a reply or edit, close pop-ups, or leave a game'],
+        ['Ctrl B / I / U', 'Bold, italic, underline'],
+        ['Ctrl Shift X', 'Strikethrough']
+      ];
+      const box = el('div', null, 'pp-keys');
+      rows.forEach(r => { const row = el('div', null, 'k'); const kk = el('span', null, 'kk'); r[0].split(' ').forEach(w => { if (w === '/' || w === '+') kk.append(document.createTextNode(' ' + w + ' ')); else kk.append(el('kbd', w)); }); row.append(kk, el('span', r[1])); box.append(row); });
+      m.append(box);
+      const f = el('div', null, 'pp-foot'); f.append(ppBtn('Close', 'p', '', close)); m.append(f);
+    }, { w: 460 });
+  }
+  document.addEventListener('keydown', e => {
+    const t = e.target, typing = !!t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+    if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && document.body.classList.contains('peopleOn') && PP.tab === 'messages' && !document.querySelector('.pp-ov')) {
+      const rows = inboxRows(), byTime = (a, b) => ((b.last ? b.last.time : 0) - (a.last ? a.last.time : 0)) || a.name.localeCompare(b.name);
+      const order = rows.filter(f => f.pin).sort(byTime).concat(rows.filter(f => !f.pin).sort(byTime));
+      if (order.length) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        const i = order.findIndex(f => f.uid === PP.chat), n = e.key === 'ArrowDown' ? (i + 1) % order.length : (i <= 0 ? order.length - 1 : i - 1);
+        chatOpen(order[n].uid, false); const r = $('#people .pp-row[data-uid="' + order[n].uid + '"]'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest' });
+      }
+      return;
+    }
+    if (e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey && !typing && !document.querySelector('.pp-ov, .modal.open')) { e.preventDefault(); shortcutsOpen(); }
+  }, true);
+
+  /* ---------- sidebar buttons ---------- */
+  (function () {
+    const side = $('#side'); if (!side) return;
+    const sec = side.querySelector(':scope > .sec');
+    if (sec) {
+      const b = el('button', null, 'icon'); b.id = 'markAll'; b.type = 'button'; b.title = 'Mark everything as read'; b.setAttribute('aria-label', 'Mark everything as read'); b.innerHTML = svg('checks');
+      b.addEventListener('click', ev => { ev.stopPropagation(); qolMarkAll(); });
+      const add = sec.querySelector('#addCh'); if (add) sec.insertBefore(b, add); else sec.append(b);
+    }
+    const mk = (id, icon, label, fn) => { const x = el('button'); x.id = id; x.type = 'button'; x.append(ppIc(icon), el('span', label)); x.addEventListener('click', () => { fn(); closeSide(); }); return x; };
+    const fb = $('#fbBtn'), saved = mk('savedBtn', 'bookmark', 'Saved messages', savedOpen), dnd = mk('dndBtn', 'moon', 'Do not disturb', ppDndOpen);
+    if (fb) { side.insertBefore(saved, fb); side.insertBefore(dnd, fb); } else { const mb = $('#meBox'); if (mb) { side.insertBefore(saved, mb); side.insertBefore(dnd, mb); } else side.append(saved, dnd); }
+    ppDndPaint();
+  })();
+
+  /* ---------- settings: search box and shortcuts button ---------- */
+  (function () {
+    const st = $('#settings'); if (!st) return; const card = st.querySelector('.card'); if (!card) return;
+    const h2 = card.querySelector('h2'); if (!h2) return;
+    const wrap = el('div', null, 'setsearch'); const inp = document.createElement('input'); inp.type = 'search'; inp.id = 'setSearch'; inp.placeholder = 'Search settings'; inp.setAttribute('aria-label', 'Search settings'); inp.autocomplete = 'off';
+    const none = el('p', 'No settings match that.', 'hint'); none.id = 'setNone'; none.style.display = 'none';
+    wrap.append(inp); h2.after(wrap); wrap.after(none);
+    const kb = el('button', 'Keyboard shortcuts'); kb.type = 'button'; kb.className = 'btn ghost'; kb.id = 'setKeys'; kb.addEventListener('click', shortcutsOpen);
+    const fmt = card.querySelector('details.fmt'); if (fmt) { const f = el('div', null, 'field'); f.append(el('label'), kb); fmt.after(f); }
+    const filter = () => {
+      const q = inp.value.trim().toLowerCase();
+      const kids = Array.from(card.children).filter(c => c !== h2 && c !== wrap && c !== none && c.id !== 'welcome' && !c.querySelector('#sDone') && c.id !== 'sDone');
+      kids.forEach(c => c.classList.remove('qhide'));
+      if (!q) { none.style.display = 'none'; return; }
+      const hit = x => ((x.textContent || '') + ' ' + Array.from(x.querySelectorAll('input[placeholder]')).map(i => i.placeholder).join(' ')).toLowerCase().indexOf(q) >= 0;
+      const groups = []; let g = null;
+      kids.forEach(c => {
+        if (c.tagName === 'H3') { g = { h: c, items: [] }; groups.push(g); }
+        else if (c.querySelector(':scope > h3')) { groups.push({ h: null, items: [c] }); g = null; }
+        else { if (!g) { g = { h: null, items: [] }; groups.push(g); } g.items.push(c); }
+      });
+      let any = false;
+      groups.forEach(gr => {
+        const hm = gr.h ? hit(gr.h) : false; let shown = 0;
+        gr.items.forEach(x => { if (hm || hit(x)) shown++; else x.classList.add('qhide'); });
+        if (gr.h && !shown && !hm) gr.h.classList.add('qhide');
+        if (shown || hm) any = true;
+      });
+      none.style.display = any ? 'none' : '';
+    };
+    inp.addEventListener('input', filter);
+    new MutationObserver(() => { if (st.classList.contains('open')) { if (inp.value) { inp.value = ''; filter(); } } }).observe(st, { attributes: true, attributeFilter: ['class'] });
+  })();
+/*QOL2JS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -19870,6 +20206,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     updateComposer();
 
     const first = !loaded; loaded = true;
+    if (first) { try { qolFirstLoad(r); } catch (e) { console.error(e); } }
     const incoming = [], incomingIds = new Set();
     if (!first && ((r.typing && r.typing.length) || (r.edits && r.edits.length) || r.msgs.some(m => m.uid !== me.uid))) heat(15000);
     r.msgs.forEach(m => { if (!msgs.has(m.id)) { msgs.set(m.id, m); incoming.push(m); incomingIds.add(m.id); } lastId = Math.max(lastId, m.id); });
@@ -20037,8 +20374,18 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-24-d';
+  const BUILD = '2026-12-24-e';
   const CHANGELOG = [
+    { id: '2026-12-24-e', ts: '2026-12-24T23:30:00-05:00', title: 'Quality of life update', items: [
+      'Friend chats: your half-typed message is kept for each friend, you can search inside a chat (magnifier at the top), drag a picture onto a chat to send it, and a chat opens at the first message you have not read.',
+      'Friends who are offline now show a rough Last online time. You can turn it off in the People settings, which also hides theirs from you.',
+      'New Do not disturb button in the left menu. Pick 1 hour, 8 hours, or until morning and message sounds and pop-up alerts stay quiet on that device.',
+      'Channels now show a line where you stopped reading last time. The check mark next to Channels marks every channel and chat as read.',
+      'The three dots on any message now offer Copy text, Save message, Edit and Delete. You can delete your own messages.',
+      'Saved messages: save any message or chat message, and find your private list under Saved messages in the left menu. A copy is kept even after the original expires.',
+      'Press ? for a list of keyboard shortcuts. Alt plus Up or Down also moves between your chats on the People page.',
+      'Settings has a search box at the top.',
+      'The page now starts connecting to the server earlier while it loads.' ] },
     { id: '2026-12-24-d', ts: '2026-12-24T22:00:00-05:00', title: 'Friends, private messages, and feedback', items: [
       'New People page in the left menu with three tabs: Friends, Messages and Requests. It replaces the Online list.',
       'Add friends by username, or press Add friend on a profile card. They accept or decline, and you can cancel a request you sent.',
