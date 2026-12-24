@@ -61,6 +61,7 @@
 <!-- BUILDA11_PATCHED -->
 <!-- BUILDA12_PATCHED -->
 <!-- BUILDA13_PATCHED -->
+<!-- BUILDA14_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -68,7 +69,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-24-b">
+  <meta name="build" content="2026-12-24-c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -3609,6 +3610,12 @@ div.cht-m1 { cursor: default; color: var(--cmu); font-size: 13px; }
 .chh-modes { grid-template-columns: repeat(6, 1fr); } .chh-modes .chh-mode { grid-column: span 2; } .chh-modes .chh-mode:nth-child(n+4) { grid-column: span 3; }
 @media (max-width: 760px) { .chh-modes { grid-template-columns: 1fr; } .chh-modes .chh-mode, .chh-modes .chh-mode:nth-child(n+4) { grid-column: auto; } }
 .chc-gp { flex-wrap: wrap; } .cht-card { flex: 1 1 100%; }
+
+/* the label under a real Fischer saying: a short line, then the words */
+.chc-fq { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .01em; color: #d9b45a; margin-top: 3px; } .chc-fq:empty { display: none; }
+.chc-fq::before { content: ''; flex: none; width: 22px; height: 1px; background: rgba(217,180,90,.65); }
+.chc-gt.chc-fqq, .chc-say.chc-fqq span, .chc-bub.chc-fqq, .cht-m1.chc-fqq { font-family: Georgia, 'Times New Roman', serif; font-size: 15.5px; line-height: 1.45; }
+.chc-bub .chc-fq, .cht-m1 .chc-fq, .chc-say .chc-fq { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--cln); font-family: inherit; }
 
 
 /* ---------------------------------------------------------------- Learn chess */
@@ -13460,7 +13467,7 @@ const ChessCore = (function () {
   function chhSettingsPop() {
     const pop = chsH('div', 'chh-pop'); pop.append(chsH('div', 'chs-eyebrow', 'Chess settings'));
     const s = chsSet(), sw = chsH('div', 'chh-sw1'); pop.append(sw);
-    sw.append(chsSwitch('showprof', 'Chess on my profile', 'Your rating, record and Brilliant count. Off until you turn it on'), chsSwitch('sound', 'Sound effects', 'Moves, captures, checks and the Brilliant sound'), chsSwitch('anim', 'Animations', 'Turned off, the coach faces stay still too'), chsSwitch('fq', 'Fischer quotes', 'Lets Bobby slip in a few famous sayings of chess champion Bobby Fischer. Everything else he says is original.'));
+    sw.append(chsSwitch('showprof', 'Chess on my profile', 'Your rating, record and Brilliant count. Off until you turn it on'), chsSwitch('sound', 'Sound effects', 'Moves, captures, checks and the Brilliant sound'), chsSwitch('anim', 'Animations', 'Turned off, the coach faces stay still too'), chsSwitch('fq', 'Fischer quotes', 'Lets Bobby slip in real sayings of chess champion Bobby Fischer. Each one has a label under it. Everything else he says is original.'));
     const vr = chsH('div', 'chs-vol', '<span>Volume</span>'), vol = chsH('input', 'chs-range small'); vol.type = 'range'; vol.min = 0; vol.max = 100; vol.value = Math.round((s.vol === undefined ? 0.8 : s.vol) * 100); vol.style.setProperty('--p', vol.value + '%');
     vol.addEventListener('input', () => { vol.style.setProperty('--p', vol.value + '%'); FX.configure({ vol: vol.value / 100 }); });
     vol.addEventListener('change', () => { chsSaveSet({ vol: vol.value / 100 }); FX.play('move'); }); vr.append(vol); sw.append(vr);
@@ -15105,7 +15112,7 @@ const ChessCore = (function () {
     try { if (chsSet().fqseen || localStorage.getItem('chsFqSeen') === '1' || document.getElementById('chcFqn')) return; } catch (e) { if (chsSet().fqseen || document.getElementById('chcFqn')) return; }
     const ov = chsH('div', 'chh-modal'); ov.id = 'chcFqn'; const card = chsH('div', 'chc-fqn chs'); ov.append(card);
     const done = off => { try { localStorage.setItem('chsFqSeen', '1'); } catch (e) {} chsSaveSet(off ? { fqseen: true, fq: false } : { fqseen: true }); ov.remove(); };
-    card.append(chsH('div', 'chs-eyebrow', 'About Bobby'), chsH('p', 'chc-fqt', 'Quick note \u2014 Bobby is a made-up coach. Most of what he says is original, written for this game. A few of his lines are famous sayings of chess champion Bobby Fischer, and you can turn those off any time in settings.'));
+    card.append(chsH('div', 'chs-eyebrow', 'About Bobby'), chsH('p', 'chc-fqt', 'Quick note \u2014 Bobby is a made-up coach. Most of what he says is original, written for this game. Now and then he says a real saying of chess champion Bobby Fischer, and each one has a label under it so you can tell. You can turn those off any time in settings.'));
     const row = chsH('div', 'chc-fqb'); row.append(chsBtn('Got it', 'g', () => done(false)), chsBtn('Turn off', '', () => done(true))); card.append(row);
     ov.addEventListener('mousedown', e => { if (e.target === ov) done(false); }); (document.fullscreenElement || document.body).append(ov); FX.enter(card, { y: 8 });
   }
@@ -15134,7 +15141,7 @@ const ChessCore = (function () {
       const bub = chsH('div', 'chc-bub', chsEsc(coachEv(sel, 'start', 'p') || 'Hello! I will explain your games in plain words.'));
       prev.append(stage, chsH('div', 'chc-pname', '<b>' + chsEsc(inf.name) + '</b><span>' + chsEsc(inf.role) + '</span>'), bub, chsH('p', 'chc-pblurb', chsEsc(inf.blurb || '')));
       const sc = chsH('div', 'chc-scenes'); prev.append(sc);
-      CHC_SCENES.forEach(s => { const b = chsH('button', 'chc-scn', s[0]); b.type = 'button'; b.addEventListener('click', () => { chcSay(av, s[1]); bub.textContent = coachEv(sel, s[2], Math.random()) || coachLine(sel, s[2], { piece: 'knight', cap: 'pawn', sq: 'e5' }, '') || (s[0] + '!'); }); sc.append(b); });
+      CHC_SCENES.forEach(s => { const b = chsH('button', 'chc-scn', s[0]); b.type = 'button'; b.addEventListener('click', () => { chcSay(av, s[1]); const pl = coachEv(sel, s[2], Math.random()) || coachLine(sel, s[2], { piece: 'knight', cap: 'pawn', sq: 'e5' }, '') || (s[0] + '!'), pf = coachFqLabel(sel, pl); bub.innerHTML = chsEsc(pl) + (pf ? '<small class="chc-fq">' + chsEsc(pf) + '</small>' : ''); bub.classList.toggle('chc-fqq', !!pf); }); sc.append(b); });
       const use = chsBtn(sel === chcCid() ? 'This is your coach' : 'Use ' + inf.name.replace(/^(Professor|Sergeant|Sir|Inspector) /, '') + ' as my coach', 'g', () => { chsSaveSet({ coach: sel }); if (sel === 7) chcFqNotice(); if (onPick) onPick(sel); close(); }); use.disabled = sel === chcCid(); prev.append(use);
     }
     paint(); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
@@ -15193,7 +15200,7 @@ const ChessCore = (function () {
       const fens = ChessRules.replay(game.moves, game.sf || ChessRules.START_FEN).fens, bad = { blunder: 3, mistake: 2, inacc: 1 }, wp = x => (x.m.wpBefore || 0) - (x.m.wpAfter || 0);
       const picks = mv.filter(x => bad[x.m.label]).sort((a, b) => wp(b) - wp(a)).slice(0, 3).sort((a, b) => a.i - b.i);
       const box = chsH('div', 'cht-mom'); box.append(chsH('div', 'chs-eyebrow', 'Coach: the moments that decided it'));
-      if (!picks.length) box.append(chsH('div', 'cht-m1', chsEsc(coachLine(cid, 'q_best', {}, '') || 'No real mistakes. That was a clean game.')));
+      if (!picks.length) { const cl0 = coachLine(cid, 'q_best', {}, '') || 'No real mistakes. That was a clean game.', fl0 = coachFqLabel(cid, cl0); box.append(chsH('div', 'cht-m1' + (fl0 ? ' chc-fqq' : ''), chsEsc(cl0) + (fl0 ? '<small class="chc-fq">' + chsEsc(fl0) + '</small>' : ''))); }
       picks.forEach(x => {
         const fact = chsWho(chsCoach({ fens: fens }, x.m, x.i + 1), true) || '', num = Math.floor(x.i / 2) + 1 + (x.i % 2 ? '…' : '.'), L = CHS_LAB[x.m.label];
         const b = chsH('button', 'cht-m1', '<b><i class="chs-ico" style="--c:' + L[0] + '">' + L[1] + '</i> ' + num + ' ' + chsEsc(x.m.san) + '</b><span>' + chsEsc(fact) + '</span>'); b.type = 'button';
@@ -15223,7 +15230,8 @@ const ChessCore = (function () {
     const cl = chsH('div', 'chc-coach'), av = CoachArt.create(cid, 64, 'idle', { still: chcStill() }); const avw = chsH('div', 'chc-cav'); avw.append(av);
     const ekey = opp ? (o.result === 'won' ? 'clost' : o.result === 'lost' ? 'cwon' : 'cdraw') : (o.result === 'won' ? 'endwon' : o.result === 'lost' ? 'endlost' : 'enddraw');
     const mood = opp ? (o.result === 'lost' ? 'cheer' : o.result === 'won' ? 'sad' : 'idle') : (o.result === 'won' ? 'cheer' : o.result === 'lost' ? 'sad' : 'happy');
-    const say = chsH('div', 'chc-say', '<b>' + chsEsc(cid ? coachName(cid) : 'Coach') + '</b><span>' + chsEsc(coachLine(cid, ekey, {}) || coachEv(cid, ekey, (o.game && (o.game.id || o.game.time)) || Math.random()) || '') + '</span>');
+    const sayT = coachLine(cid, ekey, {}) || coachEv(cid, ekey, (o.game && (o.game.id || o.game.time)) || Math.random()) || '', sayL = coachFqLabel(cid, sayT);
+    const say = chsH('div', 'chc-say' + (sayL ? ' chc-fqq' : ''), '<b>' + chsEsc(cid ? coachName(cid) : 'Coach') + '</b><span>' + chsEsc(sayT) + '</span>' + (sayL ? '<small class="chc-fq">' + chsEsc(sayL) + '</small>' : ''));
     cl.append(avw, say); body.append(cl); setTimeout(() => chcSay(av, coachMood(cid, ekey) || mood), 250);
     const acts = chsH('div', 'chc-acts'); body.append(acts);
     const close = () => { if (closed) return; closed = true; if (sub) { try { sub.release(); } catch (e) {} } ov.remove(); document.removeEventListener('keydown', onKey, true); };
@@ -15417,9 +15425,9 @@ const ChessCore = (function () {
   function chcGameBuild() {
     const id = G.coach, inf = CoachArt.info(id), p = chsH('div', 'chs-card chc-gp');
     const av = chsH('div', 'chc-gav'); G.cav = CoachArt.create(id, 112, 'idle', { still: chcStill() }); av.append(G.cav);
-    const bub = chsH('div', 'chc-gb'); G.ctx = chsH('div', 'chc-gt', ''); const tg = chsH('label', 'chc-talk'), cb = chsH('input'); cb.type = 'checkbox'; cb.checked = chsSet().ctalk !== false;
-    cb.addEventListener('change', () => { chsSaveSet({ ctalk: cb.checked }); if (!cb.checked) G.ctx.textContent = ''; }); tg.append(cb, chsH('span', null, 'Coach talks'));
-    bub.append(chsH('b', 'chc-gn', chsEsc(inf.name) + ' <em>' + chsEloText(G.level) + '</em>'), G.ctx, tg); p.append(av, bub); G.cpanel = p; return p;
+    const bub = chsH('div', 'chc-gb'); G.ctx = chsH('div', 'chc-gt', ''); G.cfq = chsH('div', 'chc-fq', ''); const tg = chsH('label', 'chc-talk'), cb = chsH('input'); cb.type = 'checkbox'; cb.checked = chsSet().ctalk !== false;
+    cb.addEventListener('change', () => { chsSaveSet({ ctalk: cb.checked }); if (!cb.checked) { G.ctx.textContent = ''; G.cfq.textContent = ''; G.ctx.classList.remove('chc-fqq'); } }); tg.append(cb, chsH('span', null, 'Coach talks'));
+    bub.append(chsH('b', 'chc-gn', chsEsc(inf.name) + ' <em>' + chsEloText(G.level) + '</em>'), G.ctx, G.cfq, tg); p.append(av, bub); G.cpanel = p; return p;
   }
   /* ---- what the coach says during a game. Every move gets a line; a line stays up for at least a moment before the next one replaces it. */
   const CHC_HOLD = 1500;
@@ -15431,7 +15439,7 @@ const ChessCore = (function () {
   function chcShowNow(mood, line) {
     if (!G || !G.cav) return; G.cPend = null;
     chcSay(G.cav, mood);
-    if (line && chsSet().ctalk !== false) { G.ctx.textContent = line; G.cShownAt = performance.now(); FX.anim(G.ctx, [{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 160 }); }
+    if (line && chsSet().ctalk !== false) { G.ctx.textContent = line; const fql = coachFqLabel(G.coach, line); G.cfq.textContent = fql; G.ctx.classList.toggle('chc-fqq', !!fql); G.cShownAt = performance.now(); FX.anim(G.ctx, [{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 160 }); if (fql) FX.anim(G.cfq, [{ opacity: 0 }, { opacity: 1 }], { duration: 220 }); }
     clearTimeout(G.cT); if (!G.over) { const g0 = G; G.cT = setTimeout(() => { if (G === g0 && !G.over && !G.busy) chcSay(G.cav, 'idle'); }, 3200); }
   }
   const CHC_MOOD = { q_brilliant: 'wow', q_great: 'happy', q_best: 'happy', q_excellent: 'happy', q_good: 'happy', q_book: 'idle', q_inacc: 'think', q_mistake: 'oops', q_blunder: 'oops',
@@ -18018,23 +18026,48 @@ function faceVals(co, mood, px, anim, tick, still) {
   const COACH_MEM = {};
 
   /* ---------------------------------------------------------------- Fischer quotes (Bobby only, and only when the 'Fischer quotes' setting is on).
-     Word-for-word sayings of chess champion Bobby Fischer, each checked against several published quote collections. Everything else Bobby says is original. */
-  const COACH_FQ = {
-    c_first: ['Best by test.'],
-    s_start: ['Chess demands total concentration.', 'A strong memory, concentration, imagination, and a strong will.', 'I play honestly and I play to win. If I lose, I take my medicine.', 'The turning point in my career came with the realization that Black should play to win instead of just steering for equality.'],
-    q_best: ['All that matters on the chessboard is good moves.'], q_good: ['I don\'t believe in psychology. I believe in good moves.'], q_excellent: ['All that matters on the chessboard is good moves.'],
-    c_blunder: ['My opponents make good moves too. Sometimes I don\'t take these things into consideration.'],
-    c_free: ['Concentrate on material gains. Whatever your opponent gives you take, unless you see a good reason not to.'], c_capture: ['Concentrate on material gains. Whatever your opponent gives you take, unless you see a good reason not to.'],
-    u_fork: ['Tactics flow from a superior position.'], c_fork: ['Tactics flow from a superior position.'], s_ahead: ['Tactics flow from a superior position.'],
-    s_hot: ['I give 98 percent of my mental energy to chess. Others give only 2 percent.'], s_wait: ['Chess demands total concentration.'],
-    s_cold: ['You can only get good at chess if you love the game.'], endlost: ['You can only get good at chess if you love the game.'],
-    s_hint: ['If I win a tournament, I win it by myself. I do the playing. Nobody helps me.'], s_takeback: ['If I win a tournament, I win it by myself. I do the playing. Nobody helps me.'],
-    cwon: ['I like the moment when I break a man\'s ego.', 'There are tough players and nice guys, and I\'m a tough player.'], endwon: ['I like the moment when I break a man\'s ego.'],
-    clost: ['All I want to do, ever, is just play chess.', 'I play honestly and I play to win. If I lose, I take my medicine.'],
-    cdraw: ['I think it\'s almost definite that the game is a draw theoretically.'], enddraw: ['I think it\'s almost definite that the game is a draw theoretically.'],
-    s_endgame: ['Chess is life.'], s_repeat: ['I think it\'s almost definite that the game is a draw theoretically.']
+     Real sayings of chess champion Bobby Fischer, kept word for word as published; every one of them is shown with a label under it (coachFqLabel). Everything else Bobby says is original. */
+  const COACH_FQQ = {
+    best: 'Best by test.', conc: 'Chess demands total concentration.', memory: 'A strong memory, concentration, imagination, and a strong will.',
+    honest: 'I play honestly and I play to win. If I lose, I take my medicine.', turning: 'The turning point in my career came with the realization that Black should play to win instead of just steering for equality.',
+    goodmoves: 'All that matters on the chessboard is good moves.', psych: 'I don\'t believe in psychology. I believe in good moves.',
+    oppmake: 'My opponents make good moves too. Sometimes I don\'t take these things into consideration.', material: 'Concentrate on material gains. Whatever your opponent gives you take, unless you see a good reason not to.',
+    tactics: 'Tactics flow from a positionally superior game.', ninety8: 'I give 98 percent of my mental energy to chess. Others give only 2 percent.', love: 'You can only get good at chess if you love the game.',
+    byself: 'If I win a tournament, I win it by myself. I do the playing. Nobody helps me.', ego: 'I like the moment when I break a man\'s ego.', tough: 'There are tough players and nice guys, and I\'m a tough player.',
+    allwant: 'All I want to do, ever, is just play chess.', draw: 'I think it\'s almost definite that the game is a draw theoretically.', life: 'Chess is life.',
+    status: 'I add status to any tournament I attend.', prepare: 'I prepare myself well. I know what I can do before I go in. I\'m always confident.',
+    psychconf: 'Psychologically, you have to have confidence in yourself and this confidence should be based on fact.', bestplayer: 'I am the best player in the world, and I am here to prove it.',
+    squirm: 'I like to make them squirm.', sacrifices: 'It\'s just a matter of throwing in a few sacrifices, then checkmate!', fighting: 'You have to have the fighting spirit. You have to force moves and take chances.',
+    body: 'Your body has to be in top condition. Your chess deteriorates as your body does. You can\'t separate body from mind.', justyou: 'It\'s just you and your opponent at the board and you\'re trying to prove something.',
+    war: 'Chess is war over the board. The object is to crush the opponent\'s mind.', judgment: 'Chess is a matter of delicate judgment, knowing when to punch and how to duck.',
+    dontmention: 'Don\'t even mention losing to me. I can\'t stand to think of it.', lesson: 'That\'s what chess is all about. One day you give your opponent a lesson, the next day he gives you one.',
+    tragedy: 'If you don\'t win, it\'s not a great tragedy \u2013 the worst that happens is that you lose a game.', below: 'People have been playing against me below their strength for fifteen years.',
+    tooold: 'You are never too old to play chess!', moves13: 'I just made the moves I thought were best.', killed: 'Chess is being killed by draws.',
+    squares: 'To get squares you have to give up squares.', ourmind: 'Our mind is all we\'ve got. Not that it won\'t lead us astray sometimes, but we still have to analyze things out within ourselves.',
+    whitediff: 'White can always play differently, in which case he merely loses differently.', dull: 'Draws make for dull chess, wins make for fighting chess.', blitz: 'Blitz chess kills your ideas.',
+    computers: 'Someday computers will make us all obsolete.', alter: 'Chess and me, it\'s hard to take them apart. It\'s like my alter ego.', distrust: 'I think once you start distrusting your own mind you\'re finished.',
+    patzer: 'Patzer sees a check, gives a check.', hate1: 'No, no, no\u2026 No, I hate Chess very much.', hate2: 'I hate Chess, I hate Chess.',
+    hate3: 'I know what Chess is all about! It\'s all about memorization. It\'s all about pre-arrangement\u2026 Creativity is lower down on the list.'
   };
-  const COACH_FQ_P = 0.2;
+  const COACH_FQ = (() => {
+    const Q = COACH_FQQ, put = {
+      c_first: ['best', 'status'], s_start: ['conc', 'memory', 'honest', 'turning', 'prepare', 'bestplayer', 'computers'],
+      q_best: ['goodmoves', 'psychconf'], q_excellent: ['goodmoves', 'psychconf'], q_good: ['psych', 'moves13'], q_mistake: ['patzer'], q_blunder: ['patzer'],
+      c_blunder: ['oppmake', 'lesson'], c_free: ['material'], c_capture: ['material'], u_fork: ['tactics', 'sacrifices'], c_fork: ['tactics', 'sacrifices'], u_fast: ['blitz'],
+      s_ahead: ['tactics', 'squares', 'whitediff'], s_hot: ['ninety8', 'fighting'], s_cold: ['love', 'body'], s_wait: ['conc', 'justyou'],
+      endlost: ['love', 'tragedy', 'lesson'], s_hint: ['byself', 'tooold', 'ourmind'], s_takeback: ['byself', 'distrust'],
+      cwon: ['ego', 'tough', 'squirm', 'bestplayer', 'whitediff'], endwon: ['ego', 'moves13'], clost: ['allwant', 'honest', 'dontmention', 'lesson', 'tragedy', 'hate1', 'hate2'],
+      cdraw: ['draw', 'killed', 'dull', 'below', 'hate3'], enddraw: ['draw', 'killed', 'dull'], s_endgame: ['life', 'war', 'judgment', 'alter'], s_repeat: ['draw', 'dull', 'hate2', 'hate3'], s_fifty: ['draw', 'dull', 'killed']
+    }, out = {};
+    Object.keys(put).forEach(k => { out[k] = put[k].map(n => Q[n]); });
+    return out;
+  })();
+  /** Every real saying, so a line can be recognized when it is shown. */
+  const COACH_FQ_SET = (() => { const s = {}; Object.keys(COACH_FQQ).forEach(k => { s[COACH_FQQ[k]] = 1; }); return s; })();
+  const COACH_FQ_LABEL = 'Real saying of Bobby Fischer';
+  /** The label to show under a line: only for Bobby, and only when the line is one of the real sayings. */
+  function coachFqLabel(id, text) { return id === 7 && text && COACH_FQ_SET[text] === 1 ? COACH_FQ_LABEL : ''; }
+  const COACH_FQ_P = 0.25;
   /** A Fischer quote for a situation, or '' (Bobby only, only when the setting is on, and not too often). */
   function coachFq(id, key) {
     if (id !== 7) return '';
@@ -18706,8 +18739,12 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-24-b';
+  const BUILD = '2026-12-24-c';
   const CHANGELOG = [
+    { id: '2026-12-24-c', ts: '2026-12-24T04:00:00-05:00', title: 'Bobby: more real Fischer sayings, now labeled', items: [
+      'Bobby now has 48 real sayings of chess champion Bobby Fischer, up from 18, and he says one about 1 time in 4 on moments that have one.',
+      'Every real saying now shows a small label under it, Real saying of Bobby Fischer, so you can always tell it apart from his own lines.',
+      'The Fischer quotes switch in the chess settings still turns them off. Everything else Bobby says is original.' ] },
     { id: '2026-12-24-b', ts: '2026-12-24T11:00:00-05:00', title: 'Opening trainer: rare openings and saved progress', items: [
       'The Opening trainer now has 129 openings and 1616 lines. New for White: Grob, Polish (Sokolsky), Nimzo-Larsen, King Indian Attack, Hungarian, Van Geet, the Bird Opening, four English Opening sections, and a set of rare first moves such as a3, a4, d3, f3, h3 and h4.',
       'New for Black: From Gambit against the Bird, the Leningrad, Classical, Stonewall and Staunton Dutch, the Nimzowitsch Defense, Owen, St. George, Borg and other rare defenses, and the Old Indian with its sidelines.',
