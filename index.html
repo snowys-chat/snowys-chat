@@ -15856,7 +15856,7 @@ const ChessCore = (function () {
   /** kind: 'start' | 'think' | 'end' (result). */
   function chcGameSay(kind, arg) {
     if (!G || !G.cav) return;
-    if (kind === 'start') chcPut(chcMoodFor('s_start', ''), chcLine('s_start', {}));
+    if (kind === 'start') { try { coachFqNewGame(); } catch (e) {} chcPut(chcMoodFor('s_start', ''), chcLine('s_start', {})); }
     else if (kind === 'think') chcPut('think', null);
     else if (kind === 'end') { G.cOver = true; const key = arg === 'lost' ? 'cwon' : arg === 'won' ? 'clost' : 'cdraw'; chcShowNow(chcMoodFor(key, ''), chcLine(key, {})); }
   }
@@ -18451,14 +18451,17 @@ function faceVals(co, mood, px, anim, tick, still) {
   const COACH_FQ_LABEL = 'Real saying of Bobby Fischer';
   /** The label to show under a line: only for Bobby, and only when the line is one of the real sayings. */
   function coachFqLabel(id, text) { return id === 7 && text && COACH_FQ_SET[text] === 1 ? COACH_FQ_LABEL : ''; }
-  const COACH_FQ_P = 0.25;
-  /** A Fischer quote for a situation, or '' (Bobby only, only when the setting is on, and not too often). */
+  const COACH_FQ_P = 0.4;
+  /** Called when a new game starts: the sayings Bobby already used are forgotten, so each game starts fresh. */
+  function coachFqNewGame() { COACH_MEM.fq = []; COACH_MEM.fqJust = 0; }
+  /** A Fischer quote for a situation, or '' (Bobby only, only when the setting is on). Never the same saying twice in one game, and never two in a row. */
   function coachFq(id, key) {
     if (id !== 7) return '';
     try { if (typeof chsSet === 'function' && chsSet().fq === false) return ''; } catch (e) {}
+    if (COACH_MEM.fqJust) { COACH_MEM.fqJust = 0; return ''; }
     const pool = COACH_FQ[key]; if (!pool || !pool.length || Math.random() > COACH_FQ_P) return '';
     const mem = COACH_MEM.fq || (COACH_MEM.fq = []), cand = pool.filter(t => mem.indexOf(t) < 0); if (!cand.length) return '';
-    const t = cand[Math.floor(Math.random() * cand.length)]; mem.push(t); if (mem.length > 12) mem.shift(); return t;
+    const t = cand[Math.floor(Math.random() * cand.length)]; mem.push(t); COACH_MEM.fqJust = 1; return t;
   }
   const COACH_PIECE = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
   function coachLine(id, key, ctx, fb) {
