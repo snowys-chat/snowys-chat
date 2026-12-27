@@ -68,6 +68,7 @@
 <!-- NEWUI_PATCHED -->
 <!-- SETUP_PATCHED -->
 <!-- GROUPS_PATCHED -->
+<!-- MENTIONFIX_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -76,7 +77,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-26-c">
+  <meta name="build" content="2026-12-26-d">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -4658,6 +4659,8 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     html[data-ui="new"] .msg.mine:not(.first) .body { border-top-right-radius: 6px; }
     html[data-ui="new"] .msg.mine .body:has(> .gcard), html[data-ui="new"] .msg.mine .body:has(> .poll) { background: none; color: inherit; border-radius: 0; }
     html[data-ui="new"] .msg.mine .body a { color: inherit; text-decoration: underline; }
+    html[data-ui="new"] .msg.mine .body .mention, html[data-ui="new"] .msg.mine .body .mention.role { background: color-mix(in srgb, #000 24%, transparent); color: inherit; font-weight: 700; box-shadow: none; }
+    html[data-ui="new"] .msg.mine .body .mention.me, html[data-ui="new"] .msg.mine .body .mention.role.me { background: color-mix(in srgb, #000 34%, transparent); color: inherit; }
     html[data-ui="new"] .msg.mine .body code { background: color-mix(in srgb, #000 22%, transparent); color: inherit; }
     html[data-ui="new"] .msg.mine .body blockquote { color: inherit; border-left-color: currentColor; opacity: .88; }
     html[data-ui="new"] .msg.mine .body .edited { color: inherit; opacity: .75; }
@@ -4807,6 +4810,11 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     .pp-gp.on .ck { background: var(--accent); border-color: var(--accent); color: var(--onacc, #fff); }
     .pp-gtag { margin-left: 4px; padding: 2px 8px; border-radius: 99px; background: var(--bg2); color: var(--muted); font-size: 11px; font-weight: 700; }
     .pp-row.isg .pa { flex: none; }
+    .ppdd { display: inline-block; margin-left: 1px; }
+    .ppdd u { text-decoration: none; display: inline-block; font-size: 1.2em; line-height: 1; animation: ppDot 1.2s infinite; font-weight: 800; }
+    .ppdd u:nth-child(2) { animation-delay: .15s; }
+    .ppdd u:nth-child(3) { animation-delay: .3s; }
+    .pp-row .tx span .ppdd { display: inline-flex; gap: 0; margin: 0 0 0 1px; overflow: visible; font-size: inherit; color: inherit; }
 /*GROUPSCSS_END*/
   </style>
 </head>
@@ -19297,7 +19305,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     const tx = el('div', null, 'tx'); tx.append(el('b', f.name));
     const pv = el('span', null, f.unread && !f.mute ? 'un' : '');
     const ty = ppTypingFor(f.uid), dr = PP.chat === f.uid ? '' : ppDrafts.get(f.uid);
-    if (ty) pv.append(el('em', 'typing…', 'ty'));
+    if (ty) { const te = el('em', ppTypeLabel(f.uid, PP.C.tn ? PP.C.tn.split(',') : []) || 'typing', 'ty'); te.append(ppDots()); pv.append(te); }
     else if (dr) { pv.append(el('b', 'Draft: ', 'pp-dr'), el('em', dr.replace(/\s+/g, ' ').slice(0, 60))); }
     else if (f.last) {
       if (f.last.sys) pv.append(el('em', f.last.t));
@@ -19532,6 +19540,8 @@ function faceVals(co, mood, px, anim, tick, still) {
   }
 
   /* ---------- chat ---------- */
+  function ppTypeLabel(id, n) { return ppIsG(id) && n.length ? (n.length === 1 ? n[0] + ' is typing' : n.length === 2 ? n[0] + ' and ' + n[1] + ' are typing' : 'Several people are typing') : ''; }
+  function ppDots() { const d = el('span', null, 'ppdd'); d.append(el('u', '.'), el('u', '.'), el('u', '.')); return d; }
   function ppTypingFor(uid) { return !!(PP.C && PP.chat === uid && PP.C.ty); }
   function chatEmpty() {
     const c = peParts.chat; c.className = 'pp-chat none'; c.innerHTML = '';
@@ -19643,7 +19653,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     const ty = th.ty ? 1 : 0, tn = (th.tyn || []).join(',');
     if (ty !== C.ty || tn !== (C.tn || '')) {
       C.ty = ty; C.tn = tn; const t = $('#ppTyping');
-      if (t) { t.classList.toggle('on', !!ty); const tl = t.querySelector('.tn'); if (tl) { const n = th.tyn || []; tl.textContent = ppIsG(C.uid) && n.length ? (n.length === 1 ? n[0] + ' is typing' : n.length === 2 ? n[0] + ' and ' + n[1] + ' are typing' : 'Several people are typing') : ''; } }
+      if (t) { t.classList.toggle('on', !!ty); const tl = t.querySelector('.tn'); if (tl) { tl.textContent = ppTypeLabel(C.uid, th.tyn || []); if (tl.textContent) tl.append(ppDots()); } }
       if (ty && C.sticky) chatScroll(); inboxSoft();
     }
     if (incoming) heat(15000);
@@ -20942,8 +20952,11 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-26-c';
+  const BUILD = '2026-12-26-d';
   const CHANGELOG = [
+    { id: '2026-12-26-d', ts: '2026-12-27T00:10:00-05:00', title: 'Mentions fix', items: [
+      'Fixed: an @mention in your own message was invisible in the colored bubble. It now shows on a darker pill.',
+      'Fixed: the "is typing" words in group chats and the Messages list now have moving dots like the bubble.' ] },
     { id: '2026-12-26-c', ts: '2026-12-26T23:59:00-05:00', title: 'Group chats', items: [
       'You can now make group chats with up to 10 people. Open People, go to Messages, and press New group.',
       'Groups work like your DMs: pictures, replies, reactions, editing, typing, and Seen by. You only see messages from after you joined.',
