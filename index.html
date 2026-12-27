@@ -67,6 +67,7 @@
 <!-- BUILDA16_PATCHED -->
 <!-- NEWUI_PATCHED -->
 <!-- SETUP_PATCHED -->
+<!-- GROUPS_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -75,7 +76,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-26-b">
+  <meta name="build" content="2026-12-26-c">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -2531,8 +2532,8 @@
     .lbsm { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
     .lbrow2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .lbrow2 input[type=number], .lbnrow input, .lbpay input { background: var(--input); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 6px 8px; width: 90px; font: inherit; }
-    #lobby { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 22px 40px; position: relative; }
-    #lobby > * { max-width: 1120px; margin-left: auto; margin-right: auto; }
+    #lobby { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 40px; position: relative; }
+    #lobby > * { max-width: min(1480px, 100%); margin-left: auto; margin-right: auto; }
     .lbempty { color: var(--muted); padding: 22px 0; text-align: center; }
     .lbempty.sm { padding: 10px 0; text-align: left; font-size: 13px; }
     .lbsech { display: flex; align-items: center; gap: 12px; margin: 22px auto 12px; flex-wrap: wrap; }
@@ -2611,11 +2612,11 @@
     .lbplay { display: flex; flex-direction: column; gap: 12px; }
     .lbptop { display: flex; align-items: center; gap: 12px; }
     .lbptitle { font-weight: 700; font-size: 17px; } .lbptop small { color: var(--muted); }
-    #lobby > .lbplay { max-width: min(1640px, 100%); }
+    #lobby > .lbplay { max-width: min(1800px, 100%); }
     .lbstage { display: flex; justify-content: center; }
     .lbfit { flex: none; width: 100%; max-width: 100%; } .lbfit-in { margin: 0 auto; } .lbfit-in { width: min(100%, 760px); } .lbfit-in.wide { width: min(100%, 920px); } .lbfit-in .gcard { max-width: none !important; width: 100% !important; }
     .lbplay.lbfull { position: fixed; inset: 0; z-index: 90; background: var(--bg); padding: 12px 16px 16px; overflow: auto; max-width: none !important; margin: 0 !important; }
-    .lbplay.lbfull .lbplaycols { grid-template-columns: minmax(0, 1fr) 280px; }
+    .lbplay.lbfull .lbplaycols { grid-template-columns: minmax(0, 1fr) 250px; }
     .lbplay:fullscreen { background: var(--bg); padding: 12px 16px 16px; overflow: auto; }
     body.lbfullon { overflow: hidden; }
     html.mobile .lbfsb { display: none; }
@@ -2931,7 +2932,7 @@
     body.anim-off .th-tv *, body.anim-off .th-rps *, body.anim-off .th-gn *, body.anim-off .th-hm * { animation: none !important; transition: none !important; }
 
     /* ---- table chat beside the game */
-    .lbplaycols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; } .lbplaycols.single { grid-template-columns: minmax(0, 1fr); }
+    .lbplaycols { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px; align-items: start; } .lbplaycols.single { grid-template-columns: minmax(0, 1fr); }
     .lbtchat { display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; position: sticky; top: 8px; max-height: min(78vh, 720px); min-height: 280px; }
     .lbtch { display: flex; align-items: center; gap: 8px; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: var(--text); padding: 11px 14px; font: inherit; text-align: left; cursor: default; }
     .lbtch b { font-size: 13.5px; } .lbtcc { margin-left: auto; font-style: normal; color: var(--muted); display: none; transition: transform .15s; }
@@ -2943,10 +2944,10 @@
     .lbtcr { margin: 2px 0 0 34px; background: transparent; border: 0; color: var(--muted); font-size: 11px; cursor: pointer; padding: 0; opacity: 0; } .lbtcl .mini:hover .lbtcr { opacity: 1; } .lbtcr:hover { color: var(--text); text-decoration: underline; }
     .lbtcf { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--border); }
     .lbtcf textarea { flex: 1; resize: none; background: var(--input); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 8px 10px; font: inherit; font-size: 13.5px; min-width: 0; }
-    .lbplaycols.pool2 { grid-template-columns: minmax(0, 1fr) 340px; }
+    .lbplaycols.pool2 { grid-template-columns: minmax(0, 1fr) 290px; }
     .lbright { display: flex; flex-direction: column; gap: 14px; min-width: 0; position: sticky; top: 8px; align-self: start; max-height: calc(100vh - 24px); overflow: auto; scrollbar-width: thin; }
     .lbright .lbtchat { position: static; max-height: 380px; min-height: 240px; flex: none; }
-    .lbplay.lbfull .lbplaycols.pool2 { grid-template-columns: minmax(0, 1fr) 360px; } .lbplay.lbfull .lbright { max-height: calc(100vh - 84px); }
+    .lbplay.lbfull .lbplaycols.pool2 { grid-template-columns: minmax(0, 1fr) 300px; } .lbplay.lbfull .lbright { max-height: calc(100vh - 84px); }
     @media (max-width: 900px) {
       .lbplaycols, .lbplaycols.pool2 { grid-template-columns: minmax(0, 1fr); }
       .lbright { position: static; max-height: none; overflow: visible; }
@@ -3306,7 +3307,7 @@ html.nomotion .gpill { animation: none; }
     .chs-x { background: none; border: 0; color: var(--cdim); cursor: pointer; padding: 6px; border-radius: 8px; } .chs-x:hover { color: #ff9d99; background: rgba(255,255,255,.06); }
     .chs-orow { display: flex; gap: 8px; } .chs-orow input { flex: 1; min-width: 0; height: 42px; border-radius: 11px; border: 1px solid var(--cln); background: rgba(0,0,0,.28); color: #fff; padding: 0 12px; font: inherit; }
     /* the board */
-    .chs-play { display: grid; grid-template-columns: minmax(320px, min(calc(100vh - 150px), 720px)) minmax(300px, 420px); gap: 22px; justify-content: center; align-items: start; }
+    .chs-play { display: grid; grid-template-columns: minmax(320px, max(min(calc(100vh - 150px), 720px), min(calc(100vh - 205px), 960px))) minmax(300px, 420px); gap: 22px; justify-content: center; align-items: start; }
     .chs-pcol { min-width: 0; }
     .chs-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .chs-pbar { display: flex; align-items: center; gap: 12px; height: 54px; padding-left: 32px; }
@@ -4785,6 +4786,28 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     .sfnote { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
     #setupFlow .btn[disabled] { opacity: .45; cursor: not-allowed; }
 /*SETUPCSS_END*/
+/*GROUPSCSS_BEGIN*/
+    .pa.pga { border-radius: 0 !important; background: transparent !important; overflow: visible !important; }
+    .pga { position: relative; display: inline-block; flex: none; color: var(--muted); }
+    .pga .av { position: absolute; box-shadow: 0 0 0 2px var(--bg2) !important; }
+    .pa.pga .av, html .pp-row .pa.pga .av { border-radius: 50% !important; outline: none !important; border: 0 !important; clip-path: none !important; }
+    .pga > svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+    .pp-newg { margin-left: auto; }
+    .pp-gn { font-size: 12px; font-weight: 700; margin: 0 0 2px 4px; }
+    .pp-sys { align-self: center; max-width: 86%; margin: 10px 0 2px; text-align: center; }
+    .pp-sys span { display: inline-block; padding: 4px 12px; border-radius: 99px; background: var(--bg3); color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .pp-typing .tn { font-size: 12px; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+    .pp-typing .tn:empty { display: none; }
+    .pp-glist { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; margin-top: 2px; }
+    .pp-gp { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg2); color: var(--text); cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; text-align: left; }
+    .pp-gp:hover { border-color: var(--muted); }
+    .pp-gp.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--bg2)); }
+    .pp-gp .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pp-gp .ck { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border); display: grid; place-items: center; flex: none; }
+    .pp-gp.on .ck { background: var(--accent); border-color: var(--accent); color: var(--onacc, #fff); }
+    .pp-gtag { margin-left: 4px; padding: 2px 8px; border-radius: 99px; background: var(--bg2); color: var(--muted); font-size: 11px; font-weight: 700; }
+    .pp-row.isg .pa { flex: none; }
+/*GROUPSCSS_END*/
   </style>
 </head>
 <body>
@@ -10671,7 +10694,7 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     if (window.ResizeObserver) { let ht = 0; const ro = new ResizeObserver(() => { const h = fin.offsetHeight; if (h && Math.abs(h - ht) > 3) { ht = h; clearTimeout(lbFit.g); lbFit.g = setTimeout(() => lbFit(false), 80); } }); ro.observe(fin); LB.play.ro = ro; }   /* a game that builds itself after the first fit (the friend game) would otherwise be scaled for an empty card and run off the screen */
   }
   /* ---- make the game as big as the screen allows, and a fullscreen button ---- */
-  const FIT_MAX = 1.7;
+  const FIT_MAX = 2.1;
   function lbFit(force) {
     const p = LB.play; if (!p || !p.fit || !p.fit.isConnected) return;
     const fit = p.fit, fin = p.fin, st = p.stage;
@@ -19022,12 +19045,18 @@ function faceVals(co, mood, px, anim, tick, still) {
     slow: 'Slow down a little.', empty: 'Write something first.', not_found: 'No one has that username.', self: 'That is you.', sent: 'You already asked them.',
     friend: 'You are already friends.', limit: 'You have sent a lot of requests. Try again later.', full: 'That friends list is full.', too_big: 'That image is too big (5 MB max).',
     bad_type: 'Only PNG, JPG, GIF and WebP images work.', auth: 'Log in first.', failed2: 'That did not work. Try again.', bad: 'That message is not allowed.', too_many: 'Too many reactions on that message.',
-    gone: 'That message is gone.', not_friends: 'You are not friends with this person.'
+    gone: 'That message is gone.', not_friends: 'You are not friends with this person.',
+    bad_name: 'Give the group a name.', too_few: 'Pick at least 2 friends.', not_member: 'You are not in that group.', not_allowed: 'Only the creator can add people to this group.',
+    not_owner: 'Only the creator can do that.', their_limit: 'That person is in too many groups.', already: 'They are already in the group.'
   };
 
   /* ---------- who is who ---------- */
   function ppAllPeople() { const s = PP.snap; return s ? s.f.concat(s.pi, s.po, s.bl) : []; }
-  function ppInfo(uid) { const f = ppAllPeople().find(x => x.uid === uid); if (f) { PP.names[uid] = { uid: uid, name: f.name, username: f.username, color: f.color }; return f; } return PP.names[uid] || { uid: uid, name: 'Someone', username: '', color: '#5865f2' }; }
+  function ppGroups() { return (PP.snap && PP.snap.g) || []; }
+  function ppIsG(id) { return typeof id === 'string' && id.indexOf('g:') === 0; }
+  function ppGroup(id) { return ppGroups().find(x => x.id === id) || null; }
+  function ppRec(id) { return ppIsG(id) ? ppGroup(id) : ppFriend(id); }
+  function ppInfo(uid) { if (ppIsG(uid)) { const g = ppGroup(uid); return { uid: uid, name: g ? g.name : 'Group', username: '', color: '#5865f2', isG: 1 }; } const f = ppAllPeople().find(x => x.uid === uid); if (f) { PP.names[uid] = { uid: uid, name: f.name, username: f.username, color: f.color }; return f; } return PP.names[uid] || { uid: uid, name: 'Someone', username: '', color: '#5865f2' }; }
   function ppFriend(uid) { return PP.snap ? PP.snap.f.find(x => x.uid === uid) : null; }
   function ppLive(uid) { return PP.live[uid] || null; }
   function ppState(uid) { const l = ppLive(uid); if (!l) return 'off'; if (l.play) return 'play'; return l.on ? 'on' : 'off'; }
@@ -19106,7 +19135,7 @@ function faceVals(co, mood, px, anim, tick, still) {
   function peTab(t) { PP.tab = t; if (t !== 'messages') { peRoot.classList.remove('chatOpen'); } peRender(true); if (t === 'friends') { peLiveLoad(false); peActLoad(false); } }
   function peTabPills() {
     if (!peParts) return; const s = PP.snap, P = peParts;
-    const unreadMsgs = s ? s.f.reduce((a, f) => a + (f.mute ? 0 : f.unread), 0) : 0, reqs = s ? s.pi.length : 0;
+    const unreadMsgs = s ? s.f.concat(ppGroups()).reduce((a, f) => a + (f.mute ? 0 : f.unread), 0) : 0, reqs = s ? s.pi.length : 0;
     const set = (k, n) => { const p = P.tabBtns[k].querySelector('.pp-pill'); p.textContent = n > 99 ? '99+' : String(n); p.style.display = n ? '' : 'none'; p.classList.toggle('a', k === 'messages'); };
     set('messages', unreadMsgs); set('requests', reqs); set('friends', 0);
   }
@@ -19216,6 +19245,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     }).catch(() => { if (btn) btn.disabled = false; toast('Could not reach the server.'); });
   }
   function flagSet(uid, o) {
+    if (ppIsG(uid)) { const g = ppGroup(uid); if (g) { Object.keys(o).forEach(k => { g[k] = o[k]; }); peRender(true); } api('groupFlag', Object.assign({ id: uid }, o)).then(() => pollNow()).catch(() => {}); return; }
     const f = ppFriend(uid); if (f) { Object.keys(o).forEach(k => { f[k] = o[k]; }); peRender(true); }
     api('friendFlag', Object.assign({ uid: uid }, o)).then(() => pollNow()).catch(() => {});
   }
@@ -19223,11 +19253,11 @@ function faceVals(co, mood, px, anim, tick, still) {
   /* ---------- Messages tab: inbox ---------- */
   function inboxRows() {
     const s = PP.snap; if (!s) return [];
-    let rows = s.f.slice();
+    let rows = s.f.concat(ppGroups().map(g => Object.assign({}, g, { uid: g.id, isG: 1, username: '' })));
     const q = PP.q.trim().toLowerCase();
     if (q) rows = rows.filter(f => f.name.toLowerCase().indexOf(q) >= 0 || f.username.toLowerCase().indexOf(q) >= 0);
     if (PP.filter === 'unread') rows = rows.filter(f => f.unread > 0);
-    else if (PP.filter === 'play') rows = rows.filter(f => ppState(f.uid) === 'play');
+    else if (PP.filter === 'play') rows = rows.filter(f => !f.isG && ppState(f.uid) === 'play');
     return rows;
   }
   function peInbox() {
@@ -19237,11 +19267,12 @@ function faceVals(co, mood, px, anim, tick, still) {
     const sb = el('button', null, 'pp-search'); sb.type = 'button'; sb.append(ppIc('search'), el('span', PP.q ? PP.q : 'Search or jump to…'), el('span', 'Ctrl K', 'pp-kbd'));
     sb.addEventListener('click', () => paletteOpen());
     const chips = el('div', null, 'pp-chips');
-    const fr = s ? s.f : [];
+    const fr = s ? s.f.concat(ppGroups()) : [];
     [['all', 'All', 0], ['unread', 'Unread', fr.filter(f => f.unread > 0).length], ['play', 'Playing', fr.filter(f => ppState(f.uid) === 'play').length]].forEach(c => {
       const b = el('button', null, 'pp-f' + (PP.filter === c[0] ? ' on' : '')); b.type = 'button'; b.append(document.createTextNode(c[1]));
       if (c[2]) b.append(document.createTextNode(' '), el('small', String(c[2]))); b.addEventListener('click', () => { PP.filter = c[0]; peInbox(); }); chips.append(b);
     });
+    { const ng = ppBtn('New group', 'sm g pp-newg', 'plus', () => groupNewOpen()); ng.title = 'Start a chat with several friends'; chips.append(ng); }
     const list = el('div', null, 'pp-list');
     box.append(sb, chips, list);
     if (!s) { list.append(el('div', 'Loading…', 'pp-empty')); }
@@ -19262,21 +19293,22 @@ function faceVals(co, mood, px, anim, tick, still) {
     if (!PP.chat) chatEmpty();
   }
   function inboxRow(f) {
-    const st = ppState(f.uid), r = el('div', null, 'pp-row' + (PP.chat === f.uid ? ' on' : '')); r.dataset.uid = f.uid;
+    const st = f.isG ? '' : ppState(f.uid), r = el('div', null, 'pp-row' + (PP.chat === f.uid ? ' on' : '') + (f.isG ? ' isg' : '')); r.dataset.uid = f.uid;
     const tx = el('div', null, 'tx'); tx.append(el('b', f.name));
     const pv = el('span', null, f.unread && !f.mute ? 'un' : '');
     const ty = ppTypingFor(f.uid), dr = PP.chat === f.uid ? '' : ppDrafts.get(f.uid);
     if (ty) pv.append(el('em', 'typing…', 'ty'));
     else if (dr) { pv.append(el('b', 'Draft: ', 'pp-dr'), el('em', dr.replace(/\s+/g, ' ').slice(0, 60))); }
     else if (f.last) {
-      if (f.last.mine) { if (f.seen) { const c = ppIc('checks'); c.style.color = '#a3abff'; pv.append(c); } pv.append(el('em', 'You: ' + f.last.t)); }
-      else pv.append(el('em', f.last.t));
-    } else { const em = el('em', 'No messages yet. Say hi!'); pv.append(em); }
+      if (f.last.sys) pv.append(el('em', f.last.t));
+      else if (f.last.mine) { if (f.seen) { const c = ppIc('checks'); c.style.color = '#a3abff'; pv.append(c); } pv.append(el('em', 'You: ' + f.last.t)); }
+      else pv.append(el('em', (f.isG && f.last.by ? f.last.by + ': ' : '') + f.last.t));
+    } else { const em = el('em', f.isG ? 'No messages yet.' : 'No messages yet. Say hi!'); pv.append(em); }
     tx.append(pv);
     const rt = el('div', null, 'rt'); rt.append(el('span', f.last ? ppShort(f.last.time) : ''));
     if (f.unread && !f.mute) rt.append(el('span', f.unread > 99 ? '99+' : String(f.unread), 'pp-pill a'));
     else if (f.mute) rt.append(ppIc('belloff'));
-    r.append(ppAv(f, 44, st), tx, rt);
+    r.append(f.isG ? ppGAv(f, 44) : ppAv(f, 44, st), tx, rt);
     r.addEventListener('click', () => chatOpen(f.uid, true));
     r.addEventListener('contextmenu', ev => { ev.preventDefault(); friendMenu(f.uid, r, ev); });
     let t0 = 0, lp = null, x0 = 0, y0 = 0;
@@ -19286,6 +19318,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     return r;
   }
   function friendMenu(uid, anchor, ev) {
+    if (ppIsG(uid)) { groupMenu(uid, anchor, ev); return; }
     const f = ppFriend(uid); if (!f) return;
     closeMenu2();
     const m = el('div', null, 'pp-menu2');
@@ -19463,10 +19496,11 @@ function faceVals(co, mood, px, anim, tick, still) {
     if (d.snap) {
       const old = PP.snap; PP.snap = d.snap; PP.dv = d.dv;
       dmNotify(old, d.snap);
+      ppGroups().forEach(g => (g.mem || []).forEach(p => { PP.names[p.uid] = { uid: p.uid, name: p.name, username: p.username, color: p.color }; }));
       ppAllPeople().forEach(p => { PP.names[p.uid] = { uid: p.uid, name: p.name, username: p.username, color: p.color }; });
       ppBadge();
       if (document.body.classList.contains('peopleOn')) { peSoftRender(); if (PP.tab !== 'messages') peRender(); }
-      if (PP.chat && !ppFriend(PP.chat) && PP.C) PP.ghost = true;
+      if (PP.chat && PP.C && !ppRec(PP.chat)) { if (ppIsG(PP.chat)) { if (Date.now() > (PP.gGrace || 0)) groupGone(); } else PP.ghost = true; }
     } else if (d.dv) PP.dv = d.dv;
     if (d.th && PP.C && d.th.w === PP.chat) chatApply(d.th);
   }
@@ -19484,6 +19518,13 @@ function faceVals(co, mood, px, anim, tick, still) {
         }
       }
     });
+    (snap.g || []).forEach(g => {
+      const o = (old.g || []).find(x => x.id === g.id), prev = o ? o.unread : 0;
+      if (g.unread > prev && !g.mute) {
+        const here = viewing && PP.chat === g.id && !away;
+        if (!here) { ding = true; if (away) { unread++; if (!dnd) desktopNotify({ name: g.name + ' (group message)', text: 'Open the chat to read it.' }); } }
+      }
+    });
     const nr = snap.pi.filter(p => !old.pi.some(x => x.uid === p.uid));
     nr.forEach(p => { ding = true; if (!dnd) toast(p.name + ' wants to be your friend.'); if (away) { unread++; if (!dnd) desktopNotify({ name: 'Friend request', text: p.name + ' wants to be your friend.' }); } });
     if (ding && S.sound && !dnd) ping();
@@ -19494,8 +19535,8 @@ function faceVals(co, mood, px, anim, tick, still) {
   function ppTypingFor(uid) { return !!(PP.C && PP.chat === uid && PP.C.ty); }
   function chatEmpty() {
     const c = peParts.chat; c.className = 'pp-chat none'; c.innerHTML = '';
-    const has = PP.snap && PP.snap.f.length;
-    c.append(el('b', has ? 'Pick a chat' : 'Nobody to message yet'), document.createTextNode(has ? 'Choose a friend on the left to start talking.' : 'Add a friend and your chats will show up here.'));
+    const has = PP.snap && (PP.snap.f.length || ppGroups().length);
+    c.append(el('b', has ? 'Pick a chat' : 'Nobody to message yet'), document.createTextNode(has ? 'Choose a chat on the left to start talking.' : 'Add a friend and your chats will show up here.'));
   }
   function chatLeave() {
     try { chatSearchClose(); } catch (e) {}
@@ -19504,14 +19545,14 @@ function faceVals(co, mood, px, anim, tick, still) {
     if (peParts) { peRoot.classList.remove('chatOpen'); }
   }
   function chatOpen(uid, focus) {
-    if (!ppFriend(uid) && !(PP.snap === null)) { toast('You are not friends with this person.'); return; }
+    if (!ppRec(uid) && !(PP.snap === null)) { toast(ppIsG(uid) ? 'You are not in that group.' : 'You are not friends with this person.'); return; }
     peBuild(); if (PP.tab !== 'messages') { PP.tab = 'messages'; }
     document.body.classList.add('peopleOn');
     if (PP.chat === uid && PP.C) { peRoot.classList.add('chatOpen'); peRender(true); return; }
     chatLeave();
     PP.chat = uid; PP.ghost = false;
     const f = ppInfo(uid);
-    PP.C = { uid: uid, msgs: new Map(), since: 0, editSince: 0, ty: 0, seen: 0, seenId: 0, loaded: false, more: false, newFrom: 0, reply: null, stage: null, editing: null, readSent: 0, typing: 0, lastTypeSend: 0, pend: [], unreadAtOpen: (ppFriend(uid) || {}).unread || 0, sticky: true, tmp: -1 };
+    PP.C = { uid: uid, msgs: new Map(), since: 0, editSince: 0, ty: 0, seen: 0, seenId: 0, loaded: false, more: false, newFrom: 0, reply: null, stage: null, editing: null, readSent: 0, typing: 0, lastTypeSend: 0, pend: [], unreadAtOpen: (ppRec(uid) || {}).unread || 0, sticky: true, tmp: -1 };
     peRoot.classList.add('chatOpen'); peRender(true);
     chatShell(); chatHeader();
     const C = PP.C;
@@ -19521,7 +19562,7 @@ function faceVals(co, mood, px, anim, tick, still) {
       C.loaded = true; C.more = !!r.more;
       r.msgs.forEach(m => C.msgs.set(m.id, m));
       const ids = r.msgs.map(m => m.id); C.since = ids.length ? Math.max.apply(null, ids) : 0; C.editSince = r.msgs.reduce((a, m) => Math.max(a, m.edited || 0), 0);
-      if (C.unreadAtOpen) { const un = r.msgs.filter(m => m.from !== me.uid); C.newFrom = un.length >= C.unreadAtOpen ? un[un.length - C.unreadAtOpen].id : 0; }
+      if (C.unreadAtOpen) { const un = r.msgs.filter(m => m.from !== me.uid && m.from !== '_sys'); C.newFrom = un.length >= C.unreadAtOpen ? un[un.length - C.unreadAtOpen].id : 0; }
       chatApply(r.th, true); chatDraw(true); chatMarkRead(); heat(15000);
       if (focus && !('ontouchstart' in window)) { const t = peParts.chat.querySelector('textarea'); if (t) t.focus(); }
     }).catch(() => { if (PP.C === C) toast('Could not reach the server.'); });
@@ -19530,7 +19571,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     const c = peParts.chat; c.className = 'pp-chat'; c.innerHTML = '';
     const th = el('div', null, 'pp-th'); th.id = 'ppTh';
     const msgs = el('div', null, 'pp-msgs'); msgs.id = 'ppMsgs';
-    const typ = el('div', null, 'pp-typing'); typ.id = 'ppTyping'; typ.append(el('i'), el('i'), el('i'));
+    const typ = el('div', null, 'pp-typing'); typ.id = 'ppTyping'; typ.append(el('i'), el('i'), el('i'), el('span', '', 'tn'));
     const jump = ppBtn('New messages', 'p sm', 'down', () => { chatScroll(true); jump.classList.remove('on'); }); jump.classList.add('pp-jump'); jump.id = 'ppJump';
     const rep = el('div', null, 'pp-repstrip'); rep.id = 'ppRep';
     const stage = el('div', null, 'pp-stage'); stage.id = 'ppStage';
@@ -19562,6 +19603,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     msgs.addEventListener('click', e => { const im = e.target.closest && e.target.closest('.pp-b.img img'); if (im) { const lb = $('#lightbox'); const lbi = lb && lb.querySelector('img'); if (lbi) { lbi.src = im.src; lb.classList.add('on'); } } });
   }
   function chatHeader() {
+    if (ppIsG(PP.chat)) { chatHeaderG(); return; }
     const th = $('#ppTh'); if (!th || !PP.chat) return; const f = ppInfo(PP.chat), l = ppLive(PP.chat), st = ppState(PP.chat);
     th.innerHTML = '';
     const back = ppBtn('', 'ic g back', 'back', () => { chatLeave(); peRender(true); }); back.title = 'Back';
@@ -19582,7 +19624,8 @@ function faceVals(co, mood, px, anim, tick, still) {
   function inboxSoft() { if (!peParts || PP.tab !== 'messages') return; peInbox(); }
   function chatApply(th, silent) {
     const C = PP.C; if (!C || !th) return;
-    if (th.gone) { if (!PP.ghost) { PP.ghost = true; } return; }
+    if (th.gone) { if (ppIsG(C.uid)) { groupGone(); return; } if (!PP.ghost) { PP.ghost = true; } return; }
+    if (th.px) Object.keys(th.px).forEach(u => { if (!PP.names[u]) PP.names[u] = { uid: u, name: th.px[u].name, username: '', color: th.px[u].color }; });
     let changed = false, incoming = 0;
     (th.msgs || []).forEach(m => {
       if (C.msgs.has(m.id)) { return; }
@@ -19596,7 +19639,13 @@ function faceVals(co, mood, px, anim, tick, still) {
     C.msgs.forEach((m, id) => { if (st[id] !== undefined && JSON.stringify(st[id]) !== JSON.stringify(m.reactions)) { if (!(m._lt && Date.now() - m._lt < 3000)) { m.reactions = st[id]; changed = true; } } });
     // deleted (older than 30 days) messages simply vanish when the server no longer sends them; ignore
     if ((th.seen || 0) !== C.seen || (th.seenId || 0) !== C.seenId) { C.seen = th.seen || 0; C.seenId = th.seenId || 0; changed = true; }
-    const ty = th.ty ? 1 : 0; if (ty !== C.ty) { C.ty = ty; const t = $('#ppTyping'); if (t) t.classList.toggle('on', !!ty); if (ty && C.sticky) chatScroll(); inboxSoft(); }
+    { const sb = (th.sb || []).join(','); if (sb !== (C.sbk || '')) { C.sbk = sb; C.sb = th.sb || []; changed = true; } }
+    const ty = th.ty ? 1 : 0, tn = (th.tyn || []).join(',');
+    if (ty !== C.ty || tn !== (C.tn || '')) {
+      C.ty = ty; C.tn = tn; const t = $('#ppTyping');
+      if (t) { t.classList.toggle('on', !!ty); const tl = t.querySelector('.tn'); if (tl) { const n = th.tyn || []; tl.textContent = ppIsG(C.uid) && n.length ? (n.length === 1 ? n[0] + ' is typing' : n.length === 2 ? n[0] + ' and ' + n[1] + ' are typing' : 'Several people are typing') : ''; } }
+      if (ty && C.sticky) chatScroll(); inboxSoft();
+    }
     if (incoming) heat(15000);
     if (changed && C.loaded && !silent) { chatDraw(false, incoming); }
     if (incoming && !document.hidden) chatMarkRead();
@@ -19605,9 +19654,9 @@ function faceVals(co, mood, px, anim, tick, still) {
     const C = PP.C; if (!C || !C.loaded) return; clearTimeout(C.readT);
     C.readT = setTimeout(() => {
       if (PP.C !== C || document.hidden) return;
-      const theirs = Array.from(C.msgs.values()).filter(m => m.from !== me.uid && m.id > 0); if (!theirs.length) return;
+      const theirs = Array.from(C.msgs.values()).filter(m => m.from !== me.uid && m.from !== '_sys' && m.id > 0); if (!theirs.length) return;
       const top = Math.max.apply(null, theirs.map(m => m.id)); if (top <= C.readSent) return;
-      const f = ppFriend(C.uid); if (!f || !f.unread && C.readSent) { }
+      const f = ppRec(C.uid);
       C.readSent = top; if (f && f.unread) { f.unread = 0; ppBadge(); peSoftRender(); }
       api('dmRead', { with: C.uid, upTo: top }).then(() => pollNow()).catch(() => { C.readSent = 0; });
     }, 350);
@@ -19630,7 +19679,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     frag.append(el('div', null, 'sp'));
     if (C.more) { const b = ppBtn('Load earlier messages', 'sm g pp-more', '', btn => chatMore(btn)); frag.append(b); }
     const f = ppInfo(C.uid);
-    const priv = el('div', null, 'pp-privacy'); priv.append(ppIc('lock'), el('span', 'Only you and ' + f.name + ' can see this chat. Messages are deleted after 30 days.')); frag.append(priv);
+    const priv = el('div', null, 'pp-privacy'); priv.append(ppIc('lock'), el('span', (ppIsG(PP.chat) ? 'Only the people in ' + f.name + ' can see this chat.' : 'Only you and ' + f.name + ' can see this chat.') + ' Messages are deleted after 30 days.')); frag.append(priv);
     const list = allMsgs(); let lastDay = '', prev = null, newShown = false;
     const grp = (a, b) => a.from === b.from && b.time - a.time < 5 * 60000 && dayKey(a.time) === dayKey(b.time) && !(a.reactions && Object.keys(a.reactions).length) && !(C.newFrom && b.id === C.newFrom && !newShown0);
     let newShown0 = false;
@@ -19661,7 +19710,9 @@ function faceVals(co, mood, px, anim, tick, still) {
   }
   function msgNode(m, cont, last) {
     const C = PP.C, mine = m.from === me.uid, pend = m.state === 'sending', fail = m.state === 'failed';
+    if (m.from === '_sys') { const sy = el('div', null, 'pp-sys'); sy.dataset.id = m.id; sy.append(el('span', m.text)); return sy; }
     const w = el('div', null, 'pp-m ' + (mine ? 'me' : 'them') + (cont ? ' cont' : '') + (pend ? ' pend' : '') + (fail ? ' fail' : '')); w.dataset.id = m.id;
+    if (ppIsG(C.uid) && !mine && !cont) { const gi = ppInfo(m.from), gl = el('div', gi.name, 'pp-gn'); gl.style.color = gi.color; w.append(gl); }
     const img = (String(m.text).match(DM_IMG) || [])[0], cap = img ? String(m.text).replace(img, '').trim() : '';
     const b = el('div', null, 'pp-b' + (img ? ' img' : ''));
     if (m.replyTo) {
@@ -19683,7 +19734,7 @@ function faceVals(co, mood, px, anim, tick, still) {
       const seenHere = mine && C.seen && C.seenId === m.id;
       if (last || seenHere) {
         const t = el('div', null, 'pp-tm' + (seenHere ? ' seen' : ''));
-        if (seenHere) { t.append(ppIc('checks'), document.createTextNode('Seen ' + (C.seen > 1 ? fmtTime(C.seen) : ''))); }
+        if (seenHere) { t.append(ppIc('checks'), document.createTextNode(ppIsG(C.uid) ? 'Seen by ' + ppSeenNames(C) : 'Seen ' + (C.seen > 1 ? fmtTime(C.seen) : ''))); }
         else t.append(document.createTextNode(fmtTime(m.time)));
         w.append(t);
       }
@@ -20043,10 +20094,10 @@ function faceVals(co, mood, px, anim, tick, still) {
     api('savedAdd', payload).then(r => { if (r && r.ok) toast(r.dup ? 'Already in your saved messages.' : 'Saved. Find it under Saved in the sidebar.'); else toast(savedErr(r)); }).catch(() => toast('Could not reach the server.'));
   }
   function savedAddCh(m) { savedSend({ kind: 'ch', ref: channel + ':' + m.id, text: String(m.text).slice(0, 1000), name: m.name, time: m.time, where: '#' + channelName(channel) }); }
-  function savedAddDm(m) { const f = ppInfo(PP.chat), who = m.from === me.uid ? 'You' : f.name; savedSend({ kind: 'dm', ref: PP.chat + ':' + m.id, text: String(m.text).slice(0, 1000), name: who, time: m.time, where: 'Chat with ' + f.name }); }
+  function savedAddDm(m) { const f = ppInfo(PP.chat), who = m.from === me.uid ? 'You' : ppInfo(m.from).name; savedSend({ kind: 'dm', ref: PP.chat + ':' + m.id, text: String(m.text).slice(0, 1000), name: who, time: m.time, where: (ppIsG(PP.chat) ? 'Group ' : 'Chat with ') + f.name }); }
   function savedGo(o, close) {
     const i = o.ref.lastIndexOf(':'), a = o.ref.slice(0, i), id = Number(o.ref.slice(i + 1));
-    if (o.kind === 'dm') { const f = PP.snap && ppFriend(a); if (!f) { toast('You are not friends with them anymore.'); return; } close(); peopleOpen('messages', a); return; }
+    if (o.kind === 'dm') { const f = PP.snap && ppRec(a); if (!f) { toast(ppIsG(a) ? 'You are not in that group anymore.' : 'You are not friends with them anymore.'); return; } close(); peopleOpen('messages', a); return; }
     if (!channels.some(c => c.id === a)) { toast('That channel does not exist anymore.'); return; }
     close(); switchChannel(a, id);
   }
@@ -20283,6 +20334,170 @@ function faceVals(co, mood, px, anim, tick, still) {
     drawColors(); sync();
   }
 /*SETUPJS_END*/
+/*GROUPSJS_BEGIN*/
+  /* ========================================================================== group chats */
+  const GR_MAX = 10;
+  function gErr(r) {
+    const M = { limit: 'You are in too many groups.', full: 'The group is full (' + GR_MAX + ' people).', too_many: 'A group can have up to ' + (GR_MAX - 1) + ' friends plus you.', slow: 'Slow down a little.' };
+    return (r && (M[r.error] || ppErr[r.error])) || ppErr.failed2;
+  }
+  /* a round badge with up to four member avatars */
+  function ppGAv(g, size) {
+    const w = el('span', null, 'pa pga'); w.style.width = w.style.height = size + 'px';
+    const m = (g.mem || []).slice(0, 4);
+    if (m.length < 2) { w.append(ppIc('users', Math.round(size * 0.5))); return w; }
+    const s = Math.round(size * (m.length > 2 ? 0.56 : 0.62)), far = size - s;
+    const spots = m.length === 2 ? [[0, 0], [far, far]] : [[0, 0], [far, far], [far, 0], [0, far]];
+    m.forEach((p, i) => { const a = avatarEl({ uid: p.uid, name: p.name, color: p.color }, s); a.style.left = spots[i][0] + 'px'; a.style.top = spots[i][1] + 'px'; w.append(a); });
+    return w;
+  }
+  function ppSeenNames(C) {
+    const g = ppGroup(C.uid), sb = C.sb || [], total = g ? g.mem.length - 1 : 0;
+    if (total && sb.length >= total) return 'everyone';
+    const n = sb.map(u => ppInfo(u).name);
+    return n.length > 3 ? n.slice(0, 3).join(', ') + ' +' + (n.length - 3) : n.join(', ');
+  }
+  function groupMerge(g) {
+    if (!g || !PP.snap) return;
+    PP.snap.g = PP.snap.g || []; const i = PP.snap.g.findIndex(x => x.id === g.id);
+    if (i >= 0) { g.unread = PP.snap.g[i].unread; g.last = g.last || PP.snap.g[i].last; PP.snap.g[i] = g; } else PP.snap.g.push(g);
+    PP.gGrace = Date.now() + 8000;
+    (g.mem || []).forEach(p => { PP.names[p.uid] = { uid: p.uid, name: p.name, username: p.username, color: p.color }; });
+  }
+  function groupDrop(id) {
+    if (PP.snap && PP.snap.g) PP.snap.g = PP.snap.g.filter(x => x.id !== id);
+    if (PP.chat === id) chatLeave();
+    if (peParts) peRender(true);
+    pollNow();
+  }
+  function groupGone() {
+    if (!PP.C || !ppIsG(PP.chat)) return;
+    toast('You are no longer in that group.'); chatLeave(); if (peParts) peRender(true); pollNow();
+  }
+  function chatHeaderG() {
+    const th = $('#ppTh'); if (!th || !PP.chat) return; const g = ppGroup(PP.chat);
+    th.innerHTML = '';
+    const back = ppBtn('', 'ic g back', 'back', () => { chatLeave(); peRender(true); }); back.title = 'Back';
+    const t = el('div', null, 't'); t.append(el('h3', g ? g.name : 'Group'), el('div', g ? g.mem.length + ' people' : '', 's'));
+    t.addEventListener('click', () => groupInfoOpen(PP.chat));
+    th.append(back, ppGAv(g || { mem: [] }, 44), t);
+    const info = ppBtn('', 'ic sm g', 'users', () => groupInfoOpen(PP.chat)); info.title = 'Members and settings';
+    const sch = ppBtn('', 'ic sm g', 'search', () => chatSearchToggle()); sch.title = 'Search this chat';
+    const more = ppBtn('', 'ic sm g', 'more', b => groupMenu(PP.chat, b, null)); more.title = 'More';
+    th.append(info, sch, more);
+    const ta = peParts.chat.querySelector('textarea'); if (ta) ta.placeholder = 'Message ' + (g ? g.name : 'the group');
+  }
+  function groupMenu(id, anchor, ev) {
+    const g = ppGroup(id); if (!g) return;
+    closeMenu2();
+    const m = el('div', null, 'pp-menu2');
+    const item = (label, icon, fn, cls) => { const b = el('button', null, cls || ''); b.type = 'button'; b.append(ppIc(icon), document.createTextNode(label)); b.addEventListener('click', () => { closeMenu2(); fn(); }); m.append(b); };
+    item('Members and settings', 'users', () => groupInfoOpen(id));
+    item(g.pin ? 'Unpin from top' : 'Pin to top', 'pin', () => flagSet(id, { pin: g.pin ? 0 : 1 }));
+    item(g.mute ? 'Unmute messages' : 'Mute messages', g.mute ? 'bell' : 'belloff', () => flagSet(id, { mute: g.mute ? 0 : 1 }));
+    m.append(el('hr'));
+    item('Leave group', 'userx', () => groupLeaveAsk(id), 'r');
+    document.body.append(m); menu2El = m;
+    const r = anchor.getBoundingClientRect(), mw = 230, mh = m.offsetHeight;
+    let x = ev ? ev.clientX : r.right - mw, y = ev ? ev.clientY : r.bottom + 4;
+    if (innerWidth <= 760) { x = (innerWidth - mw) / 2; y = Math.min(r.bottom, innerHeight - mh - 12); }
+    m.style.left = Math.max(8, Math.min(x, innerWidth - mw - 8)) + 'px'; m.style.top = Math.max(8, Math.min(y, innerHeight - mh - 8)) + 'px';
+  }
+  function groupLeaveAsk(id) {
+    const g = ppGroup(id); if (!g) return;
+    confirmBox('Leave ' + g.name + '?', 'You will stop getting its messages and cannot read it again unless someone adds you back.' + (g.owner === me.uid ? ' The member who has been here longest becomes the creator.' : ''), 'Leave', () => {
+      api('groupLeave', { id: id }).then(r => { if (r && r.ok) { groupDrop(id); toast('You left the group.'); } else toast(gErr(r)); }).catch(() => toast('Could not reach the server.'));
+    });
+  }
+  function groupDeleteAsk(id, after) {
+    const g = ppGroup(id); if (!g) return;
+    confirmBox('Delete ' + g.name + '?', 'This deletes the group and all of its messages for everyone. It cannot be undone.', 'Delete', () => {
+      api('groupDelete', { id: id }).then(r => { if (r && r.ok) { if (after) after(); groupDrop(id); toast('Group deleted.'); } else toast(gErr(r)); }).catch(() => toast('Could not reach the server.'));
+    });
+  }
+
+  /* make a group */
+  function groupNewOpen() {
+    const fr = (PP.snap ? PP.snap.f : []).slice().sort((a, b) => a.name.localeCompare(b.name));
+    if (fr.length < 2) { toast('You need at least 2 friends to start a group.'); return; }
+    ppModal((m, close) => {
+      m.append(el('h2', 'New group'), el('p', 'Pick 2 to ' + (GR_MAX - 1) + ' friends. You can add or remove people later.', 'd'));
+      m.append(el('div', 'Group name', 'pp-lbl'));
+      const nm = el('input', null, 'pp-in'); nm.maxLength = 40; nm.placeholder = 'For example: Weekend crew'; nm.autocomplete = 'off'; m.append(nm);
+      m.append(el('div', 'Friends', 'pp-lbl'));
+      let flt = null; if (fr.length > 8) { flt = el('input', null, 'pp-in'); flt.placeholder = 'Search friends'; flt.style.marginBottom = '8px'; flt.autocomplete = 'off'; m.append(flt); }
+      const list = el('div', null, 'pp-glist'); m.append(list);
+      const sel = new Set(), cnt = el('div', null, 'pp-note'); cnt.style.marginTop = '8px'; m.append(cnt);
+      const foot = el('div', null, 'pp-foot'); const go = ppBtn('Create group', 'p', '', b => create(b)); go.disabled = true;
+      foot.append(ppBtn('Cancel', '', '', close), go); m.append(foot);
+      const sync = () => { cnt.textContent = sel.size + ' selected (2 to ' + (GR_MAX - 1) + ')'; go.disabled = !(nm.value.trim() && sel.size >= 2 && sel.size <= GR_MAX - 1); };
+      const draw = () => {
+        list.innerHTML = ''; const q = flt ? flt.value.trim().toLowerCase() : '';
+        fr.filter(f => !q || f.name.toLowerCase().indexOf(q) >= 0 || f.username.toLowerCase().indexOf(q) >= 0).forEach(f => {
+          const b = el('button', null, 'pp-gp' + (sel.has(f.uid) ? ' on' : '')); b.type = 'button';
+          const ck = el('span', null, 'ck'); if (sel.has(f.uid)) ck.append(ppIc('check', 13));
+          b.append(avatarEl(f, 30), el('span', f.name, 'n'), ck);
+          b.addEventListener('click', () => { if (sel.has(f.uid)) sel.delete(f.uid); else if (sel.size < GR_MAX - 1) sel.add(f.uid); else { toast('A group can have up to ' + GR_MAX + ' people.'); return; } draw(); sync(); });
+          list.append(b);
+        });
+        if (!list.children.length) list.append(el('div', 'No friends match.', 'pp-note'));
+      };
+      const create = b => {
+        b.disabled = true;
+        api('groupCreate', { name: nm.value.trim(), uids: Array.from(sel) }).then(r => {
+          if (r && r.ok && r.group) { groupMerge(r.group); close(); toast('Group created.'); chatOpen(r.group.id, true); pollNow(); }
+          else { b.disabled = false; toast(gErr(r)); }
+        }).catch(() => { b.disabled = false; toast('Could not reach the server.'); });
+      };
+      nm.addEventListener('input', sync); if (flt) flt.addEventListener('input', draw);
+      draw(); sync(); setTimeout(() => nm.focus(), 30);
+    }, { w: 440 });
+  }
+
+  /* members and settings */
+  function groupInfoOpen(id) {
+    if (!ppGroup(id)) return;
+    ppModal((m, close) => {
+      const act = (call, ok, after) => call.then(r => { if (r && r.ok) { if (r.group) groupMerge(r.group); if (ok) toast(ok); draw(); if (PP.chat === id) chatHeader(); peRender(true); pollNow(); if (after) after(r); } else toast(gErr(r)); }).catch(() => toast('Could not reach the server.'));
+      const draw = () => {
+        const g = ppGroup(id); if (!g) { close(); return; }
+        const mine = g.owner === me.uid, full = g.mem.length >= GR_MAX;
+        m.innerHTML = '';
+        const hd = el('div'); hd.style.cssText = 'display:flex;align-items:center;gap:12px'; hd.append(ppGAv(g, 52));
+        const ht = el('div'); ht.style.minWidth = '0'; ht.append(el('h2', g.name), el('p', g.mem.length + ' of ' + GR_MAX + ' people', 'd')); hd.append(ht); m.append(hd);
+        if (mine) { const rn = ppBtn('Rename group', 'sm', 'edit', () => askText('Rename group', 'Everyone in the group sees the new name.', g.name, v => { v = v.trim(); if (v && v !== g.name) act(api('groupRename', { id: id, name: v }), 'Group renamed.'); })); rn.style.marginTop = '10px'; m.append(rn); }
+        m.append(el('div', 'People', 'pp-lbl'));
+        g.mem.slice().sort((a, b) => (b.uid === g.owner) - (a.uid === g.owner) || (b.uid === me.uid) - (a.uid === me.uid)).forEach(p => {
+          const r = el('div', null, 'pp-oth'); const isMe = p.uid === me.uid;
+          r.append(avatarEl(p, 28), el('span', p.name + (isMe ? ' (you)' : ''), 'n'));
+          if (p.uid === g.owner) r.append(el('small', 'Creator', 'pp-gtag'));
+          else if (mine) r.append(ppBtn('Remove', 'sm r', '', () => confirmBox('Remove ' + p.name + ' from the group?', 'They will no longer see this group or its messages.', 'Remove', () => act(api('groupRemove', { id: id, uid: p.uid }), p.name + ' was removed.'))));
+          m.append(r);
+        });
+        if (mine || g.open) {
+          const have = {}; g.mem.forEach(p => { have[p.uid] = 1; });
+          const can = (PP.snap ? PP.snap.f : []).filter(f => !have[f.uid]).sort((a, b) => a.name.localeCompare(b.name));
+          m.append(el('div', 'Add people', 'pp-lbl'));
+          if (full) m.append(el('div', 'The group is full.', 'pp-note'));
+          else if (!can.length) m.append(el('div', 'All your friends are already in this group.', 'pp-note'));
+          else can.slice(0, 30).forEach(f => { const r = el('div', null, 'pp-oth'); r.append(avatarEl(f, 28), el('span', f.name, 'n'), ppBtn('Add', 'sm', 'plus', b => { b.disabled = true; act(api('groupAdd', { id: id, uids: [f.uid] }), f.name + ' was added.'); })); m.append(r); });
+        }
+        if (mine) {
+          const sw = el('div', null, 'pp-sw'); sw.style.marginTop = '12px'; const tx = el('div'); tx.append(document.createTextNode('Let members add people'), el('small', 'Off: only you can add people. On: anyone here can add their own friends.'));
+          const tg = el('button', null, 'pp-tg' + (g.open ? ' on' : '')); tg.type = 'button'; tg.setAttribute('role', 'switch'); tg.setAttribute('aria-checked', g.open ? 'true' : 'false');
+          tg.addEventListener('click', () => { tg.disabled = true; act(api('groupOpen', { id: id, open: g.open ? 0 : 1 })); });
+          sw.append(tx, tg); m.append(sw);
+        }
+        const ft = el('div', null, 'pp-foot'); ft.style.flexWrap = 'wrap';
+        ft.append(ppBtn(g.mute ? 'Unmute' : 'Mute', '', g.mute ? 'bell' : 'belloff', () => { flagSet(id, { mute: g.mute ? 0 : 1 }); setTimeout(draw, 30); }));
+        ft.append(ppBtn('Leave group', 'r', 'userx', () => { close(); groupLeaveAsk(id); }));
+        if (mine) ft.append(ppBtn('Delete group', 'r', 'trash', () => { close(); groupDeleteAsk(id); }));
+        ft.append(ppBtn('Done', 'p', '', close)); m.append(ft);
+      };
+      draw();
+    }, { w: 440 });
+  }
+/*GROUPSJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -20727,8 +20942,13 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-26-b';
+  const BUILD = '2026-12-26-c';
   const CHANGELOG = [
+    { id: '2026-12-26-c', ts: '2026-12-26T23:59:00-05:00', title: 'Group chats', items: [
+      'You can now make group chats with up to 10 people. Open People, go to Messages, and press New group.',
+      'Groups work like your DMs: pictures, replies, reactions, editing, typing, and Seen by. You only see messages from after you joined.',
+      'The creator can rename the group, add or remove people, turn on Let members add people, and delete the group. Anyone can leave any time.',
+      'Games are bigger: the game screens and the chess board use more of your screen, and the chess lobby is wider on large windows.' ] },
     { id: '2026-12-26-b', ts: '2026-12-26T23:00:00-05:00', title: 'Pick your look', items: [
       'The first time you open the site after this update, you choose a design (New or Classic) and a color. You can change both any time in Settings, under Appearance.',
       'Three new background colors: Lounge (warm brown), Graphite and Berry. All the older colors are still there.',
