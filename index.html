@@ -66,6 +66,7 @@
 <!-- DMUI_PATCHED -->
 <!-- BUILDA16_PATCHED -->
 <!-- NEWUI_PATCHED -->
+<!-- SETUP_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -74,7 +75,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-26-a">
+  <meta name="build" content="2026-12-26-b">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -4555,6 +4556,13 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     #settings .qhide { display: none !important; }
 /*QOL2CSS_END*/
 /*NEWUICSS_BEGIN*/
+    /* extra background colors (work in both designs) */
+    html[data-bg="lounge"][data-theme="dark"] { --bg: #2b231d; --bg2: #241d18; --bg3: #1b1511; --hover: #33291f; --input: #3a3027; --border: #3d322a; }
+    html[data-bg="lounge"][data-theme="light"] { --bg: #fffaf5; --bg2: #f6ede4; --bg3: #ead9c8; --hover: #f2e6da; --input: #efe2d4; --border: #e5d3c0; }
+    html[data-bg="graphite"][data-theme="dark"] { --bg: #26272a; --bg2: #1f2022; --bg3: #161718; --hover: #2e2f33; --input: #34353a; --border: #121213; }
+    html[data-bg="graphite"][data-theme="light"] { --bg: #fafafa; --bg2: #f1f1f2; --bg3: #e1e2e4; --hover: #eceded; --input: #e9e9eb; --border: #dcdde0; }
+    html[data-bg="berry"][data-theme="dark"] { --bg: #35232e; --bg2: #2c1d26; --bg3: #22161d; --hover: #3e2a36; --input: #45303c; --border: #1b1218; }
+    html[data-bg="berry"][data-theme="light"] { --bg: #fdf7fa; --bg2: #f8edf3; --bg3: #efd9e5; --hover: #f5e5ee; --input: #f2e2eb; --border: #ebd2e0; }
     /* ===== New design. Every rule here is scoped to html[data-ui="new"]; Classic is the original CSS, untouched. =====
        One connected rounded card (sidebar + chat) on a darker page. Sizes follow Classic, a little roomier. */
     .nlogo { display: none; }
@@ -4745,6 +4753,38 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     html.mobile[data-ui="new"] .pp-comp { margin: 6px 10px 12px; }
     @media (prefers-reduced-motion: reduce) { html[data-ui="new"] .msg.enter { animation: none; } }
 /*NEWUICSS_END*/
+/*SETUPCSS_BEGIN*/
+    #setupFlow { z-index: 400; background: rgba(0,0,0,.62); }
+    #setupFlow .sfcard { width: min(560px, 94vw); }
+    #setupFlow h2 { margin: 0 0 4px; }
+    .sfstep { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 8px; font-size: 14px; }
+    .sfmode { display: inline-flex; }
+    .sfmode button.on { background: var(--accent); color: #fff; }
+    .sfdesigns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sfd { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg2); color: var(--text); cursor: pointer; text-align: left; font: inherit; }
+    .sfd:hover { border-color: var(--muted); }
+    .sfd.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .sfd small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .sfmini { display: grid; width: 100%; height: 64px; border-radius: 8px; overflow: hidden; background: #120e0b; gap: 0; }
+    .sfmini i { display: block; }
+    .sfmini.new { grid-template-columns: 22% 1fr; grid-template-rows: 1fr 1fr; }
+    .sfmini.new i:nth-child(1) { grid-row: 1 / 3; background: #241d18; border-right: 1px solid #3d322a; }
+    .sfmini.new i:nth-child(2) { background: #2b231d; }
+    .sfmini.new i:nth-child(3) { background: #2b231d; border-top: 1px solid #3d322a; }
+    .sfmini.classic { grid-template-columns: 24% 1fr; grid-template-rows: 1fr 1fr; gap: 3px; padding: 3px; background: #1e1f22; }
+    .sfmini.classic i { background: #2e3036; border-radius: 4px; }
+    .sfmini.classic i:nth-child(1) { grid-row: 1 / 3; background: #232428; }
+    .sfcolors { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .sfc { display: flex; flex-direction: column; align-items: stretch; gap: 5px; padding: 6px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg2); color: var(--text); cursor: pointer; font: inherit; }
+    .sfc:hover { border-color: var(--muted); }
+    .sfc.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .sfc small { font-size: 12px; text-align: center; }
+    .sfsw { position: relative; display: block; height: 38px; border-radius: 8px; border: 1px solid rgba(128,128,128,.25); }
+    .sfsw i { position: absolute; left: 8px; top: 9px; width: 20px; height: 20px; border-radius: 50%; }
+    .sfsw u { position: absolute; right: 8px; bottom: 9px; width: 34px; height: 8px; border-radius: 6px; opacity: .55; }
+    .sfnote { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+    #setupFlow .btn[disabled] { opacity: .45; cursor: not-allowed; }
+/*SETUPCSS_END*/
   </style>
 </head>
 <body>
@@ -5010,7 +5050,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
 
   /* ------------------------------------------------------------ utilities */
   const POLL_MS = 2500, GROUP_MS = 5 * 60000, FOREVER = 4102444800000;
-  const PALETTE = ['#5865f2', '#3ba55d', '#ed4245', '#faa61a', '#eb459e', '#00b0f4', '#9b59b6', '#1abc9c', '#e67e22', '#95a5a6'];
+  const PALETTE = ['#5865f2', '#3ba55d', '#ed4245', '#faa61a', '#eb459e', '#00b0f4', '#9b59b6', '#1abc9c', '#e67e22', '#95a5a6', '#ff8f6b', '#e0a96d'];
   const EMOJIS = ['👍','❤️','😂','😮','😢','🎉','🔥','👀','😀','🥹','😍','😎','🤔','😡','🥳','🙏','👎','👏','🙌','💪','✨','💯','✅','❌','😴','🤯','😅','🤝','💀','🫡','☕','🍕'];
   const RET = [[0, 'Never'], [1, '1 hour'], [6, '6 hours'], [24, '1 day'], [48, '2 days'], [168, '7 days'], [720, '30 days']];
   const SLOW = [[0, 'Off'], [5, '5 seconds'], [10, '10 seconds'], [30, '30 seconds'], [60, '1 minute'], [300, '5 minutes']];
@@ -7889,7 +7929,8 @@ var POOL = (function () {
   const BGS = [
     ['default', 'Classic', '#2e3036', '#f6f7f9'], ['midnight', 'Midnight', '#232a3b', '#eef2fb'], ['forest', 'Forest', '#27322d', '#eef5ef'],
     ['plum', 'Plum', '#33293a', '#f3edf8'], ['slate', 'Slate', '#2c3239', '#eef0f3'], ['ocean', 'Ocean', '#213741', '#e9f5f9'],
-    ['ember', 'Ember', '#3a2c28', '#f8eee8'], ['mocha', 'Mocha', '#332d29', '#f2ece6']
+    ['ember', 'Ember', '#3a2c28', '#f8eee8'], ['mocha', 'Mocha', '#332d29', '#f2ece6'],
+    ['lounge', 'Lounge', '#2b231d', '#f6ede4'], ['graphite', 'Graphite', '#26272a', '#f1f1f2'], ['berry', 'Berry', '#35232e', '#f8edf3']
   ];
   function renderBgs() {
     const box = $('#sBgs'); if (!box) return; box.innerHTML = '';
@@ -7903,20 +7944,21 @@ var POOL = (function () {
 
   /* ---- your look follows your account ---- */
   let syncT = 0, lastSync = '';
-  function prefsPayload() { return { avatarColor: S.color, prefs: { bg: S.bg || 'default', accent: S.accent, mode: S.theme, ui: S.ui === 'classic' ? 'classic' : 'new' } }; }
+  function prefsPayload() { return { avatarColor: S.color, prefs: { bg: S.bg || 'default', accent: S.accent, mode: S.theme, ui: S.ui === 'classic' ? 'classic' : 'new', setup: S.setup ? 1 : 0 } }; }
   function queueSync() {
     if (!acct || !session) return; clearTimeout(syncT);
     syncT = setTimeout(() => { const p = prefsPayload(), j = JSON.stringify(p); if (j === lastSync) return; api('saveProfile', p).then(r => { if (r && r.ok) lastSync = j; }).catch(() => {}); }, 1200);
   }
   function loadMyProfile() {
     api('myProfile', {}).then(r => {
-      if (!r || !r.ok) return; const p = r.profile; SR.mine = p; levelsMine(p);
+      if (!r || !r.ok) { try { setupMaybe(); } catch (e) {} return; } const p = r.profile; SR.mine = p; levelsMine(p);
       if (/^#[0-9a-f]{6}$/i.test(p.avatarColor)) S.color = p.avatarColor;
       const pf = p.prefs || {};
-      if (pf.bg) S.bg = pf.bg; if (pf.accent) S.accent = pf.accent; if (pf.mode) S.theme = pf.mode; if (pf.ui === 'classic' || pf.ui === 'new') S.ui = pf.ui;
+      if (pf.bg) S.bg = pf.bg; if (pf.accent) S.accent = pf.accent; if (pf.mode) S.theme = pf.mode; if (pf.ui === 'classic' || pf.ui === 'new') S.ui = pf.ui; if (pf.setup) S.setup = 1;
       saveSLocal(); lastSync = JSON.stringify(prefsPayload()); applyAll();
       if (!p.avatarColor || !pf.bg) queueSyncForce();
-    }).catch(() => {});
+      try { setupMaybe(); } catch (e) {}
+    }).catch(() => { try { setupMaybe(); } catch (e) {} });
   }
   function saveSLocal() { store.set('settings', S); }
   function queueSyncForce() { lastSync = ''; queueSync(); }
@@ -20172,6 +20214,75 @@ function faceVals(co, mood, px, anim, tick, still) {
   new MutationObserver(nuiOnAcc).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-theme', 'data-bg'] });
   new MutationObserver(() => { try { setFavicon(false); } catch (e) {} }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ui'] });
 /*NEWUIJS_END*/
+/*SETUPJS_BEGIN*/
+  /* ================= first-run setup: pick a design and a color once per account ================= */
+  const SETUP_SCHEMES = [
+    ['lounge', '#ff8f6b'], ['default', '#5865f2'], ['midnight', '#5b8cff'], ['forest', '#3ba55d'], ['plum', '#b36be0'], ['ocean', '#00b0f4'],
+    ['ember', '#ff7a45'], ['mocha', '#e0a96d'], ['slate', '#7aa2f7'], ['graphite', '#eb459e'], ['berry', '#ff6fa5']
+  ];
+  let setupOpen = false;
+  function setupMaybe() {
+    try {
+      if (setupOpen || S.setup || store.get('setupDone', 0)) return;
+      if (!session || !API) return;
+      setupShow();
+    } catch (e) {}
+  }
+  function setupShow() {
+    setupOpen = true;
+    const pick = { ui: '', scheme: '' };
+    const root = el('div', null, 'modal open'); root.id = 'setupFlow';
+    const card = el('div', null, 'card sfcard'); root.append(card);
+    card.innerHTML = '<h2>Make it yours</h2><p class="hint">Two quick choices. You can change both later in Settings, under Appearance.</p>'
+      + '<div class="sfstep"><b>1. Design</b></div><div class="sfdesigns" id="sfDesigns"></div>'
+      + '<div class="sfstep"><b>2. Color</b><span class="seg sfmode" id="sfMode"><button type="button" data-v="dark">Dark</button><button type="button" data-v="light">Light</button></span></div>'
+      + '<div class="sfcolors" id="sfColors"></div>'
+      + '<div class="sfnote" id="sfNote">Pick a design and a color to continue.</div>'
+      + '<div class="modal-actions"><span></span><button class="btn" id="sfGo" type="button" disabled>Continue</button></div>';
+    document.body.append(root);
+    const designs = [
+      ['new', 'New', 'Connected panels, rounded chat bubbles, edge to edge.'],
+      ['classic', 'Classic', 'The original look with separate panels.']
+    ];
+    const dBox = card.querySelector('#sfDesigns');
+    designs.forEach(d => {
+      const b = el('button', null, 'sfd'); b.type = 'button'; b.dataset.v = d[0];
+      b.innerHTML = '<span class="sfmini ' + d[0] + '"><i></i><i></i><i></i></span><b>' + d[1] + '</b><small>' + d[2] + '</small>';
+      b.addEventListener('click', () => { pick.ui = d[0]; S.ui = d[0]; applyAll(); sync(); });
+      dBox.append(b);
+    });
+    const cBox = card.querySelector('#sfColors');
+    function drawColors() {
+      cBox.innerHTML = '';
+      SETUP_SCHEMES.forEach(sc => {
+        const bg = BGS.filter(x => x[0] === sc[0])[0]; if (!bg) return;
+        const dark = S.theme === 'dark', base = dark ? bg[2] : bg[3];
+        const b = el('button', null, 'sfc' + (pick.scheme === sc[0] ? ' on' : '')); b.type = 'button'; b.dataset.v = sc[0];
+        b.innerHTML = '<span class="sfsw" style="background:' + base + '"><i style="background:' + sc[1] + '"></i><u style="background:' + sc[1] + '"></u></span><small>' + bg[1] + '</small>';
+        b.addEventListener('click', () => { pick.scheme = sc[0]; S.bg = sc[0]; S.accent = sc[1]; applyAll(); drawColors(); sync(); });
+        cBox.append(b);
+      });
+    }
+    function sync() {
+      dBox.querySelectorAll('.sfd').forEach(x => x.classList.toggle('on', x.dataset.v === pick.ui));
+      card.querySelectorAll('#sfMode button').forEach(x => x.classList.toggle('on', x.dataset.v === S.theme));
+      const ok = !!(pick.ui && pick.scheme);
+      card.querySelector('#sfGo').disabled = !ok;
+      card.querySelector('#sfNote').textContent = ok ? 'Looks good? You can change this any time in Settings.' : (!pick.ui && !pick.scheme ? 'Pick a design and a color to continue.' : (!pick.ui ? 'Now pick a design.' : 'Now pick a color.'));
+    }
+    card.querySelectorAll('#sfMode button').forEach(b => b.addEventListener('click', () => { S.theme = b.dataset.v; applyAll(); drawColors(); sync(); }));
+    card.querySelector('#sfGo').addEventListener('click', () => {
+      if (!pick.ui || !pick.scheme) return;
+      S.setup = 1; store.set('setupDone', 1); saveS(); applyAll();
+      try { nuiPushPrefs(); } catch (e) { queueSyncForce(); }
+      root.remove(); setupOpen = false;
+      document.removeEventListener('keydown', blockEsc, true);
+    });
+    function blockEsc(e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); } }
+    document.addEventListener('keydown', blockEsc, true);
+    drawColors(); sync();
+  }
+/*SETUPJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -20616,8 +20727,12 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-26-a';
+  const BUILD = '2026-12-26-b';
   const CHANGELOG = [
+    { id: '2026-12-26-b', ts: '2026-12-26T23:00:00-05:00', title: 'Pick your look', items: [
+      'The first time you open the site after this update, you choose a design (New or Classic) and a color. You can change both any time in Settings, under Appearance.',
+      'Three new background colors: Lounge (warm brown), Graphite and Berry. All the older colors are still there.',
+      'Coral and gold were added to the accent colors.' ] },
     { id: '2026-12-26-a', ts: '2026-12-26T20:00:00-05:00', title: 'A new design', items: [
       'The site has a new look: floating panels, rounded chat bubbles with your own messages on the right in your accent color, and a new snowman logo.',
       'Your theme, accent color and background settings all still work with it.',
