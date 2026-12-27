@@ -65,14 +65,16 @@
 <!-- BUILDA15_PATCHED -->
 <!-- DMUI_PATCHED -->
 <!-- BUILDA16_PATCHED -->
+<!-- NEWUI_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
 <head>
+<script>try{var u=JSON.parse(localStorage.getItem('chat.settings')||'{}').ui;document.documentElement.dataset.ui=u==='classic'?'classic':'new'}catch(e){document.documentElement.dataset.ui='new'}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-24-e">
+  <meta name="build" content="2026-12-26-a">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -80,6 +82,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" media="print" onload="this.media='all'">
   <title>Chat</title>
   <style>
     :root { --accent: #5865f2; --font: 15px; --radius: 8px; }
@@ -4551,6 +4554,144 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     .setsearch input:focus { border-color: var(--accent); }
     #settings .qhide { display: none !important; }
 /*QOL2CSS_END*/
+/*NEWUICSS_BEGIN*/
+    /* ===== New design. Every rule here is scoped to html[data-ui="new"]; Classic is the original CSS, untouched. ===== */
+    .nlogo { display: none; }
+    html[data-ui="new"] {
+      --npage: color-mix(in srgb, var(--bg2) 55%, #000); --ncard: var(--bg2); --nin: var(--input); --onacc: #fff; --nr: 28px;
+      --nacc2: color-mix(in srgb, var(--accent) 58%, #e0568a);
+    }
+    html[data-ui="new"][data-theme="light"] { --npage: var(--bg3); --ncard: var(--bg); }
+    html[data-ui="new"] body { background: var(--npage); font-family: "DM Sans", Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+    html[data-ui="new"] #app { padding: 14px; gap: 14px; background: var(--npage); }
+    html[data-ui="new"] main { background: var(--ncard); border-radius: var(--nr); overflow: hidden; }
+
+    /* ---- sidebar card ---- */
+    html[data-ui="new"] #side { width: 304px; border: 0; border-radius: var(--nr); background: var(--ncard); padding: 12px 0 8px; overflow: hidden; }
+    html[data-ui="new"] .brand { border: 0; height: auto; padding: 6px 16px 10px; gap: 8px; }
+    html[data-ui="new"] .brand .logo, html[data-ui="new"] .brand > div:not(.logo):not(.nlogo) { display: none; }
+    html[data-ui="new"] .nlogo { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; flex: none; color: var(--onacc); background: linear-gradient(135deg, var(--accent), var(--nacc2)); }
+    html[data-ui="new"] .nlogo svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    html[data-ui="new"] .brand .icon { width: 40px; height: 40px; border-radius: 50%; background: var(--nin); color: var(--text); }
+    html[data-ui="new"] .brand .icon:hover { background: var(--hover); }
+    html[data-ui="new"] #updBtn { order: 2; margin-left: auto; }
+    html[data-ui="new"] #lbBtn { order: 3; }
+    html[data-ui="new"] .sec { padding: 16px 24px 6px; font-size: 12px; letter-spacing: .08em; }
+    html[data-ui="new"] #peopleRow { margin: 8px 14px 4px; padding: 12px 14px; border-radius: 22px; background: var(--nin); color: var(--text); font-size: 15px; font-weight: 700; }
+    html[data-ui="new"] #peopleRow:hover { background: var(--hover); }
+    html[data-ui="new"] #peopleRow .ic { margin: 0; }
+    html[data-ui="new"] #peopleRow .pbadge2 { background: var(--accent); color: var(--onacc); border-radius: 12px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
+    html[data-ui="new"] #channels { padding: 0 14px; }
+    html[data-ui="new"] .chrow { padding: 8px 12px; border-radius: 20px; gap: 12px; font-size: 15px; margin: 3px 0; }
+    html[data-ui="new"] .chrow > .ic { width: 36px; height: 36px; border-radius: 50%; background: var(--nin); display: grid; place-items: center; flex: none; color: var(--text); }
+    html[data-ui="new"] #peopleRow > .ic { width: 36px; height: 36px; border-radius: 50%; background: var(--ncard); display: grid; place-items: center; flex: none; }
+    html[data-ui="new"] .chrow:hover { background: var(--hover); }
+    html[data-ui="new"] .chrow.on { background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+    html[data-ui="new"] .chrow.on::before { display: none; }
+    html[data-ui="new"] .chrow.on > .ic { background: var(--accent); color: var(--onacc); }
+    html[data-ui="new"] .ubadge { background: var(--accent); color: var(--onacc); }
+    html[data-ui="new"] .ubadge.mention { background: #e5484d; color: #fff; }
+    html[data-ui="new"] #members { flex: 0 1 auto; margin: 0 14px; padding: 8px; border-radius: 22px; background: var(--nin); min-height: 0; }
+    html[data-ui="new"] #members:empty { display: none; }
+    html[data-ui="new"] .member { padding: 6px 8px; border-radius: 14px; }
+    html[data-ui="new"] #savedBtn, html[data-ui="new"] #dndBtn, html[data-ui="new"] #fbBtn, html[data-ui="new"] #fbAdmin {
+      width: calc(100% - 28px); margin: 0 14px 6px; padding: 10px 14px; border-radius: 18px; background: var(--nin); color: var(--text); font-size: 14px; font-weight: 600;
+    }
+    html[data-ui="new"] #savedBtn { margin-top: auto; }
+    html[data-ui="new"] #savedBtn:hover, html[data-ui="new"] #dndBtn:hover, html[data-ui="new"] #fbBtn:hover, html[data-ui="new"] #fbAdmin:hover { background: var(--hover); }
+    html[data-ui="new"] #dndBtn.on { color: #ff7b7e; }
+    html[data-ui="new"] #meBox { margin: 6px 14px 6px; padding: 10px 12px; border: 0; border-radius: 22px; background: var(--nin); }
+    html[data-ui="new"] #meBox:hover { background: var(--hover); }
+
+    /* ---- chat header ---- */
+    html[data-ui="new"] #top { height: 84px; padding: 0 26px; border: 0; gap: 10px; }
+    html[data-ui="new"] #top > .ic { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: var(--onacc); display: grid; place-items: center; flex: none; }
+    html[data-ui="new"] #chTitle { font-family: Fraunces, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 28px; letter-spacing: -.01em; }
+    html[data-ui="new"] .tag { background: var(--nin); border-color: transparent; font-size: 12px; padding: 3px 11px; }
+    html[data-ui="new"] #top .icon { width: 42px; height: 42px; border-radius: 50%; background: var(--nin); color: var(--text); }
+    html[data-ui="new"] #top .icon:hover { background: var(--hover); }
+    html[data-ui="new"] #top #menuBtn { background: none; }
+
+    /* ---- messages as bubbles ---- */
+    html[data-ui="new"] #list { padding: 6px 26px 14px; }
+    html[data-ui="new"] .msg { padding: 2px 0; }
+    html[data-ui="new"] .msg:hover { background: none; }
+    html[data-ui="new"] .msg.first { margin-top: 16px; }
+    html[data-ui="new"] .msg.mentionme { background: none; box-shadow: none; }
+    html[data-ui="new"] .msg.mentionme .body { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 65%, transparent); }
+    html[data-ui="new"] .row { gap: 10px; align-items: flex-end; }
+    html[data-ui="new"] .mainc { flex: 0 1 auto; display: flex; flex-direction: column; align-items: flex-start; max-width: min(640px, 80%); }
+    html[data-ui="new"] .head { margin: 0 4px 3px; gap: 8px; }
+    html[data-ui="new"] .name { font-size: 13px; }
+    html[data-ui="new"] .time { font-size: 12px; }
+    html[data-ui="new"] .body { max-width: 100%; background: var(--nin); padding: 10px 16px; border-radius: 20px 20px 20px 6px; line-height: 1.42; }
+    html[data-ui="new"] .msg:not(.first) .body { border-top-left-radius: 6px; }
+    html[data-ui="new"] .body:has(> .gcard), html[data-ui="new"] .body:has(> .poll) { background: none; padding: 0; border-radius: 0; }
+    html[data-ui="new"] .body:empty { display: none; }
+    html[data-ui="new"] .body a { color: var(--accent); }
+    html[data-ui="new"] .body code { background: var(--ncard); }
+    html[data-ui="new"] .reply { margin-left: 50px; }
+    html[data-ui="new"] .reacts { margin-top: 5px; }
+    html[data-ui="new"] .chip { border-radius: 12px; background: var(--nin); border-color: transparent; padding: 2px 9px; }
+    html[data-ui="new"] .chip.mine { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); }
+    html[data-ui="new"] .tools { right: auto; left: 56px; top: -16px; border-radius: 14px; background: var(--ncard); }
+    /* your own messages sit on the right in your accent color */
+    html[data-ui="new"] .msg.mine .row { justify-content: flex-end; }
+    html[data-ui="new"] .msg.mine .gutter { display: none; }
+    html[data-ui="new"] .msg.mine .mainc { align-items: flex-end; margin-left: auto; }
+    html[data-ui="new"] .msg.mine .head .name, html[data-ui="new"] .msg.mine .head .badge { display: none; }
+    html[data-ui="new"] .msg.mine .body { background: var(--accent); color: var(--onacc); border-radius: 20px 20px 6px 20px; }
+    html[data-ui="new"] .msg.mine:not(.first) .body { border-top-right-radius: 6px; }
+    html[data-ui="new"] .msg.mine .body:has(> .gcard), html[data-ui="new"] .msg.mine .body:has(> .poll) { background: none; color: inherit; border-radius: 0; }
+    html[data-ui="new"] .msg.mine .body a { color: inherit; text-decoration: underline; }
+    html[data-ui="new"] .msg.mine .body code { background: color-mix(in srgb, #000 22%, transparent); color: inherit; }
+    html[data-ui="new"] .msg.mine .body blockquote { color: inherit; border-left-color: currentColor; opacity: .88; }
+    html[data-ui="new"] .msg.mine .body .edited { color: inherit; opacity: .75; }
+    html[data-ui="new"] .msg.mine .tools { left: auto; right: 0; }
+    html[data-ui="new"] .msg.mine .reply { margin: 0 0 2px; justify-content: flex-end; }
+    html[data-ui="new"] .msg.mine .reply::before { display: none; }
+    html[data-ui="new"] .msg.mine .reacts { justify-content: flex-end; }
+    html[data-ui="new"] .daysep { width: max-content; margin: 16px auto 6px; padding: 4px 14px; border-radius: 14px; background: var(--nin); text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; }
+    html[data-ui="new"] .daysep::before, html[data-ui="new"] .daysep::after { display: none; }
+    html[data-ui="new"] .newdiv { margin: 14px 0 4px; color: var(--accent); }
+    html[data-ui="new"] .newdiv::before, html[data-ui="new"] .newdiv::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+    html[data-ui="new"] .newdiv span { background: var(--accent); color: var(--onacc); margin: 0 12px; padding: 3px 12px; }
+    html[data-ui="new"] .welcome h2 { font-family: Fraunces, Georgia, serif; font-style: italic; }
+
+    /* ---- composer ---- */
+    html[data-ui="new"] #composer { padding: 6px 26px 24px; }
+    html[data-ui="new"] #composer .box { border: 0; border-radius: 32px; background: var(--nin); padding: 6px 8px; gap: 6px; align-items: center; }
+    html[data-ui="new"] #composer .box .icon { width: 42px; height: 42px; border-radius: 50%; background: var(--ncard); color: var(--text); }
+    html[data-ui="new"] #composer .box .icon:hover { background: var(--hover); }
+    html[data-ui="new"] #composer .box:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent); }
+    html[data-ui="new"] #text { padding: 12px 6px; font-size: 15px; }
+    html[data-ui="new"] #sendBtn { background: var(--accent); color: var(--onacc); width: 46px; height: 46px; }
+    html[data-ui="new"] #sendBtn:hover { background: var(--accent); filter: brightness(1.08); }
+    html[data-ui="new"] #replybar { border-radius: 22px 22px 0 0; background: var(--nin); border: 0; }
+    html[data-ui="new"] #replybar.on + .box { border-radius: 0 0 32px 32px; }
+    html[data-ui="new"] #mentionBox { left: 26px; border-radius: 18px; }
+    html[data-ui="new"] .card { border-radius: 26px; }
+
+    /* ---- phone ---- */
+    html.mobile[data-ui="new"] #app { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); gap: 0; }
+    html.mobile[data-ui="new"] main { border-radius: 26px; }
+    html.mobile[data-ui="new"] #side { inset: 10px auto 10px 10px; width: min(320px, 86vw); border-radius: 28px; transform: translateX(calc(-100% - 24px)); padding-bottom: 8px; }
+    html.mobile[data-ui="new"] #side.open { transform: none; }
+    html.mobile[data-ui="new"] #top { height: 64px; padding: 0 8px 0 6px; gap: 2px; }
+    html.mobile[data-ui="new"] #top > .ic { display: none; }
+    html.mobile[data-ui="new"] #top > #menuBtn { width: 40px; height: 40px; flex: none; }
+    html.mobile[data-ui="new"] #chTitle { font-size: 23px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 4px; }
+    html.mobile[data-ui="new"] #top .grow { display: none; }
+    html.mobile[data-ui="new"] #top .icon { width: 36px; height: 36px; flex: none; }
+    html.mobile[data-ui="new"] #list { padding: 6px 12px 12px; }
+    html.mobile[data-ui="new"] .mainc { max-width: 84%; }
+    html.mobile[data-ui="new"] .msg, html.mobile[data-ui="new"] #composer { padding-left: 0; padding-right: 0; }
+    html.mobile[data-ui="new"] #composer { padding: 4px 10px 12px; }
+    html.mobile[data-ui="new"] .tools { left: 48px; }
+    html.mobile[data-ui="new"] .chrow { padding: 8px 12px; }
+    html.mobile[data-ui="new"] .member { padding: 6px 8px; }
+    @media (prefers-reduced-motion: reduce) { html[data-ui="new"] .msg.enter { animation: none; } }
+/*NEWUICSS_END*/
   </style>
 </head>
 <body>
@@ -4734,6 +4875,8 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     <div class="field"><label>Profile card</label><button id="sEditProf" class="btn ghost" type="button">Edit your profile (bio, status, pictures, badges)</button></div>
 
     <h3>Appearance</h3>
+    <div class="field"><label>Design</label><div class="seg" id="sUiMode"><button data-v="new">New</button><button data-v="classic">Classic</button></div></div>
+    <p class="hint">Classic is the original look of the site. You can switch back any time, and your choice follows your account.</p>
     <div class="field"><label>Theme</label><div class="seg" id="sTheme"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
     <div class="field"><label>Layout</label><div class="seg" id="sLayout"><button data-v="auto">Auto</button><button data-v="mobile">Phone</button><button data-v="desktop">Computer</button></div></div>
     <p class="hint">Auto fits your screen. Pick Phone or Computer if the layout looks wrong on your device.</p>
@@ -4858,7 +5001,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     set(k, v) { mem[k] = v; try { localStorage.setItem('chat.' + k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  const defaults = { name: '', avatar: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)], accent: '#5865f2', theme: 'dark', font: 15, compact: false, h24: false, sound: true, turnAlert: true, gfx: false, motion: true, uisnd: true, gvol: 0.6, volume: 0.5, desktop: false, mentionsOnly: false, anyImg: false, layout: 'auto' };
+  const defaults = { name: '', avatar: '', color: PALETTE[Math.floor(Math.random() * PALETTE.length)], accent: '#5865f2', theme: 'dark', ui: 'new', font: 15, compact: false, h24: false, sound: true, turnAlert: true, gfx: false, motion: true, uisnd: true, gvol: 0.6, volume: 0.5, desktop: false, mentionsOnly: false, anyImg: false, layout: 'auto' };
   const S = Object.assign({}, defaults, store.get('settings', {}));
   function saveS() { store.set('settings', S); queueSync(); }
   let session = store.get('session', ''), acct = store.get('acct', null), authDead = false;
@@ -4923,6 +5066,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     applyLayout();
     document.documentElement.dataset.theme = S.theme;
     document.documentElement.dataset.bg = S.bg || 'default';
+    document.documentElement.dataset.ui = S.ui === 'classic' ? 'classic' : 'new';
     document.documentElement.style.setProperty('--accent', fixAccent(S.accent, S.theme));
     document.documentElement.style.setProperty('--font', S.font + 'px');
     document.body.classList.toggle('compact', !!S.compact);
@@ -4950,6 +5094,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     swatches($('#sAccents'), S.accent, c => { S.accent = c; $('#sAccentPick').value = c; saveS(); applyAll(); });
     $('#sAccentPick').value = S.accent;
     document.querySelectorAll('#sTheme button').forEach(b => b.classList.toggle('on', b.dataset.v === S.theme));
+    document.querySelectorAll('#sUiMode button').forEach(b => b.classList.toggle('on', b.dataset.v === (S.ui === 'classic' ? 'classic' : 'new')));
     document.querySelectorAll('#sLayout button').forEach(b => b.classList.toggle('on', b.dataset.v === S.layout));
     $('#sFont').value = S.font; $('#sCompact').checked = S.compact; $('#s24h').checked = S.h24;
     $('#sSound').checked = S.sound; $('#sVol').value = S.volume; $('#sDesktop').checked = S.desktop; $('#sMentions').checked = S.mentionsOnly; $('#sTurn').checked = S.turnAlert !== false; $('#sGfx').checked = S.gfx === true; $('#sUi').checked = S.uisnd !== false; $('#sMotion').checked = S.motion !== false; $('#sGvol').value = (S.gvol === undefined || S.gvol === null) ? 0.6 : S.gvol; $('#sUvol').value = (S.uvol === undefined || S.uvol === null) ? ((S.gvol === undefined || S.gvol === null) ? 0.6 : S.gvol) : S.uvol;
@@ -4970,6 +5115,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     $('#sUserBtn').addEventListener('click', () => openAcct('username'));
     $('#sPassBtn').addEventListener('click', () => openAcct('password'));
     $('#sLogoutAcct').addEventListener('click', logoutAccount);
+    document.querySelectorAll('#sUiMode button').forEach(b => b.addEventListener('click', () => { S.ui = b.dataset.v; saveS(); applyAll(); try { nuiPushPrefs(); } catch (e) {} document.querySelectorAll('#sUiMode button').forEach(x => x.classList.toggle('on', x === b)); }));
     document.querySelectorAll('#sTheme button').forEach(b => b.addEventListener('click', () => { S.theme = b.dataset.v; saveS(); applyAll(); document.querySelectorAll('#sTheme button').forEach(x => x.classList.toggle('on', x === b)); }));
     $('#sAccentPick').addEventListener('input', e => { S.accent = e.target.value; saveS(); applyAll(); swatches($('#sAccents'), S.accent, c => { S.accent = c; $('#sAccentPick').value = c; saveS(); applyAll(); }); });
     $('#sFont').addEventListener('input', e => { S.font = +e.target.value; saveS(); applyAll(); });
@@ -5726,6 +5872,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     const grouped = !!prev && prev.uid === m.uid && prev.name === m.name && !m.replyTo && !m.bot && m.time - prev.time < GROUP_MS && dayKey(prev.time) === dayKey(m.time) && m.id !== divId;
     const e = el('div', null, 'msg' + (grouped ? '' : ' first') + (m.pending ? ' pending enter' : '')); e.dataset.id = m.id;
     if (m.uid !== me.uid && mentionsMe(m)) e.classList.add('mentionme');
+    if (m.uid === me.uid) e.classList.add('mine');
     if (m.replyTo) {
       const o = msgs.get(m.replyTo), r = el('div', null, 'reply');
       if (o) { r.append(el('b', o.name), el('span', plainText(o).replace(/\n/g, ' ').slice(0, 90))); r.addEventListener('click', () => jumpTo(o.id)); }
@@ -7703,7 +7850,7 @@ var POOL = (function () {
 
   /* ---- your look follows your account ---- */
   let syncT = 0, lastSync = '';
-  function prefsPayload() { return { avatarColor: S.color, prefs: { bg: S.bg || 'default', accent: S.accent, mode: S.theme } }; }
+  function prefsPayload() { return { avatarColor: S.color, prefs: { bg: S.bg || 'default', accent: S.accent, mode: S.theme, ui: S.ui === 'classic' ? 'classic' : 'new' } }; }
   function queueSync() {
     if (!acct || !session) return; clearTimeout(syncT);
     syncT = setTimeout(() => { const p = prefsPayload(), j = JSON.stringify(p); if (j === lastSync) return; api('saveProfile', p).then(r => { if (r && r.ok) lastSync = j; }).catch(() => {}); }, 1200);
@@ -7713,7 +7860,7 @@ var POOL = (function () {
       if (!r || !r.ok) return; const p = r.profile; SR.mine = p; levelsMine(p);
       if (/^#[0-9a-f]{6}$/i.test(p.avatarColor)) S.color = p.avatarColor;
       const pf = p.prefs || {};
-      if (pf.bg) S.bg = pf.bg; if (pf.accent) S.accent = pf.accent; if (pf.mode) S.theme = pf.mode;
+      if (pf.bg) S.bg = pf.bg; if (pf.accent) S.accent = pf.accent; if (pf.mode) S.theme = pf.mode; if (pf.ui === 'classic' || pf.ui === 'new') S.ui = pf.ui;
       saveSLocal(); lastSync = JSON.stringify(prefsPayload()); applyAll();
       if (!p.avatarColor || !pf.bg) queueSyncForce();
     }).catch(() => {});
@@ -18862,13 +19009,17 @@ function faceVals(co, mood, px, anim, tick, still) {
     document.body.classList.remove('peopleOn'); peRoot.classList.remove('chatOpen'); chatLeave(); ppBadge();
   }
   function peTab(t) { PP.tab = t; if (t !== 'messages') { peRoot.classList.remove('chatOpen'); } peRender(true); if (t === 'friends') { peLiveLoad(false); peActLoad(false); } }
+  function peTabPills() {
+    if (!peParts) return; const s = PP.snap, P = peParts;
+    const unreadMsgs = s ? s.f.reduce((a, f) => a + (f.mute ? 0 : f.unread), 0) : 0, reqs = s ? s.pi.length : 0;
+    const set = (k, n) => { const p = P.tabBtns[k].querySelector('.pp-pill'); p.textContent = n > 99 ? '99+' : String(n); p.style.display = n ? '' : 'none'; p.classList.toggle('a', k === 'messages'); };
+    set('messages', unreadMsgs); set('requests', reqs); set('friends', 0);
+  }
   function peRender(force) {
     if (!peParts || !document.body.classList.contains('peopleOn')) return;
     const s = PP.snap, P = peParts;
     Object.keys(P.panes).forEach(k => { P.panes[k].classList.toggle('on', k === PP.tab); P.tabBtns[k].classList.toggle('on', k === PP.tab); });
-    const unreadMsgs = s ? s.f.reduce((a, f) => a + (f.mute ? 0 : f.unread), 0) : 0, reqs = s ? s.pi.length : 0;
-    const set = (k, n) => { const p = P.tabBtns[k].querySelector('.pp-pill'); p.textContent = n > 99 ? '99+' : String(n); p.style.display = n ? '' : 'none'; p.classList.toggle('a', k === 'messages'); };
-    set('messages', unreadMsgs); set('requests', reqs); set('friends', 0);
+    peTabPills();
     if (PP.tab === 'friends') peFriends(force);
     else if (PP.tab === 'messages') peInbox(force);
     else peRequests(force);
@@ -19202,7 +19353,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     api('friendActivity').then(r => { PP.busy.act = 0; if (r && r.ok) { PP.act = r; PP.actAt = Date.now(); if (PP.tab === 'friends') peSoftRender(); } }).catch(() => { PP.busy.act = 0; });
   }
   let peSoftT = 0;
-  function peSoftRender() { clearTimeout(peSoftT); peSoftT = setTimeout(() => { if (!document.body.classList.contains('peopleOn')) return; if (PP.tab === 'messages') { inboxSoft(); chatHeader(); } else peRender(); }, 60); }
+  function peSoftRender() { clearTimeout(peSoftT); peSoftT = setTimeout(() => { if (!document.body.classList.contains('peopleOn')) return; if (PP.tab === 'messages') { inboxSoft(); chatHeader(); peTabPills(); } else peRender(); }, 60); }
   setInterval(() => { if (document.body.classList.contains('peopleOn') && !document.hidden) { peLiveLoad(false); if (PP.tab === 'friends') peActLoad(false); } }, 15000);
 
   /* ---------- polling hooks ---------- */
@@ -19362,7 +19513,8 @@ function faceVals(co, mood, px, anim, tick, still) {
       const theirs = Array.from(C.msgs.values()).filter(m => m.from !== me.uid && m.id > 0); if (!theirs.length) return;
       const top = Math.max.apply(null, theirs.map(m => m.id)); if (top <= C.readSent) return;
       const f = ppFriend(C.uid); if (!f || !f.unread && C.readSent) { }
-      C.readSent = top; api('dmRead', { with: C.uid, upTo: top }).then(() => pollNow()).catch(() => { C.readSent = 0; });
+      C.readSent = top; if (f && f.unread) { f.unread = 0; ppBadge(); peSoftRender(); }
+      api('dmRead', { with: C.uid, upTo: top }).then(() => pollNow()).catch(() => { C.readSent = 0; });
     }, 350);
   }
   addEventListener('focus', () => chatMarkRead()); document.addEventListener('visibilitychange', () => { if (!document.hidden) chatMarkRead(); });
@@ -19545,7 +19697,7 @@ function faceVals(co, mood, px, anim, tick, still) {
       if (PP.C !== C) return;
       if (r && r.ok && r.msg) {
         const real = r.msg; C.pend = C.pend.filter(p => p !== tmp);
-        if (!C.msgs.has(real.id)) C.msgs.set(real.id, real); C.since = Math.max(C.since, real.id); heat(15000); chatDraw(); pollNow(); return;
+        if (!C.msgs.has(real.id)) C.msgs.set(real.id, real); C.since = Math.max(C.since, real.id); heat(15000); chatDraw(); chatMarkRead(); pollNow(); return;
       }
       tmp.state = 'failed'; tmp.err = r && r.error; chatDraw();
       if (r && r.error && r.error !== 'failed' && ppErr[r.error]) toast(ppErr[r.error]);
@@ -19932,6 +20084,41 @@ function faceVals(co, mood, px, anim, tick, still) {
     new MutationObserver(() => { if (st.classList.contains('open')) { if (inp.value) { inp.value = ''; filter(); } } }).observe(st, { attributes: true, attributeFilter: ['class'] });
   })();
 /*QOL2JS_END*/
+/*NEWUIJS_BEGIN*/
+  /* ================= new design: logo, readable-on-accent color, switch ================= */
+  /* The snowman logo mark: drawn as plain strokes so it follows the accent color. */
+  const NUI_ART_BIG = '<g stroke-width="1.5"><path d="M5.2 9.6C4.6 14.5 7 18.5 12 18.5s7.4-4 6.8-8.9"/><path d="M5 9.6C5 5.8 8 4 12 4S19 5.8 19 9.6z"/><path d="M4.5 9.6h15"/><circle cx="12" cy="2.9" r="1.2"/>'
+    + '<g stroke-width=".9"><path d="M9.5 4.8V9.2M12 4.2V9.2M14.5 4.8V9.2"/></g><path d="M8.9 12.3h.01" stroke-width="2.7"/><path d="M13.4 12.6q1.2-1.4 2.4 0"/><path d="M11.6 14.2l3.2.7-3.2.7z" fill="currentColor" stroke-width="1"/>'
+    + '<path d="M6.4 17.5c3.4 1.7 7.8 1.7 11.2 0l.7 2c-3.8 2-8.8 2-12.6 0z"/><path d="M15.8 20.2l.8 2.8"/></g>';
+  const NUI_FAV = ['M5.2 10.5C4 17 8 21 12 21s8-4 6.8-10.5', 'M5 10.5C5 6 8 3.8 12 3.8S19 6 19 10.5z', 'M4.5 10.5h15', 'M13.4 14.3q1.2-1.4 2.4 0', 'M11.5 17h3.2'];
+  function nuiFaviconArt(g, ink) {
+    g.save(); g.translate(7, 6); g.scale(2.05, 2.05); g.strokeStyle = ink; g.fillStyle = ink; g.lineWidth = 1.9; g.lineCap = 'round'; g.lineJoin = 'round';
+    NUI_FAV.forEach(d => g.stroke(new Path2D(d)));
+    g.beginPath(); g.arc(12, 2.6, 1.3, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 3; g.beginPath(); g.moveTo(9, 14); g.lineTo(9.01, 14); g.stroke();
+    g.restore();
+  }
+  (function () {
+    const brand = document.querySelector('#side .brand'); if (!brand) return;
+    const n = el('span', null, 'nlogo'); n.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + NUI_ART_BIG + '</svg>'; n.setAttribute('role', 'img'); n.setAttribute('aria-label', 'Chat');
+    brand.prepend(n);
+  })();
+  /* Send the design choice to the account right away (the normal sync waits a moment), so a quick reload cannot undo it. */
+  function nuiPushPrefs() { try { const p = prefsPayload(); api('saveProfile', p).then(r => { if (r && r.ok) lastSync = JSON.stringify(p); }).catch(() => {}); } catch (e) {} }
+  function nuiHexLum(h) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '').trim()); if (!m) return 0.2;
+    const v = [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function nuiOnAcc() {
+    const root = document.documentElement, acc = root.style.getPropertyValue('--accent') || getComputedStyle(root).getPropertyValue('--accent'), L = nuiHexLum(acc);
+    const dark = (L + 0.05) / 0.059, white = 1.05 / (L + 0.05);
+    const v = dark > white ? '#1b1613' : '#ffffff'; if (root.style.getPropertyValue('--onacc') !== v) root.style.setProperty('--onacc', v);
+  }
+  nuiOnAcc();
+  new MutationObserver(nuiOnAcc).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-theme', 'data-bg'] });
+  new MutationObserver(() => { try { setFavicon(false); } catch (e) {} }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ui'] });
+/*NEWUIJS_END*/
   /* ------------------------------------------------------------ @mentions */
   let mIdx = 0, mList = [], mOpen = false, mRange = null, mHead = 'People online';
   function mentionQuery() {
@@ -20127,10 +20314,12 @@ function faceVals(co, mood, px, anim, tick, still) {
       g.fillStyle = S.accent; g.beginPath();
       if (g.roundRect) g.roundRect(2, 2, 60, 60, 16); else g.rect(2, 2, 60, 60);
       g.fill();
+      if (S.ui === 'classic') {
       g.fillStyle = '#fff'; g.beginPath();                      // speech bubble
       if (g.roundRect) g.roundRect(14, 16, 36, 25, 7); else g.rect(14, 16, 36, 25);
       g.fill();
       g.beginPath(); g.moveTo(22, 40); g.lineTo(22, 51); g.lineTo(33, 40); g.closePath(); g.fill();
+      } else nuiFaviconArt(g, document.documentElement.style.getPropertyValue('--onacc') || '#1b1613');
       if (dot) { g.fillStyle = '#e5484d'; g.beginPath(); g.arc(50, 14, 13, 0, Math.PI * 2); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); }
       let l = document.querySelector('link[rel="icon"]'); if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.append(l); }
       l.href = c.toDataURL('image/png');
@@ -20374,8 +20563,12 @@ function faceVals(co, mood, px, anim, tick, still) {
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-24-e';
+  const BUILD = '2026-12-26-a';
   const CHANGELOG = [
+    { id: '2026-12-26-a', ts: '2026-12-26T20:00:00-05:00', title: 'A new design', items: [
+      'The site has a new look: floating panels, rounded chat bubbles with your own messages on the right in your accent color, and a new snowman logo.',
+      'Your theme, accent color and background settings all still work with it.',
+      'Prefer the old look? Open Settings, go to Appearance, and pick Classic under Design. You can switch back any time, and your choice follows your account.' ] },
     { id: '2026-12-24-e', ts: '2026-12-24T23:30:00-05:00', title: 'Quality of life update', items: [
       'Friend chats: your half-typed message is kept for each friend, you can search inside a chat (magnifier at the top), drag a picture onto a chat to send it, and a chat opens at the first message you have not read.',
       'Friends who are offline now show a rough Last online time. You can turn it off in the People settings, which also hides theirs from you.',
