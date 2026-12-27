@@ -4380,7 +4380,7 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     .pp-tool button { width: 30px; height: 28px; border: 0; background: none; color: var(--muted); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .pp-tool button:hover { background: var(--hover); color: var(--text); }
     .pp-tool svg { width: 15px; height: 15px; }
-    .pp-typing { align-self: flex-start; display: none; gap: 4px; align-items: center; height: 34px; padding: 0 14px; border-radius: 18px; border-bottom-left-radius: 6px; background: var(--input); margin-top: 6px; }
+    .pp-typing { flex: none; align-self: flex-start; display: none; gap: 4px; align-items: center; height: 34px; padding: 0 14px; border-radius: 18px; border-bottom-left-radius: 6px; background: var(--input); margin-top: 6px; }
     .pp-typing.on { display: flex; }
     .pp-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: ppDot 1.2s infinite; }
     .pp-typing i:nth-child(2) { animation-delay: .15s; }
@@ -19776,7 +19776,7 @@ function faceVals(co, mood, px, anim, tick, still) {
       const tmp = { id: C.tmp--, time: Date.now(), from: me.uid, text: txt, replyTo: reply > 0 ? reply : 0, reactions: {}, edited: 0, state: 'sending' };
       C.pend.push(tmp); C.sticky = true; chatDraw(); chatDeliver(tmp);
     };
-    ta.value = ''; ta.style.height = 'auto'; ppDrafts.set(C.uid, ''); C.reply = null; chatReplyDraw();
+    ta.value = ''; ta.style.height = 'auto'; ppDrafts.set(C.uid, ''); C.reply = null; C.typing = 0; chatReplyDraw();
     if (C.stage) {
       const st = C.stage; st.state = 'up'; chatStageDraw();
       prepareImage(st.file).then(f => { if (f.size > MAX_UP) throw new Error('big'); return toBase64(f); }).then(data => api('dmUpload', { data: data }, 90000)).then(r => {
