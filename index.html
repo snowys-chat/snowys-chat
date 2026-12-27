@@ -4564,11 +4564,11 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     }
     html[data-ui="new"][data-theme="light"] { --npage: var(--bg3); }
     html[data-ui="new"] body { background: var(--npage); font-family: "DM Sans", Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-    html[data-ui="new"] #app { padding: 14px; gap: 0; background: var(--npage); }
+    html[data-ui="new"] #app { padding: 0; gap: 0; background: var(--npage); }
 
     /* ---- the connected card: sidebar on the left, chat on the right ---- */
-    html[data-ui="new"] #side { width: 260px; border: 0; border-right: 1px solid var(--border); border-radius: var(--nr) 0 0 var(--nr); background: var(--ncard); padding: 14px 0 10px; overflow: hidden; }
-    html[data-ui="new"] main { background: var(--bg); border-radius: 0 var(--nr) var(--nr) 0; overflow: hidden; }
+    html[data-ui="new"] #side { width: 260px; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: var(--ncard); padding: 14px 0 10px; overflow: hidden; }
+    html[data-ui="new"] main { background: var(--bg); border-radius: 0; overflow: hidden; }
     html[data-ui="new"] .brand { border: 0; height: auto; padding: 2px 16px 12px; gap: 8px; }
     html[data-ui="new"] .brand .logo, html[data-ui="new"] .brand > div:not(.logo):not(.nlogo) { display: none; }
     html[data-ui="new"] .nlogo { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 15px; flex: none; color: var(--onacc); background: linear-gradient(135deg, var(--accent), var(--nacc2)); }
@@ -4723,11 +4723,11 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     html[data-ui="new"] .pp-modal { border-radius: 26px; }
 
     /* ---- phone: the drawer becomes its own rounded card, the chat fills the screen ---- */
-    html.mobile[data-ui="new"] #app { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); gap: 0; }
-    html.mobile[data-ui="new"] main { border-radius: 26px; }
-    html.mobile[data-ui="new"] #side { inset: 10px auto 10px 10px; width: min(300px, 86vw); border: 0; border-radius: 28px; transform: translateX(calc(-100% - 24px)); padding-bottom: 8px; }
+    html.mobile[data-ui="new"] #app { padding: 0; gap: 0; }
+    html.mobile[data-ui="new"] main { border-radius: 0; }
+    html.mobile[data-ui="new"] #side { inset: 0 auto 0 0; width: min(300px, 86vw); border: 0; border-radius: 0 28px 28px 0; transform: translateX(-102%); padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
     html.mobile[data-ui="new"] #side.open { transform: none; }
-    html.mobile[data-ui="new"] #top { height: 60px; padding: 0 8px 0 6px; gap: 2px; }
+    html.mobile[data-ui="new"] #top { height: calc(60px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0 6px; gap: 2px; }
     html.mobile[data-ui="new"] #top > .ic { display: none; }
     html.mobile[data-ui="new"] #top > #menuBtn { width: 40px; height: 40px; flex: none; }
     html.mobile[data-ui="new"] #chTitle { font-size: 22px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 4px; }
