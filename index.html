@@ -95,6 +95,7 @@
 <!-- GRAVEUPD21_PATCHED -->
 <!-- GRAVEUPD22_PATCHED -->
 <!-- GRAVEUPD23_PATCHED -->
+<!-- GRAVEUPD24_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -103,7 +104,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-30-c">
+  <meta name="build" content="2026-12-30-d">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -5183,6 +5184,61 @@ img.dginvic.wide{width:96px;height:62px;object-fit:contain}
 .dgshsvg .brow{animation:dgbw2 4s ease-in-out infinite}
 @keyframes dgbw2{0%,100%{transform:translateY(0)}20%{transform:translateY(-4px)}34%{transform:translateY(1px)}60%{transform:translateY(-5px) rotate(-4deg)}75%{transform:translateY(0)}}
 /*DUNGEONCSS_END*/
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
 .dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
@@ -25163,7 +25219,8 @@ return { L: SPOT.L, ui: ui };
   }
   function lantUpd(dt) {
     const L = G.lant; if (!L) return; const p = G.p, was = L.a; L.t += dt; L.nearT = G.near && G.near.k === 'lantern' ? L.nearT + dt : 0;
-    if (L.a > -9) L.a = Math.min(10, L.a + dt);
+    /* lighting it for the first time plays slower than the mockup did, so there is time to watch it */
+    if (L.a > -9) L.a = Math.min(10, L.a + dt * (!L.again && L.a < 3.3 ? .66 : 1));
     const at = s => was < s && L.a >= s;
     if (!L.again) { if (at(.56)) SFX('dg_click', .7); if (at(1.04)) SFX('dg_swish', .5); if (at(1.5)) { SFX('dg_heal'); SFX('dg_item', .6); } if (at(1.66)) SFX('dg_wood', .5); }
     else if (at(1.64)) SFX('dg_heal');
@@ -33883,6 +33940,8 @@ function jumpFx(t,u,s0,J,xAt,big=1){
 hall=dusk=candles=fog=motes=vignette=flash=black=title=speed=streak=mockTag=beam=function(){};
 shake=function(cam){return cam};
 let VM=null,CUR=null,AK=1,FLASH=0,AIMX=506,FRESH=true;
+/* his figure is redrawn 30 times a second; in between, the finished sheet is put up again where he now is */
+let HOLD=false,STAMP=0,SLOT=0;
 view=function(ctx){ctx.setTransform(VM)};
 scr=function(cam,x,y){const p=VM.transformPoint({x,y});return[p.x,p.y]};
 hero=function(cam,x,o={}){return[x+18,GY-55-(o.y||0)]};
@@ -33890,7 +33949,9 @@ const FIGS={};
 /* the boss is drawn on a sheet just big enough for him (not the whole screen), which keeps the fight fast */
 actor=function(cam,draw,o={}){
   const k=AK,x0=CUR.x-300,air=Math.ceil(Math.max(0,CUR.air||0)/100)*100,y0=GY-400-air,w=600,h=450+air,W=Math.ceil(w*k),H=Math.ceil(h*k),key=W+'x'+H;
-  let F=FIGS[key];if(!F)F=FIGS[key]={a:mkc(W,H),b:mkc(W,H)};
+  const slot=key+'#'+SLOT++;let F=FIGS[slot];if(!F)F=FIGS[slot]={a:mkc(W,H),b:mkc(W,H)};
+  if(HOLD&&F.stamp===STAMP){c.save();c.setTransform(VM);c.globalAlpha*=o.a??1;c.drawImage(F.a,F.x0+(CUR.x-F.cx),F.y0-((CUR.air||0)-F.air),W/k,H/k);c.restore();return}
+  F.stamp=STAMP;F.cx=CUR.x;F.air=CUR.air||0;F.x0=x0;F.y0=y0;
   const f=F.a.getContext('2d');f.setTransform(1,0,0,1,0,0);f.globalCompositeOperation='source-over';f.globalAlpha=1;f.clearRect(0,0,W,H);
   f.setTransform(k,0,0,k,-x0*k,-y0*k);Q.SHD.k=k;
   f.save();if(o.clip){f.beginPath();o.clip(f);f.clip()}draw(f);f.restore();
@@ -33905,7 +33966,7 @@ const dot=(x,y,r)=>({x0:x-r,x1:x+r,h0:GY-y-r,h1:GY-y+r});
 const mixPose=(a,b,k)=>{const o=Object.assign({},b);for(const n in b){const va=a[n],vb=b[n];if(typeof va==='number'&&typeof vb==='number'&&n!=='face'&&n!=='shv'&&n!=='noWeap')o[n]=va+(vb-va)*k;}return o};
 /* places a scene on screen: world x/y of the drawing's anchor, which way he faces, and how big a stage unit is */
 function filmApi(SCN,FS,GYv){return{SCN,FS,GY:GYv,
-  draw(ctx,place,fn,k,flash,fresh){c=ctx;AK=k;FLASH=flash||0;FRESH=fresh!==false;
+  draw(ctx,place,fn,k,flash,fresh,hold,lite){c=ctx;AK=k;FLASH=flash||0;FRESH=fresh!==false;HOLD=!!hold;SLOT=0;if(!HOLD)STAMP++;Q.SHD.on=!lite;
     VM=ctx.getTransform().translate(place.wx,place.fy).scale(FS*place.face,FS).translate(-place.ax,-GYv);
     ctx.save();view(ctx);fn();ctx.restore()},
   setAim(x){AIMX=x},setCur(p){CUR=p}}}
@@ -34516,7 +34577,7 @@ return{
   start(id){return pose_(at(id)).x},
   /* px is where the player stands, in drawing units: the aimed attacks are pointed at it */
   prep(id,px,from){const ax=pose_(at(id)).x,d=Math.max(150,Math.min(1500,px-ax));AIMX=ax+d;BL.from=from||null;BL.id=id;
-    if(id==='lamp'){LOB.x=ax+Math.max(170,d);A3.lift=104+Math.max(0,d-440)*.16}if(id==='throw')A3.far=ax+Math.max(300,Math.min(1450,d+110));
+    if(id==='lamp'){LOB.x=ax+Math.max(170,d);A3.lift=104+Math.max(0,d-440)*.16}if(id==='throw')A3.far=ax+Math.max(1150,Math.min(2000,d+700));
     if(id==='bone')A3.bone=[ax+d,ax+d-48,ax+d-14];
     if(id==='rain')RAIN.forEach((r,i)=>{r[1]=ax+Math.max(70,d+(RAIN0[i]-470)*1.15)});},
   pose(id,u){return pose(at(id)+u)},
@@ -34875,7 +34936,7 @@ return{
   sim(){},
   start(id){return pose_(at(id)).x},
   prep(id,px,from){const d=near(px,150,FAR4);AIMX=d;BL.idle=null;BL.from=from||null;BL.id=id;
-    A4.v1=A4.v2=d;A4.dive=DIVEX=near(px,150,FAR4);A4.beam=Math.max(716,Math.min(PX+FAR4+100,px+130));A4.k=Math.max(.8,Math.min(3.8,(px-PX)/280));
+    A4.v1=A4.v2=d;A4.dive=DIVEX=near(px,150,FAR4);A4.beam=Math.min(PX+FAR4+100,Math.max(PX+900,px+650));A4.k=Math.max(.8,Math.min(3.8,(px-PX)/280));
     ERUPT.forEach((e,i)=>{HANDX[i]=d});},
   /* attacks that follow you until their warning shows */
   live(id,u,px){const d=near(px,110,FAR4);AIMX=d;
@@ -35127,7 +35188,6 @@ const DRAW=function(v){
   beam(t,.45,150,240,70);candles(t);
   STONES.forEach(st=>headstone(st.x,st.h,{tilt:st.tilt}));
   headstone(424,100,{hw:28,sil:1,glow:.1+.06*Math.sin(t*3)});
-  mound(108,1,.92);cracks(242,.8,225,.3);
 
   /* ----- marks on the floor ----- */
   if(s.id==='vault'){tell(HOME+86*A5.k+283,170,fade2(u,1.02,1.5,1.95,2.0),t)}
@@ -35247,6 +35307,8 @@ return{
   acts:{rush:{dur:5.0,range:[220,950],weak:[4.35,4.98]},vault:{dur:4.6,range:[220,950],weak:[3.1,4.1]},wires:{dur:5.2,range:[90,520],weak:[4.55,5.18]},
     step:{dur:5.0,range:[150,1100],weak:[2.75,3.45]},guard:{dur:5.4,range:[90,420],weak:[3.9,4.8]},plot:{dur:6.0,range:[120,1150],weak:[4.15,5.25]}},
   sim(){},
+  /* the grave he climbed out of: drawn on its own, at the spot, so it does not walk around with him */
+  ground(){mound(108,1,.92);cracks(242,.8,225,.3)},
   start(id){return pose_(at(id)).x},
   prep(id,px,from){const d=near(px,150,FAR5);AIMX=d;BL.idle=null;BL.from=from||null;BL.id=id;
     A5.k=kFor(id,d);A5.o=near(px,180,FAR5)-478;PLOTX=near(px,120,FAR5);},
@@ -37137,6 +37199,8 @@ return{S,REST,ARM,arm,upW,toW,inv,pin,handW,tipW,heartW,headW,bellW,bellDir,body
 /* Drowned Bellman, game side shared by his three approved attack scenes.
    Everything that only belonged to the mockup stage is switched off; the boss and his effects are drawn onto the game's canvas. */
 let VM=null,AK=1,FLASH=0,BQ=null,SH={w:720,up:470};
+/* his figure is redrawn 30 times a second; in between, the finished sheet is put up again */
+let HOLD=false,STAMP=0,SLOT=0;
 const SHEETS={};
 const mk2=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
 BM.view=()=>{c.setTransform(VM)};
@@ -37153,7 +37217,9 @@ BM.flood=function(t){if(BM.dry)return;const L=BM.WL,X0=-1500,X1=2100,wave=x=>L+M
 /* his rim-lit figure, drawn on a sheet just big enough for him instead of the whole screen */
 D3.lit=function(fn,o={}){
   const main=c,m=main.getTransform(),k=AK,at=o.at||[300,GY],w=SH.w,h=SH.up+70,x0=at[0]-w/2,y0=GY-SH.up,W_=Math.ceil(w*k),H_=Math.ceil(h*k),key=W_+'x'+H_;
-  let F=SHEETS[key];if(!F)F=SHEETS[key]={a:mk2(W_,H_),b:mk2(W_,H_)};
+  const slot=key+'#'+SLOT++;let F=SHEETS[slot];if(!F)F=SHEETS[slot]={a:mk2(W_,H_),b:mk2(W_,H_)};
+  if(HOLD&&F.stamp===STAMP){main.save();main.setTransform(VM);main.drawImage(F.a,F.x0+(at[0]-F.at0),F.y0+(at[1]-F.at1),W_/k,H_/k);main.restore();return F.a}
+  F.stamp=STAMP;F.x0=x0;F.y0=y0;F.at0=at[0];F.at1=at[1];
   const L=F.a.getContext('2d'),R=F.b.getContext('2d'),rel=VM.inverse().multiply(m),base=()=>{L.setTransform(k,0,0,k,-x0*k,-y0*k);L.transform(rel.a,rel.b,rel.c,rel.d,rel.e,rel.f)};
   L.setTransform(1,0,0,1,0,0);L.globalCompositeOperation='source-over';L.globalAlpha=1;L.clearRect(0,0,W_,H_);
   base();c=L;L.save();try{fn()}finally{L.restore();c=main}
@@ -37168,7 +37234,7 @@ const mixPose=(a,b,k)=>{const o=Object.assign({},b);for(const n in b){const va=a
 function filmApi(SCN,FS,GYv){return{SCN,FS,GY:GYv,
   water(ctx,place,t){c=ctx;VM=ctx.getTransform().translate(place.wx,place.fy).scale(FS*place.face,FS).translate(-place.ax,-GYv);
     ctx.save();ctx.setTransform(VM);BM.dry=false;BM.flood(t);ctx.restore()},
-  draw(ctx,place,fn,k,flash){c=ctx;AK=k;FLASH=flash||0;BM.dry=!!place.dry;
+  draw(ctx,place,fn,k,flash,fresh,hold){c=ctx;AK=k;FLASH=flash||0;BM.dry=!!place.dry;HOLD=!!hold;SLOT=0;if(!HOLD)STAMP++;
     VM=ctx.getTransform().translate(place.wx,place.fy).scale(FS*place.face,FS).translate(-place.ax,-GYv);
     ctx.save();ctx.setTransform(VM);fn();ctx.restore()},
   setAim(){},setCur(){}}}
@@ -37524,11 +37590,11 @@ SCN.b1=bmScene({
   ids:['reel','toll','charge','depth','stomp','dive'],list:LIST,simulate:D3.simulate,sheet:{w:700,up:440},
   moves:{
     reel:{range:[200,1150],HS:[[1.74,.09],[3.36,.1]],hits:[[1.3,11],[1.74,13],[3.45,18]],lock:1.25,
-      prep(px){A1.far=clampT(px+87,470,1900)},live(u,px){if(u<1.25)A1.far=clampT(px+87,470,1900)},
+      prep(px){A1.far=clampT(px+750,1250,2300)},live(u,px){if(u<1.25)A1.far=clampT(px+750,1250,2300)},
       hz(v,o,u,s){const M0=D3.muzzle(s.pose(1.28)),M=D3.muzzle(s.pose(u)),h=GY-M0[1];
         if(v>=1.3&&v<1.74){const x=lerp(M0[0]+30,A1.far,E.out(sg(v,1.3,1.8)));o.push(box(x-42,x+36,h-12,h+12))}
         else if(v>=2.96&&v<3.36){const x=lerp(A1.far,M[0]+26,E.in(sg(v,2.96,3.36))),hh=v>3.12?GY-lerp(M0[1],M[1],sg(v,3.12,3.34)):h;o.push(box(x-36,x+42,hh-12,hh+12))}}},
-    toll:{range:[150,1200],hits:[[1.22,12],[2.32,12],[3.42,17]],prep(px){A1.tollFar=px+300},
+    toll:{range:[150,1200],hits:[[1.22,12],[2.32,12],[3.42,17]],prep(px){A1.tollFar=px+950},
       hz(v,o,u,s){const bx=tollAt(s,u)[0];for(const[tk,hi]of[[1.2,0],[2.3,1],[3.4,0]]){const k=u-tk-.08;if(k>=0){const x=bx+90+k*440;if(x<A1.tollFar)o.push(hi?box(x-30,x+18,70,136):box(x-30,x+18,20,54))}}}},
     charge:{range:[220,1050],HS:[[1.93,.13]],hits:[[.7,6],[.95,8],[1.14,9],[1.93,28]],lock:1.05,
       prep(px){A1.xe=clampT(px+100,430,1750)},live(u,px){if(u>=1.05)return false;const n=clampT(px+100,430,1750),ch=Math.abs(n-A1.xe)>1;A1.xe=n;return ch},
@@ -38431,7 +38497,7 @@ SCN.b3=bmScene({
         if(u>=T+.2&&u<T+1.42){const p=A3.lt.where(sim,i,u);o.push(box(p[0]-13,p[0]+13,GY-p[1]-13,GY-p[1]+13))}
         else if(u>=T+1.42&&u<T+1.53){const p=A3.lt.where(sim,i,T+1.42);o.push(box(p[0]-38,p[0]+38,0,96))}}}},
     spouts:{range:[200,1100],hits:[[1.34,12],[2.24,16],[2.56,14],[3.47,14]],
-      prep(px){A3.wx=clampT(px+85,590,1800)},live(u,px){if(u<1.2)A3.wx=clampT(px+85,590,1800)},
+      prep(px){A3.wx=clampT(px+750,1300,2200)},live(u,px){if(u<1.2)A3.wx=clampT(px+750,1300,2200)},
       hz(v,o,u){const sp=Math.max(190,(A3.wx-350)/2.4);[1.3,2.2].forEach(b=>{const x=350+Math.max(0,u-b)*sp,end=b+(A3.wx-350)/sp;if(u>=b+.12&&u<end)o.push(box(x-26,x+26,0,192*Math.min(1,E.back(sg(u,b,b+.3)))))})}},
     bellfall:{range:[260,1200],hits:[[1.22,6],[1.8,24],[2.02,6],[2.6,24],[2.86,6],[3.44,26]],
       prep(px){const b=clampT(px,430,1850);A3.BX[0]=b;A3.BX[1]=b-88;A3.BX[2]=b-174},
@@ -39336,17 +39402,23 @@ const NOGUN={shots:[],aim:()=>null,at:()=>null};
 /* ---- game side of the Cinder Queen: everything that only belonged to the video frame is off, drawing goes to the game ---- */
 hallSet=darkness=vignette=label=drawHero=wash=frameEnd=title=function(){};
 let VM=null,AK=1,FLASH=0,FRESH=true,G_=null,CEN=[0,-220],HOMEOFF=0,PXS=300;
+/* her figure is redrawn 30 times a second; in between, the finished sheet and its halo are put up again */
+let HOLD=false,STAMP=0,SLOT=0,REC=null;
 /* she is drawn on a sheet just big enough for her, not the whole screen */
 const SHEETS={};
 const HALO=[0,0,1,1];
 /* her soft halo: drawn on the screen itself, under her figure, at the same place it would have on her sheet */
-function halo(o,x,y,r,col,a){const m=o.getTransform();G_.save();G_.setTransform(VM.translate(HALO[0],HALO[1]).scale(1/HALO[2]).multiply(m));G_.globalAlpha*=HALO[3];glow(G_,x,y,r,col,a);G_.restore()}
+function halo(o,x,y,r,col,a){const m=o.getTransform();if(REC)REC.push({m,x,y,r,col,a});G_.save();G_.setTransform(VM.translate(HALO[0],HALO[1]).scale(1/HALO[2]).multiply(m));G_.globalAlpha*=HALO[3];glow(G_,x,y,r,col,a);G_.restore()}
 figure=function(cam,fn,o={}){
   const k=AK,w=1000,h=780,x0=Math.round(CEN[0]-w/2),y0=Math.round(CEN[1]-450),W=Math.ceil(w*k),H=Math.ceil(h*k),key=W+'x'+H;
   HALO[0]=x0;HALO[1]=y0;HALO[2]=k;HALO[3]=o.alpha===undefined?1:o.alpha;
-  let F=SHEETS[key];if(!F)F=SHEETS[key]={a:mkc(W,H),b:mkc(W,H)};
+  const slot=key+'#'+SLOT++;let F=SHEETS[slot];if(!F)F=SHEETS[slot]={a:mkc(W,H),b:mkc(W,H)};
+  if(HOLD&&F.stamp===STAMP){
+    for(const h of F.halos){G_.save();G_.setTransform(VM.translate(x0,y0).scale(1/k).multiply(h.m));G_.globalAlpha*=HALO[3];glow(G_,h.x,h.y,h.r,h.col,h.a);G_.restore()}
+    G_.save();G_.setTransform(VM);G_.globalAlpha*=HALO[3];G_.drawImage(F.a,x0,y0,W/k,H/k);G_.restore();return}
+  F.stamp=STAMP;F.halos=[];
   const f=F.a.getContext('2d');f.setTransform(1,0,0,1,0,0);f.globalCompositeOperation='source-over';f.globalAlpha=1;f.clearRect(0,0,W,H);
-  f.setTransform(k,0,0,k,-x0*k,-y0*k);SHD.k=k;f.save();fn(f);f.restore();
+  f.setTransform(k,0,0,k,-x0*k,-y0*k);SHD.k=k;f.save();REC=F.halos;fn(f);REC=null;f.restore();
   if(FRESH&&_bv)_bv.skip=0;finishBoss(F.a,F.b,o.rim||'255,180,80',o.rimA===undefined?.35:o.rimA,k*.8);
   const tint=(col,a)=>{f.save();f.setTransform(1,0,0,1,0,0);f.globalCompositeOperation='source-atop';f.fillStyle=`rgba(${col},${a})`;f.fillRect(0,0,W,H);f.restore()};
   if(o.dim>0)tint('4,2,6',o.dim);if(FLASH>0)tint('255,255,255',FLASH);
@@ -39358,7 +39430,7 @@ const mixPose=(a,b,k)=>{const o=Object.assign({},b);for(const n in b){const va=a
 function braziers(c,lit,T){for(let i=0;i<6;i++)brazier(c,BX[i],i<2?-4:6,lit[i],T+i*1.7,i<2?1:1.12)}
 function flashAll(c,a,col){if(a<=0)return;c.save();c.setTransform(VM);c.fillStyle=`rgba(${col},${cl(a)*.8})`;c.fillRect(-3000,-2400,6000,3200);c.restore()}
 function filmApi(SCN,FS){return{SCN,FS,GY:0,
-  draw(ctx,place,fn,k,flash,fresh){G_=ctx;AK=k;FLASH=flash||0;FRESH=fresh!==false;
+  draw(ctx,place,fn,k,flash,fresh,hold,lite){G_=ctx;AK=k;FLASH=flash||0;FRESH=fresh!==false;HOLD=!!hold;SLOT=0;if(!HOLD)STAMP++;SHD.on=!lite;
     VM=ctx.getTransform().translate(place.wx,place.fy).scale(FS*place.face,FS).translate(-place.ax,0);
     ctx.save();ctx.setTransform(VM);fn();ctx.restore()},
   setAim(){},setCur(){}}}
@@ -39771,11 +39843,11 @@ const A2=(()=>{const LOW=[1.08,3.28,5.28],HIGH=[2.3,4.34,5.98],V=560,HX=340;
     const hops=LOW.map(s=>[s+(HX-200)/V-.2,.62,172]);
     return{hero:{x:[[0,HX],[7.5,HX]],hops,shots:SH},hits:[...LOW.map(s=>[s,12,.45]),...HIGH.map(s=>[s,8,.35])],
       back:(c,T)=>{for(const s of LOW){landDust(c,u,s,-240,s*7|0);landDust(c,u,s,240,s*11|0)}},
-      front:(c,T)=>{for(const[list,y,x0]of[[LOW,-30,70],[HIGH,-200,60]])for(const s of list){const d=u-s;if(d<-.34||d>1.1)continue;
-          if(d<0){const k=sg(d,-.34,0);for(const dir of[-1,1]){c.save();c.globalCompositeOperation='lighter';glow(c,dir*x0,y,20+55*k,'255,210,120',.85*k);c.restore();c.save();c.globalAlpha=.5*k;c.setLineDash([16,13]);c.lineDashOffset=-T*120*dir;c.strokeStyle='#ffb060';c.lineWidth=3;c.beginPath();c.moveTo(dir*x0,y);c.lineTo(dir*660,y);c.stroke();c.restore()}}
-          else for(const dir of[-1,1]){const k=Math.min(1,.4+d*5)*(1-sg(d,.95,1.1));blade(c,T+s,dir*(x0+V*d),y,dir,k)}
+      front:(c,T)=>{for(const[list,y,x0]of[[LOW,-30,70],[HIGH,-200,60]])for(const s of list){const d=u-s;if(d<-.34||d>1.4)continue;
+          if(d<0){const k=sg(d,-.34,0);for(const dir of[-1,1]){c.save();c.globalCompositeOperation='lighter';glow(c,dir*x0,y,20+55*k,'255,210,120',.85*k);c.restore();c.save();c.globalAlpha=.5*k;c.setLineDash([16,13]);c.lineDashOffset=-T*120*dir;c.strokeStyle='#ffb060';c.lineWidth=3;c.beginPath();c.moveTo(dir*x0,y);c.lineTo(dir*880,y);c.stroke();c.restore()}}
+          else for(const dir of[-1,1]){const k=Math.min(1,.4+d*5)*(1-sg(d,1.25,1.4));blade(c,T+s,dir*(x0+V*d),y,dir,k)}
           splash(c,u,y>-100?s:-9,-x0-20,s*13|0,.7);splash(c,u,y>-100?s:-9,x0+20,s*17|0,.7)}},
-      lights:[[LOW,-30,70],[HIGH,-200,60]].flatMap(([list,y,x0])=>list.filter(s=>u>=s&&u<s+.9).flatMap(s=>[-1,1].map(d=>[d*(x0+V*(u-s)),y,220,.8])))}}}})();
+      lights:[[LOW,-30,70],[HIGH,-200,60]].flatMap(([list,y,x0])=>list.filter(s=>u>=s&&u<s+1.35).flatMap(s=>[-1,1].map(d=>[d*(x0+V*(u-s)),y,220,.8])))}}}})();
 
 /* ===== 3. TWIN CYCLONES ===== */
 const A3=(()=>{const SH=[...volley(.2,.75,.15),...volley(3.45,4.6,.15),...volley(6.55,7.25,.14)];
@@ -39901,7 +39973,7 @@ const moves={
     live(u,px){Q2.V.forEach((v,i)=>{if(once(i,u>=v.L-.02)){const D=clamp(px-90,-300,420);v.xs=VX[i].map(x=>x+D)}})},
     hz(u,out){for(const v of Q2.V)v.xs.forEach((x,i)=>{const land=v.L+.34,boom=v.L+1.2+i*.09;if(u>=land&&u<land+.14)out.push(box(x-16,x+16,0,115));if(u>=boom&&u<boom+.25)out.push(box(x-72,x+72,0,115))})}},
   shears:{a:A2,
-    hz(u,out){for(const[list,h0,h1,x0]of[[[1.08,3.28,5.28],10,50,70],[[2.3,4.34,5.98],180,222,60]])for(const s of list){const d=u-s;if(d<0||d>1.05)continue;for(const dir of[-1,1]){const x=dir*(x0+560*d);out.push(box(Math.min(x-dir*60,x+dir*24),Math.max(x-dir*60,x+dir*24),h0,h1))}}}},
+    hz(u,out){for(const[list,h0,h1,x0]of[[[1.08,3.28,5.28],10,50,70],[[2.3,4.34,5.98],180,222,60]])for(const s of list){const d=u-s;if(d<0||d>1.35)continue;for(const dir of[-1,1]){const x=dir*(x0+560*d);out.push(box(Math.min(x-dir*60,x+dir*24),Math.max(x-dir*60,x+dir*24),h0,h1))}}}},
   cyclone:{a:A3,
     prep(px){Q2.xs0=clamp(Math.abs(px)+150,500,780)},
     hz(u,out){const k=EASE.out(sg(u,1.0,1.95))*(1-sg(u,6.55,7.05));if(k>.6)for(const f of Q2.xs){const x=f(u);out.push(box(x-50,x+50,0,232))}}},
@@ -40067,8 +40139,8 @@ const A2=(()=>{const FLY=.34,
 const A3=(()=>{const F1=[2.15,4.15],F2=[5.55,7.35],SH=[...volley(.2,.85,.15),...volley(4.45,5.05,.14),...volley(7.75,8.95,.135)];
   const charge={flap:-.6,un:1.04,beat:.07,fa:-4,na:-4,fr:.96,nr:.96,head:-.24,bow:-10,sq:1.04,sx:.98,eye:2.1,split:2.0,jaw:.25},fire={flap:.1,beat:.11,fa:30,na:30,head:.06,bow:4,sq:.97,sx:1.03,jaw:.8,split:2.3},
     rest={split:1,jaw:.05,fa:45,na:45,head:0,bow:0,sq:1,sx:1,beat:.26,flap:-.04,eye:1.5};
-  const pose=make([[.8,{x:360,y:-375}],[1.25,Object.assign({th:0,y:-345},charge),'out'],[1.95,{th:1.18,split:2.5,head:-.1,bow:-6}],[F1[0],Object.assign({},fire),'in'],[F1[1],{th:.06,x:330},'io'],
-    [4.35,Object.assign({th:0},rest)],[5.2,{x:-360,y:-375}],[5.42,Object.assign({th:-1.18,y:-340},charge,{head:-.1,bow:-6}),'out'],[F2[0],Object.assign({},fire),'in'],[F2[1],{th:-.06,x:-330},'io'],
+  const pose=make([[.8,{x:360,y:-375}],[1.25,Object.assign({th:0,y:-345},charge),'out'],[1.95,{th:1.3,split:2.5,head:-.1,bow:-6}],[F1[0],Object.assign({},fire),'in'],[F1[1],{th:.06,x:330},'io'],
+    [4.35,Object.assign({th:0},rest)],[5.2,{x:-360,y:-375}],[5.42,Object.assign({th:-1.3,y:-340},charge,{head:-.1,bow:-6}),'out'],[F2[0],Object.assign({},fire),'in'],[F2[1],{th:-.06,x:-330},'io'],
     [7.75,{x:-280,y:-250,th:0,flap:.55,un:.9,beat:.12,fa:54,na:54,fr:.95,nr:.95,head:.24,bow:15,sq:.95,sx:1.04,eye:.6,jaw:.3,split:.55}],[8.95,{x:-260,y:-240}],[9.6,Object.assign({x:0,y:-370},rest)]],9.6,
     [...flinches(SH.slice(0,5),1,.5),...flinches(SH.slice(-9),1,1.1),[F1[0],{y:-260,head:-2}],[F2[0],{y:-260,head:-2}]]);
   const power=Q3.power=u=>Math.max(EASE.out(sg(u,F1[0],F1[0]+.16))*(1-sg(u,F1[1]-.08,F1[1]+.14)),EASE.out(sg(u,F2[0],F2[0]+.16))*(1-sg(u,F2[1]-.08,F2[1]+.14)));
@@ -40766,6 +40838,8 @@ return filmApi(SCN,.7);
   /* attacks that hit hard enough to cost a whole heart */
   const FBHEAVY = { 'a2:leap': 1, 'a3:rain': 1, 'a4:vise': 1, 'a4:dive': 1, 'a5:vault': 1, 'a5:plot': 1, 'b1:charge': 1, 'b1:dive': 1, 'b2:slab': 1, 'b2:pounce': 1, 'b3:swing': 1, 'b3:bellfall': 1 };
   const filmOf = t => FILM[t]();
+  /* the close-in moves: while one is swinging he drives forward at you, so backing off a few steps is not enough */
+  const FBSURGE = { 'a2:whirl': 1, 'a5:wires': 1, 'a5:guard': 1, 'b2:flurry': 1, 'b3:swing': 1 };
   /* when you stand off, this is how each phase comes to you: one of its own moves, or (the deep Bellman) by going under */
   const FBCLOSE = { warden: ['a2:leap', null, 'a5:vault'], bellman: ['b1:dive', 'b2:pounce', 'dive'] };
   /* attack names, only ever shown in the owner's test panel */
@@ -40792,16 +40866,24 @@ return filmApi(SCN,.7);
     const ax = S.start(id); e.hpPrev = e.hp;
     const px = ax + (p.x - e.x) / (F.FS * face);
     S.prep(id, A.back ? ax + Math.abs(p.x - e.x) / F.FS : px, e.lastPose ? Object.assign({}, e.lastPose, { x: ax }) : null);
-    e.st = 'move'; e.mkey = key; e.mid = id; e.mt = 0; e.mdur = A.dur; e.face = face; e.place = { wx: e.x, fy: bFloor(), face: face, ax: ax }; e.hits = S.hits(id); e.hitI = 0; e.sfx = (A.sfx || []).slice(); e.sfxI = 0; e.last = key; e.hazHit = 0;
+    e.st = 'move'; e.mkey = key; e.mid = id; e.mt = 0; e.mdur = A.dur; e.face = face; e.place = { wx: e.x, fy: bFloor(), face: face, ax: ax }; e.hits = S.hits(id); e.hitI = 0; e.sfx = (A.sfx || []).slice(); e.sfxI = 0; e.last = key; e.hazHit = 0; e.sat = (e.sat || 0) + 1;
     /* the leap carries him all the way to where you are standing, higher the farther he has to go */
     e.lunge = null; if (S.setLift) { S.setLift(0); S.setDx(0); }
     if (key === 'a2:leap') {
       const body = (S.pose(id, 1.58).x - ax) * F.FS, ahead = (p.x - e.x) * face - (580 - ax) * F.FS, room = (face > 0 ? G.room.w - 3 * T - e.x : e.x - 3 * T) - body, far = clamp(ahead, 0, Math.max(0, room));
       if (far > 8) { e.lunge = { t0: .82, t1: 1.58, d: far, done: 0, up: Math.min(140, far * .2) }; S.setDx(far / F.FS); }
     }
+    e.surge = null; if (FBSURGE[key] && e.hits.length) { const t0 = Math.max(.25, e.hits[0][0] - .55); e.surge = { t0: t0, t1: Math.max(t0 + 1.1, e.hits[e.hits.length - 1][0] + .1), left: 520, dust: 0 }; }
     SFX('dg_tell', .7);
   }
-  function fbEnd(e) { if (e.mkey) { const d = FB[e.t], r = d.rest[Math.min(e.phase, 3) - 1]; e.cd = rr(rnd, r[0], r[1]); } e.st = 'idle'; if (e.under) e.invul = false; e.under = false; e.blocking = false; e.fence = null; e.lunge = null; e.mkey = null; e.mid = null; e.weak = 0; e.invul = false; e.mixT = 0; e.hz = null; }
+  function fbSurge(e, dt) {
+    const s = e.surge, p = G.p, R = G.room; if (p.dead || e.mt < s.t0 || e.mt >= s.t1 || s.left <= 0) return;
+    const gap = p.x - e.x; if (Math.abs(gap) < 110) return;
+    const dir = gap > 0 ? 1 : -1, step = Math.min(Math.abs(gap) - 110, 360 * dt, s.left, Math.max(0, dir > 0 ? R.w - 4 * T - e.x : e.x - 4 * T));
+    e.place.wx += dir * step; s.left -= step; s.dust += step;
+    if (s.dust > 26) { s.dust = 0; puff(e.x - dir * 30, e.place.fy - 4, 3, e.t === 'bellman' ? '#bfeef7' : '#8a7a62', { s: 140, life: .5, g: 520, vy: -130, r: 3 }); }
+  }
+  function fbEnd(e) { e.surge = null; if (e.mkey) { const d = FB[e.t], r = d.rest[Math.min(e.phase, 3) - 1]; e.cd = rr(rnd, r[0], r[1]); } e.st = 'idle'; if (e.under) e.invul = false; e.under = false; e.blocking = false; e.fence = null; e.lunge = null; e.mkey = null; e.mid = null; e.weak = 0; e.invul = false; e.mixT = 0; e.hz = null; }
   /* world position of a point of the drawing */
   const fbWX = (e, F, x) => e.place.wx + (x - e.place.ax) * F.FS * e.place.face;
   function fbHurt(e, F) {
@@ -40852,6 +40934,7 @@ return filmApi(SCN,.7);
   }
   function fbNextPhase(e) {
     const d = FB[e.t], n = e.due, R = G.room; e.due = null; fbEnd(e); e.phase = n; e.bag = []; e.last = null; e.invul = true; G.bl = G.bl.filter(b => b.own === 'p'); G.haz = [];
+    e.sat = 0; e.fig = null; e.grave = e.t === 'warden' && n === 3 ? { x: e.x, face: e.face || 1, ax: filmOf(e.t).SCN.a5.loco.pose('idle', 0).x } : null;
     const done = () => { e.invul = false; e.cd = 1.2; e.lastPose = null; e.loco = 'idle';
       const hx = clamp((G.p.x + e.x) / 2, 4 * T, R.w - 4 * T); drop('heart', hx, R.fr * T - 220, 2); G.banner = { t: d.title[n - 1], s: '', left: 2 }; };
     playFilm(d.cut[n - 1], done);
@@ -40879,6 +40962,7 @@ return filmApi(SCN,.7);
       if (S.live) S.live(id, e.mt, e.place.ax + (p.x - e.place.wx) / (F.FS * e.place.face));
       if (e.mt >= e.mdur) { const q = S.pose(id, e.mdur - 1e-3); e.x = clamp(fbWX(e, F, q.x), 4 * T, R.w - 4 * T); e.lastPose = Object.assign({}, q); e.loco = 'idle'; e.locoT = 0; fbEnd(e); return; }
       const q = S.pose(id, e.mt); e.x = clamp(fbWX(e, F, q.x), 3 * T, R.w - 3 * T); e.y = e.place.fy - Math.max(0, q.air || 0) * F.FS;
+      if (e.surge) { fbSurge(e, dt); e.x = clamp(fbWX(e, F, q.x), 3 * T, R.w - 3 * T); }
       while (e.hitI < e.hits.length && e.mt >= e.hits[e.hitI][0]) { const h = e.hits[e.hitI++]; G.shake = Math.max(G.shake, Math.min(.65, h[1] / 30)); if (h[1] >= 9) { SFX('dg_slam', Math.min(.9, h[1] / 20)); padRumble(.5, .4, 120); } }
       while (e.sfxI < e.sfx.length && e.mt >= e.sfx[e.sfxI][0]) { const s = e.sfx[e.sfxI++]; SFX(s[1], s[2] || .7); }
       const w = S.weakAt ? S.weakAt(id, e.mt) : A.weak; if (w && e.mt >= w[0] && e.mt < w[1]) { if (!e.weak) SFX('dg_clang', .4); e.weak = w[1] - e.mt; e.weakMax = w[1] - w[0]; } else e.weak = 0;
@@ -40895,6 +40979,8 @@ return filmApi(SCN,.7);
         const { S, id } = fbScn(e, e.want), A = S.acts[id], dist = Math.abs(p.x - e.x) / F.FS, lo = A.range[0], hi = A.range[1];
         e.wantT += dt;
         const inRange = dist >= lo && dist <= hi;
+        /* in the open grave he gets about by going under: after two attacks from one spot, or if you have got well away from him */
+        if (burrows && !e.forced && !p.dead && (e.sat >= 2 || Math.abs(p.x - e.x) > FB_STALK)) { fbPop(e, F, lo, hi); return; }
         if (inRange && !(stalk && !e.forced && e.wantT < 1.1)) { const k = e.want; e.want = null; e.closed = false; fbStart(e, k); return; }
         if (!d.home && !burrows && !e.forced && dist > hi && (dist > hi + 90 || e.wantT > .6) && !p.dead) {
           /* you are out of reach: he comes to you, and if he only just did, he answers with something long instead */
@@ -40903,7 +40989,7 @@ return filmApi(SCN,.7);
           if (fbClose(e, lo, hi)) return;
         }
         if (e.wantT > 1.5) { const k = e.want; e.want = null; fbStart(e, k); return; }
-        if (burrows) { const side = dist > hi ? (e.x > p.x ? 1 : -1) : (e.x > R.w / 2 ? -1 : 1), gap = (lo + hi) / 2 * F.FS; e.bx = clamp(p.x + side * gap, 5 * T, R.w - 5 * T); e.st = 'burrow'; e.bt = 0; SFX('dg_stone', .8); return; }
+        if (burrows) { fbPop(e, F, lo, hi); return; }
         walking = inRange || dist > hi ? e.face : -e.face;
         const nx = clamp(e.x + walking * step * dt, 5 * T, R.w - 5 * T); if (Math.abs(nx - e.x) < .1) { const k = e.want; e.want = null; fbStart(e, k); return; } e.x = nx;
       } else if (e.cd <= 0 && !p.dead) { e.want = fbPickMove(e); e.wantT = 0; }
@@ -40918,6 +41004,13 @@ return filmApi(SCN,.7);
     if (!p.dead && !e.under && Math.abs(p.x - e.x) < 34 + p.w / 2 && p.y > e.y - 130 && p.y - p.h < e.y) hurtPlayer(1, e.x);
   }
   const FB_STALK = 360;
+  /* under the floor and up again a short way from you, on your other side when there is room */
+  function fbPop(e, F, lo, hi) {
+    const p = G.p, R = G.room, a = 5 * T, b = R.w - 5 * T, gap = clamp((lo + hi) / 2 * F.FS, 170, Math.max(170, Math.min(300, hi * F.FS * .9))), side = e.x > p.x ? -1 : 1;
+    let bx = clamp(p.x + side * gap, a, b);
+    if (Math.abs(bx - p.x) < 150 || Math.abs(bx - e.x) < 160) { const other = clamp(p.x - side * gap, a, b); if (Math.abs(other - p.x) >= 150 && (Math.abs(bx - p.x) < 150 || Math.abs(other - e.x) > Math.abs(bx - e.x))) bx = other; }
+    e.bx = bx; e.sat = 0; e.fig = null; e.st = 'burrow'; e.bt = 0; SFX('dg_stone', .8);
+  }
   function fbClose(e, lo, hi) {
     const key = (FBCLOSE[e.t] || [])[Math.min(e.phase, 3) - 1], want = e.want, p = G.p, R = G.room, F = filmOf(e.t); if (!key) return false;
     e.closed = true;
@@ -40948,17 +41041,29 @@ return filmApi(SCN,.7);
     else { if (e.under) { e.under = false; e.invul = !!e.due; e.x = e.bx; G.shake = Math.max(G.shake, .35); SFX('dg_slam', .6); puff(e.x, fy - 8, 26, '#8a7a62', { s: 300, life: .9, g: 700, vy: -240, r: 4 }); } e.face = G.p.x >= e.x ? 1 : -1; }
     if (e.bt >= FBB.sink + FBB.run + FBB.rise) { e.st = 'idle'; e.lastPose = null; e.mixT = 1; e.locoT = 0; if (e.want) { const k = e.want; e.want = null; fbStart(e, k); } }
   }
+  /* redrawing a boss from scratch is the heavy part of a fight, so his body is redrawn on every other frame at most
+     (30 to 36 times a second on a quick screen) and the finished picture is put back up in between */
+  function fbHold(e, key) {
+    const f = e.fig;
+    if (f && f.key === key && G.t >= f.t && (!f.held || G.t - f.t < .025)) { f.held++; return true; }
+    e.fig = { key: key, t: G.t, held: 0, n: f ? f.n + 1 : 0 }; return false;
+  }
   function drawFilm(c, e) {
-    const F = filmOf(e.t), k = clamp(sc * DPR * F.FS, .55, 1.35) * (Q < 2 ? .85 : 1), flash = e.flash > 0 ? clamp(e.flash / .09, 0, 1) * .5 : 0, fresh = Q >= 2 || (frames & 1) === 0;
-    if (e.st === 'move') { const { S, id } = fbScn(e, e.mkey), u = e.mt; F.draw(c, e.place, () => { F.setCur(S.pose(id, u)); S.draw(id, u); }, k, flash, fresh); }
+    const F = filmOf(e.t), lite = Q < 2, k = clamp(sc * DPR * F.FS, .55, 1.35) * (Q > 1 ? 1 : Q === 1 ? .82 : .68), flash = e.flash > 0 ? clamp(e.flash / .09, 0, 1) * .5 : 0;
+    /* going under and coming up is short and clipped at the floor line, so that is always drawn fresh */
+    const moving = e.st === 'burrow' || e.st === 'dive', hold = !moving && fbHold(e, [e.st, e.mkey, e.phase, e.face, e.loco, flash > 0, k].join()), fresh = !hold && (Q >= 2 || moving || (e.fig.n & 1) === 0);
+    if (moving) e.fig = null;
+    /* the grave he climbed out of stays where it is */
+    if (e.grave && e.phase === 3) { const g = e.grave; F.draw(c, { wx: g.x, fy: bFloor(), face: g.face, ax: g.ax }, () => F.SCN.a5.ground(), k, 0, false, true, lite); }
+    if (e.st === 'move') { const { S, id } = fbScn(e, e.mkey), u = e.mt; F.draw(c, e.place, () => { F.setCur(S.pose(id, u)); S.draw(id, u); }, k, flash, fresh, hold, lite); }
     else if (e.st === 'dive') { const S = fbLoco(e).S, fy = bFloor(), t = e.bt, ax = S.loco.pose('idle', 0).x, q = clamp((t - FBD.sink - FBD.run) / FBD.rise, 0, 1), over = 1 + 2.7 * Math.pow(q - 1, 3) + 1.7 * Math.pow(q - 1, 2),
         depth = FBD.deep * (t < FBD.sink ? Math.pow(t / FBD.sink, 2) : t < FBD.sink + FBD.run ? 1 : 1 - over), at = { wx: e.x, fy: fy, face: e.face || 1, ax: ax };
-      c.save(); c.beginPath(); c.rect(e.x - 1600, fy - 1600, 3200, 1604); c.clip(); F.draw(c, { wx: e.x, fy: fy + depth, face: at.face, ax: ax, dry: 1 }, () => S.loco.draw('idle', 0), k, flash, fresh); c.restore();
+      c.save(); c.beginPath(); c.rect(e.x - 1600, fy - 1600, 3200, 1604); c.clip(); F.draw(c, { wx: e.x, fy: fy + depth, face: at.face, ax: ax, dry: 1 }, () => S.loco.draw('idle', 0), k, flash, fresh, false); c.restore();
       F.water(c, at, G.t); }
     else if (e.st === 'burrow') { const S = fbLoco(e).S, t = e.bt < FBB.sink ? e.bt / FBB.sink : e.bt < FBB.sink + FBB.run ? 1 : 1 - (e.bt - FBB.sink - FBB.run) / FBB.rise, ax = S.loco.pose('idle', 0).x;
-      F.draw(c, { wx: e.x, fy: bFloor(), face: e.face || 1, ax: ax }, () => S.loco.draw('sink', t), k, flash, fresh); }
+      F.draw(c, { wx: e.x, fy: bFloor(), face: e.face || 1, ax: ax }, () => S.loco.draw('sink', t), k, flash, fresh, false, lite); }
     else { const S = fbLoco(e).S, kind = e.loco || 'idle', t = e.locoT || 0; if (S.home) S.home((e.x - G.room.w / 2) * (e.face || 1) / F.FS); const ax = S.loco.pose(kind, t).x;
-      F.draw(c, { wx: e.x, fy: bFloor(), face: e.face || 1, ax: ax }, () => S.loco.draw(kind, t, e.lastPose, e.mixT), k, flash, fresh);
+      F.draw(c, { wx: e.x, fy: bFloor(), face: e.face || 1, ax: ax }, () => S.loco.draw(kind, t, e.lastPose, e.mixT), k, flash, fresh, hold, lite);
       if (e.mixT >= 1) e.lastPose = Object.assign({}, S.loco.pose(kind, t)); }
     return true;
   }
@@ -41710,8 +41815,14 @@ return filmApi(SCN,.7);
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-30-c';
+  const BUILD = '2026-12-30-d';
   const CHANGELOG = [
+    { id: '2026-12-30-d', ts: '2026-12-30T23:05:00-05:00', title: 'Gravelight: smoother boss fights and longer attacks', items: [
+      'Boss fights run much faster.',
+      'Thrown and fired boss attacks now travel far past you, and the close up swings drive forward.',
+      'Fixed: the Gravekeeper stayed on top of his open grave in his second phase. He now keeps burrowing to get near you.',
+      'Fixed: in the last Gravekeeper phase the dirt pile and floor cracks followed him around.',
+      'Lighting a lantern to save now plays more slowly.' ] },
     { id: '2026-12-30-c', ts: '2026-12-30T20:55:00-05:00', title: 'Gravelight: bigger cutscenes and boss and monster fixes', items: [
       'Boss cutscenes now fill the whole screen, are much sharper, and have new sound effects from start to finish. Footsteps no longer play over them.',
       'The Gravekeeper and the Drowned Bellman can now reach you anywhere in their arena, and they walk you down between attacks.',
