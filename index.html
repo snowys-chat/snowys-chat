@@ -98,6 +98,8 @@
 <!-- GRAVEUPD24_PATCHED -->
 <!-- GRAVEUPD25_PATCHED -->
 <!-- GRAVEUPD26_PATCHED -->
+<!-- VIDEODM_PATCHED -->
+<!-- VIDEO35_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -106,7 +108,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-31-b">
+  <meta name="build" content="2026-12-31-d">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -4544,6 +4546,24 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
     html.mobile .pp-pal { top: 56px; }
     html.mobile .pp-kbd { display: none; }
     html.mobile .pp-b.img img { max-width: 70vw; }
+    .pp-b.img.vid, .pp-saved .pp-vid { line-height: normal; }
+    .pp-vid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 240px; max-width: 70vw; height: 150px; border: 0; border-radius: 16px; background: linear-gradient(140deg, #2a2d36, #111216); color: #fff; font: 600 13px/1.2 inherit; font-family: inherit; cursor: pointer; }
+    .pp-saved .sv .t .pp-vid { width: 180px; height: 110px; gap: 6px; margin-bottom: 4px; }
+    .pp-vid i { position: relative; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.18); }
+    .pp-vid i::after { content: ''; position: absolute; left: 18px; top: 15px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+    .pp-vid:hover i { background: rgba(255,255,255,.3); }
+    .pp-vid:disabled { cursor: default; }
+    .pp-vid.busy i { background: none; border: 4px solid rgba(255,255,255,.2); border-top-color: #fff; box-sizing: border-box; animation: ppVidSpin .9s linear infinite; }
+    .pp-vid.busy i::after { display: none; }
+    @keyframes ppVidSpin { to { transform: rotate(360deg); } }
+    .pp-stage i.vic { position: relative; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 8px; background: #16171c; }
+    .pp-stage i.vic::after { content: ''; position: absolute; left: 15px; top: 12px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
+    .pp-vlb { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); box-sizing: border-box; background: rgba(0,0,0,.93); }
+    .pp-vlb .bar { width: min(960px, 100%); display: flex; align-items: center; justify-content: space-between; }
+    .pp-vlb .bar a { color: #fff; font-size: 13.5px; text-decoration: underline; }
+    .pp-vlb .bar button { display: flex; padding: 8px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
+    .pp-vlb iframe { width: min(960px, 100%); height: 78vh; height: 78dvh; min-height: 0; border: 0; border-radius: 12px; background: #000; }
+    .pp-vlb p { margin: 0; font-size: 12.5px; color: #b9bbc3; text-align: center; }
 /*DMCSS_END*/
 /*QOL2CSS_BEGIN*/
     /* ---- drafts, chat search, drag and drop, jump, saved, shortcuts, settings search ---- */
@@ -20039,8 +20059,8 @@ function faceVals(co, mood, px, anim, tick, still) {
     const rep = el('div', null, 'pp-repstrip'); rep.id = 'ppRep';
     const stage = el('div', null, 'pp-stage'); stage.id = 'ppStage';
     const comp = el('div', null, 'pp-comp');
-    const att = el('button', null, 'ib'); att.type = 'button'; att.title = 'Send an image'; att.append(ppIc('image'));
-    const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/gif,image/webp'; file.hidden = true;
+    const att = el('button', null, 'ib'); att.type = 'button'; att.title = 'Send a picture or video'; att.append(ppIc('image'));
+    const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/gif,image/webp,video/mp4,video/quicktime,video/webm,.mov,.mp4,.m4v'; file.hidden = true;
     att.addEventListener('click', () => file.click()); file.addEventListener('change', () => { chatStage(file.files[0]); file.value = ''; });
     const ta = document.createElement('textarea'); ta.rows = 1; ta.maxLength = 1000; ta.placeholder = 'Message ' + ppInfo(PP.chat).name; ta.setAttribute('aria-label', 'Message');
     const emo = el('button', null, 'ib'); emo.type = 'button'; emo.title = 'Emoji'; emo.append(ppIc('smile'));
@@ -20061,7 +20081,7 @@ function faceVals(co, mood, px, anim, tick, still) {
       c.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); dn++; c.classList.add('drop'); });
       c.addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); try { e.dataTransfer.dropEffect = 'copy'; } catch (x) {} });
       c.addEventListener('dragleave', e => { if (!hasFiles(e)) return; dn = Math.max(0, dn - 1); if (!dn) c.classList.remove('drop'); });
-      c.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); dn = 0; c.classList.remove('drop'); const fl = Array.from(e.dataTransfer.files || []).find(f => f.type && f.type.indexOf('image/') === 0); if (fl) chatStage(fl); else toast('Only images can be sent.'); });
+      c.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); dn = 0; c.classList.remove('drop'); const fl = Array.from(e.dataTransfer.files || []).find(f => (f.type && f.type.indexOf('image/') === 0) || isVidFile(f)); if (fl) chatStage(fl); else toast('Only pictures and videos can be sent.'); });
     }
     msgs.addEventListener('click', e => { const im = e.target.closest && e.target.closest('.pp-b.img img'); if (im) { const lb = $('#lightbox'); const lbi = lb && lb.querySelector('img'); if (lbi) { lbi.src = im.src; lb.classList.add('on'); } } });
   }
@@ -20093,7 +20113,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     (th.msgs || []).forEach(m => {
       if (C.msgs.has(m.id)) { return; }
       C.msgs.set(m.id, m); changed = true; if (m.from !== me.uid) incoming++;
-      else { const pi = C.pend.findIndex(p => p.state === 'sending' && p.text === m.text); if (pi >= 0) C.pend.splice(pi, 1); }
+      else { const pi = C.pend.findIndex(p => p.state === 'sending' && p.text === m.text); if (pi >= 0) C.pend.splice(pi, 1); vidJobs = vidJobs.filter(j => !(j.uid === C.uid && j.sent === m.text)); }
     });
     const ids = (th.msgs || []).map(m => m.id); if (ids.length) C.since = Math.max(C.since, Math.max.apply(null, ids));
     (th.ed || []).forEach(e => { const m = C.msgs.get(e.id); if (m && (m.edited !== e.edited || m.text !== e.text)) { m.text = e.text; m.edited = e.edited; changed = true; } C.editSince = Math.max(C.editSince, e.edited || 0); });
@@ -20127,13 +20147,69 @@ function faceVals(co, mood, px, anim, tick, still) {
   addEventListener('focus', () => chatMarkRead()); document.addEventListener('visibilitychange', () => { if (!document.hidden) chatMarkRead(); });
   function chatScroll(smooth) { const m = $('#ppMsgs'); if (!m) return; const go = () => { m.scrollTop = m.scrollHeight; }; go(); requestAnimationFrame(go); if (smooth) setTimeout(go, 60); }
   const URL_RE = /(https?:\/\/[^\s<>"']+)/g, DM_IMG = /https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+/;
+  /* ---------- videos ---------- */
+  const DM_VID = /https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/view/, VID_MAX = 35 * 1024 * 1024, CAP_MAX = 900;
+  let vidJobs = [], vidSeq = -1000000;                    // videos still on their way; they outlive a switch to another chat
+  function dmShort(t) { return String(t).replace(DM_IMG, 'Photo').replace(DM_VID, 'Video'); }
+  function dmBare(t) { return String(t).replace(DM_IMG, '').replace(DM_VID, ''); }
+  function isVidFile(f) { return /^video\/(mp4|quicktime|webm|x-m4v|3gpp)$/.test(f.type) || (!f.type && /\.(mp4|m4v|mov|webm|3gp)$/i.test(f.name || '')); }
+  function vidTile(url, job) {
+    const busy = !!(job && job.state === 'sending'), t = el('button', null, 'pp-vid' + (busy ? ' busy' : ''));
+    t.type = 'button'; t.append(el('i'), el('span', busy ? 'Sending video' : 'Video'));
+    if (url) { t.title = 'Play video'; t.addEventListener('click', ev => { ev.stopPropagation(); vidOpen(url); }); } else t.disabled = true;
+    return t;
+  }
+  function vidKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); vidClose(); } }
+  function vidClose() { const o = $('#ppVlb'); if (o) o.remove(); document.removeEventListener('keydown', vidKey, true); }
+  /* the player sits on top of the page, so new messages redrawing the chat never restart a video */
+  function vidOpen(url) {
+    const id = (String(url).match(DM_VID) || [])[1]; if (!id) return;
+    vidClose();
+    const base = 'https://drive.google.com/file/d/' + id, ov = el('div', null, 'pp-vlb'); ov.id = 'ppVlb'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Video');
+    const bar = el('div', null, 'bar'), a = el('a', 'Open in Drive'); a.href = base + '/view'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const x = el('button'); x.type = 'button'; x.title = 'Close video'; x.setAttribute('aria-label', 'Close video'); x.append(ppIc('x', 20)); x.addEventListener('click', vidClose);
+    const f = document.createElement('iframe'); f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; f.title = 'Video'; f.src = base + '/preview';
+    bar.append(a, x); ov.append(bar, f, el('p', 'A new video can take a few minutes before it plays.'));
+    ov.addEventListener('click', e => { if (e.target === ov) vidClose(); });
+    document.addEventListener('keydown', vidKey, true);
+    (document.fullscreenElement || document.body).append(ov);
+  }
+  async function vidRun(job) {
+    if (job.from !== me.uid) return;
+    job.state = 'sending';
+    const wait = ms => new Promise(done => setTimeout(done, ms)), stop = r => { const e = new Error('video'); e.code = r && r.error; throw e; };
+    try {
+      if (!job.url) {
+        const data = await toBase64(job.file);
+        let r = await api('dmUpload', { data: data }, 360000);
+        if (r && r.error === 'slow') { await wait(3500); r = await api('dmUpload', { data: data }, 360000); }
+        if (!r || !r.ok) stop(r);
+        job.url = r.url; job.file = null;
+      }
+      job.sent = (job.text ? job.text + ' ' : '') + job.url;
+      const send = () => api('dmSend', { to: job.uid, text: job.sent, replyTo: job.replyTo || 0 });
+      let r = await send();
+      if (r && r.error === 'slow') { await wait(1500); r = await send(); }
+      if (!r || !r.ok || !r.msg) stop(r);
+      vidJobs = vidJobs.filter(j => j !== job);
+      const C = PP.C; if (C && C.uid === job.uid) { if (!C.msgs.has(r.msg.id)) C.msgs.set(r.msg.id, r.msg); heat(15000); chatDraw(); chatMarkRead(); }
+      pollNow();
+    } catch (e) {
+      job.state = 'failed';
+      const code = e && e.code;
+      toast(code === 'too_big' ? 'That video is too big (35 MB max).' : code === 'bad_type' ? 'That video type does not work. Try an MP4 or MOV.'
+        : (code && code !== 'failed' && ppErr[code]) || (job.file && job.file.size > 20 * 1048576 ? 'The video did not send. A shorter clip has a better chance.' : 'The video did not send. Check your connection and try again.'));
+      if (PP.C && PP.C.uid === job.uid) chatDraw();
+    }
+  }
+  addEventListener('beforeunload', e => { if (vidJobs.some(j => j.state === 'sending')) { e.preventDefault(); e.returnValue = ''; } });
   function textInto(node, text) {
     String(text).split(URL_RE).forEach((part, i) => {
       if (i % 2) { const a = el('a', part.length > 60 ? part.slice(0, 57) + '…' : part); a.href = part; a.rel = 'noopener noreferrer'; a.target = '_blank'; a.addEventListener('click', e => { e.preventDefault(); askLeave(part); }); node.append(a); }
       else if (part) node.append(part);
     });
   }
-  function allMsgs() { const C = PP.C; return Array.from(C.msgs.values()).concat(C.pend.filter(p => p.state !== 'sent')).sort((a, b) => (a.time - b.time) || (a.id - b.id)); }
+  function allMsgs() { const C = PP.C; return Array.from(C.msgs.values()).concat(C.pend.filter(p => p.state !== 'sent'), vidJobs.filter(j => j.uid === C.uid && j.from === me.uid)).sort((a, b) => (a.time - b.time) || (a.id - b.id)); }
   function chatDraw(first, incoming) {
     const C = PP.C, box = $('#ppMsgs'); if (!C || !box) return;
     const typ = $('#ppTyping'), keepBottom = C.sticky || first, prevH = box.scrollHeight, prevT = box.scrollTop;
@@ -20176,23 +20252,27 @@ function faceVals(co, mood, px, anim, tick, still) {
     if (m.from === '_sys') { const sy = el('div', null, 'pp-sys'); sy.dataset.id = m.id; sy.append(el('span', m.text)); return sy; }
     const w = el('div', null, 'pp-m ' + (mine ? 'me' : 'them') + (cont ? ' cont' : '') + (pend ? ' pend' : '') + (fail ? ' fail' : '')); w.dataset.id = m.id;
     if (ppIsG(C.uid) && !mine && !cont) { const gi = ppInfo(m.from), gl = el('div', gi.name, 'pp-gn'); gl.style.color = gi.color; w.append(gl); }
-    const img = (String(m.text).match(DM_IMG) || [])[0], cap = img ? String(m.text).replace(img, '').trim() : '';
-    const b = el('div', null, 'pp-b' + (img ? ' img' : ''));
+    const img = m.job ? '' : (String(m.text).match(DM_IMG) || [])[0], vid = m.job ? '' : (String(m.text).match(DM_VID) || [])[0], media = !!(img || vid || m.job);
+    const cap = m.job ? m.text : img || vid ? String(m.text).replace(img || vid, '').trim() : '';
+    const b = el('div', null, 'pp-b' + (media ? ' img' : '') + (vid || m.job ? ' vid' : ''));
     if (m.replyTo) {
       const q = C.msgs.get(m.replyTo); const who = q ? (q.from === me.uid ? 'You' : ppInfo(q.from).name) : '';
-      const qs = el('span', null, 'pp-rq2'); if (q) { const qt = String(q.text).replace(DM_IMG, 'Photo'); qs.append(el('b', who), document.createTextNode(' ' + qt.slice(0, 80))); qs.addEventListener('click', () => { const t = $('#ppMsgs .pp-m[data-id="' + q.id + '"]'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); }
+      const qs = el('span', null, 'pp-rq2'); if (q) { const qt = dmShort(q.text); qs.append(el('b', who), document.createTextNode(' ' + qt.slice(0, 80))); qs.addEventListener('click', () => { const t = $('#ppMsgs .pp-m[data-id="' + q.id + '"]'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); }
       else qs.append(document.createTextNode('Original message is gone'));
-      if (img) w.append(qs); else b.append(qs);
+      if (media) w.append(qs); else b.append(qs);
     }
-    if (img) { const im = el('img'); im.src = img; im.alt = 'Photo'; im.loading = 'lazy'; im.addEventListener('load', () => { if (C.sticky) chatScroll(); }); b.append(im); w.append(b); if (cap) { const c = el('div', null, 'pp-cap'); textInto(c, cap); w.append(c); } }
-    else { textInto(b, m.text); if (m.edited) b.append(el('em', 'edited', 'pp-ed')); w.append(b); }
-    if (img && m.edited) w.append(el('em', 'edited', 'pp-ed'));
+    if (media) {
+      if (img) { const im = el('img'); im.src = img; im.alt = 'Photo'; im.loading = 'lazy'; im.addEventListener('load', () => { if (C.sticky) chatScroll(); }); b.append(im); }
+      else b.append(vidTile(vid || (m.job && m.url), m.job ? m : null));
+      w.append(b); if (cap) { const c = el('div', null, 'pp-cap'); textInto(c, cap); w.append(c); }
+    } else { textInto(b, m.text); if (m.edited) b.append(el('em', 'edited', 'pp-ed')); w.append(b); }
+    if (media && m.edited) w.append(el('em', 'edited', 'pp-ed'));
     const rx = m.reactions || {}, keys = Object.keys(rx);
     if (keys.length) { const r = el('div', null, 'pp-rx'); keys.forEach(k => { const mineR = rx[k].indexOf(me.uid) >= 0, bt = el('button', null, mineR ? 'mine' : ''); bt.type = 'button'; bt.append(document.createTextNode(k + ' ' + rx[k].length)); bt.addEventListener('click', () => chatReact(m, k)); r.append(bt); }); w.append(r); }
     // time / state line
     if (fail) {
-      const t = el('div', null, 'pp-tm err'); t.append(document.createTextNode('Message failed to send. '), (() => { const rt = el('button', 'Try again'); rt.type = 'button'; rt.addEventListener('click', () => chatRetry(m)); return rt; })(), document.createTextNode(' · '), (() => { const d = el('button', 'Delete'); d.type = 'button'; d.addEventListener('click', () => { C.pend = C.pend.filter(p => p !== m); chatDraw(); }); return d; })()); w.append(t);
-    } else if (pend) w.append(el('div', 'Sending…', 'pp-tm'));
+      const t = el('div', null, 'pp-tm err'); t.append(document.createTextNode('Message failed to send. '), (() => { const rt = el('button', 'Try again'); rt.type = 'button'; rt.addEventListener('click', () => { if (m.job) { vidRun(m); chatDraw(); } else chatRetry(m); }); return rt; })(), document.createTextNode(' · '), (() => { const d = el('button', 'Delete'); d.type = 'button'; d.addEventListener('click', () => { C.pend = C.pend.filter(p => p !== m); vidJobs = vidJobs.filter(j => j !== m); chatDraw(); }); return d; })()); w.append(t);
+    } else if (pend) w.append(el('div', m.job ? 'This can take a minute. Keep this page open.' : 'Sending…', 'pp-tm'));
     else {
       const seenHere = mine && C.seen && C.seenId === m.id;
       if (last || seenHere) {
@@ -20216,7 +20296,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     return w;
   }
   function msgActions(m) {
-    const mine = m.from === me.uid, img = DM_IMG.test(m.text), a = [];
+    const mine = m.from === me.uid, img = DM_IMG.test(m.text) || DM_VID.test(m.text), a = [];
     a.push(['Reply', 'reply', () => chatReply(m)]);
     if (!img) a.push(['Copy text', 'copy', () => { try { navigator.clipboard.writeText(m.text); toast('Copied.'); } catch (e) { toast('Could not copy.'); } }]);
     if (mine && !img) a.push(['Edit', 'edit', () => chatEdit(m)]);
@@ -20241,7 +20321,7 @@ function faceVals(co, mood, px, anim, tick, still) {
   function chatReplyDraw() {
     const C = PP.C, r = $('#ppRep'); if (!r) return; r.innerHTML = ''; r.classList.toggle('on', !!(C && C.reply)); if (!C || !C.reply) return;
     const m = C.reply, who = m.from === me.uid ? 'yourself' : ppInfo(m.from).name;
-    const t = el('span', null, 't'); t.append(document.createTextNode('Replying to '), el('b', who), document.createTextNode(' · ' + String(m.text).replace(DM_IMG, 'Photo').slice(0, 70)));
+    const t = el('span', null, 't'); t.append(document.createTextNode('Replying to '), el('b', who), document.createTextNode(' · ' + dmShort(m.text).slice(0, 70)));
     const x = el('button'); x.type = 'button'; x.title = 'Cancel reply'; x.append(ppIc('x')); x.addEventListener('click', () => { C.reply = null; chatReplyDraw(); });
     r.append(ppIc('reply'), t, x);
   }
@@ -20270,13 +20350,16 @@ function faceVals(co, mood, px, anim, tick, still) {
   function chatStage(file) {
     const C = PP.C; if (!C || !file) return;
     if (isMuted()) { toast('You are muted right now.'); return; }
-    if (['image/png', 'image/jpeg', 'image/gif', 'image/webp'].indexOf(file.type) < 0) { toast('Only PNG, JPG, GIF and WebP images can be sent.'); return; }
+    const video = isVidFile(file);
+    if (!video && ['image/png', 'image/jpeg', 'image/gif', 'image/webp'].indexOf(file.type) < 0) { toast('Only pictures (PNG, JPG, GIF, WebP) and videos (MP4, MOV, WebM) can be sent.'); return; }
+    if (video && file.size > VID_MAX) { toast('That video is too big (35 MB max). A shorter clip will work.'); return; }
     if (C.stage) { try { URL.revokeObjectURL(C.stage.preview); } catch (e) {} }
-    const st = { file: file, preview: URL.createObjectURL(file), state: 'wait' }; C.stage = st; chatStageDraw();
+    const st = { file: file, video: video, preview: video ? '' : URL.createObjectURL(file), state: 'wait' }; C.stage = st; chatStageDraw();
   }
   function chatStageDraw() {
     const C = PP.C, s = $('#ppStage'); if (!s) return; s.innerHTML = ''; s.classList.toggle('on', !!(C && C.stage)); if (!C || !C.stage) return;
-    const im = el('img'); im.src = C.stage.preview; const t = el('span', C.stage.state === 'up' ? 'Uploading…' : C.stage.file.name || 'Image');
+    const vid = C.stage.video, im = el(vid ? 'i' : 'img', null, vid ? 'vic' : null); if (!vid) im.src = C.stage.preview;
+    const t = el('span', C.stage.state === 'up' ? 'Uploading…' : vid ? (C.stage.file.name || 'Video') + ' (' + Math.max(0.1, C.stage.file.size / 1048576).toFixed(1) + ' MB)' : C.stage.file.name || 'Image');
     const x = el('button'); x.type = 'button'; x.style.cssText = 'border:0;background:none;color:var(--muted);cursor:pointer;display:flex'; x.append(ppIc('x', 16)); x.addEventListener('click', () => { try { URL.revokeObjectURL(C.stage.preview); } catch (e) {} C.stage = null; chatStageDraw(); });
     s.append(im, t, x);
   }
@@ -20285,13 +20368,23 @@ function faceVals(co, mood, px, anim, tick, still) {
     if (isMuted()) { toast('You are muted right now.'); return; }
     if (C.stage && C.stage.state === 'up') return;
     if (!text && !C.stage) return;
+    if (C.stage && text.length > CAP_MAX) { toast('Keep the text with a picture or video under ' + CAP_MAX + ' characters.'); return; }
+    if (C.stage && C.stage.video && vidJobs.some(j => j.state === 'sending')) { toast('Wait for your other video to finish sending.'); return; }
     const reply = C.reply ? C.reply.id : 0;
     const finish = txt => {
+      if (PP.C !== C) {   // you moved to another chat while the picture was uploading: it still goes where you sent it
+        const lost = () => toast('A picture did not send to the chat you left. Open it and try again.');
+        api('dmSend', { to: C.uid, text: txt, replyTo: reply > 0 ? reply : 0 }).then(r => { if (r && r.ok) pollNow(); else lost(); }).catch(lost);
+        return;
+      }
       const tmp = { id: C.tmp--, time: Date.now(), from: me.uid, text: txt, replyTo: reply > 0 ? reply : 0, reactions: {}, edited: 0, state: 'sending' };
       C.pend.push(tmp); C.sticky = true; chatDraw(); chatDeliver(tmp);
     };
     ta.value = ''; ta.style.height = 'auto'; ppDrafts.set(C.uid, ''); C.reply = null; C.typing = 0; chatReplyDraw();
-    if (C.stage) {
+    if (C.stage && C.stage.video) {
+      const job = { id: vidSeq--, job: 1, uid: C.uid, from: me.uid, time: Date.now(), text: text, replyTo: reply > 0 ? reply : 0, reactions: {}, edited: 0, state: 'sending', file: C.stage.file, url: '' };
+      C.stage = null; chatStageDraw(); vidJobs.push(job); C.sticky = true; chatDraw(); vidRun(job);
+    } else if (C.stage) {
       const st = C.stage; st.state = 'up'; chatStageDraw();
       prepareImage(st.file).then(f => { if (f.size > MAX_UP) throw new Error('big'); return toBase64(f); }).then(data => api('dmUpload', { data: data }, 90000)).then(r => {
         if (C.stage !== st) return; C.stage = null; try { URL.revokeObjectURL(st.preview); } catch (e) {} chatStageDraw();
@@ -20347,12 +20440,12 @@ function faceVals(co, mood, px, anim, tick, still) {
     const run = () => {
       const q = inp.value.trim().toLowerCase(); res.innerHTML = '';
       if (q.length < 2) { res.style.display = 'none'; stat.textContent = ''; return; }
-      const hits = Array.from(C.msgs.values()).filter(m => m.id > 0 && String(m.text).replace(DM_IMG, '').toLowerCase().indexOf(q) >= 0).sort((a, b) => b.time - a.time);
+      const hits = Array.from(C.msgs.values()).filter(m => m.id > 0 && dmBare(m.text).toLowerCase().indexOf(q) >= 0).sort((a, b) => b.time - a.time);
       res.style.display = '';
       if (!hits.length) res.append(el('div', C.more ? 'Nothing yet. Still checking older messages…' : 'No messages match.', 'none'));
       hits.slice(0, 40).forEach(m => {
         const row = el('button', null, 'r'); row.type = 'button';
-        const txt = String(m.text).replace(DM_IMG, 'Photo').replace(/\s+/g, ' '); const i = txt.toLowerCase().indexOf(q);
+        const txt = dmShort(m.text).replace(/\s+/g, ' '); const i = txt.toLowerCase().indexOf(q);
         const from = Math.max(0, i - 30), snip = (from ? '…' : '') + txt.slice(from, from + 110);
         const sp = el('span', null, 'sn'); const li = snip.toLowerCase().indexOf(q);
         if (li >= 0) { sp.append(document.createTextNode(snip.slice(0, li)), el('mark', snip.slice(li, li + q.length)), document.createTextNode(snip.slice(li + q.length))); } else sp.append(document.createTextNode(snip));
@@ -20575,7 +20668,8 @@ function faceVals(co, mood, px, anim, tick, still) {
         list.forEach(o => {
           const row = el('div', null, 'sv'), hd = el('div', null, 'h'); hd.append(el('b', o.name || 'Message'), el('small', (o.where ? o.where + ' · ' : '') + (o.msgTime ? new Date(o.msgTime).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '')));
           const img = (String(o.text).match(DM_IMG) || [])[0], tx = el('div', null, 't');
-          if (img) { const im = el('img'); im.src = img; im.alt = 'Photo'; im.loading = 'lazy'; tx.append(im); const cap = String(o.text).replace(img, '').trim(); if (cap) tx.append(el('div', cap)); }
+          const vid = (String(o.text).match(DM_VID) || [])[0];
+          if (img || vid) { if (img) { const im = el('img'); im.src = img; im.alt = 'Photo'; im.loading = 'lazy'; tx.append(im); } else tx.append(vidTile(vid)); const cap = String(o.text).replace(img || vid, '').trim(); if (cap) tx.append(el('div', cap)); }
           else textInto(tx, o.text);
           const bt = el('div', null, 'b');
           const go = ppBtn('Go to message', 'sm g', '', () => savedGo(o, close)), cp = ppBtn('Copy', 'sm g', '', () => { try { navigator.clipboard.writeText(o.text); toast('Copied.'); } catch (e) { toast('Could not copy.'); } });
@@ -42862,8 +42956,12 @@ return filmApi(SCN,.7);
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-31-b';
+  const BUILD = '2026-12-31-d';
   const CHANGELOG = [
+    { id: '2026-12-31-c', ts: '2026-12-31T18:00:00-05:00', title: 'Send videos in messages', items: [
+      'You can now send videos in direct messages and group chats, up to 35 MB. Use the same button as for pictures.',
+      'Tap a video to watch it in a bigger player. A new video can take a few minutes before it plays.',
+      'Switching chats while a picture is uploading no longer sends it to the wrong chat.' ] },
     { id: '2026-12-31-b', ts: '2026-12-31T06:00:00-05:00', title: 'Gravelight: four new hunters', items: [
       'Four new hunters: The Trapper, The Miner, The Magpie and The Lamplighter. Each has their own look, stats, special move and reload.',
       'Each new hunter starts with their own plain gun, and has one special gun that only they can buy from Tallow.',
