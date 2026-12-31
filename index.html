@@ -5185,6 +5185,17 @@ img.dginvic.wide{width:96px;height:62px;object-fit:contain}
 /*DUNGEONCSS_END*/
 .dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
 .dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
 .dgvhold svg{transform:rotate(-90deg)}
@@ -29730,14 +29741,69 @@ function slimeExtra(c,small,inside){
   const vidHero = () => (G.run && G.run.ch === 'drifter' ? 'd' : 's');
   const vidURL = name => (window.DG_FILMDIR || 'films/') + name + '-' + vidHero() + '.mp4';
   const vidOldURL = name => (window.DG_CUTDIR || 'cutscenes/') + name + '-' + vidHero() + '.mp4';
+  /* The films ship as one zip per boss and hero (films-warden-d.zip and so on), stored without compression, so the
+     downloads can be uploaded to GitHub exactly as they are. The game reads each video straight out of its zip,
+     fetching only that part of the file. Loose videos in films/ or cutscenes/ still work if a zip is not there. */
+  const VPACK = {};
+  /* the list of files at the end of a zip; total is the size of the whole file and tail is its last bytes */
+  function zipList(tail, total) {
+    const dv = new DataView(tail.buffer, tail.byteOffset, tail.byteLength); let i = tail.length - 22;
+    while (i >= 0 && dv.getUint32(i, true) !== 0x06054b50) i--;
+    if (i < 0) return null;
+    const list = {}, n = dv.getUint16(i + 10, true); let at = dv.getUint32(i + 16, true) - (total - tail.length);
+    for (let f = 0; f < n; f++) {
+      if (at < 0 || at + 46 > tail.length || dv.getUint32(at, true) !== 0x02014b50) return null;
+      const len = dv.getUint16(at + 28, true), name = String.fromCharCode.apply(null, tail.subarray(at + 46, at + 46 + len));
+      list[name] = { method: dv.getUint16(at + 10, true), size: dv.getUint32(at + 20, true), off: dv.getUint32(at + 42, true) };
+      at += 46 + len + dv.getUint16(at + 30, true) + dv.getUint16(at + 32, true);
+    }
+    return list;
+  }
+  async function vidPackOpen(file) {
+    for (const url of [file, 'films/' + file]) {   /* next to the game first, which is where an upload puts it */
+      try {
+        const r = await fetch(url, { headers: { Range: 'bytes=-4096' } }); if (!r.ok) continue;
+        const tail = new Uint8Array(await r.arrayBuffer()), part = r.status === 206;
+        const list = zipList(tail, part ? +(r.headers.get('Content-Range') || '').split('/')[1] : tail.length);
+        if (list) return { url: url, list: list, all: part ? null : tail };   /* a server that ignores ranges sends it all */
+      } catch (e) { }
+    }
+    return null;
+  }
+  function vidPack(file) {
+    return VPACK[file] || (VPACK[file] = vidPackOpen(file).then(p => { if (!p) delete VPACK[file]; return p; }));
+  }
+  /* an address for one video out of its zip, or null to fall back to a loose file */
+  async function vidFromZip(name, hero) {
+    try {
+      const pack = await vidPack('films-' + name.split('-')[0] + '-' + hero + '.zip'); if (!pack) return null;
+      const e = pack.list[name + '-' + hero + '.mp4']; if (!e || e.method !== 0) return null;
+      let buf = pack.all, base = 0;
+      if (!buf) {
+        const r = await fetch(pack.url, { headers: { Range: 'bytes=' + e.off + '-' + (e.off + 1023 + e.size) } }); if (!r.ok) return null;
+        buf = new Uint8Array(await r.arrayBuffer());
+        if (r.status === 206) base = e.off; else pack.all = buf;
+      }
+      const at = e.off - base, dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+      const start = at + 30 + dv.getUint16(at + 26, true) + dv.getUint16(at + 28, true);
+      if (start + e.size > buf.length) return null;
+      return URL.createObjectURL(new Blob([buf.subarray(start, start + e.size)], { type: 'video/mp4' }));
+    } catch (e) { return null; }
+  }
   function vidEl(name) {
-    const url = vidURL(name); let v = VCACHE[url];
+    const hero = vidHero(), key = name + '-' + hero; let v = VCACHE[key];
     if (v && v.error) v = null;
     if (!v) {
       v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', '');
-      v.disablePictureInPicture = true; v.preload = 'auto'; v._alt = vidOldURL(name);
-      v.addEventListener('error', () => { const alt = v._alt; if (!alt) return; v._alt = null; v._old = true; v.src = alt; v.load(); if (G.vid && G.vid.v === v) vidPlay(v); });
-      v.src = url; v.load(); VCACHE[url] = v;
+      v.disablePictureInPicture = true; v.preload = 'auto';
+      const next = [[vidURL(name), false], [vidOldURL(name), true]];   /* [address, is the old silent one] */
+      const use = () => { const n = next.shift(); if (!n) return false; v._old = n[1]; v.src = n[0]; v.load(); return true; };
+      v.addEventListener('error', () => { if (use() && G.vid && G.vid.v === v) vidPlay(v); });
+      v._wait = true; VCACHE[key] = v;
+      vidFromZip(name, hero).then(u => {
+        v._wait = false; if (u) next.unshift([u, false]);
+        use(); if (G.vid && G.vid.v === v && G.st === 'play') { vidSound(v); vidPlay(v); }
+      });
     }
     return v;
   }
@@ -29754,7 +29820,7 @@ function slimeExtra(c,small,inside){
     if (VDOM) return VDOM;
     const o = mk('div', 'dgvid'), hold = mk('div', 'dgvhold');
     hold.innerHTML = '<svg viewBox="0 0 48 48" width="48" height="48"><circle class="vbg" cx="24" cy="24" r="20"></circle><circle class="vfill" cx="24" cy="24" r="20"></circle></svg><span>Hold to skip</span>';
-    o.append(hold);
+    o.append(mk('div', 'dgvload'), hold);
     const up = e => { if (G.vid) G.vid.ptr.delete(e.pointerId); };
     on(o, 'pointerdown', e => { e.preventDefault(); if (G.vid) { G.vid.ptr.add(e.pointerId); G.vid.v._blocked = false; } });
     on(o, 'contextmenu', e => e.preventDefault()); /* a long press on a phone must not open a menu */
@@ -29769,7 +29835,7 @@ function slimeExtra(c,small,inside){
     if (G.vid) vidStop();
     let v, D;
     try { D = vidDom(); v = vidEl(name); } catch (e) { dgWarn('film', e); if (done) done(true); return; }
-    const k = G.vid = { name: name, v: v, done: done, hold: 0, stall: 0, last: -1, cue: 0, keys: new Set(), ptr: new Set(), armed: false };
+    const k = G.vid = { name: name, v: v, done: done, hold: 0, wait: 0, stall: 0, last: -1, cue: 0, keys: new Set(), ptr: new Set(), armed: false };
     k.onEnd = () => { if (G.vid === k) vidEnd(false); }; k.onErr = () => { if (G.vid === k && v.error) vidEnd(true); };
     v.addEventListener('ended', k.onEnd); v.addEventListener('error', k.onErr);
     D.o.insertBefore(v, D.hold); vidHost().append(D.o); D.o.style.display = 'block'; D.fill.style.strokeDashoffset = VID_RING; vidClearIn();
@@ -29779,7 +29845,7 @@ function slimeExtra(c,small,inside){
   function vidEnd(skipped) {
     const k = G.vid; if (!k) return; G.vid = null; const v = k.v;
     v.removeEventListener('ended', k.onEnd); v.removeEventListener('error', k.onErr); try { v.pause(); } catch (e) { }
-    VDOM.o.style.display = 'none'; VDOM.hold.classList.remove('on', 'hint'); if (v.parentNode) v.parentNode.removeChild(v); if (VDOM.o.parentNode) VDOM.o.parentNode.removeChild(VDOM.o);
+    VDOM.o.style.display = 'none'; VDOM.hold.classList.remove('on', 'hint'); VDOM.o.classList.remove('wait'); if (v.parentNode) v.parentNode.removeChild(v); if (VDOM.o.parentNode) VDOM.o.parentNode.removeChild(VDOM.o);
     vidClearIn(); if (G.p) G.p.fireCD = Math.max(G.p.fireCD || 0, .3);
     if (k.done) { try { k.done(skipped); } catch (e) { dgWarn('film', e); } }
   }
@@ -29796,10 +29862,11 @@ function slimeExtra(c,small,inside){
     if (G.st !== 'play') { if (!v.paused) v.pause(); D.o.style.display = 'none'; k.keys.clear(); k.ptr.clear(); k.hold = 0; return; }   /* step aside so the pause menu shows */
     if (D.o.parentNode !== vidHost()) vidHost().append(D.o);
     D.o.style.display = 'block'; vidSound(v);
-    if (v.paused && !v.ended) vidPlay(v);
+    if (v.paused && !v.ended && !v._wait) vidPlay(v);
     /* never leave anyone stuck on a black screen: give up on a film that will not load or has frozen */
-    if (v.currentTime === k.last) k.stall += dt; else { k.stall = 0; k.last = v.currentTime; }
-    if (v.error || k.stall > (v.currentTime > 0 ? 10 : 15)) { vidEnd(true); return; }
+    if (v._wait) { k.wait += dt; k.stall = 0; } else if (v.currentTime === k.last) k.stall += dt; else { k.stall = 0; k.last = v.currentTime; }
+    if (v.error || k.wait > 90 || k.stall > (v.currentTime > 0 ? 10 : 15)) { vidEnd(true); return; }
+    D.o.classList.toggle('wait', v.readyState < 2 && k.wait + k.stall > .4);   /* a turning ring while it downloads */
     const cues = v._old ? VID_SFX[k.name] : null;
     while (cues && k.cue < cues.length && v.currentTime >= cues[k.cue][0]) { const c = cues[k.cue++]; if (v.currentTime - c[0] < .4) SFX(c[1], c[2]); }
     const pad = vidPad(); if (!pad) k.armed = true;
