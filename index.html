@@ -96,6 +96,7 @@
 <!-- GRAVEUPD22_PATCHED -->
 <!-- GRAVEUPD23_PATCHED -->
 <!-- GRAVEUPD24_PATCHED -->
+<!-- GRAVEUPD25_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -104,7 +105,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-30-d">
+  <meta name="build" content="2026-12-31-a">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -5252,6 +5253,127 @@ img.dginvic.wide{width:96px;height:62px;object-fit:contain}
 .dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
 .dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.dgvload{display:none;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#f2d98a;animation:dgvspin .9s linear infinite}.dgvid.wait .dgvload{display:block}
+@keyframes dgvspin{to{transform:rotate(360deg)}}
+.dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
+.dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
+.dgvhold svg{transform:rotate(-90deg)}
+.dgvhold circle{stroke-width:4}
+.dgvhold .vbg{fill:rgba(0,0,0,.45);stroke:rgba(255,255,255,.25)}
+.dgvhold .vfill{fill:none;stroke:#f2d98a;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66}
+.dgtier{font:800 11px system-ui,sans-serif;letter-spacing:.12em;border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;background:rgba(0,0,0,.35);flex:0 0 auto}
+.dgvid{position:fixed;inset:0;z-index:2147483000;display:none;background:#000;touch-action:none;cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .dgvhold{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:center;gap:10px;opacity:0;transition:opacity .25s;font:400 14px Georgia,serif;color:#eee4ca;text-shadow:0 1px 5px #000,0 0 2px #000;pointer-events:none;z-index:1}
 .dgvhold.hint{opacity:.8}.dgvhold.on{opacity:1}
 .dgvhold svg{transform:rotate(-90deg)}
@@ -5976,7 +6098,7 @@ img.dginvic.wide{width:96px;height:62px;object-fit:contain}
   /* ------------------------------------------------------------- configuration */
   // Paste your Apps Script web app URL here (it ends in /exec), or leave it as is
   // and the page will ask for it the first time it loads.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbyc88hh38ahKHXasuwOrEQ4IHnNT3B4nPwg5w2wii4YgNsPA2hn7LPiZT3Ebaiqmvdp/exec';
+  const API_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
 
   /* ------------------------------------------------------------ utilities */
   const POLL_MS = 2500, GROUP_MS = 5 * 60000, FOREVER = 4102444800000;
@@ -21485,8 +21607,8 @@ SOLO.dg = function (stage, ctx) {
       specText: 'Leave a fake you. Monsters go after it for 4 seconds, then it bursts and hurts them.', specRecharge: 'Recharges as your shots land' },
     drifter: { n: 'The Drifter', hp: 12, spd: 300, jump: 850, dmg: 1.0, reload: .72, dashT: .14, dashI: .16, dashCD: 1.3, dashV: 880, coins: 0, gun: 'six', col: '#ffd34d', shot: '#ffcf4a', spec: 'standoff', specN: 'Standoff', specNeed: 13, specKind: 'hits',
       tag: 'Tough. Steady. Fast on the draw.', badge: 'Masked gunslinger',
-      stats: [['Health', 5, '6 hearts'], ['Speed', 3, 'Average'], ['Damage', 3, 'Medium'], ['Reload', 5, 'Fastest'], ['Dash', 2, 'Short']],
-      pros: [['6 hearts, the sturdiest start', 'Can take a few hits while learning a room.'], ['Fast reload', 'Keeps the gun firing in long fights.'], ['Quick draw: first shot after a reload does +50%', 'Reloading becomes part of the rhythm.']],
+      stats: [['Health', 4, '6 hearts'], ['Speed', 3, 'Average'], ['Damage', 3, 'Medium'], ['Reload', 5, 'Fastest'], ['Dash', 2, 'Short']],
+      pros: [['6 hearts, a sturdy start', 'Can take a few hits while learning a room.'], ['Fast reload', 'Keeps the gun firing in long fights.'], ['Quick draw: first shot after a reload does +50%', 'Reloading becomes part of the rhythm.']],
       cons: [['Short dash that recharges slowly', 'Dodge with care.'], ['Slower on foot in the heavy duster', 'Harder to escape a crowd.'], ['Starts with no coins', 'First shop visit comes later.']],
       specText: 'Time slows for 3 seconds. Up to 6 monsters get marked and shot with heavy rounds.', specRecharge: 'Recharges as your shots land' }
   };
@@ -22099,7 +22221,7 @@ SOLO.dg = function (stage, ctx) {
   const armAng = () => { const p = G.p; return p.face > 0 ? p.ang : Math.atan2(Math.sin(p.ang), -Math.cos(p.ang)); };
   function muzzle() {
     const p = G.p, s = shoulder(), id = curGun().id, A0 = DG_ART.guns[id];
-    const lx = (A0 ? 31 + A0.mx : 57) - 3, ly = (A0 ? -66 + A0.my : -73.4) + 74, A = armAng(), ax = lx * PS, ay = ly * PS;
+    const H0 = holdOf(), lx = (A0 ? (H0 ? H0.x : 31) + A0.mx : 57) - 3, ly = (A0 ? (H0 ? H0.y : -66) + A0.my : -73.4) + 74, A = armAng(), ax = lx * PS, ay = ly * PS;
     return { x: s.x + p.face * (ax * Math.cos(A) - ay * Math.sin(A)), y: s.y + (ax * Math.sin(A) + ay * Math.cos(A)) };
   }
   function startReload() {
@@ -22329,7 +22451,7 @@ SOLO.dg = function (stage, ctx) {
     if (!p.dead && r.guns[r.gi]) { const gt = META.gunTime || (META.gunTime = {}), gid = r.guns[r.gi].id; gt[gid] = (gt[gid] || 0) + dt; }
     if (p.dead) { p.deadT += dt; p.vy += GRAV * dt; moveX(p, R, p.vx * dt); moveY(p, R, p.vy * dt); p.vx *= .98; return; }
     if (p.inv > 0) p.inv -= dt; if (p.hurt > 0) p.hurt -= dt; if (p.vanish > 0) p.vanish -= dt; if (p.boost > 0) p.boost -= dt; if (p.fireCD > 0) p.fireCD -= dt; if (p.kick > 0) p.kick = Math.max(0, p.kick - dt * 7); if (p.drop > 0) p.drop -= dt; if (p.land > 0) p.land -= dt;
-    if (p.flashT > 0) p.flashT -= dt;
+    if (p.flashT > 0) p.flashT -= dt; if (p.catchT > 0) p.catchT -= dt;
     crouchStep(p, dt, R); aimAssistStep(p, dt);
     const dir = (IN.r ? 1 : 0) - (IN.l ? 1 : 0), ap = aimPoint(), s = shoulder();
     p.ang = Math.atan2(ap.y - s.y, ap.x - s.x);
@@ -22441,6 +22563,414 @@ SOLO.dg = function (stage, ctx) {
   }
   const dropPickup = (x, y) => drop('item', x, y, rollPickup(), { vx: (rnd() - .5) * 120, vy: -340, ped: 1, life: 1e9 });
   function markSeen(id) { if (!META.seen) META.seen = []; if (META.seen.indexOf(id) < 0) { META.seen.push(id); META.dirty = true; } }
+  /* ===== how a gun is held, and how each gun reloads =====
+     Every gun is drawn in its own small coordinates with the grip near (0, 0). A hand is placed on the grip and the
+     gun is moved to meet it, so fingers always wrap the handle. Long guns take the second hand under the barrel. */
+  const HK = '#0a0706';
+  /* the original two heroes keep their pistols where they always were (same muzzle, same height) */
+  const OWN_PISTOL = { hex: 1, six: 1 };
+  (function () {
+    const src = { hex: 'shroud', six: 'drifter' };
+    Object.keys(src).forEach(id => {
+      /* their pistol drawing without the hand that was painted onto it */
+      const s = DG_ART.chars[src[id]].gun.replace(/<circle cx="30" cy="-68\.6"[^>]*\/>/, '').replace(/<path d="M28\.4 -67\.6[^>]*\/>/, '');
+      DG_ART.guns[id] = { mx: 29, my: -7, svg: '<g transform="translate(-31 66)">' + s + '</g>' };
+    });
+  })();
+  /* a hand wrapped round a grip (drawn at the middle of the grip), and fingers that come up under a barrel */
+  const heroHands = (glove, lite) => {
+    const R = (x, y, w, h) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + glove + '" stroke-width="1"/>';
+    const L = d => '<path d="' + d + '" fill="none" stroke="' + lite + '" stroke-width=".7"/>';
+    const G = s => '<g stroke="' + HK + '" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">' + s + '</g>';
+    return {
+      hand: G('<path d="M-6.2 -5 Q-8 0 -5 4.6 Q-2 6.4 1.6 5 L1 -5.6 Q-3 -7.4 -6.2 -5 Z" fill="' + glove + '" stroke-width="1.2"/>' + [-4.4, -1.2, 2].map(y => R(-2.6, y, 8.8, 3.1) + L('M-.6 ' + (y + .9) + ' h4.6')).join('') + '<path d="M-4.6 -5.4 Q-1 -9 4.6 -7 Q5.8 -5 3.6 -4.6 Q0 -5.6 -3 -3.6 Z" fill="' + glove + '" stroke-width="1.1"/>'),
+      handSup: G('<path d="M-7 .6 Q-6 6.4 0 6.2 Q7 5.6 7.4 .4 L5.4 -.4 L-5.6 -.2 Z" fill="' + glove + '" stroke-width="1.2"/>' + [-4.6, -1.2, 2.2].map(x => R(x, -3.4, 3, 6.4) + L('M' + (x + 1) + ' -2 v2.6')).join(''))
+    };
+  };
+  Object.assign(DG_ART.chars.shroud, heroHands('#1f1b26', '#565064'));
+  Object.assign(DG_ART.chars.drifter, heroHands('#2b1d14', '#7a5838'));
+  /* per hero: the arm art for one-handed guns, where that hand ends up, and the colors of the far arm */
+  const GRIP = {
+    shroud: { arm: 'armF', one: [28.8, -64.4], turn: .171, stretch: 1.025, two: [14, -63.5], far: ['#100e15', '#100e15', 5.5, 5], ik: ['#17141f', '#2b211b', '#5a4a3a'] },
+    drifter: { arm: 'armF', one: [28.8, -64.4], turn: .171, stretch: 1.025, two: [14, -63.5], far: ['#4a3822', '#4a3822', 5.5, 5], ik: ['#5a452e', '#3a2616', '#8a6a4a'] }
+  };
+  /* g = middle of the grip, s = where the second hand supports a long gun (both in the gun's own coordinates),
+     low = how far down a tall gun is carried so it does not cover the hero's face */
+  const HOLDS = (() => {
+    const two = (gx, gy, sx, sy, low) => ({ two: 1, g: [gx, gy], s: [sx, sy], low: low || 0 }), one = (gx, gy, low) => ({ g: [gx, gy], low: low || 0 });
+    return { hex: one(.7, 2), six: one(.7, 2), scatter: two(4.2, 6.4, 23, 2.4, 3), rifle: two(3.4, 6, 22, -1, 5), smg: two(1.4, 5, 22, 0), lobber: two(4.4, 6, 23, 1.6, 10), bolt: two(2.4, 5.4, 22, 0, 1), ricochet: one(4, 6.4, 3),
+      storm: two(-2, 8, 17, 5, 6), flame: two(4.4, 6, 15, 1, 6), choir: two(-.4, 6.6, 18, 1, 18), saw: two(-.4, 7.2, 17, 0, 1), wisp: one(-1.6, 8.8, 5), nailer: two(-1.2, 8.6, 19, 2, 14), hook: two(-.3, 5.4, 18, -2), gatling: two(-.3, 6.4, 17, -2, 15),
+      magnum: two(-1.6, 9, 13, 4, 16), derringer: one(-1.3, 8.2, 7), nightshade: two(-1.2, 7.8, 16, 3, 10), gallows: two(-1.5, 7.6, 16, 3, 9) };
+  })();
+  function holdOf() {
+    if (!G.run || (G.lant && G.lant.noGun)) return null;
+    const ch = G.run.ch, K = GRIP[ch], id = curGun().id, h = HOLDS[id]; if (!K || !h) return null;
+    /* a gun carried low comes back up to the normal place when aiming steeply up or down */
+    const lv = Math.max(0, Math.cos(armAng())), low = h.low * lv * lv;
+    let t = K.one, turn = K.turn;
+    if (h.two) t = [K.two[0] - Math.max(0, low - 8) * .2, K.two[1] + low];
+    else if (low > 0) { turn += low / 26; const q = spin2(K.one[0], K.one[1], 3, -74, low / 26); t = [q[0], q[1]]; }
+    return { id: id, two: h.two, g: h.g, s: h.s, K: K, low: low, turn: turn, x: t[0] - h.g[0], y: t[1] - h.g[1] };
+  }
+  /* an arm drawn between a shoulder and a hand, elbow bent, with a wrist wrap: for long guns at any height */
+  function nearArm(c, tx, ty, K) {
+    const sx = 3, sy = -74, dx = tx - sx, dy = ty - sy, d = Math.max(.01, Math.hypot(dx, dy)), k = Math.max(1, d / 28.5), L1 = 14.7 * k, L2 = 13.8 * k;
+    const a = Math.atan2(dy, dx), b = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)), ex = sx + Math.cos(a + b) * L1, ey = sy + Math.sin(a + b) * L1;
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const [x0, y0, x1, y1, w] of [[sx, sy, ex, ey, 6.4], [ex, ey, tx, ty, 5.4]]) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.strokeStyle = HK; c.lineWidth = w + 2.6; c.stroke(); c.strokeStyle = K.ik[0]; c.lineWidth = w; c.stroke(); }
+    c.translate(lerp(ex, tx, .62), lerp(ey, ty, .62)); c.rotate(Math.atan2(ty - ey, tx - ex));
+    c.fillStyle = K.ik[1]; c.strokeStyle = HK; c.lineWidth = .8; c.beginPath(); c.rect(-3.2, -3.5, 6.4, 7); c.fill(); c.stroke();
+    c.strokeStyle = K.ik[2]; c.lineWidth = .5; c.beginPath(); c.moveTo(-1, -3); c.lineTo(-1, 3); c.moveTo(1.4, -3); c.lineTo(1.4, 3); c.stroke();
+    c.restore();
+  }
+  /* where the far arm reaches: two bones with a bent elbow, stretched a touch if the target is far */
+  function farArm(c, sx, sy, tx, ty, col) {
+    const dx = tx - sx, dy = ty - sy, d = Math.max(.01, Math.hypot(dx, dy)), k = Math.max(1, d / 32.5), L1 = 16 * k, L2 = 17 * k;
+    const a = Math.atan2(dy, dx), b = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)), ex = sx + Math.cos(a + b) * L1, ey = sy + Math.sin(a + b) * L1;
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const [x0, y0, x1, y1, cl, w] of [[sx, sy, ex, ey, col[0], col[2]], [ex, ey, tx, ty, col[1], col[3]]]) {
+      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.strokeStyle = HK; c.lineWidth = w + 2.6; c.stroke(); c.strokeStyle = cl; c.lineWidth = w; c.stroke();
+    }
+  }
+  /* ---- putting it on screen ---- */
+  const GA0 = Math.atan2(5, 26); /* the direction of the drawn forward arm, shoulder to hand */
+  const spin2 = (x, y, px, py, a) => { const dx = x - px, dy = y - py, cs = Math.cos(a), sn = Math.sin(a); return [px + dx * cs - dy * sn, py + dx * sn + dy * cs]; };
+  /* a point in the gun's own coordinates, as a point beside the arm (before the arm turns to aim) */
+  const gunToArm = (H, R, pt) => { const q = spin2(pt[0], pt[1], H.g[0], H.g[1], R.tilt || 0); return [H.x + (R.kx || 0) + q[0], H.y + (R.ky || 0) + q[1]]; };
+  const armAim = (A, p, R, t) => A - (p.cr || 0) * .22 - p.kick * .2 + ((R && R.lift) || 0) + (p.fan ? Math.sin(t * 60) * .04 : 0);
+  /* where the far hand is: on the gun, hanging, or away doing part of the reload */
+  function farHand(H, R, aa) {
+    const rest = H.two ? [H.x + (R.kx || 0) + H.s[0], H.y + (R.ky || 0) + H.s[1] + 2] : spin2(1, -52, 3, -74, -aa);
+    if (!R.far) return rest;
+    /* R.far is one point on the gun, or a path of [time, x, y, onGun]: on the gun it turns with the gun,
+       otherwise it is a place on the hero (the belt, a pocket) */
+    let t;
+    if (typeof R.far[0] === 'number') t = gunToArm(H, R, R.far);
+    else t = rPath(R.u, R.far.map(k => { const q = k[3] ? gunToArm(H, R, [k[1], k[2]]) : [k[1], k[2]]; return [k[0], q[0], q[1]]; }));
+    const w = R.farW == null ? 1 : R.farW;
+    return [lerp(rest[0], t[0], w), lerp(rest[1], t[1], w)];
+  }
+  /* a gun picture, optionally with pieces cut out of it or its front hinged open */
+  function gunArt(c, img, R) {
+    if (!img) return;
+    /* one clip per hole, so holes that overlap stay cut */
+    const cut = () => { for (const h of R.holes || []) { c.beginPath(); c.rect(-200, -200, 400, 400); if (h.r) { c.moveTo(h.x + h.r, h.y); c.arc(h.x, h.y, h.r, 0, TAU); } else c.rect(h.x, h.y, h.w, h.h); c.clip('evenodd'); } };
+    const S = R.split;
+    if (S && S.a) {
+      c.save(); cut(); c.beginPath(); c.rect(-200, -200, 200 + S.x, 400); c.clip(); dpart(c, img); c.restore();
+      c.save(); rot(c, S.x, S.y, S.a); cut(); c.beginPath(); c.rect(S.x, -200, 200, 400); c.clip(); dpart(c, img); c.restore();
+    } else { c.save(); cut(); dpart(c, img); c.restore(); }
+  }
+  /* just one piece of a gun picture (a drum, a canister, a nail strip), so it can leave the gun */
+  function gunPiece(c, id, h) {
+    const img = part('gun.' + id); if (!img) return;
+    c.save(); c.beginPath(); if (h.r) c.arc(h.x, h.y, h.r, 0, TAU); else c.rect(h.x, h.y, h.w, h.h); c.clip(); dpart(c, img); c.restore();
+  }
+  /* the near arm, the gun, both hands */
+  function drawHeld(c, p, H, R, aa, W) {
+    const K = H.K, kx = R.kx || 0, ky = R.ky || 0;
+    c.save();
+    if (H.two && K.ik) nearArm(c, H.x + kx + H.g[0] - 1.4, H.y + ky + H.g[1] + .5, K);
+    else {
+      if (!H.two && H.turn) { c.translate(3, -74); c.rotate(GA0 + H.turn); c.scale(K.stretch || 1, 1); c.rotate(-GA0); c.translate(-3, 74); }
+      else if (H.two && H.low) c.translate(0, H.low);
+      dpart(c, W(H.two ? 'armAim2' : K.arm));
+    }
+    c.restore();
+    c.save(); c.translate(H.x + kx, H.y + ky); rot(c, H.g[0], H.g[1], R.tilt || 0);
+    c.save(); if (R.spin) rot(c, R.spinAt[0], R.spinAt[1], R.spin);
+    if (R.under) R.under(c);
+    gunArt(c, part('gun.' + (R.art || H.id)), R);
+    if (R.over) R.over(c);
+    c.restore();
+    if (H.two && !R.far) { c.save(); c.translate(H.s[0], H.s[1]); dpart(c, W('handSup')); c.restore(); }
+    c.translate(H.g[0], H.g[1]); dpart(c, W('hand'));
+    c.restore();
+    if (R.far) {
+      const q = farHand(H, R, aa);
+      c.save(); c.translate(q[0], q[1]); c.rotate((R.tilt || 0) + (R.farRot || 0)); dpart(c, W('handSup')); if (R.carry) R.carry(c); c.restore();
+    }
+  }
+  /* things that have left the gun: they fall to the floor beside the hero */
+  function drawDrops(c, p, H, R, aa) {
+    if (!R.drops) return;
+    const dur = p.reloadMax || 1;
+    for (const d of R.drops) {
+      if (R.u < d.u0) continue;
+      const was = RELOAD[H.id] ? RELOAD[H.id](d.u0) : R, a = gunToArm(H, was, d.at), q = spin2(a[0], a[1], 3, -74, aa), t = (R.u - d.u0) * dur;
+      const vy = d.vy == null ? -60 : d.vy, floor = -(d.h || 2);
+      let y = q[1] + vy * t + 450 * t * t, tl = t;
+      const landed = y > floor; if (landed) { y = floor; tl = Math.min(t, (-vy + Math.sqrt(Math.max(0, vy * vy + 1800 * (floor - q[1])))) / 900); }
+      c.save(); c.translate(q[0] + (d.vx || -30) * tl - p.kick * 3.2, y); c.rotate(landed && d.rest != null ? d.rest : (d.vr || 8) * tl); d.draw(c); c.restore();
+    }
+  }
+  /* ===== reloading: every gun has its own. u runs from 0 to 1 over the length of the reload =====
+     tilt  turns the gun at the grip (+ is muzzle down)   kx, ky move it   lift turns the whole arm
+     far   where the other hand is, in gun coordinates (farW blends it in)   carry is what that hand holds
+     holes hide part of the gun, split hinges the front open, under/over paint on it, drops fall to the floor */
+  const rSeg = (u, a, b) => clamp((u - a) / (b - a), 0, 1), rGo = (u, a, b) => { const t = rSeg(u, a, b); return t * t * (3 - 2 * t); };
+  const rHold = (u, a, b, c, d) => rGo(u, a, b) * (1 - rGo(u, c, d)), rHump = (u, a, b) => Math.sin(rSeg(u, a, b) * Math.PI);
+  /* a path through [time, x, y] points */
+  const rPath = (u, k) => { if (u <= k[0][0]) return [k[0][1], k[0][2]]; for (let i = 1; i < k.length; i++) if (u <= k[i][0]) { const t = rGo(u, k[i - 1][0], k[i][0]); return [lerp(k[i - 1][1], k[i][1], t), lerp(k[i - 1][2], k[i][2], t)]; } const z = k[k.length - 1]; return [z[1], z[2]]; };
+  const rEnd = (c, fill, lw) => { c.fillStyle = fill; c.fill(); if (lw !== 0) { c.lineWidth = lw || 1.2; c.strokeStyle = HK; c.stroke(); } };
+  const rDisc = (c, x, y, r, fill, lw) => { c.beginPath(); c.arc(x, y, r, 0, TAU); rEnd(c, fill, lw); };
+  const rBox = (c, x, y, w, h, fill, lw) => { c.beginPath(); c.rect(x, y, w, h); rEnd(c, fill, lw); };
+  const rPoly = (c, pts, fill, lw) => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.lineJoin = 'round'; rEnd(c, fill, lw); };
+  const rLine = (c, pts, col, w, out) => { c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); if (out !== 0) { c.strokeStyle = HK; c.lineWidth = w + 2; c.stroke(); } c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
+  const rGlow = (c, x, y, r, rgb, a) => { if (a <= 0) return; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + rgb + ',' + Math.min(1, a) + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.restore(); };
+  const rShell = (c, x, y, col) => { rBox(c, x - 2, y - 2.3, 7.5, 4.6, col || '#c0392b', 1); rBox(c, x - 4.5, y - 2.6, 2.8, 5.2, '#d8a830', 1); };
+  const rRound = (c, x, y, big) => { const k = big || 1; rBox(c, x - 3 * k, y - 1.6 * k, 5 * k, 3.2 * k, '#d8a830', .9); rPoly(c, [[x + 2 * k, y - 1.6 * k], [x + 5.4 * k, y - .4 * k], [x + 5.4 * k, y + .4 * k], [x + 2 * k, y + 1.6 * k]], '#b0683a', .9); };
+  const rCase = (c, col, k) => { const z = k || 1; rBox(c, -2.6 * z, -1.4 * z, 5.2 * z, 2.8 * z, col || '#d8a830', .9); };
+  const rDrop = (u0, at, draw, o) => Object.assign({ u0: u0, at: at, draw: draw }, o || {});
+  const rFar = (u, a, b) => rHold(u, 0, a || .14, b || .86, 1);
+  const rNote = (c, x, y, a) => { c.save(); c.globalAlpha = a; rDisc(c, x, y, 2, '#f6e8c0', .9); rLine(c, [[x + 1.8, y], [x + 1.8, y - 7], [x + 5, y - 5]], '#f6e8c0', 1); c.restore(); };
+  const RELOAD = {
+    /* the cylinder swings down, three spent violet casings drop, a ring of new ones goes in, snapped shut */
+    hex(u) {
+      const open = rHold(u, .12, .22, .7, .8);
+      return {
+        tilt: -.55 * rHold(u, .02, .16, .72, .8) + .24 * rHump(u, .8, .96),
+        far: [[0, 14, -50], [.3, 6, -46], [.5, 4.5, 8, 1], [.62, 4.5, 3, 1], [.76, 12, -54]], farW: rFar(u, .2, .7),
+        carry: c => { if (u > .3 && u < .66) { rDisc(c, 1, -6, 3.6, '#2a2434', 1); for (let i = 0; i < 5; i++) rDisc(c, 1 + Math.cos(i * 1.256) * 2.1, -6 + Math.sin(i * 1.256) * 2.1, .9, '#d8c4ff', 0); rGlow(c, 1, -6, 8, '185,144,255', .6); } },
+        over: c => { if (open > 0) { rDisc(c, 4.5, -7.5, 3.5, '#0c0a12', 1); const y = -7.5 + 10 * open; rDisc(c, 4.5, y, 4.2, '#3a3a42', 1.1); for (let i = 0; i < 5; i++) rDisc(c, 4.5 + Math.cos(i * 1.256) * 2.4, y + Math.sin(i * 1.256) * 2.4, .9, u > .62 ? '#c49bff' : '#141018', 0); if (u > .62) rGlow(c, 4.5, y, 9, '185,144,255', .5); } rGlow(c, 4.5, -7.5, 15, '185,144,255', rHump(u, .76, .92)); },
+        drops: [.22, .25, .28].map((t, i) => rDrop(t, [4.5, 2], c => rCase(c, '#8a6ac0'), { vx: -40 + i * 16, vr: 9 + i * 3 }))
+      };
+    },
+    /* casings tumble out, rounds are thumbed in one by one, then a full twirl round the finger */
+    six(u) {
+      const k = [[0, 14, -50]]; [.4, .5, .6].forEach(t => k.push([t - .05, 8, -46], [t, 2.5, -2, 1])); k.push([.68, 12, -52]);
+      return {
+        tilt: -1.15 * rHold(u, .02, .13, .3, .37) + .35 * rHold(u, .34, .42, .62, .68),
+        far: k, farW: rFar(u, .2, .64),
+        carry: c => { if ([.4, .5, .6].some(t => u > t - .06 && u < t)) rRound(c, 3, -5); },
+        spin: TAU * rGo(u, .7, .93), spinAt: [1, -3],
+        over: c => rGlow(c, 24, -8, 7, '255,230,160', rHump(u, .92, 1)),
+        drops: [.12, .16, .2, .24].map((t, i) => rDrop(t, [1, -7], c => rCase(c), { vx: -46 + i * 9, vy: -40, vr: 10 + i * 2 }))
+      };
+    },
+    /* broken open at the hinge: two red shells jump out, two go in, snapped shut */
+    scatter(u) {
+      return {
+        tilt: -.14 * rHold(u, .02, .1, .76, .84) + .2 * rHump(u, .82, .96),
+        split: { x: 13, y: 1.5, a: .74 * rHold(u, .08, .2, .72, .8) },
+        far: [[0, 23, 2, 1], [.14, 20, 6, 1], [.36, 6, -45], [.53, 8, -12, 1], [.64, 13, -7, 1], [.82, 23, 3, 1], [1, 23, 2, 1]],
+        carry: c => { if (u > .36 && u < .63) { rShell(c, 3, -4.4); rShell(c, 3, -.4); } },
+        over: c => { if (u > .12 && u < .78) { rDisc(c, 12.4, -7.4, 2.2, '#100c0a', 1); if (u > .63) rDisc(c, 12.4, -7.4, 1.6, '#d8a830', 0); } },
+        drops: [.2, .23].map((t, i) => rDrop(t, [13, -7 + i * 4], c => rShell(c, 0, 0), { vx: -60 + i * 26, vy: -150 + i * 30, vr: -11 }))
+      };
+    },
+    /* bolt drawn back, big casing flips out, five rounds pressed in off a strip, bolt run home */
+    rifle(u) {
+      const back = rHold(u, .14, .22, .72, .8), bx = 6 - 11 * back;
+      return {
+        tilt: .12 * rHold(u, .04, .14, .84, .94),
+        far: [[0, 22, -1, 1], [.13, bx + 1, -8, 1], [.22, -5, -8, 1], [.36, 5, -45], [.5, 9, -22, 1], [.62, 9, -15, 1], [.72, -5, -8, 1], [.8, 7, -8, 1], [.95, 22, -1, 1]],
+        farRot: -.2,
+        carry: c => { if (u > .36 && u < .63) { rBox(c, -.8, 3, 1.8, 10, '#8a8a96', .9); for (let i = 0; i < 4; i++) rRound(c, 1, 4.6 + i * 2.6, .8); } },
+        over: c => { rLine(c, [[bx, -9], [bx, -5.4]], '#8a8a96', 1.8); rDisc(c, bx, -4, 1.9, '#b8bac6', 1); },
+        drops: [rDrop(.2, [2, -12], c => rCase(c, '#d8a830', 1.5), { vx: -80, vy: -190, vr: -16 }), rDrop(.64, [9, -13], c => rBox(c, -4.5, -1, 9, 2, '#8a8a96', .9), { vx: 34, vy: -120, vr: 13 })]
+      };
+    },
+    /* the empty drum falls away, a new one is slapped up into place, charging handle racked */
+    smg(u) {
+      const drum = { x: 10, y: 7, r: 10.4 }, pull = rHold(u, .72, .8, .82, .9);
+      return {
+        tilt: -.3 * rHold(u, .04, .16, .68, .76) + .16 * rHump(u, .64, .74),
+        holes: u > .18 && u < .63 ? [drum] : [],
+        far: [[0, 22, 0, 1], [.18, 12, 16, 1], [.38, 5, -43], [.56, 10, 22, 1], [.63, 10, 11, 1], [.72, 4, -13, 1], [.8, -5, -13, 1], [.86, 4, -13, 1], [.97, 22, 0, 1]],
+        carry: c => { if (u > .38 && u < .63) { c.translate(0, -5); c.translate(-10, -7); gunPiece(c, 'smg', drum); } },
+        over: c => { if (u > .66) { rBox(c, 2.5 - 8 * pull, -13.6, 3, 3, '#b8bac6', 1); } rGlow(c, 10, 7, 14, '255,226,122', rHump(u, .62, .74)); },
+        drops: [rDrop(.19, [10, 7], c => { c.translate(-10, -7); gunPiece(c, 'smg', drum); }, { vx: -22, vy: -20, vr: 3, h: 9 })]
+      };
+    },
+    /* muzzle up, a lit lantern bomb dropped down the tube, then a thud as it seats */
+    lobber(u) {
+      const up = rHold(u, .04, .24, .66, .76);
+      return {
+        tilt: -.85 * up + .2 * rHump(u, .76, .92), kx: -12 * up, ky: 7 * up,
+        far: [[0, 23, 2, 1], [.28, 4, -44], [.34, 8, -44], [.5, 60, -12, 1], [.62, 52, -7, 1], [.74, 30, 6, 1], [.92, 23, 2, 1]],
+        carry: c => { if (u > .3 && u < .62) { const k = 1 - .5 * rSeg(u, .56, .62); c.translate(1, -7); c.scale(k, k); rDisc(c, 0, 0, 6, '#ffb02a', 1.3); rBox(c, -3, -8.6, 6, 3, '#4a4854', 1); rLine(c, [[-2.4, -5], [-2.4, 5]], '#6a4a20', 1, 0); rLine(c, [[2.4, -5], [2.4, 5]], '#6a4a20', 1, 0); rGlow(c, 0, 0, 14, '255,170,60', .7); } },
+        over: c => { const s = rSeg(u, .74, .95); if (s > 0 && s < 1) { c.save(); c.globalAlpha = .7 * (1 - s); [[55, -8, 5], [61, -13, 4], [58, -2, 3.4]].forEach(q => rDisc(c, q[0] + s * 8, q[1] - s * 10, q[2] * (1 + s), '#b8b0a8', 0)); c.restore(); } rGlow(c, 52, -7, 12, '255,170,60', rHump(u, .6, .78)); }
+      };
+    },
+    /* nosed down, the string hauled back by hand, a fresh bolt laid on the rail */
+    bolt(u) {
+      const sx = 24 - 12 * rGo(u, .22, .42), laid = u > .74;
+      return {
+        tilt: .55 * rHold(u, .02, .14, .78, .9), art: 'boltbare',
+        far: [[0, 22, 0, 1], [.2, 24, -3, 1], [.42, 12, -3, 1], [.55, 5, -44], [.68, 22, -14, 1], [.74, 34, -6, 1], [.95, 22, 0, 1]],
+        farRot: -.3,
+        carry: c => { if (u > .55 && u < .74) { rLine(c, [[-18, -3], [20, -3]], '#9a9aa8', 1.8); rPoly(c, [[20, -6], [27, -3], [20, 0]], '#b8bac6', 1); rPoly(c, [[-18, -3], [-22, -7], [-15, -5.4]], '#e8dcc0', .8); rPoly(c, [[-18, -3], [-22, 1], [-15, -.6]], '#e8dcc0', .8); } },
+        over: c => { rLine(c, [[24, -34], [sx, -3], [24, 28]], '#d8d0bc', 1.4); if (laid) { rLine(c, [[12, -3], [58, -3]], '#9a9aa8', 1.8); rPoly(c, [[58, -7], [66, -3], [58, 1]], '#b8bac6', 1); rGlow(c, 62, -3, 7, '255,245,220', rHump(u, .74, .86)); } }
+      };
+    },
+    /* the glowing cell pops out, a new one is pushed in, the gold coil charges up link by link */
+    ricochet(u) {
+      return {
+        tilt: -.4 * rHold(u, .03, .14, .62, .72) + .28 * rHump(u, .84, .97),
+        far: [[0, 12, -50], [.32, 7, -46], [.48, 12, 6, 1], [.6, 12, -3, 1], [.74, 12, -54]], farW: rFar(u, .18, .66),
+        carry: c => { if (u > .26 && u < .6) { rDisc(c, 1, -5, 4, '#7fe8ff', 1.1); rDisc(c, 0, -6, 1.4, '#ffffff', 0); rGlow(c, 1, -5, 9, '127,232,255', .7); } },
+        over: c => { if (u > .14 && u < .6) rDisc(c, 12, -5, 4.6, '#141018', 1); for (let i = 0; i < 6; i++) if (u > .62 + i * .045) rGlow(c, 31 + i * 3.4, -10.6, 4.6, '127,232,255', .85 * (1 - rSeg(u, .93, 1))); rGlow(c, 12, -5, 12, '127,232,255', rHump(u, .58, .7)); },
+        drops: [rDrop(.16, [12, -5], c => { rDisc(c, 0, 0, 3.8, '#3a5a66', 1); }, { vx: -38, vy: -110, vr: 12, h: 4 })]
+      };
+    },
+    /* the drum is wound by hand while the rings charge from back to front */
+    storm(u) {
+      const w = u * TAU * 3.4, cr = [15 + Math.cos(w) * 5, -4 + Math.sin(w) * 5];
+      return {
+        tilt: .2 * rHold(u, .03, .14, .86, .96),
+        far: cr, farW: rHold(u, .02, .18, .74, .9),
+        over: c => {
+          if (u > .12 && u < .8) rLine(c, [[15, -4], cr], '#d8a830', 1.8);
+          rDisc(c, 15, -4, 1.8, '#4a4854', 1);
+          for (let i = 0; i < 5; i++) { const on = rSeg(u, .2 + i * .11, .27 + i * .11) * (1 - rSeg(u, .9, 1)); if (on <= 0) continue; const x = 30 + i * 4.8; rGlow(c, x, -3.4, 8, '127,232,255', .8 * on); const j = Math.sin(G.t * 40 + i * 7) * 3; rLine(c, [[x - 2, -9], [x + j * .5, -13 - Math.abs(j)], [x + 3, -9.6]], '#dffaff', .9, 0); }
+          const f = rHump(u, .8, .98); rGlow(c, 68, -17, 22, '190,246,255', f); if (f > .3) rLine(c, [[61, -6], [66, -11], [62, -13], [68, -17]], '#ffffff', 1.1, 0);
+        }
+      };
+    },
+    /* the fuel canister is unscrewed and tossed, a full one twisted on, then the pilot relights */
+    flame(u) {
+      const can = { x: -8.8, y: -19.4, w: 20.4, h: 9.6 }, noz = { x: 17.8, y: -15, w: 30, h: 22 }, pilot = { x: 12.6, y: -13, w: 4.8, h: 5.4 }, off = u > .2 && u < .66;
+      const holes = []; if (off) holes.push(can); if (u > .06 && u < .8) holes.push(noz, pilot);
+      return {
+        tilt: .2 * rHold(u, .03, .12, .84, .94), holes: holes,
+        far: [[0, 15, 1, 1], [.1, 1, -18, 1], [.2, -2, -20, 1], [.34, 4, -43], [.56, 2, -26, 1], [.66, 1, -17, 1], [.7, 5, -18, 1], [.74, -1, -17, 1], [.9, 15, 1, 1]],
+        carry: c => { if (u > .34 && u < .66) { c.translate(-1.4, 16); gunPiece(c, 'flame', can); } },
+        over: c => { const s = rSeg(u, .8, .94); if (u >= .8 && s < 1) rGlow(c, 22, -4, 10 + 10 * rHump(u, .8, .94), '255,150,50', .9); if (u > .66) rGlow(c, 1, -14, 14, '255,210,90', rHump(u, .66, .82)); },
+        drops: [rDrop(.21, [1, -14], c => { c.translate(-1.4, 14); gunPiece(c, 'flame', can); }, { vx: -70, vy: -150, vr: -9, h: 5, rest: .04 })]
+      };
+    },
+    /* four rounds racked into the back of the pipes, then each pipe sounds in turn */
+    choir(u) {
+      return {
+        tilt: .2 * rHold(u, .03, .13, .62, .72),
+        far: [[0, 18, 1, 1], [.18, 8, -48], [.3, 4, -44], [.48, -22, -13, 1], [.6, -9, -13, 1], [.72, -4, 8, 1], [.92, 18, 1, 1]],
+        carry: c => { if (u > .26 && u < .6) for (let i = 0; i < 4; i++) rRound(c, 4, -11 + i * 7, 1.15); },
+        over: c => { [[41, -25], [36, -18], [30, -11], [24, -4]].forEach((q, i) => { const s = rSeg(u, .66 + i * .07, .8 + i * .07); if (s <= 0 || s >= 1) return; rGlow(c, q[0], q[1], 9, '246,232,192', 1 - s); rNote(c, q[0] + 4 + s * 7, q[1] - s * 14, 1 - s); }); }
+      };
+    },
+    /* the empty jar is lifted off and thrown away, a jar with a fresh wisp is pushed down into place */
+    wisp(u) {
+      const jar = { x: -2, y: -36, w: 31, h: 24 }, trail = { x: 49.5, y: -22, w: 40, h: 24 }, off = u > .2 && u < .72;
+      const piece = (c, dim) => { c.translate(-13, 19); gunPiece(c, 'wisp', jar); if (dim) { c.globalAlpha *= .75; rDisc(c, 13, -21, 9, '#1c2a28', 0); c.globalAlpha /= .75; } };
+      const holes = []; if (off) holes.push(jar); if (u > .04 && u < .92) holes.push(trail);
+      return {
+        tilt: -.28 * rHold(u, .03, .14, .76, .86) + .14 * rHump(u, .72, .86), holes: holes,
+        far: [[0, 12, -50], [.19, 13, -22, 1], [.28, 8, -34, 1], [.44, 5, -44], [.62, 13, -34, 1], [.72, 13, -20, 1], [.86, 12, -52]], farW: rFar(u, .12, .84),
+        carry: c => { if (u > .2 && u < .32) { c.translate(0, -5); piece(c, true); } else if (u > .46 && u < .72) { c.translate(0, -5); piece(c, false); rGlow(c, 0, 0, 16, '150,255,214', .7); } },
+        over: c => { rGlow(c, 13, -21, 24, '150,255,214', rHump(u, .72, .94)); },
+        drops: [rDrop(.31, [8, -34], c => piece(c, true), { vx: -105, vy: -130, vr: -9, h: 12, rest: -.5 })]
+      };
+    },
+    /* the nail strip slides out the back, a full one is fed in from above and slapped home */
+    nailer(u) {
+      const strip = { x: -3.6, y: -25.6, w: 35, h: 12 };
+      return {
+        tilt: -.16 * rHold(u, .03, .12, .7, .78) + .26 * rHump(u, .68, .8),
+        holes: u > .2 && u < .64 ? [strip] : [],
+        far: [[0, 19, 2, 1], [.12, -2, -22, 1], [.2, -16, -22, 1], [.36, 5, -44], [.52, 30, -24, 1], [.64, 14, -24, 1], [.69, 14, -33, 1], [.73, 14, -24, 1], [.9, 19, 2, 1]],
+        carry: c => { if (u > .32 && u < .64) { c.translate(-13, 22); gunPiece(c, 'nailer', strip); } },
+        over: c => { rGlow(c, 14, -18, 16, '255,120,100', rHump(u, .71, .86)); },
+        drops: [rDrop(.21, [-4, -19], c => { c.translate(-13, 19); gunPiece(c, 'nailer', strip); }, { vx: -60, vy: -60, vr: -4, h: 7, rest: .06 })]
+      };
+    },
+    /* the harpoon is winched back along its line with the reel, and seats with a clunk */
+    hook(u) {
+      const hx = 22 + 46 * (1 - rGo(u, .1, .74)), w = -u * TAU * 4, cr = [-15 + Math.cos(w) * 5, 2.7 + Math.sin(w) * 5];
+      return {
+        tilt: .1 * rHold(u, .03, .1, .72, .78) + .22 * rHump(u, .76, .9), kx: -4 * rHump(u, .76, .9),
+        holes: u < .76 ? [{ x: 21, y: -13, w: 30, h: 13 }] : [],
+        far: cr, farW: rHold(u, .02, .14, .74, .9),
+        over: c => {
+          if (u > .08 && u < .78) rLine(c, [[-15, 2.7], cr], '#d8a830', 1.8);
+          if (u < .76) { const sag = Math.sin(u * 40) * 2 * (1 - rSeg(u, .6, .74)); rLine(c, [[21, -6.7], [(21 + hx) / 2, -6.7 + sag + 3 * (1 - rSeg(u, .4, .74))], [hx, -6.7]], '#d8c49a', 1.3); rPoly(c, [[hx, -7.6], [hx + 9, -7.6], [hx + 9, -10.2], [hx + 18, -6.7], [hx + 9, -3.2], [hx + 9, -5.8], [hx, -5.8]], '#b8bac6', 1); }
+          rGlow(c, 24, -6.7, 14, '255,220,150', rHump(u, .74, .86));
+        }
+      };
+    },
+    /* a fresh belt is fed up from below, the crank thrown round, the barrels rolled over */
+    gatling(u) {
+      const w = u * TAU * 4.5, cr = [-16 + Math.cos(w) * 6, -7 + Math.sin(w) * 6], cranking = u > .5 && u < .86;
+      const belt = (c, x, y) => { for (let i = 0; i < 5; i++) rRound(c, x - i * 1.6, y + i * 4, 1.05); };
+      return {
+        tilt: .22 * rHold(u, .03, .12, .86, .95), kx: cranking ? Math.sin(u * 190) * .7 : 0,
+        far: u < .5 ? [[0, 17, -2, 1], [.14, 6, 6, 1], [.26, 4, -36], [.42, 7, 4, 1], [.5, -10, -7, 1]] : u < .84 ? cr : [[.84, cr[0], cr[1], 1], [.98, 17, -2, 1]],
+        carry: c => { if (u > .26 && u < .43) belt(c, 2, -3); },
+        over: c => {
+          if (u > .43 && u < .92) belt(c, 8, 1);
+          if (cranking) { rLine(c, [[-16, -7], cr], '#d8a830', 2); for (let i = 0; i < 3; i++) { const y = -15 + ((u * 130 + i * 4.6) % 13.8); rLine(c, [[3, y], [37, y]], 'rgba(255,255,255,.55)', 1, 0); } }
+          const s = rSeg(u, .84, 1); if (s > 0 && s < 1) { c.save(); c.globalAlpha = .6 * (1 - s); [[40, -12], [44, -5]].forEach(q => rDisc(c, q[0] + s * 8, q[1] - s * 12, 3 + s * 4, '#c8c0b8', 0)); c.restore(); }
+        },
+        drops: [0, 1, 2, 3].map(i => rDrop(.1 + i * .02, [6 - i, 2 + i * 3], c => rCase(c, '#a8802a', 1.2), { vx: -30 + i * 14, vy: -30, vr: 7 + i }))
+      };
+    },
+    /* the cylinder swings out, one giant casing flips away, one giant round goes in, flicked shut */
+    magnum(u) {
+      const cyl = { x: 6.2, y: -26.6, w: 21.6, h: 30 }, open = rHold(u, .12, .22, .62, .7);
+      return {
+        tilt: -.6 * rHold(u, .02, .14, .64, .72) + .5 * rHump(u, .72, .9), lift: .16 * rHump(u, .72, .96),
+        holes: open > .02 ? [cyl] : [],
+        under: c => { if (open > .02) rBox(c, 8, -22, 18, 4, '#3a3a42', 1.2); },
+        over: c => { if (open > .02) { c.save(); c.translate(17, -11 + 12 * open); c.rotate(.42 * open); c.translate(-17, 11); gunPiece(c, 'magnum', cyl); if (u > .56) rDisc(c, 17, -12, 4, '#d8a830', 1); else rDisc(c, 17, -12, 4, '#100c0a', 1); c.restore(); } rGlow(c, 17, -12, 20, '255,210,74', rHump(u, .68, .84)); },
+        far: [[0, 12, -46], [.3, 4, -40], [.46, 10, 20, 1], [.56, 13, 6, 1], [.68, 12, -46]], farW: rFar(u, .18, .62),
+        carry: c => { if (u > .28 && u < .56) rRound(c, 3, -7, 2.1); },
+        drops: [rDrop(.24, [12, -2], c => rCase(c, '#d8a830', 2.2), { vx: -34, vy: -130, vr: -10, h: 3 })]
+      };
+    },
+    /* broken open, then a coin flipped high and caught in the breech */
+    derringer(u) {
+      const f = rSeg(u, .34, .68), coin = [lerp(-1, 20, f), lerp(2, -8, f) - Math.sin(f * Math.PI) * 30], w = Math.abs(Math.cos(f * TAU * 3));
+      return {
+        tilt: -.25 * rHold(u, .02, .12, .76, .84) + .2 * rHump(u, .82, .96),
+        split: { x: 20.6, y: -2, a: .95 * rHold(u, .08, .2, .72, .8) },
+        far: [[0, 12, -48], [.28, 14, -50], [.34, 20, -58], [.4, 0, -2, 1], [.52, 14, -52]], farW: rFar(u, .2, .6),
+        over: c => { if (u >= .34 && u < .69) { c.save(); c.translate(coin[0], coin[1]); c.scale(Math.max(.18, w), 1); rDisc(c, 0, 0, 3.8, '#ffd24a', 1.1); rDisc(c, 0, 0, 1.8, '#d8a830', 0); c.restore(); rGlow(c, coin[0], coin[1], 9, '255,210,74', .6); } rGlow(c, 21, -7, 12, '255,230,150', rHump(u, .66, .8)); },
+        drops: [.2, .24].map((t, i) => rDrop(t, [20, -9 + i * 5], c => rCase(c, '#b8902a', 1.2), { vx: -50 + i * 20, vy: -120, vr: -12 }))
+      };
+    },
+    /* the spent vial is ejected, a full one twisted in, and the orb fills with violet light */
+    nightshade(u) {
+      const vial = { x: 5, y: -24, w: 17, h: 11 }, full = rGo(u, .66, .92);
+      return {
+        tilt: -.22 * rHold(u, .03, .14, .7, .8),
+        holes: u > .16 && u < .62 ? [vial] : [],
+        far: [[0, 12, -48], [.3, 5, -44], [.5, 13, -30, 1], [.62, 13, -19, 1], [.66, 15, -19, 1], [.7, 11, -19, 1], [.82, 12, -52]], farW: rFar(u, .18, .78),
+        carry: c => { if (u > .3 && u < .62) { c.translate(-13, 21); gunPiece(c, 'nightshade', vial); rGlow(c, 13, -18, 10, '196,155,255', .8); } },
+        over: c => { if (u > .12) { c.save(); c.globalAlpha = .78 * rSeg(u, .12, .2) * (1 - full); rDisc(c, 37, -15.5, 9, '#0c0814', 0); c.restore(); } rGlow(c, 37, -15.5, 20, '196,155,255', rHump(u, .72, 1)); },
+        drops: [rDrop(.17, [13, -18], c => { c.translate(-13, 18); gunPiece(c, 'nightshade', vial); }, { vx: -44, vy: -130, vr: -8, h: 5, rest: .1 })]
+      };
+    },
+    /* the barrel cluster is spun free, fed two at a time, and spun up to lock */
+    gallows(u) {
+      const a = TAU * 2 * rGo(u, .1, .36) + TAU * 3 * rGo(u, .66, .88), k = [[0, 12, -48]];
+      [.46, .6].forEach(t => k.push([t - .07, 6, -44], [t, 2, -6, 1])); k.push([.7, 12, -50]);
+      return {
+        tilt: .35 * rHold(u, .03, .13, .72, .84) - .2 * rHump(u, .86, .98),
+        far: k, farW: rFar(u, .22, .66),
+        carry: c => { if ([.46, .6].some(t => u > t - .08 && u < t)) { rRound(c, 4, -6, 1.1); rRound(c, 4, -2, 1.1); } },
+        over: c => { if (u > .08 && u < .9) { rDisc(c, 8.9, -5.9, 8.8, '#6a6874', 1.4); for (let i = 0; i < 5; i++) { const an = a + i * TAU / 5; rDisc(c, 8.9 + Math.cos(an) * 5.4, -5.9 + Math.sin(an) * 5.4, 2.1, '#15151b', 0); } rDisc(c, 8.9, -5.9, 1.8, '#ffd34d', 1); } rGlow(c, 9, -6, 18, '255,211,77', rHump(u, .84, .98)); },
+        drops: [.14, .2, .26, .32].map((t, i) => rDrop(t, [6, -4], c => rCase(c), { vx: -48 + i * 8, vy: -90 + i * 20, vr: -9 - i }))
+      };
+    }
+  };
+  /* little effects painted on some guns (notes, speed lines, a flying coin): not there while reloading */
+  const GUNFX = { choir: { x: 43.5, y: -44, w: 40, h: 46 }, gatling: { x: 40.8, y: -20, w: 14, h: 20 }, gallows: { x: 58.5, y: -14, w: 16, h: 14 }, nailer: [{ x: 62.4, y: -30, w: 32, h: 20.8 }, { x: 62.4, y: -4.2, w: 32, h: 22 }, { x: 67.6, y: -10, w: 28, h: 7 }],
+    derringer: { x: 48.5, y: -26, w: 40, h: 40 }, magnum: { x: 74, y: -26, w: 16, h: 40 }, nightshade: { x: 67.8, y: -16, w: 16, h: 14 } };
+  /* what the gun is doing right now */
+  function gunPose(p, H) {
+    let R = null;
+    if (p.reloadT > 0 && p.reloadMax > 0 && RELOAD[H.id]) { const u = clamp(1 - p.reloadT / p.reloadMax, 0, 1); R = RELOAD[H.id](u); R.u = u; if (GUNFX[H.id] && u > .03 && u < .96) R.holes = (R.holes || []).concat(GUNFX[H.id]); }
+    if (H.id === 'saw') {
+      /* the blade is really gone while it is out, and whips round when it comes back */
+      const blade = { x: 37, y: -7, r: 20.5 }, out = curGun().mag <= 0 && !(p.gold > 0), v = p.catchT > 0 ? p.catchT / .34 : 0;
+      const lines = { x: 57, y: -14, w: 18, h: 20 };
+      if (out) R = { u: 0, holes: [blade, { x: -10, y: -42, w: 70, h: 8 }, { x: 24, y: -34, w: 42, h: 20.4 }, lines] };
+      else if (v > 0) R = { u: 0, kx: -7 * v, tilt: -.34 * Math.sin(v * Math.PI), holes: [blade, lines], over: c => { c.save(); rot(c, blade.x, blade.y, v * v * 14); gunPiece(c, 'saw', blade); c.restore(); rGlow(c, blade.x, blade.y, 26, '255,216,144', v); } };
+    }
+    return R || { u: 0 };
+  }
+  /* the crossbow with nothing strung or loaded, so the reload can draw its own string and bolt */
+  DG_ART.guns.boltbare = { mx: DG_ART.guns.bolt.mx, my: DG_ART.guns.bolt.my, svg: DG_ART.guns.bolt.svg.replace(/<path d="M24 -34 L12 -3 L24 28"[^>]*\/>/g, '').replace(/<path d="M12 -3 L58 -3 L64 -3[^>]*\/>/, '') };
   /* ===== combat ===== */
   const boxHit = (e, x, y, r) => { const ex = clamp(x, e.x - e.w / 2, e.x + e.w / 2), ey = clamp(y, e.y - e.h, e.y); return (ex - x) * (ex - x) + (ey - y) * (ey - y) <= r * r; };
   const eCenter = e => ({ x: e.x, y: e.y - e.h / 2 });
@@ -23169,16 +23699,18 @@ SOLO.dg = function (stage, ctx) {
     const bob = p.onGround && !dashing ? Math.sin(t * 2.2) * .9 * (1 - rk) : 0;
     const sway = Math.sin(ph) * .9 * rk, breath = 1 + Math.sin(t * 2.2) * .012 * (1 - rk);
     const lean = p.bl + Math.sin(ph) * .03 * rk, recoil = p.kick;
-    const A = armAng(), rl = p.reloadT > 0 ? Math.sin((1 - p.reloadT / p.reloadMax) * Math.PI) : 0;
+    const A = armAng(), H = holdOf(), R = H ? gunPose(p, H) : null, aa = armAim(A, p, R, t);
     const sy = p.sy, sx = 1 / Math.sqrt(sy), tq = p.turn > 0 ? 1 - .16 * Math.sin((1 - p.turn / .13) * Math.PI) : 1;
     c.save(); c.translate(p.x, p.y); c.scale(p.face * PS * sx * tq, PS * sy); c.translate(0, dy);
     const piv = (x, y, a, f) => { c.save(); rot(c, x, y, a); f(); c.restore(); };
     const W = (k) => part(P + '.' + k);
     const drawLeg = (L, rr, thigh, shin) => piv(L.hip[0], L.hip[1], rr[0], () => { piv(L.knee[0], L.knee[1], rr[1], () => dpart(c, W(shin))); dpart(c, W(thigh)); });
     /* far arm */
-    c.save(); c.translate(sway * .6, bob * .8); piv(-2, -74, p.fa, () => dpart(c, W('armFar'))); c.restore();
+    if (!H || (!H.two && !R.far)) { c.save(); c.translate(sway * .6, bob * .8); piv(-2, -74, p.fa, () => dpart(c, W('armFar'))); c.restore(); }
     /* upper body group: sways, bobs, breathes and leans with the step */
     const upper = f => { c.save(); c.translate(sway - recoil * 1.4, bob); rot(c, 2, -47, lean); c.translate(0, -47); c.scale(1, breath * (1 - .13 * (p.cr || 0))); c.translate(0, 47); f(); c.restore(); };
+    /* the far arm goes behind the body when it is holding up a long gun or busy reloading */
+    if (H && (H.two || R.far)) upper(() => { c.translate(-recoil * 3.2, 0); rot(c, 3, -74, aa); const q = farHand(H, R, aa); farArm(c, H.two ? 2 : -2, -74, q[0], q[1], H.K.far); });
     upper(() => {
       piv(-4, -78, p.cp + Math.sin(t * (5 + run * 9) + 1) * (.02 + run * .03), () => {
         c.translate(-4, -78); c.transform(1, 0, clamp(p.cv * .018, -.16, .16), 1, 0, 0); c.translate(4, 78);
@@ -23193,13 +23725,13 @@ SOLO.dg = function (stage, ctx) {
       piv(-5, -47, fb, () => dpart(c, W('flapB'))); piv(9, -47, ff, () => dpart(c, W('flapF')));
       dpart(c, W('torso'));
       piv(3, -80, p.hd, () => dpart(c, W('head')));
-      /* gun arm: aims at the cursor, kicks back when it fires, dips when reloading */
-      const aa = A - (p.cr || 0) * .22 - recoil * .2 + rl * .9 + (p.fan ? Math.sin(t * 60) * .04 : 0);
-      c.save(); c.translate(-recoil * 3.2, 0); rot(c, 3, -74, aa); dpart(c, W('armF'));
+      /* gun arm: aims at the cursor and kicks back when it fires; the hand wraps the grip and each gun reloads its own way */
+      c.save(); c.translate(-recoil * 3.2, 0); rot(c, 3, -74, aa);
       if (G.lant && G.lant.busy && !(o && o.ghost)) G.lant.hand = __m0.inverse().multiply(c.getTransform()).transformPoint({ x: 34, y: -66 });
-      const holster = G.lant && G.lant.noGun, id = holster ? null : curGun().id, G0 = id && DG_ART.guns[id];
-      if (G0) { c.save(); c.translate(31, -66); if (rl > .05) { rot(c, 0, 0, -rl * .6); } dpart(c, part('gun.' + id)); c.restore(); } else if (!holster) dpart(c, W('gun'));
+      if (H) drawHeld(c, p, H, R, aa, W);
+      else { dpart(c, W('armF')); if (!(G.lant && G.lant.noGun)) { const id = G.run && curGun().id, G0 = id && DG_ART.guns[id]; if (G0) { c.save(); c.translate(31, -66); dpart(c, part('gun.' + id)); c.restore(); } else dpart(c, W('gun')); } }
       c.restore();
+      if (H && !(o && o.ghost)) drawDrops(c, p, H, R, aa);
     });
     c.restore();
     /* muzzle flash sprite */
@@ -29943,7 +30475,7 @@ function slimeExtra(c,small,inside){
     return R.h + 400;
   }
   function sawSparks(b, n) { puff(b.x, b.y + 8, n, '#ffd890', { s: 220, life: .3, add: 1, r: 2, g: 300 }); }
-  function sawCatch(b) { if (b.gn) b.gn.mag = Math.min(effGun(b.gn.id).mag, b.gn.mag + 1); SFX('dg_click', .6); puff(b.x, b.y, 6, '#e8c86a', { s: 120, life: .25, add: 1 }); b.rm = 1; }
+  function sawCatch(b) { if (b.gn) b.gn.mag = Math.min(effGun(b.gn.id).mag, b.gn.mag + 1); SFX('dg_click', .6); if (G.p) G.p.catchT = .34; puff(b.x, b.y, 6, '#e8c86a', { s: 120, life: .25, add: 1 }); b.rm = 1; }
   function sawStick(b, e) {
     b.sawS = 'stuck'; b.tgt = e; b.ox = b.x - e.x; b.oy = b.y - e.y; b.stT = b.turned ? 1.0 : 2.0; b.tick = .25; b.vx = b.vy = 0;
     hitEnemy(e, b.dmg, null, b); sawSparks(b, 8);
@@ -41815,8 +42347,13 @@ return filmApi(SCN,.7);
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-30-d';
+  const BUILD = '2026-12-31-a';
   const CHANGELOG = [
+    { id: '2026-12-31-a', ts: '2026-12-31T03:35:00-05:00', title: 'Gravelight: real grips and a reload for every gun', items: [
+      'The Shroud and the Drifter now wrap their fingers around the grip, and hold long guns with both hands.',
+      'Every gun now has its own reload animation.',
+      'Big guns are carried a bit lower so they stay out of your face.',
+      'A thrown saw blade is now gone from your gun until it comes back.' ] },
     { id: '2026-12-30-d', ts: '2026-12-30T23:05:00-05:00', title: 'Gravelight: smoother boss fights and longer attacks', items: [
       'Boss fights run much faster.',
       'Thrown and fired boss attacks now travel far past you, and the close up swings drive forward.',
