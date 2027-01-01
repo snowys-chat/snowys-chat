@@ -1,0 +1,55 @@
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+### Build 020 assets
+
+Additional CC0 models and materials from Poly Haven (https://polyhaven.com/license). The models were packaged as self-contained GLBs with geometry simplification and selected variants.
+
+- https://polyhaven.com/a/old_military_crate — case
+- https://polyhaven.com/a/industrial_caged_sconce — cage
+- https://polyhaven.com/a/street_lamp_01 — lamp
+- https://polyhaven.com/a/namaqualand_boulder_02 — ridge
+- https://polyhaven.com/a/barrel_03 — drum
+- https://polyhaven.com/a/concrete_wall_004 — cast
+- https://polyhaven.com/a/clay_plaster — clay
+- https://polyhaven.com/a/corrugated_iron_02 — tin
+- https://polyhaven.com/a/brick_wall_005 — brick
+
+
+### Additional assets
+
+- Mint Special Forces Soldier, animated GLB from https://mint.gg/free-3d-models/special-forces-soldier . The embedded credit identifies Mint for the character and Mesh2Motion for the movements under CC0 1.0. The original file is assets/models/operator.glb.
+- Poly Haven CC0 materials from https://polyhaven.com/a/fabric_leather_02 (hide), https://polyhaven.com/a/denim_fabric_04 (weave) and https://polyhaven.com/a/metal_plate_02 (alloy).
+- Three.js r170 GLTFLoader, SkeletonUtils and BufferGeometryUtils use the included MIT license in vendor/LICENSE.txt.
+
+### Validation
+
+Three.js r170 and RGBELoader are bundled locally under the MIT license in vendor/LICENSE.txt. No external engine or asset requests are needed during play.
+
+Poly Haven assets under CC0 (https://polyhaven.com/license)
+
+- https://polyhaven.com/a/concrete_floor_02 — slab
+- https://polyhaven.com/a/brown_mud_dry — dust
+- https://polyhaven.com/a/asphalt_02 — road
+- https://polyhaven.com/a/industrial_sunset_puresky — sunset
+- https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky — day
+
+

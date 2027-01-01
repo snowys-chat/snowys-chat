@@ -1,15 +1,809 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BREACH / Operations</title><link rel="stylesheet" href="css/main.css?v=019"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="css/operations.css?v=019"></head><body><div id="game"></div><div id="hud" hidden><canvas id="radar" width="300" height="300"></canvas>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BREACH / Operations</title><style>*{box-sizing:border-box}body{margin:0;background:#101417;color:#e7eceb;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}#game,#hud,#menu{position:fixed;inset:0}#hud{pointer-events:none}#menu{display:grid;place-items:center;background:linear-gradient(90deg,#090d10e8,#10181c66);backdrop-filter:blur(5px)}#menu[hidden],#hud[hidden]{display:none}.panel{width:min(540px,90vw);padding:44px;border-left:3px solid #e7a75a;background:#11191ee0;box-shadow:0 24px 80px #0008}.eyebrow,small,.top{font-size:11px;letter-spacing:2px;color:#b9c3c5}h1{font-size:clamp(55px,10vw,95px);line-height:1;margin:12px 0;letter-spacing:-5px}h1 span{color:#e7a75a}p{color:#aab8bc;margin-bottom:30px}button,select{font:inherit;color:#fff;background:#26343c;border:1px solid #63737b;padding:12px;cursor:pointer}button{background:#e7a75a;color:#172027;font-weight:900;letter-spacing:2px;width:100%;border:0;padding:18px;margin-bottom:20px}button:disabled{opacity:.5}label{display:flex;justify-content:space-between;align-items:center}.controls{margin-top:25px;line-height:1.9;color:#aab8bc;font-size:12px}.top{position:absolute;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;text-shadow:0 2px 4px #000}.top strong{color:white}.bottom{position:absolute;bottom:30px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:end;text-shadow:0 2px 5px #000}.bottom b{display:block;font-size:42px;line-height:1.1;font-variant-numeric:tabular-nums}.bottom em{font-size:20px;font-style:normal;color:#b8c4c4}.ammo{text-align:right}.bar{width:130px;height:4px;background:#ffffff30;margin-top:8px}#hpbar{height:100%;background:#e7a75a}#cross{position:absolute;left:50%;top:50%;width:1px;height:1px;filter:drop-shadow(0 0 2px #000)}#cross i{position:absolute;background:#fff;width:2px;height:7px;left:-1px;top:-15px;transform-origin:1px 15px}#cross i:nth-child(2){transform:rotate(90deg)}#cross i:nth-child(3){transform:rotate(180deg)}#cross i:nth-child(4){transform:rotate(270deg)}#hit{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);font-size:36px;opacity:0;color:#fff}#feed{position:absolute;right:28px;top:65px;text-align:right;color:#ffd39e}#damage{position:absolute;inset:0;box-shadow:inset 0 0 130px 35px #ae2020;opacity:0}#error{color:#ffac9f;margin-top:12px}
+
+#stats{position:absolute;top:50px;left:28px;font-size:10px;letter-spacing:1px;color:#c6d3d6;text-shadow:0 1px 4px #000}#streak{position:absolute;top:18%;left:0;right:0;text-align:center;color:#ffd39e;font-weight:800;letter-spacing:4px}#cross i{top:calc(-1 * var(--gap,15px));transform-origin:1px var(--gap,15px)}.panel label{margin-top:10px;gap:12px}.panel input{width:40%;accent-color:#e7a75a}.panel{max-height:95vh;overflow:auto}
+.panel{padding:22px 32px}.panel h1{font-size:65px}.panel p{margin-bottom:14px}.panel button{margin-bottom:8px;padding:13px}.panel label{margin-top:7px}.panel select{padding:6px}.panel input[type=checkbox]{width:auto}.controls{margin-top:12px}#board{position:absolute;left:50%;top:30%;transform:translateX(-50%);width:min(420px,90vw);background:#10191def;border:1px solid #82939b;padding:24px}#board[hidden]{display:none}#board p{display:flex;justify-content:space-between;margin:12px 0}
+#restart{background:transparent;color:#e7a75a;border:1px solid #e7a75a;padding:8px;font-size:11px}#restart[hidden]{display:none}#feed div{margin-bottom:5px;padding:5px 8px;background:#11191eaa;border-right:2px solid #e7a75a;font-size:12px}
+#movementLabel{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:3px;color:#ffd39e;text-shadow:0 1px 4px #000} .panel{border-top:1px solid #58676b} .panel select{border-radius:3px} .panel button:hover:not(:disabled){background:#ffc37d}
+/* Build 010 presentation: restrained military field-terminal styling. */
+#menu{background:linear-gradient(105deg,#0a1014f2 0%,#11191cbb 45%,#10181c44 100%);backdrop-filter:blur(3px);place-items:center start;padding-left:clamp(12px,7vw,110px)}.panel{width:min(510px,90vw);border:1px solid #546269;border-left:3px solid #e7a75a;background:linear-gradient(140deg,#192329f5,#0c1216f5);box-shadow:0 18px 80px #0009}.panel h1{font-weight:900;letter-spacing:-4px}.panel label{padding:3px 0;border-bottom:1px solid #ffffff0a}.panel select{background:#101a20;border-color:#3c4a50}.panel button{letter-spacing:3px}.top{padding:10px 12px;background:linear-gradient(90deg,#10171caa,#10171c44,#10171caa);border-top:1px solid #ffffff30}#stats{top:70px}.bottom>div{padding:12px 16px;background:#10171caa;border-bottom:2px solid #e7a75a}.bottom b{font-size:38px}.bottom small{font-size:10px}.controls{border-top:1px solid #ffffff20;padding-top:8px}@media(max-width:600px){#menu{padding-left:0;place-items:center}.panel{padding:16px}.bottom{left:10px;right:10px;bottom:10px}.top{left:8px;right:8px;top:8px}#stats{left:12px;top:58px}}
+
+/* Build 015: cleaner hierarchy and distinct selected/focus states. */
+.presetNote{display:block;font-size:10px;letter-spacing:.4px;line-height:1.4;color:#9daeb6;margin:4px 0 8px}.panel select:focus-visible,.panel button:focus-visible,.panel input:focus-visible{outline:2px solid #efb775;outline-offset:3px}.panel{box-shadow:0 22px 80px #000b,0 0 0 1px #111}.eyebrow{font-weight:700;color:#e0b37a}.bottom b{font-weight:700}.top{letter-spacing:1.4px}#feed div{border-radius:2px}
+
+[hidden] {
+  display: none !important;
+}
+#menu {
+  --gold: #ffb554;
+  --pad: clamp(20px, 4vw, 76px);
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #090f13 0%,
+      #0c1319fa 25%,
+      #0b1118c4 36%,
+      transparent 65%
+    ),
+    linear-gradient(0deg, #060c12de, transparent 42%);
+  backdrop-filter: none;
+}
+#menu .panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  width: clamp(355px, 39vw, 580px);
+  padding: 4vh 2.5vw 4vh var(--pad);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+#menu header {
+  flex: none;
+}
+#menu h1 {
+  font: 1000 clamp(52px, 6.4vw, 110px) / 1 system-ui;
+  letter-spacing: -0.066em;
+  margin: 6px 0 clamp(15px, 3.8vh, 42px);
+  color: white;
+}
+#menu h1 span,
+#menu .eyebrow {
+  color: var(--gold);
+}
+#menu .eyebrow {
+  font: 700 11px monospace;
+  letter-spacing: 2px;
+}
+#menu nav {
+  display: flex;
+  gap: 9%;
+  border-bottom: 1px solid #ffffff35;
+  flex: none;
+}
+#menu button {
+  margin: 0;
+  border-radius: 2px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+#menu nav button {
+  width: auto;
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  background: none;
+  color: #afbcc5;
+  text-transform: uppercase;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+}
+#menu nav button[aria-pressed='true'] {
+  color: white;
+  border-color: var(--gold);
+}
+#menu nav button:hover {
+  color: var(--gold);
+}
+#menu aside section {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #61717c transparent;
+  padding: 10px 4px 10px 0;
+}
+#menu label {
+  min-height: clamp(39px, 6vh, 62px);
+  font-weight: 550;
+  border-bottom: 1px solid #ffffff16;
+  font-size: 14px;
+  gap: 7px;
+  color: #d5dee1;
+  margin: 0;
+}
+#menu aside select {
+  min-width: 48%;
+  background: #202d35;
+  color: #fff;
+  padding: 8px 10px;
+  border: 1px solid #ffffff26;
+  font-size: 13px;
+  border-radius: 3px;
+}
+#menu input[type='range'] {
+  width: 38%;
+}
+#menu aside small,
+#brief {
+  display: block;
+  font: 13px/1.55 system-ui;
+  color: #adbec7;
+  letter-spacing: 0;
+  margin: 6px 0 10px;
+}
+#menu footer {
+  flex: none;
+  margin-top: 1vh;
+}
+#menu #play {
+  background: var(--gold);
+  font-size: 14px;
+  padding: 16px;
+  letter-spacing: 3px;
+}
+#play:after {
+  content: '  ❯❯';
+  letter-spacing: -1px;
+  margin-left: 10px;
+}
+#menu #play:hover {
+  background: #ffcf89;
+}
+#menu #restart {
+  margin-top: 6px;
+  padding: 10px;
+  color: white;
+  border: 1px solid #ffffff50;
+  background: #101b24;
+}
+#menu #report {
+  background: #ffffff10;
+  margin-bottom: 10px;
+  border-left: 3px solid var(--gold);
+  padding: 10px;
+  line-height: 1.55;
+}
+#menu .location {
+  position: absolute;
+  right: var(--pad);
+  bottom: 7vh;
+  width: min(50vw, 590px);
+  text-align: right;
+  text-shadow: 0 2px 8px #000;
+}
+.locationTop {
+  font: 700 12px monospace;
+  letter-spacing: 2px;
+  color: white;
+}
+.locationTop i {
+  display: inline-block;
+  background: var(--gold);
+  width: 22px;
+  height: 3px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.locationTop b {
+  color: var(--gold);
+}
+.chooser {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 9px 0;
+}
+#menu .chooser button {
+  background: #0e1822a6;
+  border: 1px solid #ffffff85;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  padding: 0;
+  font: 26px/1 sans-serif;
+}
+#menu .chooser button:hover {
+  background: var(--gold);
+  color: #101921;
+}
+#mapSelect {
+  appearance: none;
+  field-sizing: content;
+  font: 850 clamp(23px, 3.6vw, 59px) / 1.1 system-ui;
+  letter-spacing: -0.045em;
+  border: 0;
+  background: none;
+  color: white;
+  text-shadow: 0 2px 14px #0007;
+  padding: 0;
+  text-align: center;
+  max-width: 80%;
+}
+#mapSelect option {
+  color: white;
+  background: #14202a;
+  font-size: 17px;
+}
+#menu #mapDescription {
+  margin: 0;
+  font-size: 14px;
+  color: #dae6ec;
+}
+#radar {
+  position: absolute;
+  left: 28px;
+  top: 94px;
+  width: clamp(95px, 12vw, 172px);
+  height: auto;
+  border: 1px solid #ffffff66;
+}
+#objective {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0b161ee8;
+  padding: 9px 12px 8px 34px;
+  width: 245px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--signal);
+}
+#pointState {
+  float: right;
+  font: 700 11px monospace;
+}
+#bearing {
+  position: absolute;
+  left: 11px;
+  top: 10px;
+}
+.track {
+  background: #ffffff30;
+  height: 3px;
+  margin-top: 7px;
+}
+#progress {
+  height: 3px;
+  background: var(--signal);
+}
+#streak {
+  top: 27%;
+}
+#board {
+  z-index: 4;
+}
+#stats {
+  color: #fff;
+  background: #10202bb0;
+  padding: 3px 6px;
+}
+@media (max-height: 650px) {
+  #menu h1 {
+    font-size: 47px;
+    margin: 2px 0 6px;
+  }
+  #menu .panel {
+    padding-block: 14px;
+  }
+  #menu label {
+    min-height: 38px;
+  }
+  #menu aside select {
+    padding: 6px;
+  }
+  #menu #play {
+    padding: 12px;
+  }
+  #brief {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #menu nav button {
+    padding: 8px 0;
+  }
+  #streak {
+    top: 32%;
+  }
+}
+@media (max-width: 740px) {
+  #menu {
+    background: #081218e8;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+  #menu .panel {
+    width: min(96vw, 450px);
+    padding: 10px 18px;
+    max-height: 79vh;
+  }
+  #menu .location {
+    position: static;
+    text-align: center;
+    width: 96vw;
+  }
+  #menu .chooser {
+    justify-content: center;
+  }
+  #menu .locationTop,
+  #menu #mapDescription {
+    display: none;
+  }
+  #radar {
+    left: 10px;
+    top: 90px;
+    width: 80px;
+  }
+  #objective {
+    width: 210px;
+    font-size: 10px;
+  }
+  #stats {
+    top: 56px;
+    font-size: 8px;
+  }
+}
+#menu nav {
+  gap: clamp(10px, 1.25vw, 26px);
+}
+#menu nav button {
+  letter-spacing: 1px;
+  font-size: clamp(10px, 0.84vw, 14px);
+}
+#menu.studioMode {
+  background: linear-gradient(
+    90deg,
+    #090f13 0%,
+    #0c1419eb 25%,
+    transparent 44%
+  );
+}
+#menu #armory button {
+  display: block;
+  background: #111e26b8;
+  text-align: left;
+  padding: 16px 17px;
+  color: #d0e0e6;
+  margin: 6px 0;
+  border: 1px solid #ffffff26;
+  letter-spacing: 1px;
+  font-weight: 650;
+}
+#menu #armory button:hover {
+  background: #253039;
+}
+#menu #armory button[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: inset 3px 0 var(--gold);
+}
+#studio {
+  position: absolute;
+  inset: 10vh 4vw 8vh 40vw;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  user-select: none;
+}
+#gunInfo {
+  font: 700 12px monospace;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+#gunName {
+  margin: 4px 0;
+  font: 950 clamp(38px, 5vw, 80px) / 1 system-ui;
+  letter-spacing: -0.04em;
+}
+#gunStats,
+.help {
+  font: 600 12px monospace;
+  color: #d0dde1;
+  letter-spacing: 0.7px;
+  margin: 8px 0;
+}
+#turntable {
+  touch-action: none;
+  cursor: grab;
+  min-height: 60px;
+}
+#turntable:active {
+  cursor: grabbing;
+}
+#menu #restoreView {
+  background: transparent;
+  border: 1px solid #fff5;
+  padding: 9px 12px;
+  color: #e8f0f1;
+  width: auto;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+#menu #restoreView:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.help {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 740px) {
+  #menu.studioMode {
+    background: linear-gradient(
+      0deg,
+      #0a0f15fa 0%,
+      #0d141be6 42%,
+      transparent 56%
+    );
+    justify-content: flex-start;
+  }
+  #studio {
+    inset: 2vh 5vw 52vh;
+  }
+  #menu.studioMode .panel {
+    height: 50vh;
+  }
+  .studioMode header,
+  .studioMode #report {
+    display: none;
+  }
+  #menu #armory button {
+    padding: 8px 12px;
+    margin: 3px 0;
+  }
+  #gunName {
+    font-size: 25px;
+  }
+  #gunInfo,
+  #gunStats,
+  .help {
+    font-size: 10px;
+  }
+}
+
+#menu {
+  --gold: #ffb336;
+  --margin: clamp(24px, 4.5vw, 90px);
+  --head: clamp(64px, 10vh, 100px);
+  padding: 0;
+  align-items: stretch;
+  background:
+    linear-gradient(
+      90deg,
+      #060d12fa,
+      #081016da 23%,
+      #06111625 49%,
+      transparent 63%,
+      #02091170
+    ),
+    linear-gradient(
+      0deg,
+      #040b10dd,
+      transparent 30%,
+      transparent 80%,
+      #030a10a1
+    );
+}
+#menu .panel {
+  width: clamp(337px, 35vw, 570px);
+  padding: calc(var(--head) + 16px) 0 4vh var(--margin);
+  max-height: 100%;
+  justify-content: center;
+}
+#menu header {
+  height: var(--head);
+  padding: 0 var(--margin);
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  border-bottom: 1px solid #cceafa35;
+  background: #07121b75;
+  gap: 6vw;
+}
+#menu h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 1000 clamp(23px, 2.5vw, 41px) / 1 system-ui;
+  letter-spacing: -0.06em;
+}
+#menu h1 svg {
+  height: 0.98em;
+  color: var(--gold);
+}
+#menu nav {
+  height: 100%;
+  margin: 0;
+  border: 0;
+  gap: 3vw;
+}
+#menu nav button {
+  height: 100%;
+  font: 800 clamp(11px, 1vw, 16px) system-ui;
+  letter-spacing: 1.6px;
+  border-bottom-width: 3px;
+  padding: 0 0.45vw;
+  border-radius: 0;
+}
+#menu nav button[aria-pressed='true'] {
+  background: linear-gradient(transparent 35%, #ffb63a18);
+  color: var(--gold);
+}
+.build {
+  margin-left: auto;
+  font: 600 12px monospace;
+  letter-spacing: 1.5px;
+  color: #a6b6be;
+}
+#menu .eyebrow {
+  font: 700 12px monospace;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 2.3px;
+  color: var(--gold);
+}
+#menu .eyebrow:before {
+  content: '';
+  width: 30px;
+  height: 9px;
+  transform: skew(-25deg);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0 4px,
+    transparent 4px 7px
+  );
+}
+#menu #deploy {
+  padding: 0 0 1vh;
+}
+#menu .mission {
+  border: 0;
+  position: relative;
+  min-height: 0;
+}
+.mission span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#menu .mission select {
+  width: 100%;
+  font: 950 clamp(36px, 4.6vw, 85px) / 1.24 system-ui;
+  letter-spacing: -0.055em;
+  appearance: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  margin: 0;
+  text-transform: uppercase;
+}
+#menu .mission:after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  border: solid var(--gold);
+  border-width: 0 2px 2px 0;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+#menu .mission option {
+  background: #101c26;
+  color: white;
+  font: 16px system-ui;
+  text-transform: none;
+}
+#menu .mission select:has(option[value='range']:checked) {
+  font-size: clamp(22px, 2.6vw, 45px);
+  line-height: 2;
+}
+#menu #brief {
+  margin: 0 0 3vh;
+  color: #c8d4d8;
+  line-height: 1.55;
+  font-size: clamp(13px, 1vw, 17px);
+}
+#menu #deploy label:not(.mission) {
+  min-height: clamp(43px, 6.8vh, 75px);
+  border-top: 1px solid #ffffff29;
+  border-bottom: 0;
+  text-transform: uppercase;
+  font: 600 clamp(11px, 0.85vw, 14px) monospace;
+  letter-spacing: 1px;
+  color: #a7bac3;
+}
+#menu #deploy label:not(.mission) select {
+  background: transparent;
+  border: 0;
+  text-align: right;
+  font: 650 clamp(13px, 1.1vw, 18px) system-ui;
+  padding-right: 7px;
+}
+#menu #deploy option {
+  background: #101c26;
+  color: #fff;
+}
+#menu #play {
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 96% 100%, 0 100%);
+  padding: clamp(14px, 2vh, 24px) 22px;
+  letter-spacing: 2px;
+  font: 900 clamp(15px, 1.4vw, 21px) system-ui;
+  text-align: left;
+  letter-spacing: 2px;
+}
+#menu #play:after {
+  float: right;
+  content: '❯❯';
+  letter-spacing: 0;
+}
+#menu .location {
+  width: clamp(232px, 22vw, 384px);
+  right: var(--margin);
+  bottom: 7vh;
+  text-align: left;
+  padding: 0;
+  background: #09151de8;
+  border: 1px solid #cfecff52;
+  box-shadow: 0 12px 30px #0005;
+}
+#preview {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.19;
+  object-fit: cover;
+  background: linear-gradient(45deg, #152734, #465c63);
+}
+.locationTop {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 9px;
+  background: #0a121aea;
+  font-size: 10px;
+}
+.locationTop i {
+  width: 10px;
+  margin-right: 4px;
+}
+#menu .chooser {
+  justify-content: space-between;
+  gap: 0;
+  padding: 4px 8px;
+  margin: 7px 0 0;
+}
+#menu .chooser button {
+  width: 26px;
+  height: 30px;
+  background: none;
+  border-color: transparent;
+}
+#menu #mapSelect {
+  font-size: clamp(17px, 1.58vw, 28px);
+  max-width: calc(100% - 55px);
+  letter-spacing: -0.025em;
+}
+#menu #mapDescription {
+  font-size: 12px;
+  text-align: center;
+  padding: 0 12px 14px;
+  color: #a7bdc7;
+}
+#menu #report {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+#menu .studioMode {
+  padding: 0;
+}
+#menu #studio {
+  top: calc(var(--head) + 4vh);
+}
+@media (max-height: 580px) {
+  #menu {
+    --head: 50px;
+  }
+  #menu .panel {
+    padding-top: 62px;
+    padding-bottom: 10px;
+  }
+  #menu #brief {
+    margin-bottom: 7px;
+    line-height: 1.35;
+  }
+  #menu #deploy label:not(.mission) {
+    min-height: 36px;
+  }
+  #menu #play {
+    padding: 10px 16px;
+  }
+  #menu footer {
+    margin: 0;
+  }
+  #menu .mission select {
+    font-size: 34px;
+  }
+  #menu .location {
+    bottom: 4vh;
+  }
+}
+@media (max-width: 740px) {
+  #menu {
+    --margin: 16px;
+    --head: 56px;
+    background: #06101ac9;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  #menu header {
+    gap: 4vw;
+  }
+  #menu nav {
+    gap: 2vw;
+  }
+  #menu h1 {
+    font-size: 18px;
+    gap: 5px;
+  }
+  #menu nav button {
+    letter-spacing: 0.4px;
+    font-size: 10px;
+  }
+  .build,
+  #preview,
+  #menu #mapDescription {
+    display: none;
+  }
+  #menu .panel {
+    width: min(94vw, 420px);
+    padding: calc(var(--head) + 8px) 14px 10px;
+    max-height: 80vh;
+  }
+  #menu .location {
+    width: min(88vw, 390px);
+  }
+  #menu .chooser {
+    margin: 0;
+  }
+  #menu.studioMode header {
+    display: flex;
+  }
+  #menu.studioMode {
+    justify-content: flex-end;
+  }
+  #menu.studioMode .panel {
+    padding-top: 5px;
+  }
+  #menu #studio {
+    top: calc(var(--head) + 6px);
+  }
+}
+#menu #armory .frames{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}
+#menu #armory button{padding:10px 8px;letter-spacing:.15px;font-size:12px;margin:0;min-width:0}
+#menu #armory button:last-child{grid-column:span 2}
+#menu #armory label{min-height:clamp(33px,6vh,52px);font-size:13px}
+#menu #armory select{font-size:12px;padding:6px;min-width:55%}
+#trade{font:11px/1.5 monospace;color:#efbd72;padding-top:10px}
+#menu #armory{min-height:0}
+@media(max-height:690px){#menu #armory button{padding:6px 5px}#menu #armory .frames{margin:6px 0}#trade{padding-top:4px}}
+</style></head><body><div id="game"></div><div id="hud" hidden><canvas id="radar" width="300" height="300"></canvas>
 <div id="objective" hidden><div id="bearing">▲</div><div><b id="pointName"></b><span id="pointState"></span></div><div class="track"><div id="progress"></div></div></div>
 <div class="top"><span>BREACH / <span id="modeLabel">TRAINING</span></span><strong id="score">0 ELIMINATIONS</strong><span id="clock">05:00</span></div><div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit">×</div><div id="feed"></div><div id="stats"></div><div id="movementLabel"></div><div id="streak"></div><div id="damage"></div><div id="board" hidden><h2>FIELD REPORT</h2><p id="boardMission"></p><p>Eliminations <b id="boardScore">0</b></p><p>Accuracy <b id="boardAccuracy">0%</b></p><p>Deaths <b id="boardDeaths">0</b></p><p>Best eliminations for these settings <b id="boardBest">0</b></p></div><div class="bottom"><div><small>HEALTH</small><b id="health">100</b><div class="bar"><div id="hpbar"></div></div></div><div class="ammo"><small id="weapon">AR-04 / AUTO</small><b id="ammo">30 <em>/ 120</em></b><small id="status"></small></div></div></div>
 <div id="menu">
  <aside class="panel">
-  <header><div class="eyebrow">OPERATIONS &nbsp; / &nbsp; BUILD 019</div><h1>BREACH<span>.</span></h1></header>
-  <div id="report" hidden></div>
-  <nav><button data-page="deploy" aria-pressed="true">Deploy</button><button data-page="armory" aria-pressed="false">Armory</button><button data-page="options" aria-pressed="false">Settings</button><button data-page="keys" aria-pressed="false">Controls</button></nav>
+  <header><h1><svg viewBox="0 0 47 38" aria-hidden="true"><path fill="currentColor" d="M11 2h10L10 36H0zm14 0h21l-3 9H32l-1 4h10l-3 9H28l-1 4h11l-3 8H14z"/></svg>BREACH</h1><nav><button data-page="deploy" aria-pressed="true">Play</button><button data-page="armory" aria-pressed="false">Armory</button><button data-page="options" aria-pressed="false">Settings</button><button data-page="keys" aria-pressed="false">Controls</button></nav><div class="build">BUILD &nbsp;021</div></header><div class="eyebrow">FIELD OPERATIONS</div><div id="report" hidden></div>
+  
   <section id="deploy">
-   <label>Mission<select id="mode"><option value="relay">Relay</option><option value="combat">Combat</option><option value="range">Shooting range</option><option value="survival">Survival</option></select></label>
+   <label class="mission"><span>Choose mission</span><select id="mode"><option value="relay">Relay</option><option value="combat">Combat</option><option value="range">Shooting range</option><option value="survival">Survival</option><option value="ladder">Gun Run</option><option value="rush">Overtime</option></select></label>
    <p id="brief"></p>
-   <label>Starting weapon <select id="loadout"><option value="0">AR-04 Rifle</option><option value="1">P-9 Pistol</option><option value="2">VX-7 SMG</option><option value="3">MR-12 DMR</option></select></label><label>Round duration <select id="duration"><option value="120">2 minutes</option><option value="300" selected>5 minutes</option><option value="600">10 minutes</option></select></label><label>Bot difficulty <select id="difficulty"><option value="0.55">Easy</option><option value="1" selected>Normal</option><option value="1.55">Hard</option></select></label>
+   <label>Weapon <select id="loadout"><option value="0">AR-04 Rifle</option><option value="1">P-9 Pistol</option><option value="2">VX-7 SMG</option><option value="3">MR-12 DMR</option><option value="4">LM-60 Support</option><option value="5">SR-5 Precision</option><option value="6">KX-18 PDW</option></select></label><label>Round time <select id="duration"><option value="120">2 minutes</option><option value="300" selected>5 minutes</option><option value="600">10 minutes</option></select></label><label>Difficulty <select id="difficulty"><option value="0.55">Easy</option><option value="1" selected>Normal</option><option value="1.55">Hard</option></select></label>
   </section>
   <section id="armory" hidden></section><section id="options" hidden><label>Graphics <select id="quality"><option value="high">High</option><option value="ultra">Ultra</option><option value="competitive">Competitive</option><option value="clarity">Clarity</option></select></label><small class="presetNote">Ultra: richer lighting and shadows · Competitive: lower GPU load · Clarity: fewer decorative effects.</small><label>Mouse sensitivity <span id="sensValue">1.00</span><input id="sensitivity" type="range" min="20" max="250" value="100"></label><label>Field of view <span id="fovValue">78</span><input id="fov" type="range" min="65" max="105" value="78"></label><label>Game volume<input id="volume" type="range" min="0" max="100" value="65"></label>
    <label>Minimap<input type="checkbox" id="minimap" checked></label><label>Raw mouse input (optional)<input id="rawInput" type="checkbox"></label><label>Camera bob<input id="bob" type="checkbox"></label><label>Automatic bunny hop<input id="autoHop" type="checkbox" checked></label><label>Speed-based FOV<input id="speedFov" type="checkbox"></label>
@@ -18,7 +812,7 @@
    <label>Move / steer in air <kbd>W A S D</kbd></label>
    <label>Sprint <kbd>Shift</kbd></label><label>Jump / auto-hop <kbd>Space</kbd></label>
    <label>Slide / crouch <kbd>C / Ctrl</kbd></label><label>Aim / shoot <kbd>RMB / LMB</kbd></label>
-   <label>Reload / inspect <kbd>R / F</kbd></label><label>Switch <kbd>1–4 / Q / Wheel</kbd></label>
+   <label>Reload / inspect <kbd>R / F</kbd></label><label>Switch <kbd>1–7 / Q / Wheel</kbd></label>
    <label>Scoreboard / pause <kbd>Tab / Esc</kbd></label>
   </section>
   <footer><button id="play" disabled>INITIALIZING…</button><button id="restart" hidden>RESTART ROUND</button><div id="error"></div></footer>
@@ -28,8 +822,8 @@
  <div id="turntable" tabindex="0" aria-label="Rotate model with arrow keys or drag. Press Home to reset."></div>
  <div class="help">Drag to rotate · Scroll to zoom <button id="restoreView">RESET VIEW</button></div>
  </section><section class="location">
-  <div class="locationTop"><i></i> ARENA &nbsp; <b id="mapIndex"></b></div>
+  <canvas id="preview" width="460" height="210"></canvas><div class="locationTop"><i></i> ARENA &nbsp; <b id="mapIndex"></b></div>
   <div class="chooser"><button id="prev" aria-label="Previous arena">‹</button><select id="mapSelect" aria-label="Arena"><option value="harbor">Breakwater</option><option value="foundry">Foundry Yard</option><option value="outpost">Dust Outpost</option><option value="metro">Metro Lockdown</option></select><button id="next" aria-label="Next arena">›</button></div>
   <p id="mapDescription"></p>
  </section>
-</div><script type="module" src="src/main.js?v=019"></script><script>setTimeout(()=>{if(document.getElementById('play').disabled)document.getElementById('error').textContent='Engine did not load. Check WebGL2 support and serve this folder over HTTP.'},12000)</script></body></html>
+</div><script type="module" src="src/breach021.js"></script><script>setTimeout(()=>{if(document.getElementById('play').disabled)document.getElementById('error').textContent='Engine did not load. Check WebGL2 support and serve this folder over HTTP.'},12000)</script></body></html>
