@@ -1,12 +1,11 @@
-# BREACH — Build 001
+# BREACH — Build 002
+Standalone desktop browser FPS. Replace only your existing fps folder with this folder. No changes to the main website or backend.
 
-Standalone desktop browser FPS prototype. Existing website files are not required or changed.
+## Launch
+GitHub Pages: open /fps/ under the published site. Local: run python -m http.server 8000 from the parent directory and visit http://localhost:8000/fps/. Requires internet for pinned Three.js 0.170.0 from jsDelivr, WebGL2 and pointer lock. Use Ctrl+Shift+R after updating.
 
-## Run
-Upload the entire `fps` directory to GitHub Pages, keeping the folders intact. Open `/fps/` relative to your published site (or `/games/fps/` if placed under `games`). For local use, run `python -m http.server 8000` from the parent folder and open `http://localhost:8000/fps/`. Internet access is required to load the pinned Three.js 0.170.0 module from jsDelivr. Use a desktop browser with WebGL2 and pointer lock. Do not open index.html directly using file://.
+## Changes
+Four weapons (1 rifle, 2 pistol, 3 SMG, 4 DMR), individual fire rates, damage, optics zoom and capacity; additional procedural weapon details; sensitivity and FOV sliders with local settings; previous raw input mouse fix preserved; slide boost; hit feedback, headshot notifications, accuracy, FPS and kill streak display; health regeneration after five seconds without damage; bot separation and spawn selection; procedural surface textures and arena detailing; transient impacts; reduced HUD refresh rate; round termination guard. Hold RMB to aim, LMB to shoot, R reload, WASD move, Shift sprint, C crouch/slide, Space jump, Escape pause. All weapons are available in training.
 
-## Included
-Industrial arena with procedural geometry, seven respawning AI opponents, five-minute solo round, automatic rifle and semiautomatic pistol, mouse aim, ADS, sprint, crouch, slide, jump, air steering, recoil, reloads, headshots, hits, tracers, generated audio, health and score HUD, three graphics presets. Escape pauses.
-
-## Limits
-This is a first prototype, not a finished competitive shooter. Models and audio are procedural placeholders. No multiplayer, matchmaking, account integration, persistence, real animations, texture assets, advanced physics, or measured performance targets. Bot movement is local heuristic steering, not navmesh AI. Clarity mode changes rendering quality only. No external assets other than Three.js are required. Runtime browser playtesting has not been completed in this environment.
+## Verification and limitations
+JS syntax, DOM IDs and local imports checked. Three.js could not be downloaded in the build environment, so actual browser gameplay, GPU performance, and pointer lock behavior are not verified. Models, textures, and audio are still procedural; bot navigation is heuristic. No online multiplayer, external account integration, matchmaking, or real asset animations. No claim of zero bugs. Retain build 001.1 as a fallback.
