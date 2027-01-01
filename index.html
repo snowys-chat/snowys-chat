@@ -106,6 +106,7 @@
 <!-- MATCHFIX_PATCHED -->
 <!-- SPIKEFIX_PATCHED -->
 <!-- BAGEMBER_PATCHED -->
+<!-- FIGHTSAVE_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -114,7 +115,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-31-j">
+  <meta name="build" content="2026-12-31-k">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -21764,6 +21765,27 @@ SOLO.dg = function (stage, ctx) {
   /* guns and abilities lying in a room are remembered with the run, so walking out or saving never loses them */
   const floorGear = () => G.pk.filter(k => k.t === 'gun' || k.t === 'item' || k.t === 'rock').map(k => ({ t: k.t, v: k.v, x: Math.round(k.x), y: Math.round(k.y), ch: k.ch, ammo: k.ammo, used: k.used, hb: k.hb }));
   function leftNow() { const r = G.run, o = Object.assign({}, r.left); if (G.leftRun === r && G.leftKey) { const a = floorGear(); if (a.length) o[G.leftKey] = a; else delete o[G.leftKey]; } return o; }
+  /* a fight you walk out of (through the secret door) is remembered: the wave you were on and who was still standing */
+  const FIGHT_KEEP = ['hp', 'max', 'elite', 'tm', 'art', 'dv', 'sc'];
+  function fightNow() {
+    const r = G.run, o = Object.assign({}, r.fight);
+    if (G.leftRun === r && G.leftKey && G.combat) {
+      const R = G.rooms[+G.leftKey.split(':')[1]];
+      if (R && R.kind !== 'boss') o[G.leftKey] = { w: G.wave, e: G.en.filter(x => !x.dead && x.st !== 'dying').map(x => { const k = { t: x.t, x: Math.round(x.x), y: Math.round(x.y) }; FIGHT_KEEP.forEach(n => { if (x[n] !== undefined) k[n] = x[n]; }); return k; }) };
+    }
+    return o;
+  }
+  function resumeFight(f) {
+    const R = G.room, p = G.p; G.combat = true; setGates(R, true); G.wave = f.w; G.waveT = 1.1;
+    f.e.forEach((k, i) => {
+      const d = EN[k.t]; if (!d) return; let x = k.x, y = k.y;
+      /* nobody reappears on top of you */
+      if (Math.abs(x - p.x) < 300 && Math.abs(y - p.y) < 160) { const s = chooseSpawn(d.fly, 340); x = s.x; y = s.y; }
+      const e = spawnEnemy(k.t, x, y); FIGHT_KEEP.forEach(n => { if (k[n] !== undefined) e[n] = k[n]; }); e.spawn = .7 + i * .1; e.face = x < p.x ? 1 : -1;
+      puff(x, y - d.h / 2, 10, '#7a6a8a', { s: 110, life: .6, add: 1, g: -50 });
+    });
+    SFX('dg_spawn');
+  }
   function dropCoins(x, y, n) { if (hasItem('lucky_penny')) n = Math.ceil(n * 1.5); if (hasCurse('purse')) n = Math.max(1, Math.round(n * .6)); for (let i = 0; i < n; i++) drop('coin', x, y, 1); }
 
   /* ===== input ===== */
@@ -22439,7 +22461,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
     if (d.spin) { p.spin = p.spin || 0; p.fireCD = lerp(.3, .052, p.spin) * st.rate; p.spin = Math.min(1, p.spin + .12); p.spinHold = .3; } else p.fireCD = d.rate * st.rate;
     const n0 = G.bl.length; shootBullets(d.pel, 0, mul);
     { const sc = (d.spin ? .12 : d.rate) / Math.max(1, d.volley ? 4 : d.twin ? 2 : d.pel);
-      for (let i = n0; i < G.bl.length; i++) { const b = G.bl[i]; b.sc = sc; if (gold) { b.gold = 1; b.col = '#ffe27a'; if (!d.boom && !d.grenade) { b.pierce = 99; b.nail = 0; } } } }
+      for (let i = n0; i < G.bl.length; i++) { const b = G.bl[i]; b.sc = sc; if (gold) { b.gold = 1; b.col = '#ffe27a'; if (!d.boom && !d.grenade) { b.pierce = 99; b.thru = 1; } } } }
     if (!d.flame) puff(m.x, m.y, 6, d.chain ? '#bff6ff' : d.refund ? '#d8c4ff' : '#ffd890', { s: 220, life: .14, add: 1, r: 3, g: 0 });
     if (d.big) { p.vx -= Math.cos(p.ang) * 760; if (!(p.onGround && Math.sin(p.ang) > 0)) p.vy -= Math.sin(p.ang) * 300; puff(m.x, m.y, 16, '#ffd24a', { s: 360, life: .3, add: 1, r: 4, g: 0 }); }
     /* a spent casing */
@@ -23530,7 +23552,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
       }
       if (b.home) {
         b.age += dt; let best = null, bd = 560;
-        for (const e of G.en) { if (e.dead || e.spawn > 0) continue; const dd = Math.hypot(e.x - b.x, e.y - e.h * .5 - b.y); if (dd < bd) { bd = dd; best = e; } }
+        for (const e of G.en) { if (e.dead || e.spawn > 0 || (b.hit && b.hit.indexOf(e.id) >= 0)) continue; const dd = Math.hypot(e.x - b.x, e.y - e.h * .5 - b.y); if (dd < bd) { bd = dd; best = e; } }
         if (best && b.age > .1) { const sp = Math.hypot(b.vx, b.vy) || 1, want = Math.atan2(best.y - best.h * .5 - b.y, best.x - b.x), cur = Math.atan2(b.vy, b.vx); let df = want - cur; while (df > Math.PI) df -= TAU; while (df < -Math.PI) df += TAU; const na = cur + clamp(df, -dt * 5.4, dt * 5.4); b.vx = Math.cos(na) * sp; b.vy = Math.sin(na) * sp; }
       }
       if (b.curve > 0 && b.own === 'e') { b.curveT -= dt; const tp = abFind('decoy') || p, sp0 = Math.hypot(b.vx, b.vy) || 1, want = Math.atan2(tp.y - 40 - b.y, tp.x - b.x), cu = Math.atan2(b.vy, b.vx); let df = want - cu; while (df > Math.PI) df -= TAU; while (df < -Math.PI) df += TAU; const na = cu + clamp(df, -dt * b.curve, dt * b.curve); b.vx = Math.cos(na) * sp0; b.vy = Math.sin(na) * sp0; if (b.curveT <= 0) b.curve = 0; }
@@ -23553,7 +23575,9 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
         if (b.own === 'p') {
           for (const e of G.en) { if (e.dead || e.spawn > 0 || e.untouch || (b.hit && b.hit.indexOf(e.id) >= 0)) continue; if (boxHit(e, b.x, b.y, b.r)) { if (b.kind === 'lob') { dead = true; break; } hitEnemy(e, b.dmg, null, b); if (b.hit) b.hit.push(e.id);
             if (b.chain) chainFrom(e, b); else if (hasItem('spark_plug') && rnd() < .22) chainFrom(e, { chain: 1, dmg: b.dmg }); if (b.burn || (hasItem('ember_rounds') && rnd() < .25)) igniteEnemy(e, b.burn ? b.burnCap : 0); if (b.snare && !e.boss) e.slow = Math.max(e.slow || 0, 2); if (b.loot && rnd() < .06) drop('coin', e.x, e.y - e.h * .6, 1, { vx: (rnd() - .5) * 180, vy: -280 }); if (!e.boss && hasItem('frost_rounds') && rnd() < .25) { e.slow = 2.5; puff(e.x, e.y - e.h / 2, 5, '#bfeaff', { s: 100, life: .4, add: 1 }); } if (b.knock) knockEnemy(e, b); if (b.hook) { hookEnemy(e); dead = true; break; }
-            if (b.nail) { b.stuck = e; b.ox = b.x - e.x; b.oy = b.y - e.y; b.vx = b.vy = 0; b.nailFuse = .95; b.kind = 'nailstuck'; b.nail = 0; puff(b.x, b.y, 4, '#ff6a5a', { s: 90, life: .2, add: 1, r: 2, g: 0 }); break; }
+            /* a nail that goes through leaves one behind in each monster it passes */
+            if (b.nail && b.thru) { G.bl.push(Object.assign({}, b, { stuck: e, ox: b.x - e.x, oy: b.y - e.y, vx: 0, vy: 0, nailFuse: .95, kind: 'nailstuck', nail: 0, thru: 0, trail: [], hit: [e.id] })); puff(b.x, b.y, 4, '#ff6a5a', { s: 90, life: .2, add: 1, r: 2, g: 0 }); }
+            else if (b.nail) { b.stuck = e; b.ox = b.x - e.x; b.oy = b.y - e.y; b.vx = b.vy = 0; b.nailFuse = .95; b.kind = 'nailstuck'; b.nail = 0; puff(b.x, b.y, 4, '#ff6a5a', { s: 90, life: .2, add: 1, r: 2, g: 0 }); break; }
             if (b.pierce > 0) b.pierce--; else { dead = true; break; } } }
           if (!dead) for (const pr of R.props) { if (!pr.dead && Math.abs(pr.x - b.x) < 22 && b.y > pr.y - 46 && b.y < pr.y) { pr.hp -= b.dmg; if (pr.hp <= 0) breakProp(pr); else { puff(b.x, b.y, 3, '#c8a070', { s: 80, life: .2 }); SFX('dg_wood', .5); } if (b.kind !== 'saw') dead = true; break; } }
         } else if (!p.dead) {
@@ -23612,7 +23636,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
   let SLOTS = [null, null, null], slotNo = 0, saveBusy = false, saveDirty = false, lastSave = 0, offline = false;
   const slotInfo = r => r ? { ch: r.ch, room: r.room + 1, floor: r.floor, kills: r.kills, time: Math.floor(r.time), hp: r.hp, maxhp: r.maxhp, t: Date.now() } : null;
   function packRun() {
-    const r = G.run; return JSON.stringify({ v: 1, roll: r.roll || 0, left: leftNow(), shops: r.shops, tune: r.tune, curses: r.curses, spent: r.spent, gunsSeen: r.gunsSeen, ch: r.ch, seed: r.seed, floor: r.floor, room: G.ri, hp: r.hp, maxhp: r.maxhp, coins: r.coins, keys: r.keys, guns: r.guns, gi: r.gi, items: r.items, bag: bagPack(), deal: r.deal, flip: r.flip, emTalk: r.emTalk, act: r.act, charge: r.charge, spec: r.spec, usedWind: r.usedWind || 0, kills: r.kills, time: Math.floor(r.time), cleared: r.cleared, opened: r.opened, secrets: r.secrets, bossDown: r.bossDown, hits: r.hits, cheated: r.cheated ? 1 : 0, rock: r.rock || undefined, rockTalk: r.rockTalk || undefined, rockShop: r.rockShop || undefined, cp: r.cp || null, info: slotInfo(Object.assign({}, r, { room: G.ri })), t: Date.now() });
+    const r = G.run; return JSON.stringify({ v: 1, roll: r.roll || 0, left: leftNow(), fight: fightNow(), shops: r.shops, tune: r.tune, curses: r.curses, spent: r.spent, gunsSeen: r.gunsSeen, ch: r.ch, seed: r.seed, floor: r.floor, room: G.ri, hp: r.hp, maxhp: r.maxhp, coins: r.coins, keys: r.keys, guns: r.guns, gi: r.gi, items: r.items, bag: bagPack(), deal: r.deal, flip: r.flip, emTalk: r.emTalk, act: r.act, charge: r.charge, spec: r.spec, usedWind: r.usedWind || 0, kills: r.kills, time: Math.floor(r.time), cleared: r.cleared, opened: r.opened, secrets: r.secrets, bossDown: r.bossDown, hits: r.hits, cheated: r.cheated ? 1 : 0, rock: r.rock || undefined, rockTalk: r.rockTalk || undefined, rockShop: r.rockShop || undefined, cp: r.cp || null, info: slotInfo(Object.assign({}, r, { room: G.ri })), t: Date.now() });
   }
   function saveNow() {
     if (!G.run || !slotNo) return; let data = G.ck && G.combat && G.room && G.room.kind === 'boss' ? G.ck : packRun(); if (data.length > 8600) { const o = JSON.parse(data); if (o.cp) o.cp.taken = []; o.taken = []; data = JSON.stringify(o); } if (data.length > 8900) { const o = JSON.parse(data); if (o.cp) delete o.cp.left; data = JSON.stringify(o); } SLOTS[slotNo - 1] = JSON.parse(data); LS.set('dgslot' + slotNo, JSON.parse(data)); META.dirty = true; try { saveMeta(); } catch (e) {}
@@ -23624,7 +23648,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
     LS.set('dgmeta', JSON.parse(d)); ctx.api('dgSave', { slot: 0, data: d }).catch(() => {});
   }
   function loadRun(sv) {
-    const r = newRun(sv.ch, sv.seed); r.cheated = !!sv.cheated; Object.assign(r, { roll: sv.roll || 0, bag: bagUnpack(sv.bag, sv.items), deal: sv.deal, flip: sv.flip || 0, emTalk: sv.emTalk || 0, left: sv.left || {}, curses: sv.curses || [], shops: sv.shops || {}, tune: sv.tune || {}, spent: sv.spent || 0, gunsSeen: sv.gunsSeen || [sv.guns && sv.guns[0] ? sv.guns[0].id : 'hex'], floor: sv.floor || 1, hp: sv.hp, maxhp: sv.maxhp, coins: sv.coins, keys: sv.keys, guns: sv.guns, gi: sv.gi, items: sv.items || [], act: sv.act || null, charge: sv.charge || 0, spec: sv.spec || 0, usedWind: sv.usedWind || 0, kills: sv.kills || 0, time: sv.time || 0, cleared: sv.cleared || [], opened: sv.opened || [], secrets: sv.secrets || 0, bossDown: !!sv.bossDown, hits: sv.hits || 0, cp: sv.cp || null, rock: sv.rock || null, rockTalk: sv.rockTalk || 0, rockShop: sv.rockShop || 0 });
+    const r = newRun(sv.ch, sv.seed); r.cheated = !!sv.cheated; Object.assign(r, { roll: sv.roll || 0, bag: bagUnpack(sv.bag, sv.items), deal: sv.deal, flip: sv.flip || 0, emTalk: sv.emTalk || 0, left: sv.left || {}, fight: sv.fight || {}, curses: sv.curses || [], shops: sv.shops || {}, tune: sv.tune || {}, spent: sv.spent || 0, gunsSeen: sv.gunsSeen || [sv.guns && sv.guns[0] ? sv.guns[0].id : 'hex'], floor: sv.floor || 1, hp: sv.hp, maxhp: sv.maxhp, coins: sv.coins, keys: sv.keys, guns: sv.guns, gi: sv.gi, items: sv.items || [], act: sv.act || null, charge: sv.charge || 0, spec: sv.spec || 0, usedWind: sv.usedWind || 0, kills: sv.kills || 0, time: sv.time || 0, cleared: sv.cleared || [], opened: sv.opened || [], secrets: sv.secrets || 0, bossDown: !!sv.bossDown, hits: sv.hits || 0, cp: sv.cp || null, rock: sv.rock || null, rockTalk: sv.rockTalk || 0, rockShop: sv.rockShop || 0 });
     return r;
   }
   function startGame(run, ri) {
@@ -23636,7 +23660,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
   }
   function enterRoom(idx, from) {
     const R = G.rooms[idx], p = G.p, r = G.run; G.ri = idx; G.room = R; r.room = idx;
-    if (G.leftRun === r) r.left = leftNow(); G.leftRun = r; G.leftKey = (r.floor || 1) + ':' + idx;
+    if (G.leftRun === r) { r.left = leftNow(); r.fight = fightNow(); } G.leftRun = r; G.leftKey = (r.floor || 1) + ':' + idx;
     G.en = []; G.bl = []; G.haz = []; G.pk = []; (r.left && r.left[G.leftKey] || []).forEach(o => drop(o.t, o.x, o.y, o.v, { vx: 0, vy: 0, ped: 1, ch: o.ch, ammo: o.ammo, used: o.used, hb: o.hb })); G.pt.length = 0; G.tx = []; G.ring = []; G.arcs = []; G.boss = null; G.cut = null; G.cutOut = 0; G.tscale = 1; cutDomOff(); vidStop(); G.wave = -1; G.waveT = 0; G.combat = false; G.ab = []; G.proxy = null; p.gold = 0; p.mirror = 0;
     r.guns.forEach(x => { if (GUNS[x.id].boom) x.mag = effGun(x.id).mag; });
     p.x = from === 'left' ? 3.4 * T : R.w - 3.4 * T; p.y = R.fr * T; p.vx = p.vy = 0; p.face = from === 'right' ? -1 : 1; p.safe = { x: p.x, y: p.y }; p.firstShot = true; p.dashT = 0; p.fan = null;
@@ -23657,6 +23681,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
     lantEnter(R);
     if (R.kind === 'boss' && r.bossDown) { R.portal = { x: R.w - 7 * T, y: R.fr * T }; }
     G.hint = '';
+    if (!R.cleared && R.kind !== 'boss' && r.fight && r.fight[G.leftKey]) resumeFight(r.fight[G.leftKey]);
     if (!R.cleared && R.kind !== 'boss') { /* combat starts when you walk in far enough */ }
     if (R.kind === 'boss' && !r.bossDown) { G.bossArmed = true; const f = FB[BOSS_BY_FLOOR[(r.floor || 1) - 1]]; if (f) vidPreload(f.cut); }
     G.trans = .5; G.banner = { t: R.name, s: R.kind === 'combat' ? 'Floor ' + (G.run.floor || 1) + ' · Room ' + (idx + 1) + ' of ' + G.rooms.nMain : (R.kind === 'secret' ? 'A secret' : R.kind === 'risk' ? 'Make a deal, or walk on' : ''), left: 1.8 };
@@ -23678,7 +23703,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
     return want;
   }
   function clearRoom() {
-    const R = G.room, r = G.run, p = G.p; G.combat = false; R.cleared = true; if (r.cleared.indexOf(R.idx) < 0) r.cleared.push(R.idx); setGates(R, false); r.rooms++;
+    const R = G.room, r = G.run, p = G.p; G.combat = false; R.cleared = true; if (r.fight) delete r.fight[(r.floor || 1) + ':' + R.idx]; if (r.cleared.indexOf(R.idx) < 0) r.cleared.push(R.idx); setGates(R, false); r.rooms++;
     const cx = R.w / 2, cy = (R.fr - 5) * T;
     dropCoins(cx, cy, ri(rnd, 4, 8)); if (rnd() < .45 && r.hp < r.maxhp) drop('heart', cx - 40, cy, 2); if (rnd() < .35) drop('ammo', cx + 40, cy, 1); if (rnd() < .3) drop('key', cx, cy - 20, 1);
     if (rnd() < .22) R.chest = { x: chestSpot(R, R.w / 2 + 160), y: R.fr * T, open: false, locked: false, loot: rnd() < .4 ? 'gun' : 'coins' };
@@ -25158,7 +25183,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
 
   /* ---- going down ---- */
   function nextFloor() {
-    const r = G.run; r.floor++; r.cleared = []; r.opened = []; r.taken = []; r.shops = {}; r.bossDown = false; r.curses = []; r.hp = Math.min(r.maxhp, r.hp + 2);
+    const r = G.run; r.floor++; r.cleared = []; r.fight = {}; r.opened = []; r.taken = []; r.shops = {}; r.bossDown = false; r.curses = []; r.hp = Math.min(r.maxhp, r.hp + 2);
     if (r.floor > (META.deepFloor || 1) && !OWN.cheated) { META.deepFloor = r.floor; META.dirty = true; }
     r.roll = 0; G.rooms = genFloor(floorSeed(r), r.floor); G.bl = []; G.haz = []; G.pk = []; G.en = []; G.boss = null; G.bossArmed = false; G.combat = false; G.fade = null;
     enterRoom(0, 'left'); G.banner = { t: 'Floor ' + r.floor, s: FLOOR_NAMES[r.floor - 1], left: 3.2 }; SFX('dg_roar', .5); r.cp = cpSnap('floor'); saveNow(); saveMeta();
@@ -26157,7 +26182,7 @@ return { L: SPOT.L, ui: ui };
     const cp = G.run.cp, time = G.run.time, r = loadRun(JSON.parse(JSON.stringify(cp))); r.cp = cp; r.time = time; r.hp = r.maxhp; G.ck = null;
     /* no lantern to go back to: floors 2 and 3 start over as a different floor */
     const fresh = cp.at !== 'lantern' && r.floor > 1;
-    if (fresh) { r.roll = (cp.roll || 0) + 1; cp.roll = r.roll; const pre = r.floor + ':'; Object.keys(r.left).forEach(k => { if (k.indexOf(pre) === 0) delete r.left[k]; }); G.leftRun = null; }
+    if (fresh) { r.roll = (cp.roll || 0) + 1; cp.roll = r.roll; const pre = r.floor + ':'; Object.keys(r.left).forEach(k => { if (k.indexOf(pre) === 0) delete r.left[k]; }); Object.keys(r.fight || {}).forEach(k => { if (k.indexOf(pre) === 0) delete r.fight[k]; }); G.leftRun = null; }
     startGame(r, cp.room || 0); G.shake = 0; G.flash = 0; G.hitstop = 0;
     if (cp.at === 'lantern' && G.lant) { const p = G.p; p.x = G.lant.x + LANT.L.stop; p.safe = { x: p.x, y: p.y }; G.banner = { t: 'Back at the lantern', s: 'Full hearts. What you beat after saving has returned.', left: 3 }; }
     else G.banner = { t: 'Floor ' + r.floor, s: fresh ? 'The floor has rearranged itself. Full hearts.' : 'Back to the start of the floor with full hearts.', left: 3 };
@@ -26629,7 +26654,7 @@ return { L: SPOT.L, ui: ui };
     if (d.coin && G.bl.length === n && G.run.coins === coins) return;
     if (free && !(p.gold > 0)) { gn.mag = full; p.reloadT = 0; }
     const each = Math.min(1, Math.max(d.rate, .05) / .25) / Math.max(1, d.volley ? 4 : d.twin ? 2 : d.pel), lucky = rnd() < 1 / 3, thru = emberBoost() === 2;
-    for (let i = n; i < G.bl.length; i++) { const b = G.bl[i]; b.sc = each; if (lucky) { b.dmg *= 2; b.col = '#ffe27a'; } if (thru && b.kind !== 'saw' && b.kind !== 'hook' && !b.grenade) { b.pierce = 99; b.nail = 0; } }
+    for (let i = n; i < G.bl.length; i++) { const b = G.bl[i]; b.sc = each; if (lucky) { b.dmg *= 2; b.col = '#ffe27a'; } if (thru && b.kind !== 'saw' && b.kind !== 'hook' && !b.grenade) { b.pierce = 99; b.thru = 1; } }
   };
 
   /* ---- fire burns twice as hard for him, from shots and from his dash ---- */
@@ -43735,8 +43760,11 @@ return filmApi(SCN,.7);
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-31-j';
+  const BUILD = '2026-12-31-k';
   const CHANGELOG = [
+    { id: '2026-12-31-k', ts: '2026-12-31T23:35:00-05:00', title: 'Gravelight fixes', items: [
+      'Gravelight: going into a secret room no longer restarts the fight you left. You come back to the same wave.',
+      'Gravelight: nails stick in monsters again when your shots go through them.' ] },
     { id: '2026-12-31-j', ts: '2026-12-31T22:50:00-05:00', title: 'Gravelight backpack', items: [
       'Gravelight: a new backpack. Spare guns and relics share one case, and it pauses the game while open.',
       'Drag things around, turn them, or press Auto sort to make room.',
