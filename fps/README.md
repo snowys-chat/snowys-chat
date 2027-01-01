@@ -22,3 +22,10 @@ JavaScript syntax, local imports, HTML ID references, A* routing and ZIP integri
 - Movement is simulated in substeps no larger than 1/120 second. HUD displays speed and movement state.
 - Added procedural bump detail and industrial fixtures. No new external assets required beyond existing Three.js CDN.
 - Run `node tests/movement.test.mjs` to test movement math. Browser gameplay remains unverified.
+
+## Build 006 — Source-inspired movement
+- Fixed 120 Hz physics steps, directional air acceleration with capped velocity projection, faster counter-strafing and shorter jump arc.
+- Automatic hopping is on by default; turn it off for manually timed hops (105 ms jump buffer). Sprint, jump, then smoothly turn with A/D rather than holding W alone.
+- Tap C/Ctrl at running speed to slide; jump out to retain speed. Slide boost cannot be repeatedly stacked at high speed. Speed cap 19 m/s.
+- Optional speed-based FOV (off by default), lower slide camera, less bob, hop count. Existing weapon and mouse handling retained.
+- Unit tests cover movement math, manual hopping, slide jumps, counter-strafing and wall/boundary response. Browser playtesting still required; not an exact CS2 recreation.
