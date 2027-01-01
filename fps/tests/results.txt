@@ -1,20 +1,20 @@
 Gait symmetry, stopping blend, recoil decay and frame-rate consistency passed
-✔ tests/animation.test.mjs (109.993347ms)
-27 JPEG assets present, HTML IDs unique, all direct DOM and local import references resolved
-✔ tests/assets.test.mjs (272.734251ms)
+✔ tests/animation.test.mjs (292.167402ms)
+36 JPEG assets present, HTML IDs unique, all direct DOM and local import references resolved
+✔ tests/assets.test.mjs (330.728532ms)
 Bot difficulty, reaction delay, burst timing, sight loss, memory expiry and distance tactics passed
-✔ tests/bot-ai.test.mjs (107.287949ms)
-✔ tests/district.test.mjs (164.558997ms)
+✔ tests/bot-ai.test.mjs (169.361092ms)
+✔ tests/district.test.mjs (485.411542ms)
 Environment: 208 deterministic decorative elements, valid dimensions, exterior structures outside arena.
-✔ tests/environment.test.mjs (111.382232ms)
+✔ tests/environment.test.mjs (231.575524ms)
 Four weapon recoil profiles, aim and movement accuracy, bloom recovery, circular spread, reload animation phases and ammunition conservation passed
-✔ tests/gunplay.test.mjs (115.093951ms)
+✔ tests/gunplay.test.mjs (158.909947ms)
 Magazine contact, neutral poses, rigid geometry transforms and moving part exclusions verified.
-✔ tests/handling.test.mjs (169.074539ms)
+✔ tests/handling.test.mjs (279.506549ms)
 Dust Outpost: all 8 enemy spawns clear and connected to player spawn
 Metro Lockdown: all 8 enemy spawns clear and connected to player spawn
 Breakwater: all 8 enemy spawns clear and connected to player spawn
-✔ tests/maps.test.mjs (212.655307ms)
+✔ tests/maps.test.mjs (210.930793ms)
 Sprint release: 125 ms, 0.454 m drift
 Counter-strafe reversal: 42 ms
 Jump and no-input momentum preserved
@@ -28,21 +28,23 @@ Identical fixed-step simulation at 30/60/144/240 FPS
 Shift-free running slide passed
 Slide immediately after landing without Shift passed
 Fixed steering angle after 200 ms, input overrides ignored: 90.00000000000001
-✔ tests/movement.test.mjs (112.470765ms)
+✔ tests/movement.test.mjs (110.001601ms)
 Four Relay routes, contest, decay, capture, victory and fixed air control passed.
-✔ tests/relay.test.mjs (168.059819ms)
+✔ tests/relay.test.mjs (395.256099ms)
 Four profiles, GPU texture/anisotropy limits, effect pool limits and competitive settings passed
-✔ tests/render-profile.test.mjs (106.378478ms)
+✔ tests/render-profile.test.mjs (96.641865ms)
+Operator, motion clips, landing recovery, ADS stability and digit keyframes verified
+✔ tests/rig.test.mjs (139.196221ms)
 Weapon 1: optical axis and recoil pose aligned
 Weapon 2: optical axis and recoil pose aligned
 Weapon 3: optical axis and recoil pose aligned
 Weapon 4: optical axis and recoil pose aligned
-✔ tests/sight.test.mjs (115.550044ms)
-ℹ tests 12
+✔ tests/sight.test.mjs (79.67109ms)
+ℹ tests 13
 ℹ suites 0
-ℹ pass 12
+ℹ pass 13
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 297.772115
+ℹ duration_ms 613.818549

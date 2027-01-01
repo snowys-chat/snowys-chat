@@ -1,19 +1,28 @@
-import { newRelay, advanceRelay, names } from './relay.mjs?v=018';
-import { tactical } from './tactical.js?v=018';
-import { handling } from './handling.mjs?v=018';
-import { district } from './district.js?v=018';
-import { createLighting } from './lighting.js?v=018';
-import { createCombatEffects } from './combat-effects.js?v=018';
+import { createArmory } from './armory.js?v=019';
+import {
+  motionState,
+  advanceMotion,
+  handlingOffsets,
+  fingerPose,
+} from './handling.mjs?v=019';
+let motion = motionState();
+import { equipOperators } from './operator.js?v=019';
+import { newRelay, advanceRelay, names } from './relay.mjs?v=019';
+import { tactical } from './tactical.js?v=019';
+import { handling } from './handling.mjs?v=019';
+import { district } from './district.js?v=019';
+import { createLighting } from './lighting.js?v=019';
+import { createCombatEffects } from './combat-effects.js?v=019';
 import {
   botProfile,
   botBrain,
   perceive,
   tactic,
   fireDecision,
-} from './bot-ai.mjs?v=018';
-import { maps, mapInfo } from './maps.mjs?v=018';
-import { gaitState, advanceGait } from './animation.mjs?v=018';
-import { bevelBox, detailMaterial } from './visuals.js?v=018';
+} from './bot-ai.mjs?v=019';
+import { maps, mapInfo } from './maps.mjs?v=019';
+import { gaitState, advanceGait } from './animation.mjs?v=019';
+import { bevelBox, detailMaterial } from './visuals.js?v=019';
 import {
   gunState,
   advanceGun,
@@ -22,19 +31,19 @@ import {
   sampleCone,
   reloadPose,
   transferAmmo,
-} from './gunplay.mjs?v=018';
-import { sound, setVolume } from './audio.js?v=018';
-import { adsPose } from './sight.mjs?v=018';
+} from './gunplay.mjs?v=019';
+import { sound, setVolume } from './audio.js?v=019';
+import { adsPose } from './sight.mjs?v=019';
 import {
   movementState,
   stepMovement,
   integratePosition,
   clearMovementInput,
-} from './movement.mjs?v=018';
+} from './movement.mjs?v=019';
 import * as T from 'three';
-import { arena, blocked } from './arena.js?v=018';
-import { makeNavigation } from './navigation.js?v=018';
-import { specs, weaponModel } from './weapons.js?v=018';
+import { arena, blocked } from './arena.js?v=019';
+import { makeNavigation } from './navigation.js?v=019';
+import { specs, weaponModel } from './weapons.js?v=019';
 const $ = (id) => document.getElementById(id);
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(78, innerWidth / innerHeight, 0.04, 150);
@@ -108,6 +117,7 @@ for (const [id, step] of [
     switchArena();
   };
 function page(id) {
+  armory.set(id === 'armory');
   for (const button of document.querySelectorAll('[data-page]')) {
     const selected = button.dataset.page === id;
     button.setAttribute('aria-pressed', String(selected));
@@ -124,6 +134,7 @@ const lighting = createLighting(renderer, scene, map, mapId);
 const effects = createCombatEffects(scene);
 const nav = makeNavigation(map.obstacles);
 const models = specs.map((s, i) => weaponModel(i));
+const armory = createArmory(models, specs, scene);
 models.forEach((m) => {
   camera.add(m.g);
   m.g.traverse((o) => o.layers.set(1));
@@ -132,10 +143,18 @@ const weaponLight = new T.HemisphereLight(0xe7efff, 0x59616b, 1.1);
 weaponLight.layers.set(1);
 scene.add(weaponLight);
 const weaponKey = new T.DirectionalLight(0xffe5cb, 2.0);
-weaponKey.position.set(2, 4, 1);
+weaponKey.position.set(-2, 4, 1);
+const rimLight = new T.DirectionalLight(0xc0dcff, 1.6);
+rimLight.position.set(3, 2, -4);
+rimLight.layers.set(1);
+camera.add(rimLight);
 weaponKey.layers.set(1);
 camera.add(weaponKey);
 function render() {
+  if (!$('menu').hidden && !$('studio').hidden) {
+    armory.render(renderer);
+    return;
+  }
   camera.layers.set(0);
   renderer.autoClear = true;
   renderer.render(scene, camera);
@@ -401,6 +420,8 @@ function spawn(b) {
   }
   b.hp = 100;
   b.g.visible = true;
+  b.g.rotation.y = Math.atan2(s[0] - pos.x, s[1] - pos.z);
+  b.actor?.reset();
   b.cool = 1 + Math.random();
   b.respawn = 0;
   b.path = [];
@@ -411,6 +432,9 @@ function spawn(b) {
   b.patrol = null;
 }
 for (let i = 0; i < 7; i++) makeBot(i);
+equipOperators(bots).catch((err) =>
+  console.warn('Operator fallback active', err),
+);
 function ui() {
   hudMap.update(pos, yaw, relay, $('minimap').checked);
   $('boardMission').textContent = relay
@@ -462,7 +486,7 @@ function reset() {
   mode = $('mode').value;
   relay = mode === 'relay' ? newRelay(mapId) : null;
   $('report').hidden = true;
-  document.querySelector('.eyebrow').textContent = 'OPERATIONS  /  BUILD 018';
+  document.querySelector('.eyebrow').textContent = 'OPERATIONS  /  BUILD 019';
   difficulty = Number($('difficulty').value) || 1;
   roundLength = Number($('duration').value) || 300;
   time = roundLength;
@@ -484,6 +508,7 @@ function reset() {
   pitch = 0;
   cool = reload = slide = recoil = hit = damage = 0;
   gun = gunState();
+  motion = motionState();
   reloadStage = 0;
   emptyLatch = false;
   bots.forEach(spawn);
@@ -594,6 +619,7 @@ function selectWeapon(next) {
   $('loadout').value = String(slot);
   reload = 0;
   gun = gunState();
+  motion = motionState();
   recoil = 0;
   reloadStage = 0;
   emptyLatch = false;
@@ -821,12 +847,14 @@ function shoot() {
     const b = result.object.userData.bot;
     const head = result.object.userData.head;
     hits++;
+    b.actor?.hit();
     b.hp -= s.damage * (head ? 2 : 1);
     hit = 0.16;
     $('hit').style.color = head ? '#ffd36b' : 'white';
     sound(head ? 'head' : 'hit');
     if (b.hp <= 0) {
-      b.g.visible = false;
+      if (b.actor) b.actor.die();
+      else b.g.visible = false;
       b.respawn = 2.5;
       kills++;
       streak++;
@@ -905,6 +933,15 @@ function move(dt) {
   camera.updateProjectionMatrix();
   advanceGun(gun, dt, slot);
   recoil = gun.kick;
+  advanceMotion(
+    motion,
+    dt,
+    vel.length(),
+    sprint && !ads,
+    slide > 0,
+    grounded,
+    vy,
+  );
   models.forEach((m, i) => {
     m.g.visible = i === slot;
     if (i !== slot) {
@@ -916,35 +953,60 @@ function move(dt) {
     const progress = reload > 0 ? 1 - reload / specs[i].reload : 0;
     const rp = reloadPose(progress),
       hands = handling(progress, i);
-    const check = inspect > 0 ? Math.sin((Math.PI * inspect) / 1.3) : 0;
-    const run = sprint && !ads && !reload && !inspect ? hip : 0;
-    const sway = Math.sin(elapsed * 2.2) * 0.005;
+    const checking = inspect > 0 ? 1 - inspect / 1.3 : 0;
+    const offsets = handlingOffsets(
+      motion,
+      i,
+      adsBlend,
+      hands.turn,
+      checking,
+      swap,
+      recoil,
+    );
+    const fingers = fingerPose(progress, recoil);
+    const sway = Math.sin(elapsed * 2.2) * 0.0035;
     m.g.position.set(
-      pose.x + (sway + gun.side) * hip - hands.turn * 0.095 - check * 0.08,
-      pose.y + hands.turn * 0.085 - swap * 1.5 + bob * 0.7 * hip + check * 0.11,
-      pose.z - hands.turn * 0.055 - check * 0.17,
+      pose.x + (sway + gun.side) * hip - hands.turn * 0.085 + offsets.x,
+      pose.y +
+        hands.turn * 0.115 +
+        bob * 0.7 * hip +
+        offsets.y +
+        fingers.seat * 0.015,
+      pose.z - hands.turn * 0.09 + offsets.z,
     );
     m.g.rotation.set(
-      pose.rotationX + hands.turn * 0.19 - run * 0.18 + check * 0.13,
-      check * 0.83 + run * 0.22 - hands.turn * 0.15,
-      -hands.turn * hands.angle - check * 0.33,
+      pose.rotationX + hands.turn * 0.17 + offsets.pitch,
+      offsets.yaw + hands.turn * 0.24,
+      offsets.roll - hands.turn * hands.angle,
     );
+    m.firingHand.userData.flex(0, fingers.trigger);
+    m.supportHand.userData.flex(fingers.open, 0);
     m.reticle.visible = adsBlend > 0.86 && !reload && !inspect;
     m.mag.position.y = m.mag.userData.homeY - hands.pull * hands.travel;
-    m.mag.position.x = -hands.pull * 0.06;
+    m.mag.position.x =
+      -hands.pull *
+      (0.072 + 0.043 * T.MathUtils.smoothstep(progress, 0.33, 0.51));
+    const stow =
+      Math.exp(-Math.pow((progress - 0.417) / 0.079, 2)) * hands.pull;
+    m.mag.position.y -= 0.345 * stow;
+    m.mag.visible = true;
+    m.mag.rotation.y = hands.pull * 0.26;
     m.mag.rotation.z = hands.pull * 0.19;
-    m.bolt.position.z = m.bolt.userData.homeZ + recoil * 0.6 + rp.bolt * 0.07;
+    m.bolt.position.z =
+      m.bolt.userData.homeZ +
+      Math.min(0.065, recoil * (i === 1 ? 1.45 : 0.6) + rp.bolt * 0.064);
+    m.supportHand.rotation.z = hands.grip * 0.38;
     const hand = m.supportHand;
     hand.position.copy(hand.userData.home);
     if (hands.grip) {
       hand.position.x +=
-        (m.mag.position.x - 0.052 - hand.position.x) * hands.grip;
+        (m.mag.position.x - 0.054 - hand.position.x) * hands.grip;
       hand.position.y +=
         (m.mag.position.y - 0.02 - hand.position.y) * hands.grip;
       hand.position.z +=
         (m.mag.position.z + 0.035 - hand.position.z) * hands.grip;
     }
-    hand.rotation.x = hand.userData.homeRotation + hands.grip * 0.35;
+    hand.rotation.x = hand.userData.homeRotation + hands.grip * 0.25;
     m.g.updateMatrix();
     fitSleeve(m, m.supportHand, -0.21);
     fitSleeve(m, m.firingHand, 0.42);
@@ -990,6 +1052,7 @@ function respawnPlayer() {
   reserve = specs.map((s) => s.reserve);
   reload = 0;
   gun = gunState();
+  motion = motionState();
   recoil = 0;
   reloadStage = 0;
   emptyLatch = false;
@@ -1005,6 +1068,7 @@ function botTick(dt) {
   const profile = botProfile(difficulty);
   for (const b of bots) {
     if (b.hp <= 0) {
+      b.actor?.tick(dt);
       b.respawn -= dt;
       if (b.respawn <= 0) spawn(b);
       continue;
@@ -1117,7 +1181,8 @@ function botTick(dt) {
       leg.userData.knee.rotation.x = a.knee;
       leg.userData.ankle.rotation.x = a.ankle;
     }
-    b.g.position.y = pose.bob + 0.018;
+    if (b.actor) b.actor.tick(dt, moved ? speed : 0, b.gait.recoil);
+    else b.g.position.y = pose.bob + 0.018;
     b.upper.rotation.x = pose.lean;
     b.upper.rotation.y = pose.twist;
     b.upper.position.z = pose.recoil;
@@ -1138,6 +1203,7 @@ function botTick(dt) {
     );
     if (shot) {
       b.gait.recoil = 1;
+      b.actor?.fire();
       const end = target.clone();
       if (!shot.hit) {
         end.x += (Math.random() < 0.5 ? -1 : 1) * (1 + Math.random());
@@ -1250,9 +1316,10 @@ function frame() {
     else
       for (const b of bots) {
         if (b.hp <= 0) {
+          b.actor?.tick(dt);
           b.respawn -= dt;
           if (b.respawn <= 0) spawn(b);
-        }
+        } else b.actor?.tick(dt);
       }
     hit = Math.max(0, hit - dt);
     damage = Math.max(0, damage - dt);

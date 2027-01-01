@@ -1,17 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BREACH / Operations</title><link rel="stylesheet" href="css/main.css?v=018"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="css/operations.css?v=018"></head><body><div id="game"></div><div id="hud" hidden><canvas id="radar" width="300" height="300"></canvas>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BREACH / Operations</title><link rel="stylesheet" href="css/main.css?v=019"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><link rel="stylesheet" href="css/operations.css?v=019"></head><body><div id="game"></div><div id="hud" hidden><canvas id="radar" width="300" height="300"></canvas>
 <div id="objective" hidden><div id="bearing">▲</div><div><b id="pointName"></b><span id="pointState"></span></div><div class="track"><div id="progress"></div></div></div>
 <div class="top"><span>BREACH / <span id="modeLabel">TRAINING</span></span><strong id="score">0 ELIMINATIONS</strong><span id="clock">05:00</span></div><div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit">×</div><div id="feed"></div><div id="stats"></div><div id="movementLabel"></div><div id="streak"></div><div id="damage"></div><div id="board" hidden><h2>FIELD REPORT</h2><p id="boardMission"></p><p>Eliminations <b id="boardScore">0</b></p><p>Accuracy <b id="boardAccuracy">0%</b></p><p>Deaths <b id="boardDeaths">0</b></p><p>Best eliminations for these settings <b id="boardBest">0</b></p></div><div class="bottom"><div><small>HEALTH</small><b id="health">100</b><div class="bar"><div id="hpbar"></div></div></div><div class="ammo"><small id="weapon">AR-04 / AUTO</small><b id="ammo">30 <em>/ 120</em></b><small id="status"></small></div></div></div>
 <div id="menu">
  <aside class="panel">
-  <header><div class="eyebrow">OPERATIONS &nbsp; / &nbsp; BUILD 018</div><h1>BREACH<span>.</span></h1></header>
+  <header><div class="eyebrow">OPERATIONS &nbsp; / &nbsp; BUILD 019</div><h1>BREACH<span>.</span></h1></header>
   <div id="report" hidden></div>
-  <nav><button data-page="deploy" aria-pressed="true">Deploy</button><button data-page="options" aria-pressed="false">Settings</button><button data-page="keys" aria-pressed="false">Controls</button></nav>
+  <nav><button data-page="deploy" aria-pressed="true">Deploy</button><button data-page="armory" aria-pressed="false">Armory</button><button data-page="options" aria-pressed="false">Settings</button><button data-page="keys" aria-pressed="false">Controls</button></nav>
   <section id="deploy">
    <label>Mission<select id="mode"><option value="relay">Relay</option><option value="combat">Combat</option><option value="range">Shooting range</option><option value="survival">Survival</option></select></label>
    <p id="brief"></p>
    <label>Starting weapon <select id="loadout"><option value="0">AR-04 Rifle</option><option value="1">P-9 Pistol</option><option value="2">VX-7 SMG</option><option value="3">MR-12 DMR</option></select></label><label>Round duration <select id="duration"><option value="120">2 minutes</option><option value="300" selected>5 minutes</option><option value="600">10 minutes</option></select></label><label>Bot difficulty <select id="difficulty"><option value="0.55">Easy</option><option value="1" selected>Normal</option><option value="1.55">Hard</option></select></label>
   </section>
-  <section id="options" hidden><label>Graphics <select id="quality"><option value="high">High</option><option value="ultra">Ultra</option><option value="competitive">Competitive</option><option value="clarity">Clarity</option></select></label><small class="presetNote">Ultra: richer lighting and shadows · Competitive: lower GPU load · Clarity: fewer decorative effects.</small><label>Mouse sensitivity <span id="sensValue">1.00</span><input id="sensitivity" type="range" min="20" max="250" value="100"></label><label>Field of view <span id="fovValue">78</span><input id="fov" type="range" min="65" max="105" value="78"></label><label>Game volume<input id="volume" type="range" min="0" max="100" value="65"></label>
+  <section id="armory" hidden></section><section id="options" hidden><label>Graphics <select id="quality"><option value="high">High</option><option value="ultra">Ultra</option><option value="competitive">Competitive</option><option value="clarity">Clarity</option></select></label><small class="presetNote">Ultra: richer lighting and shadows · Competitive: lower GPU load · Clarity: fewer decorative effects.</small><label>Mouse sensitivity <span id="sensValue">1.00</span><input id="sensitivity" type="range" min="20" max="250" value="100"></label><label>Field of view <span id="fovValue">78</span><input id="fov" type="range" min="65" max="105" value="78"></label><label>Game volume<input id="volume" type="range" min="0" max="100" value="65"></label>
    <label>Minimap<input type="checkbox" id="minimap" checked></label><label>Raw mouse input (optional)<input id="rawInput" type="checkbox"></label><label>Camera bob<input id="bob" type="checkbox"></label><label>Automatic bunny hop<input id="autoHop" type="checkbox" checked></label><label>Speed-based FOV<input id="speedFov" type="checkbox"></label>
   </section>
   <section id="keys" hidden>
@@ -23,9 +23,13 @@
   </section>
   <footer><button id="play" disabled>INITIALIZING…</button><button id="restart" hidden>RESTART ROUND</button><div id="error"></div></footer>
  </aside>
- <section class="location">
+ <section id="studio" hidden>
+ <div><small id="gunInfo"></small><h2 id="gunName"></h2><p id="gunStats"></p></div>
+ <div id="turntable" tabindex="0" aria-label="Rotate model with arrow keys or drag. Press Home to reset."></div>
+ <div class="help">Drag to rotate · Scroll to zoom <button id="restoreView">RESET VIEW</button></div>
+ </section><section class="location">
   <div class="locationTop"><i></i> ARENA &nbsp; <b id="mapIndex"></b></div>
   <div class="chooser"><button id="prev" aria-label="Previous arena">‹</button><select id="mapSelect" aria-label="Arena"><option value="harbor">Breakwater</option><option value="foundry">Foundry Yard</option><option value="outpost">Dust Outpost</option><option value="metro">Metro Lockdown</option></select><button id="next" aria-label="Next arena">›</button></div>
   <p id="mapDescription"></p>
  </section>
-</div><script type="module" src="src/main.js?v=018"></script><script>setTimeout(()=>{if(document.getElementById('play').disabled)document.getElementById('error').textContent='Engine did not load. Check WebGL2 support and serve this folder over HTTP.'},12000)</script></body></html>
+</div><script type="module" src="src/main.js?v=019"></script><script>setTimeout(()=>{if(document.getElementById('play').disabled)document.getElementById('error').textContent='Engine did not load. Check WebGL2 support and serve this folder over HTTP.'},12000)</script></body></html>

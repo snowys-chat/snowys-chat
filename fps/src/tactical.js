@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { names, hold, radius } from './relay.mjs?v=018';
+import { names, hold, radius } from './relay.mjs?v=019';
 
 export function tactical(scene, map) {
   const $ = (id) => document.getElementById(id);

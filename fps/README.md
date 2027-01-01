@@ -1,6 +1,24 @@
-# BREACH — Build 018
+# BREACH — Build 019
 
 Replace the complete fps directory on your site. Preserve vendor, assets and their subdirectories. Serve via GitHub Pages or run `python -m http.server 8000` inside fps and open http://localhost:8000 in a WebGL2 desktop browser. Deploy captures the mouse. Escape pauses. Choosing another arena starts a fresh session.
+
+## Build 019
+
+Open Armory to choose a weapon, drag to rotate, scroll to zoom and double-click to reset. With the viewer focused, the arrow keys rotate and Home resets. Deploy uses the selected weapon. Press F in a round to inspect it.
+
+All four first-person weapons have original profile-based meshes. The gloves use finger skeletons and wrist-driven sleeves. Sprint, slide, jump, landing, draw, recoil, inspection and magazine exchange affect the first-person pose. The camera, dispersion, weapon balance and fixed air steering retain the prior gameplay settings.
+
+Bots share a textured character model with independent animation mixers. The loadout uses a custom upper-body pose with idle, walk, jog and fall clips. Hit regions follow the bones. Eliminated bots stop receiving hits while their fall plays. The previous soldier geometry provides a fallback while the GLB loads or if the file is unavailable.
+
+### Additional assets
+
+- Mint Special Forces Soldier, animated GLB from https://mint.gg/free-3d-models/special-forces-soldier . The embedded credit identifies Mint for the character and Mesh2Motion for the movements under CC0 1.0. The original file is assets/models/operator.glb.
+- Poly Haven CC0 materials from https://polyhaven.com/a/fabric_leather_02 (hide), https://polyhaven.com/a/denim_fabric_04 (weave) and https://polyhaven.com/a/metal_plate_02 (alloy).
+- Three.js r170 GLTFLoader, SkeletonUtils and BufferGeometryUtils use the included MIT license in vendor/LICENSE.txt.
+
+### Validation
+
+Run `node --test tests/*.test.mjs` with Node 24. Chromium checks used software WebGL2. Hardware frame rates are unmeasured. The generated guns, sleeves and gloves remain stylized at close range. For low-end devices try Competitive first.
 
 ## Build 018
 

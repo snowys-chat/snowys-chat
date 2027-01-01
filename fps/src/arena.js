@@ -1,6 +1,6 @@
-import { harbor } from './harbor.js?v=018';
+import { harbor } from './harbor.js?v=019';
 import * as T from 'three';
-import { applyMaterial } from './materials.js?v=018';
+import { applyMaterial } from './materials.js?v=019';
 // Map texture repeats in world units, preserving the original collision meshes.
 function tileBox(g, w, h, d) {
   const uv = g.attributes.uv,
@@ -17,8 +17,8 @@ function tileBox(g, w, h, d) {
   uv.needsUpdate = true;
   return g;
 }
-import { yardDetails } from './environment.mjs?v=018';
-import { mapInfo } from './maps.mjs?v=018';
+import { yardDetails } from './environment.mjs?v=019';
+import { mapInfo } from './maps.mjs?v=019';
 export function arena(scene, id = 'foundry') {
   if (id === 'harbor') return harbor(scene, mapInfo(id));
   if (id !== 'foundry') return alternateArena(scene, mapInfo(id));
