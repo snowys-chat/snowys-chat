@@ -10959,19 +10959,36 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
     const p = LB.cfg && LB.cfg.pay && LB.cfg.pay[k]; if (!p) return null;
     return 'Win coins: friendly ' + p[0] + ' · ranked ' + p[1] + ' · vs Dealer ' + p[2] + ' (Dealer wins are limited each day)';
   }
-  // BREACH 022
+  // BREACH 024
   function lbBreach(){
     if(document.getElementById('breach-stage'))return;
-    const wrap=el('div'),game=el('iframe'),back=el('button','‹  Games');
-    wrap.id='breach-stage';
-    wrap.style.cssText='position:fixed;inset:0;z-index:2147483600;background:#0d141a';
-    game.src=new URL('fps/',location.href).href;
+    if(!lbOpen('breach')){toast('That game is switched off right now.');return}
+    lbCloseModal();lbClosePlay(true);lbCloseSolo(true);
+    const prev=document.activeElement,wrap=el('dialog'),game=el('iframe'),back=el('button','← Back to lobby','gbtn sm'),full=el('button','⛶ Fullscreen','gbtn sm lbfsb');
+    const bar=el('div',null,'lbptop'),title=el('strong','BREACH');
+    wrap.id='breach-stage';wrap.setAttribute('aria-label','BREACH');
+    const style=el('style');
+    style.textContent=`
+      #breach-stage{padding:0;margin:auto;border:1px solid #495963;border-radius:10px;width:min(92vw,1160px);height:min(88dvh,775px);max-width:none;max-height:none;overflow:hidden;background:#0b1419;color:#e5ecef;box-shadow:0 25px 110px #0009}
+      #breach-stage[open]{display:flex;flex-direction:column}
+      #breach-stage::backdrop{background:#03080dbb}
+      #breach-stage .lbptop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#142128;flex:none;color:#eef4f5}
+      #breach-stage strong{font:800 13px system-ui;letter-spacing:3px}
+      #breach-stage button{font:600 13px system-ui;cursor:pointer;color:inherit;background:#253740;border:1px solid #41565e;border-radius:5px;padding:6px 10px}
+      #breach-stage button:hover{background:#385261}
+      #breach-stage iframe{width:100%;min-height:0;flex:1;border:none;display:block}
+      #breach-stage.expanded{width:100vw;height:100dvh;border:0;border-radius:0}
+      #breach-stage.expanded .lbptop{display:none}
+      @media(max-width:520px){#breach-stage strong{display:none}}
+    `;
+    game.src=new URL('fps/?build=024',location.href).href;
     game.title='BREACH';game.allow='fullscreen; autoplay';game.allowFullscreen=true;
-    game.style.cssText='width:100%;height:100%;border:none;display:block';
-    back.type='button';back.style.cssText='position:absolute;left:9px;bottom:6px;border:1px solid #55616b;background:#0c1721e8;color:#f1f1eb;padding:5px 9px;font:600 11px system-ui;cursor:pointer;border-radius:3px';
+    back.type=full.type='button';
     let busy=false;
     async function issue(e){
-      if(busy||e.origin!==location.origin||e.source!==game.contentWindow||e.data?.type!=='breach-request')return;
+      if(e.origin!==location.origin||e.source!==game.contentWindow)return;
+      if(e.data?.type==='breach-window'){shrink();return}
+      if(busy||e.data?.type!=='breach-request')return;
       busy=true;let ticket='';
       try{
         const r=await api('breachTicket',{},12000);
@@ -10979,9 +10996,30 @@ const QCOL = ['#9aa4b8', '#4fa3ff', '#b46bff', '#ffb02e', '#ff5fd2'];
       }catch(err){}finally{busy=false}
       if(game.isConnected)game.contentWindow.postMessage({type:'breach-ticket',ticket},location.origin);
     }
+    function update(on){
+      wrap.classList.toggle('expanded',on);
+      game.contentWindow?.postMessage({type:'breach-expanded',on},location.origin);
+    }
+    function shrink(){
+      update(false);
+      if(document.fullscreenElement===game)document.exitFullscreen().catch(()=>{});
+    }
+    function sync(){update(document.fullscreenElement===game)}
+    function close(){
+      document.removeEventListener('fullscreenchange',sync);
+      window.removeEventListener('message',issue);
+      shrink();wrap.close();wrap.remove();prev?.focus();
+    }
     window.addEventListener('message',issue);
-    back.onclick=()=>{window.removeEventListener('message',issue);wrap.remove()};
-    wrap.append(game,back);document.body.append(wrap);game.focus();
+    document.addEventListener('fullscreenchange',sync);
+    game.onload=()=>update(wrap.classList.contains('expanded')||document.fullscreenElement===game);
+    full.onclick=async()=>{
+      game.focus();
+      try{await game.requestFullscreen()}catch{update(true)}
+    };
+    wrap.oncancel=e=>{e.preventDefault();shrink();game.focus()};
+    back.onclick=close;
+    bar.append(back,title,full);wrap.append(style,bar,game);document.body.append(wrap);wrap.showModal();game.focus();
   }
   function lbStart(g, direct) {
     if(g.k==='breach'){lbBreach();return}
