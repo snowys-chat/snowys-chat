@@ -43,3 +43,6 @@ Independent implementation inspired by the movement principles in Valve's public
 - C/Ctrl slides from normal running speed (5.7 m/s minimum, walk maximum 6 m/s) or sprint/hop momentum; cooldown and boost limits retained. No shift key needed. Build 007 ground/air acceleration otherwise unchanged.
 - More detailed procedural soldiers, hip-pivot leg animation, updated industrial props, lighting and procedural materials. Decorative boxes batched by material using instancing. Existing cover collision geometry preserved.
 - Validation: `node tests/movement.test.mjs` and `node tests/sight.test.mjs`. Sight tests check pose math, not actual rendered visibility. Live browser testing blocked by unavailable DNS access to Three.js CDN in test environment; no claim of verified visual quality or zero bugs.
+
+## Build 009 — Gunplay
+Four distinct recoil patterns, recovering accuracy bloom, radial shot spread, ADS accuracy and recoil tuning, staged reloads with magazine/bolt animation and sound cues, synthesized individual weapon audio, hit/headshot cues, empty click and saved volume. Movement module unchanged from 008. Tests: `node tests/gunplay.test.mjs`, `node tests/movement.test.mjs`, `node tests/sight.test.mjs`. Browser playtest required; audio is synthesized, not recorded.

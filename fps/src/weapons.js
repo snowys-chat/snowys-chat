@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {sightHeights} from './sight.mjs?v=008';
+import {sightHeights} from './sight.mjs?v=009';
 export const specs=[{name:'AR-04 / AUTO',capacity:30,reserve:120,interval:.10,damage:34,reload:1.55,recoil:.018,spread:.012,auto:true,zoom:.68},{name:'P-9 / SEMI',capacity:12,reserve:60,interval:.22,damage:42,reload:1.1,recoil:.028,spread:.008,auto:false,zoom:.76},{name:'VX-7 / SMG',capacity:32,reserve:128,interval:.072,damage:24,reload:1.35,recoil:.012,spread:.018,auto:true,zoom:.77},{name:'MR-12 / DMR',capacity:10,reserve:50,interval:.34,damage:58,reload:1.8,recoil:.04,spread:.004,auto:false,zoom:.49,sound:'heavy'}];
 export function weaponModel(index=0){
  const pistol=index===1,smg=index===2,dmr=index===3,g=new T.Group();
@@ -17,4 +17,3 @@ export function weaponModel(index=0){
  const hand=(x,y,z,rot)=>{const root=new T.Group();root.position.set(x,y,z);root.rotation.x=rot;g.add(root);box(0,0,0,.105,.083,.145,glove,root);for(let i=0;i<4;i++)box(-.037+i*.025,.027,-.056,.020,.05,.065,rubber,root);box(0,-.045,.125,.112,.10,.20,cloth,root);box(0,-.014,.04,.095,.012,.055,accent,root);};
  hand(.065,-.19,-.035,-.36);if(!pistol)hand(-.065,-.095,smg?-.39:dmr?-.69:-.53,.12);else hand(-.047,-.19,-.16,-.15);
  const flash=new T.Mesh(new T.IcosahedronGeometry(.072,0),new T.MeshBasicMaterial({color:0xffcd82}));flash.position.set(0,pistol?0:.005,muzzle);flash.scale.set(.65,.65,1.9);flash.visible=false;g.add(flash);return {g,flash,mag,bolt,sightY:h};}
-let ctx;export function sound(kind){try{ctx ||=new AudioContext();if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime;const n=Math.floor(ctx.sampleRate*(kind==='heavy'?.22:kind==='shot'?.15:kind==='step'?.09:.065));const buffer=ctx.createBuffer(1,n,ctx.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/n*7);const s=ctx.createBufferSource();s.buffer=buffer;const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=kind==='heavy'?1000:kind==='shot'?1900:kind==='step'?450:5000;const gain=ctx.createGain();gain.gain.value=kind==='heavy'?.34:kind==='shot'?.28:kind==='step'?.045:.13;s.connect(filter).connect(gain).connect(ctx.destination);s.start(t);}catch{}}

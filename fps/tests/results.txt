@@ -14,3 +14,4 @@ Weapon 1: optical axis and recoil pose aligned
 Weapon 2: optical axis and recoil pose aligned
 Weapon 3: optical axis and recoil pose aligned
 Weapon 4: optical axis and recoil pose aligned
+Four weapon recoil profiles, aim and movement accuracy, bloom recovery, circular spread, reload animation phases and ammunition conservation passed
