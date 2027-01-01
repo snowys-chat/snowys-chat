@@ -102,6 +102,7 @@
 <!-- VIDEO35_PATCHED -->
 <!-- FRAMETALK_PATCHED -->
 <!-- BOSSFRAMES_PATCHED -->
+<!-- BIGVID_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -110,7 +111,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-31-f">
+  <meta name="build" content="2026-12-31-g">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -20157,16 +20158,53 @@ function faceVals(co, mood, px, anim, tick, still) {
   function chatScroll(smooth) { const m = $('#ppMsgs'); if (!m) return; const go = () => { m.scrollTop = m.scrollHeight; }; go(); requestAnimationFrame(go); if (smooth) setTimeout(go, 60); }
   const URL_RE = /(https?:\/\/[^\s<>"']+)/g, DM_IMG = /https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+/;
   /* ---------- videos ---------- */
-  const DM_VID = /https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/view/, VID_MAX = 35 * 1024 * 1024, CAP_MAX = 900;
+  const DM_VID = /https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/view/, VID_MAX = 100 * 1024 * 1024, VID_ONE = 35 * 1024 * 1024, CAP_MAX = 900;   // over VID_ONE a video goes in pieces
   let vidJobs = [], vidSeq = -1000000;                    // videos still on their way; they outlive a switch to another chat
   function dmShort(t) { return String(t).replace(DM_IMG, 'Photo').replace(DM_VID, 'Video'); }
   function dmBare(t) { return String(t).replace(DM_IMG, '').replace(DM_VID, ''); }
   function isVidFile(f) { return /^video\/(mp4|quicktime|webm|x-m4v|3gpp)$/.test(f.type) || (!f.type && /\.(mp4|m4v|mov|webm|3gp)$/i.test(f.name || '')); }
   function vidTile(url, job) {
     const busy = !!(job && job.state === 'sending'), t = el('button', null, 'pp-vid' + (busy ? ' busy' : ''));
-    t.type = 'button'; t.append(el('i'), el('span', busy ? 'Sending video' : 'Video'));
+    t.type = 'button'; t.append(el('i'), el('span', busy ? vidLabel(job) : 'Video'));
     if (url) { t.title = 'Play video'; t.addEventListener('click', ev => { ev.stopPropagation(); vidOpen(url); }); } else t.disabled = true;
     return t;
+  }
+  function vidLabel(job) { return 'Sending video' + (job.pct == null ? '' : ' ' + job.pct + '%'); }
+  function vidPct(job, done) {
+    job.pct = Math.min(99, Math.floor(done / job.file.size * 100));
+    const s = $('#ppMsgs .pp-m[data-id="' + job.id + '"] .pp-vid span'); if (s) s.textContent = vidLabel(job);
+  }
+  /* a big video goes up a piece at a time. The job keeps its ticket, so "Try again" carries on from where it stopped. */
+  async function vidPieces(job) {
+    const file = job.file, wait = ms => new Promise(done => setTimeout(done, ms)), stop = r => { const e = new Error('video'); e.code = r && r.error; throw e; };
+    const call = (action, payload) => api(action, payload, 360000).catch(() => null);
+    let next = 0;
+    if (job.ticket) {                                    // trying again: ask how far it got
+      const q = await call('dmVideoPart', { ticket: job.ticket.id });
+      if (q && q.error === 'expired') job.ticket = null;
+      else if (!q || !q.ok) stop(q);
+      else if (q.url) return q.url;
+      else next = q.next;
+    }
+    if (!job.ticket) {
+      const head = await toBase64(file.slice(0, 48)), start = () => call('dmVideoStart', { size: file.size, head: head });
+      let r = await start();
+      if (r && r.error === 'slow') { await wait(3500); r = await start(); }
+      if (!r || !r.ok) stop(r);
+      job.ticket = { id: r.ticket, piece: r.piece };
+    }
+    for (let misses = 0; ;) {
+      vidPct(job, next);
+      const from = next, r = await call('dmVideoPart', { ticket: job.ticket.id, from: from, data: await toBase64(file.slice(from, from + job.ticket.piece)) });
+      if (r && r.ok) {
+        if (r.url) return r.url;
+        next = r.next; if (next > from) { misses = 0; continue; }
+      } else if (r && r.error && r.error !== 'failed' && r.error !== 'server_error') { if (r.error === 'expired') job.ticket = null; stop(r); }
+      if (++misses > 3) stop(r);
+      await wait(2000 * misses);                         // a hiccup: wait, ask where it got to, go on from there
+      const q = await call('dmVideoPart', { ticket: job.ticket.id });
+      if (q && q.ok) { if (q.url) return q.url; next = q.next; }
+    }
   }
   function vidKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); vidClose(); } }
   function vidClose() { const o = $('#ppVlb'); if (o) o.remove(); document.removeEventListener('keydown', vidKey, true); }
@@ -20189,11 +20227,15 @@ function faceVals(co, mood, px, anim, tick, still) {
     const wait = ms => new Promise(done => setTimeout(done, ms)), stop = r => { const e = new Error('video'); e.code = r && r.error; throw e; };
     try {
       if (!job.url) {
-        const data = await toBase64(job.file);
-        let r = await api('dmUpload', { data: data }, 360000);
-        if (r && r.error === 'slow') { await wait(3500); r = await api('dmUpload', { data: data }, 360000); }
-        if (!r || !r.ok) stop(r);
-        job.url = r.url; job.file = null;
+        if (job.file.size > VID_ONE) job.url = await vidPieces(job);
+        else {
+          const data = await toBase64(job.file);
+          let r = await api('dmUpload', { data: data }, 360000);
+          if (r && r.error === 'slow') { await wait(3500); r = await api('dmUpload', { data: data }, 360000); }
+          if (!r || !r.ok) stop(r);
+          job.url = r.url;
+        }
+        job.file = null; job.ticket = null;
       }
       job.sent = (job.text ? job.text + ' ' : '') + job.url;
       const send = () => api('dmSend', { to: job.uid, text: job.sent, replyTo: job.replyTo || 0 });
@@ -20206,8 +20248,10 @@ function faceVals(co, mood, px, anim, tick, still) {
     } catch (e) {
       job.state = 'failed';
       const code = e && e.code;
-      toast(code === 'too_big' ? 'That video is too big (35 MB max).' : code === 'bad_type' ? 'That video type does not work. Try an MP4 or MOV.'
-        : (code && code !== 'failed' && ppErr[code]) || (job.file && job.file.size > 20 * 1048576 ? 'The video did not send. A shorter clip has a better chance.' : 'The video did not send. Check your connection and try again.'));
+      const big = job.file && job.file.size > VID_ONE;
+      toast(code === 'too_big' ? 'That video is too big (100 MB max).' : code === 'bad_type' ? 'That video type does not work. Try an MP4 or MOV.'
+        : code === 'setup' || (big && code === 'bad_action') ? 'Videos over 35 MB are not switched on yet.' : code === 'full' ? 'There is no room left to store videos right now.'
+        : (code && code !== 'failed' && ppErr[code]) || (big ? 'The video did not send. Press Try again to carry on where it stopped.' : job.file && job.file.size > 20 * 1048576 ? 'The video did not send. A shorter clip has a better chance.' : 'The video did not send. Check your connection and try again.'));
       if (PP.C && PP.C.uid === job.uid) chatDraw();
     }
   }
@@ -20281,7 +20325,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     // time / state line
     if (fail) {
       const t = el('div', null, 'pp-tm err'); t.append(document.createTextNode('Message failed to send. '), (() => { const rt = el('button', 'Try again'); rt.type = 'button'; rt.addEventListener('click', () => { if (m.job) { vidRun(m); chatDraw(); } else chatRetry(m); }); return rt; })(), document.createTextNode(' · '), (() => { const d = el('button', 'Delete'); d.type = 'button'; d.addEventListener('click', () => { C.pend = C.pend.filter(p => p !== m); vidJobs = vidJobs.filter(j => j !== m); chatDraw(); }); return d; })()); w.append(t);
-    } else if (pend) w.append(el('div', m.job ? 'This can take a minute. Keep this page open.' : 'Sending…', 'pp-tm'));
+    } else if (pend) w.append(el('div', m.job ? (m.file && m.file.size > VID_ONE ? 'This can take several minutes. Keep this page open.' : 'This can take a minute. Keep this page open.') : 'Sending…', 'pp-tm'));
     else {
       const seenHere = mine && C.seen && C.seenId === m.id;
       if (last || seenHere) {
@@ -20361,7 +20405,7 @@ function faceVals(co, mood, px, anim, tick, still) {
     if (isMuted()) { toast('You are muted right now.'); return; }
     const video = isVidFile(file);
     if (!video && ['image/png', 'image/jpeg', 'image/gif', 'image/webp'].indexOf(file.type) < 0) { toast('Only pictures (PNG, JPG, GIF, WebP) and videos (MP4, MOV, WebM) can be sent.'); return; }
-    if (video && file.size > VID_MAX) { toast('That video is too big (35 MB max). A shorter clip will work.'); return; }
+    if (video && file.size > VID_MAX) { toast('That video is too big (100 MB max). A shorter clip will work.'); return; }
     if (C.stage) { try { URL.revokeObjectURL(C.stage.preview); } catch (e) {} }
     const st = { file: file, video: video, preview: video ? '' : URL.createObjectURL(file), state: 'wait' }; C.stage = st; chatStageDraw();
   }
@@ -22463,6 +22507,7 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
     const dir = rooted ? 0 : (IN.r ? 1 : 0) - (IN.l ? 1 : 0), ap = aimPoint(), s = shoulder();
     p.ang = Math.atan2(ap.y - s.y, ap.x - s.x);
     const nf = Math.cos(p.ang) >= 0 ? 1 : -1; if (nf !== p.face) { p.face = nf; p.ang = Math.atan2(ap.y - shoulder().y, ap.x - shoulder().x); }
+    if (p.lookDir) { p.face = p.lookDir; p.ang = p.lookDir > 0 ? 0 : Math.PI; } /* walking up to the lantern */
     /* dash */
     if (p.dashCD > 0) p.dashCD -= dt;
     if (IN.dashP) { IN.dashP = 0; if (p.dashCD <= 0 && p.dashT <= 0) { p.dashDir = dir || p.face; p.dashT = st.dashT; p.dashI = C.dashI + (r.items.indexOf('phantomboots') >= 0 ? .06 : 0); p.dashCD = st.dashCD; if (hasItem('rush_charm') && p.reloadT > 0) finishReload(); p.vy = 0; p.inv = Math.max(p.inv, C.dashI); G.shake = Math.max(G.shake, .1); puff(p.x, p.y - 8, 10, '#d8c8a8', { s: 120, life: .4, g: -20 }); SFX('dg_dash'); } }
@@ -22525,6 +22570,8 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
     if (R.portal) cand.push({ k: 'portal', o: R.portal, x: R.portal.x, y: R.portal.y - 40 });
     if (G.lant && p.onGround) cand.push({ k: 'lantern', o: G.lant, x: G.lant.x - 34, y: G.lant.y - 30 });
     cand.forEach(c => { const dd = dist(p.x, p.y - 30, c.x, c.y); if (dd < best) { best = dd; G.near = c; } });
+    /* the lantern answers from much farther off, right up to where Tallow's own reach begins; anything else in reach comes first */
+    if (!G.near && G.lant && p.onGround && p.x > G.lant.x - 220 && p.x < G.lant.x + 90) G.near = { k: 'lantern', o: G.lant };
     if (IN.useP) { IN.useP = 0; if (G.near) interact(G.near); }
   }
   function interact(c) {
@@ -25943,7 +25990,8 @@ function glint(c,x,y,a,a0,sz){const k=P(a,a0,a0+.4);if(k<=0||k>=1)return;const s
 
 function ui(c,M,key){
   const y0=M.y,x=M.x+LX;c.save();c.textAlign='center';c.textBaseline='middle';
-  if(M.near&&M.a<.14){const down=M.a>-.05,ap=back(cl((M.a+.8)/.25)),bob=down?0:Math.sin(M.t*4.2)*2;c.translate(x-8,y0-178+bob);c.scale(ap,ap);
+  const idle=M.a<-1||M.a>4.8,press=M.a>=-1&&M.a<.14;
+  if(M.near&&(idle||press)){const down=press&&M.a>-.05,ap=idle?back(cl(M.nearT/.22)):1,bob=down?0:Math.sin(M.t*4.2)*2;c.translate(x-8,y0-178+bob);c.scale(ap,ap);
     c.fillStyle='rgba(22,15,10,.92)';c.strokeStyle=down?'#ffe9a8':'#8a6d2f';c.lineWidth=2;c.beginPath();c.roundRect(-60,-17,120,34,10);c.fill();c.stroke();
     const d=down?2:0;c.fillStyle='#7a5c25';c.beginPath();c.roundRect(-50,-10,22,21,5);c.fill();c.fillStyle=down?'#fff3c4':'#ffe9a8';c.beginPath();c.roundRect(-50,-12+d,22,21,5);c.fill();
     c.fillStyle='#24160a';c.font='800 14px system-ui, sans-serif';c.fillText(key,-39,-1+d);c.fillStyle='#ffe9a8';c.font='700 15px system-ui, sans-serif';c.fillText('Save here',14,0)}
@@ -25965,17 +26013,20 @@ return { L: SPOT.L, ui: ui };
   const cpSnap = at => { const o = JSON.parse(packRun()); delete o.cp; o.at = at; return o; };
   const cpLit = () => { const r = G.run, c = r && r.cp; return !!(c && c.at === 'lantern' && c.floor === r.floor && c.room === G.ri); };
   function lantEnter(R) {
-    G.lant = null; if (R.kind !== 'shop' || !R.tallow) return;
+    G.lant = null; if (G.p) G.p.lookDir = 0; if (R.kind !== 'shop' || !R.tallow) return;
     const lit = cpLit(); G.lant = { x: R.tallow.x - 205, y: R.fr * T, a: lit ? 10 : -9, t: 0, again: false, busy: false, lit: lit, hand: null, drop: null, I: null, nearT: 0, noGun: false };
   }
   function useLantern() {
     const L = G.lant, p = G.p; if (!L || L.busy || p.dead || !p.onGround || (L.a > -1 && L.a < 3.4)) return;
     L.again = L.lit; L.lit = true; L.drop = null; L.hand = null; L.boomed = false; L.flared = false;
     if (L.again) L.a = 1.62; /* already burning: one flare and it is saved */
-    else { L.a = -.3; L.busy = true; L.from = p.x; p.vx = 0; L.I = { q: p.q.slice(), ang: p.face > 0 ? p.ang : 0, bl: p.bl, hd: p.hd, cp: p.cp, fa: p.fa }; }
+    else if (Math.abs(p.x - lantSpot(L)) > 14) { L.a = -9; L.busy = true; L.walk = { t: 0 }; }
+    else lantStrike(L);
     /* the save itself happens the moment you press, so nothing can lose it */
     const r = G.run; r.cp = cpSnap('lantern'); saveNow(); SFX('dg_click');
   }
+  const lantSpot = L => L.x + LANT.L.stop - 4;
+  function lantStrike(L) { const p = G.p; L.walk = null; p.lookDir = 0; L.a = -.3; L.busy = true; L.from = p.x; p.vx = 0; L.I = { q: p.q.slice(), ang: p.face > 0 ? p.ang : 0, bl: p.bl, hd: p.hd, cp: p.cp, fa: p.fa }; }
   function lantUpd(dt) {
     const L = G.lant; if (!L) return; const p = G.p, was = L.a; L.t += dt; L.nearT = G.near && G.near.k === 'lantern' ? L.nearT + dt : 0;
     /* lighting it for the first time plays slower than the mockup did, so there is time to watch it */
@@ -25989,9 +26040,15 @@ return { L: SPOT.L, ui: ui };
   function lantPlayer(dt) {
     const L = G.lant; if (!L || !L.busy) { updPlayer(dt); return; }
     const keys = ['l', 'r', 'u', 'd', 'jump', 'jumpP', 'dashP', 'fire', 'reloadP', 'swapP', 'useP', 'actP', 'specP'], keep = keys.map(k => IN[k]);
-    keys.forEach(k => { IN[k] = 0; }); updPlayer(dt); keys.forEach((k, i) => { IN[k] = keep[i]; });
+    keys.forEach(k => { IN[k] = 0; });
+    const p = G.p, x = lantSpot(L), dir = x > p.x ? 1 : -1;
+    if (L.walk) { IN[dir > 0 ? 'r' : 'l'] = 1; p.lookDir = dir; }
+    updPlayer(dt); keys.forEach((k, i) => { IN[k] = keep[i]; });
     ['jumpP', 'dashP', 'reloadP', 'swapP', 'useP', 'actP', 'specP'].forEach(k => { IN[k] = 0; });
-    p_stand(L);
+    if (!L.walk) { p_stand(L); return; }
+    L.walk.t += dt;
+    /* there, or past it, or something held him up: stand him on the spot and strike the match */
+    if ((x - p.x) * dir <= 3 || L.walk.t > 1.5) { p.x = x; p.face = 1; p.ang = 0; lantStrike(L); }
   }
   function p_stand(L) { const p = G.p, x = L.x + LANT.L.stop - 4, k = clamp((L.a + .3) / .3, 0, 1); p.x = lerp(L.from, x, k); p.vx = 0; p.face = 1; }
   /* draws the hero, posed by the mockup's own key frames while the save is being made */
@@ -26006,7 +26063,7 @@ return { L: SPOT.L, ui: ui };
   function drawLantOver(c) { const L = G.lant; if (!L || L.a < 0) return; c.save(); c.translate(L.x, L.y); LANT.L.over(c, L.t, L.again && L.a < 2.2 ? Math.max(L.a, 2.9) : L.a, { x: L.x, y: L.y, hand: L.hand, drop: L.drop, set drop(v) { L.drop = v; } }); if (L.again && L.a < 2.6) LANT.L.over(c, L.t, L.a, { x: L.x, y: L.y, hand: null, drop: null }); c.restore(); }
   function drawLantLight(c) {
     const L = G.lant; if (!L) return; LANT.L.light(c, L.t, L.a, { x: L.x, y: L.y, hand: L.again ? null : L.hand, again: L.again }, G.cam.x);
-    LANT.ui(c, { x: L.x, y: L.y, a: L.a, t: L.t, near: !!(G.near && G.near.k === 'lantern'), nearT: L.nearT, lit: L.lit }, useLabel());
+    LANT.ui(c, { x: L.x, y: L.y, a: L.walk ? -.02 : L.a, t: L.t, near: !!(G.near && G.near.k === 'lantern'), nearT: L.nearT, lit: L.lit }, useLabel());
   }
   function cpRestore() {
     const cp = G.run.cp, time = G.run.time, r = loadRun(JSON.parse(JSON.stringify(cp))); r.cp = cp; r.time = time; r.hp = r.maxhp; G.ck = null;
@@ -43011,8 +43068,11 @@ return filmApi(SCN,.7);
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-31-f';
+  const BUILD = '2026-12-31-g';
   const CHANGELOG = [
+    { id: '2026-12-31-g', ts: '2026-12-31T19:15:00-05:00', title: 'Bigger videos and an easier save lantern', items: [
+      'Videos you send can now be up to 100 MB. Big ones show how far along they are, and Try again carries on where it stopped.',
+      'Gravelight: the lantern outside the shop now offers to save from much farther away, and your hero walks over to light it.' ] },
     { id: '2026-12-31-f', ts: '2026-12-31T18:49:00-05:00', title: 'Gravelight: bosses stay whole', items: [
       'The Drowned Bellman no longer gets cut off in his attacks, including the tip of his harpoon and his big hand.',
       'The Cinder Queen\'s shadow no longer gets sliced in half when she floats high.' ] },
