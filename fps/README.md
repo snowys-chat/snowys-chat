@@ -49,3 +49,6 @@ Four distinct recoil patterns, recovering accuracy bloom, radial shot spread, AD
 
 ## Build 010 — Materials and presentation
 Original beveled weapon and soldier geometry, shared surface roughness textures, revised lighting, additional industrial facade details, and updated menu/HUD styling. Movement and gunplay calculations remain unchanged. Existing automated movement, sight and gunplay tests pass. No imported third-party art or browser rendering verification; external professional assets are deferred. Upload only changed files (index.html, css/main.css, src/main.js, src/weapons.js, src/arena.js, src/visuals.js), or replace the full fps folder. Other src files only have cache-version changes where applicable; full folder replacement is safest.
+
+## Build 011 — Character articulation
+Original procedural character rig with hip, knee and ankle pivots, distance-driven gait, smooth idle blending, upper-body movement and firing recoil. No imported assets; visual browser verification remains pending.

@@ -1,3 +1,4 @@
+Gait symmetry, stopping blend, recoil decay and frame-rate consistency passed
 Four weapon recoil profiles, aim and movement accuracy, bloom recovery, circular spread, reload animation phases and ammunition conservation passed
 Sprint release: 125 ms, 0.454 m drift
 Counter-strafe reversal: 42 ms

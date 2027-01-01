@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {gaitState,advanceGait} from '../src/animation.mjs';
+const s=gaitState();let p;for(let i=0;i<120;i++)p=advanceGait(s,1/120,2.9);assert(s.weight>.99);assert(Math.abs(p.left.hip+p.right.hip)<1e-8);assert(p.left.knee>=0&&p.right.knee>=0);advanceGait(s,.01,0,true);assert.equal(s.recoil,1);for(let i=0;i<120;i++)p=advanceGait(s,1/120,0);assert(s.weight<.001&&s.recoil<.001);let a=gaitState(),b=gaitState();for(let i=0;i<60;i++)advanceGait(a,1/60,3);for(let i=0;i<120;i++)advanceGait(b,1/120,3);assert(Math.abs(a.phase-b.phase)<1e-8);assert(Math.abs(a.weight-b.weight)<1e-8);console.log('Gait symmetry, stopping blend, recoil decay and frame-rate consistency passed');
