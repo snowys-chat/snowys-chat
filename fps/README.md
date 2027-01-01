@@ -60,3 +60,6 @@ Adds deterministic exterior architecture, facade vents and parapets, sector sign
 - Three selectable arenas: original Foundry Yard, Dust Outpost and Metro Lockdown. Changing maps reloads the FPS and starts a new session. All existing modes work through the same game loop.
 - Added deterministic map-specific cover and spawn locations. New layouts use the same obstacle and navigation interfaces.
 - Run `node tests/maps.test.mjs` to verify clear spawn locations and navigation connectivity for both new maps. Live browser validation remains required.
+
+## Build 014 — Tactical AI
+Difficulty-specific reaction delay, range, burst fire, accuracy and movement. Bots patrol, pursue their last known player position for three seconds, strafe at medium distance and retreat at close range. Fresh line-of-sight checks before firing prevent damage through cover. No player movement or weapon changes. Offline bots only; live browser behavior requires playtesting.

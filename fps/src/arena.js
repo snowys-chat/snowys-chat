@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {yardDetails} from './environment.mjs?v=013';
-import {mapInfo} from './maps.mjs?v=013';
+import {yardDetails} from './environment.mjs?v=014';
+import {mapInfo} from './maps.mjs?v=014';
 export function arena(scene,id='foundry'){
  if(id!=='foundry')return alternateArena(scene,mapInfo(id));
  const obstacles=[], meshes=[],hitMeshes=[],decor=new T.Group();scene.add(decor);const mat=(c,r=.85,m=.05)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});

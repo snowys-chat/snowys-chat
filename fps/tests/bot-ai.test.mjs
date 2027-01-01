@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import {botProfile,botBrain,perceive,tactic,fireDecision} from '../src/bot-ai.mjs';
+const e=botProfile(.55),n=botProfile(1),h=botProfile(1.55);assert(e.reaction>n.reaction&&n.reaction>h.reaction);assert(e.accuracy<n.accuracy&&n.accuracy<h.accuracy);
+for(const p of [e,n,h]){const s=botBrain();perceive(s,p.reaction/2,true,2,3);assert.equal(fireDecision(s,.01,true,8,p,0),null);perceive(s,p.reaction,true,2,3);assert(fireDecision(s,.01,true,8,p,0).hit);assert.equal(fireDecision(s,.01,true,8,p,0),null);for(let i=1;i<p.burst;i++)assert(fireDecision(s,p.interval+.001,true,8,p,0));perceive(s,.1,false,9,9);assert.deepEqual(s.last,[2,3]);assert.equal(fireDecision(s,10,false,8,p,0),null);perceive(s,3,false,9,9);assert.equal(s.last,null);assert.equal(tactic(s,.1,true,3,0,100,p,.7).kind,'retreat');assert.equal(tactic(s,.1,true,20,0,100,p,.7).kind,'approach');assert.equal(tactic(s,.1,true,8,0,100,p,.7).kind,'strafe');}
+console.log('Bot difficulty, reaction delay, burst timing, sight loss, memory expiry and distance tactics passed');
