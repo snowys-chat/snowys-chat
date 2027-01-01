@@ -15,3 +15,10 @@ WASD move, Shift sprint, Space jump, C crouch/slide, mouse aim, left click fire,
 
 ## Validation
 JavaScript syntax, local imports, HTML ID references, A* routing and ZIP integrity checked. Browser gameplay and performance have not been verified in this environment. Procedural models/audio and offline bots are still prototype assets; no online multiplayer.
+
+## Build 005 — Momentum update
+- Hold Space to automatically hop on landing. Turn smoothly while pressing A/D in the air to gain speed; horizontal speed is capped at 17 m/s.
+- Sprint, then tap C or Ctrl at speed to slide. Sliding continues after release; jumping cancels the slide while retaining momentum.
+- Movement is simulated in substeps no larger than 1/120 second. HUD displays speed and movement state.
+- Added procedural bump detail and industrial fixtures. No new external assets required beyond existing Three.js CDN.
+- Run `node tests/movement.test.mjs` to test movement math. Browser gameplay remains unverified.
