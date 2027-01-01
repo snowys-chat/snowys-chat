@@ -1,11 +1,11 @@
-# BREACH — Build 002
-Standalone desktop browser FPS. Replace only your existing fps folder with this folder. No changes to the main website or backend.
+# BREACH — Build 003
+Standalone desktop FPS training prototype. Replace the complete `fps` folder on your static website. No changes to the parent website or its backend are required. Serve over HTTP/HTTPS; Three.js 0.170.0 is loaded from jsDelivr. Hard refresh after deployment.
 
-## Launch
-GitHub Pages: open /fps/ under the published site. Local: run python -m http.server 8000 from the parent directory and visit http://localhost:8000/fps/. Requires internet for pinned Three.js 0.170.0 from jsDelivr, WebGL2 and pointer lock. Use Ctrl+Shift+R after updating.
+## Controls
+WASD movement, Shift sprint, Space jump, C crouch/slide, mouse aim, LMB fire, RMB ADS, R reload, 1–4/Q/mouse wheel switch weapons, F inspect, hold Tab for scoreboard, Escape pause.
 
-## Changes
-Four weapons (1 rifle, 2 pistol, 3 SMG, 4 DMR), individual fire rates, damage, optics zoom and capacity; additional procedural weapon details; sensitivity and FOV sliders with local settings; previous raw input mouse fix preserved; slide boost; hit feedback, headshot notifications, accuracy, FPS and kill streak display; health regeneration after five seconds without damage; bot separation and spawn selection; procedural surface textures and arena detailing; transient impacts; reduced HUD refresh rate; round termination guard. Hold RMB to aim, LMB to shoot, R reload, WASD move, Shift sprint, C crouch/slide, Space jump, Escape pause. All weapons are available in training.
+## Build 003
+Standard pointer lock default, optional raw input, per-frame mouse accumulation with large-event rejection, independent first-person weapon rendering, explicit loadout selection, three bot difficulties, stationary target range, inspection and procedural reload animation, optional camera bob. Four weapon slots remain available. No online multiplayer.
 
-## Verification and limitations
-JS syntax, DOM IDs and local imports checked. Three.js could not be downloaded in the build environment, so actual browser gameplay, GPU performance, and pointer lock behavior are not verified. Models, textures, and audio are still procedural; bot navigation is heuristic. No online multiplayer, external account integration, matchmaking, or real asset animations. No claim of zero bugs. Retain build 001.1 as a fallback.
+## Testing
+Static syntax and HTML references checked. Browser playtesting is still required: CDN dependency was unavailable in the build environment. Mouse behavior is device-dependent. Report whether standard or raw input is selected, browser, and which weapon slot is missing if either issue persists.
