@@ -36,3 +36,10 @@ Independent implementation inspired by the movement principles in Valve's public
 - Air acceleration uses capped directional projection and a smaller acceleration budget; optimal strafing angle varies with speed. No input means no horizontal acceleration, even while turning.
 - Slides retain momentum, with bounded directional steering and no acceleration from steering itself. Slide jumps preserve speed, and rearming is restricted.
 - Automated test: `node tests/movement.test.mjs`. Sprint release measured 125 ms / 0.454 m versus Build 006's 225 ms / 0.719 m, using identical flat-ground conditions. Counter-strafe crosses zero after 42 ms. Identical fixed-step results when grouped into 30, 60, 144 and 240 FPS frames with the same physics-tick inputs. These are numerical results, not live browser measurements or direct comparisons against CS2.
+
+## Build 008 — Sightline / visual update
+- All four procedural weapon models rebuilt with open rear sights, centered front posts or a DMR optic dot, and more detailed tactical gloves, magazines, rails and receivers. Independent viewmodel rendering retained.
+- Shared ADS pose aligns sight axis with camera center; smooth blend controls viewmodel, crosshair, and sensitivity. Reload/inspection temporarily lower sights. ADS recoil continues to move the gameplay camera while avoiding additional viewmodel tilt.
+- C/Ctrl slides from normal running speed (5.7 m/s minimum, walk maximum 6 m/s) or sprint/hop momentum; cooldown and boost limits retained. No shift key needed. Build 007 ground/air acceleration otherwise unchanged.
+- More detailed procedural soldiers, hip-pivot leg animation, updated industrial props, lighting and procedural materials. Decorative boxes batched by material using instancing. Existing cover collision geometry preserved.
+- Validation: `node tests/movement.test.mjs` and `node tests/sight.test.mjs`. Sight tests check pose math, not actual rendered visibility. Live browser testing blocked by unavailable DNS access to Three.js CDN in test environment; no claim of verified visual quality or zero bugs.

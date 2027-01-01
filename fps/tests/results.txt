@@ -8,3 +8,9 @@ Slide expiry, crouch and ADS passed
 Manual hop requires new press
 Wall collision and reset passed
 Identical fixed-step simulation at 30/60/144/240 FPS
+Shift-free running slide passed
+Slide immediately after landing without Shift passed
+Weapon 1: optical axis and recoil pose aligned
+Weapon 2: optical axis and recoil pose aligned
+Weapon 3: optical axis and recoil pose aligned
+Weapon 4: optical axis and recoil pose aligned

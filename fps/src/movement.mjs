@@ -15,7 +15,7 @@ export function stepMovement(s,input,grounded,dt){
  s.cooldown=Math.max(0,s.cooldown-dt);
  const v=speed(s);
  if(grounded&&!s.slide&&s.cooldown===0&&v<=t.sprint+.15)s.slideReady=true;
- if(grounded&&press&&v>=6.5&&!input.ads&&!s.slide&&s.cooldown===0&&s.slideReady){s.slide=t.slideDuration;s.slideReady=false;scale(s,Math.max(v,Math.min(11,v+2.5))/v);}
+ if(grounded&&press&&v>=5.7&&!input.ads&&!s.slide&&s.cooldown===0&&s.slideReady){s.slide=t.slideDuration;s.slideReady=false;scale(s,Math.max(v,Math.min(11,v+2.5))/v);}
  if(s.slide&&input.ads){s.slide=0;s.cooldown=t.slideCooldown;}
  const jumping=grounded&&(s.jumpBuffer>0||(input.autoHop!==false&&input.jump))&&(!input.crouch||s.slide>0);
  if(jumping){s.vy=t.jump;s.jumpBuffer=0;if(s.slide>0)s.cooldown=t.slideCooldown;s.slide=0;s.hops++;}
