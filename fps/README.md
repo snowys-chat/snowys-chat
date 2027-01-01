@@ -63,3 +63,15 @@ Adds deterministic exterior architecture, facade vents and parapets, sector sign
 
 ## Build 014 — Tactical AI
 Difficulty-specific reaction delay, range, burst fire, accuracy and movement. Bots patrol, pursue their last known player position for three seconds, strafe at medium distance and retreat at close range. Fresh line-of-sight checks before firing prevent damage through cover. No player movement or weapon changes. Offline bots only; live browser behavior requires playtesting.
+
+## Build 015 — Rendering and materials overhaul
+This is a larger, standalone visual update to Build 014. No website/backend edits and no changes to the movement, weapon balance, sight-axis, AI, map layout or navigation modules (except cache-version suffixes where applicable).
+
+- Six original, tileable PBR material sets (18 local 512×512 JPEG maps: color, normal and roughness). Original material generator included in `tools/generate_materials.py`; generated images are ready to use and require no Python on the website.
+- World-space-scaled texture UVs on solid arena boxes; separate concrete, asphalt, plaster, steel, wood and fabric surface response. New image-based lighting from an original generated HDR sky, map-specific color palettes, direct-light fallback, contact shadows and ACES tone mapping.
+- Ultra, High, Competitive and Clarity render presets with hardware-capped shadow texture sizes and anisotropy. Clarity hides cosmetic detail only; all physical cover remains. Shadow updates run in the world pass, not the separate weapon pass.
+- Rounded glove palms, curved fingers, cuffs, receiver markings, support-hand reload movement, additional cosmetic soldier equipment, additive muzzle flares, pooled impact dust/sparks and bounded surface marks. The original weapon models and soldier rigs are still procedural; decorative soldier attachments have raycasting disabled.
+- Tests: `node --test tests/*.test.mjs` (9 suites). All 18 JPEGs decoded in local validation; syntax and local module/DOM references checked. Live WebGL/gameplay and performance are **not verified**: the Three.js CDN and external asset downloads are unavailable in this environment. No new network dependencies were added. This build does not include imported professional models or photogrammetry assets and is not COD-quality yet.
+
+### Install
+Replace the `fps` directory with the complete build, or overlay the Build 015 patch onto an existing Build 014 folder, retaining unchanged files. Include the entire `assets/materials` folder. Hard refresh after GitHub Pages publishes. Test High first on all three arenas, then Ultra and Competitive; check lighting, textures, all four weapon views, reloads, ADS and impact effects. Switch back to High/Competitive if Ultra is too expensive. Build 014 remains the rollback version.

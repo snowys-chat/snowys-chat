@@ -1,0 +1,17 @@
+import * as T from 'three';
+// Fixed-size visual pools; no effects participate in gameplay raycasts.
+export function createCombatEffects(scene){
+ const root=new T.Group();scene.add(root);const capacity=56,marksMax=48;
+ const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d');const g=ctx.createRadialGradient(32,32,0,32,32,31);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,64,64);const dustTexture=new T.CanvasTexture(c);
+ const markCanvas=document.createElement('canvas');markCanvas.width=markCanvas.height=64;const mc=markCanvas.getContext('2d');const mg=mc.createRadialGradient(32,32,1,32,32,28);mg.addColorStop(0,'rgba(15,13,10,.85)');mg.addColorStop(.23,'rgba(18,17,15,.7)');mg.addColorStop(.55,'rgba(40,38,32,.22)');mg.addColorStop(1,'rgba(40,38,32,0)');mc.fillStyle=mg;mc.fillRect(0,0,64,64);const markTexture=new T.CanvasTexture(markCanvas),markGeo=new T.PlaneGeometry(.13,.13),markMat=new T.MeshBasicMaterial({map:markTexture,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+ const pool=Array.from({length:capacity},()=>{const sprite=new T.Sprite(new T.SpriteMaterial({map:dustTexture,transparent:true,opacity:0,depthWrite:false}));sprite.visible=false;root.add(sprite);return {sprite,v:new T.Vector3(),life:0,max:1,size:1,spark:false};});
+ const marks=Array.from({length:marksMax},()=>{const mesh=new T.Mesh(markGeo,markMat);mesh.visible=false;root.add(mesh);return mesh;});let markIndex=0,limit=32,seed=15015,enabledMarks=true;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};const forward=new T.Vector3(0,0,1),normalMatrix=new T.Matrix3();
+ function clear(){for(const p of pool){p.life=0;p.sprite.visible=false;}for(const m of marks)m.visible=false;markIndex=0;}
+ return {configure(profile){limit=profile.particles;enabledMarks=profile.contact;for(let i=limit;i<capacity;i++){pool[i].life=0;pool[i].sprite.visible=false;}if(!enabledMarks)for(const m of marks)m.visible=false;},clear,
+ impact(result){if(!limit||!result.face)return;const normal=result.face.normal.clone().applyMatrix3(normalMatrix.getNormalMatrix(result.object.matrixWorld)).normalize();const point=result.point.clone().addScaledVector(normal,.013);
+  if(enabledMarks){const m=marks[markIndex++%marksMax];m.position.copy(point);m.quaternion.setFromUnitVectors(forward,normal);m.rotateZ(random()*Math.PI*2);m.visible=true;}
+  const count=limit>32?9:limit>8?5:2;for(let j=0;j<count;j++){let p=null;for(let i=0;i<limit;i++)if(pool[i].life<=0){p=pool[i];break;}if(!p)break;const spark=j<2;p.spark=spark;p.life=p.max=spark?.13+random()*.12:.3+random()*.28;p.size=spark?.035:.08+random()*.09;p.sprite.position.copy(point);p.v.set((random()-.5)*2,(random()-.35)*2,(random()-.5)*2).addScaledVector(normal,spark?2.3:.9);p.sprite.material.color.setHex(spark?0xffca75:0xb7afa0);p.sprite.material.opacity=spark?1:.6;p.sprite.scale.setScalar(p.size);p.sprite.visible=true;}
+ },tick(dt){for(const p of pool){if(p.life<=0)continue;p.life-=dt;if(p.life<=0){p.sprite.visible=false;continue;}p.sprite.position.addScaledVector(p.v,dt);p.v.y+=(p.spark?-5:.22)*dt;const progress=1-p.life/p.max;p.sprite.scale.setScalar(p.size*(p.spark?1:1+progress*2.1));p.sprite.material.opacity=(1-progress)*(p.spark?1:.6);}}
+ };
+}

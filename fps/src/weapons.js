@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {bevelBox,detailMaterial} from './visuals.js?v=014';
-import {sightHeights} from './sight.mjs?v=014';
+import {bevelBox,detailMaterial,loft} from './visuals.js?v=015';
+import {sightHeights} from './sight.mjs?v=015';
 export const specs=[{name:'AR-04 / AUTO',capacity:30,reserve:120,interval:.10,damage:34,reload:1.55,recoil:.018,spread:.012,auto:true,zoom:.68},{name:'P-9 / SEMI',capacity:12,reserve:60,interval:.22,damage:42,reload:1.1,recoil:.028,spread:.008,auto:false,zoom:.76},{name:'VX-7 / SMG',capacity:32,reserve:128,interval:.072,damage:24,reload:1.35,recoil:.012,spread:.018,auto:true,zoom:.77},{name:'MR-12 / DMR',capacity:10,reserve:50,interval:.34,damage:58,reload:1.8,recoil:.04,spread:.004,auto:false,zoom:.49,sound:'heavy'}];
 export function weaponModel(index=0){
  const pistol=index===1,smg=index===2,dmr=index===3,g=new T.Group();
@@ -19,6 +19,19 @@ export function weaponModel(index=0){
  for(let i=0;i<5;i++)box(0,-.12-i*.018,pistol?-.061:-.008,.055,.006,.006,rubber);
  mag.userData.homeY=mag.position.y;bolt.userData.homeZ=bolt.position.z;
  // Gloved hands, cuffs and fingers follow the viewmodel during ADS and animation.
- const hand=(x,y,z,rot)=>{const root=new T.Group();root.position.set(x,y,z);root.rotation.x=rot;g.add(root);box(0,0,0,.105,.083,.145,glove,root);for(let i=0;i<4;i++)box(-.037+i*.025,.027,-.056,.020,.05,.065,rubber,root);box(0,-.045,.125,.112,.10,.20,cloth,root);box(0,-.014,.04,.095,.012,.055,accent,root);};
- hand(.065,-.19,-.035,-.36);if(!pistol)hand(-.065,-.095,smg?-.39:dmr?-.69:-.53,.12);else hand(-.047,-.19,-.16,-.15);
- const flash=new T.Mesh(new T.IcosahedronGeometry(.072,0),new T.MeshBasicMaterial({color:0xffcd82}));flash.position.set(0,pistol?0:.005,muzzle);flash.scale.set(.65,.65,1.9);flash.visible=false;g.add(flash);return {g,flash,mag,bolt,sightY:h};}
+ // Rounded palm volumes, wrapped fingers, thumbs, stitched pads and fabric cuffs.
+ const hand=(x,y,z,rot)=>{const root=new T.Group();root.position.set(x,y,z);root.rotation.x=rot;g.add(root);
+ const palm=new T.Mesh(loft([[-.045,.040,.057],[-.032,.054,.071],[.020,.055,.067],[.043,.041,.048]],20),glove);root.add(palm);
+ const finger=(points,r)=>{const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));const o=new T.Mesh(new T.TubeGeometry(curve,9,r,8,false),rubber);root.add(o);const tip=new T.Mesh(new T.SphereGeometry(r,8,6),rubber);tip.position.copy(curve.getPoint(1));root.add(tip);};
+ for(let i=0;i<4;i++){const a=-.036+i*.024;finger([[a,.019,-.037],[a,.047,-.059],[a,.056,-.087],[a,.027,-.099]],.0115);}
+ finger([[.043,-.004,.018],[.066,.012,-.004],[.066,.028,-.035],[.052,.023,-.055]],.016);
+ const cuff=new T.Mesh(loft([[-.11,.055,.048],[.02,.056,.051],[.075,.046,.044]],18),cloth);cuff.rotation.x=Math.PI/2;cuff.position.set(0,-.024,.145);root.add(cuff);
+ const wrist=box(0,-.023,.081,.108,.085,.045,glove,root);wrist.rotation.x=.08;
+ for(let i=0;i<4;i++)box(-.034+i*.023,-.018,.034,.018,.013,.046,accent,root);
+ root.userData.home=root.position.clone();root.userData.homeRotation=root.rotation.x;return root;};
+ const firingHand=hand(.065,-.19,-.035,-.36),supportHand=!pistol?hand(-.065,-.095,smg?-.39:dmr?-.69:-.53,.12):hand(-.047,-.19,-.16,-.15);
+ // Small receiver identification in original fictional branding, not a copied firearm asset.
+ const label=document.createElement('canvas');label.width=256;label.height=64;const ctx=label.getContext('2d');ctx.clearRect(0,0,256,64);ctx.fillStyle='#c8c9ba';ctx.font='bold 30px monospace';ctx.fillText(['AR-04','P-9','VX-7','MR-12'][index],8,33);ctx.font='13px monospace';ctx.fillText('BREACH / FIELD SERIES',8,53);
+ const labelMap=new T.CanvasTexture(label);labelMap.colorSpace=T.SRGBColorSpace;const labelMat=new T.MeshBasicMaterial({map:labelMap,transparent:true,depthWrite:false,opacity:.72});
+ const mark=new T.Mesh(new T.PlaneGeometry(.126,.0315),labelMat);mark.rotation.y=Math.PI/2;mark.position.set(pistol?.044:.052,.008,-.25);g.add(mark);
+ const flash=new T.Group();flash.position.set(0,pistol?0:.005,muzzle);const flare=document.createElement('canvas');flare.width=flare.height=128;const fc=flare.getContext('2d');const gradient=fc.createRadialGradient(64,64,0,64,64,62);gradient.addColorStop(0,'rgba(255,255,255,1)');gradient.addColorStop(.16,'rgba(255,239,170,.95)');gradient.addColorStop(.4,'rgba(255,156,48,.65)');gradient.addColorStop(1,'rgba(255,80,10,0)');fc.fillStyle=gradient;fc.fillRect(0,0,128,128);const ft=new T.CanvasTexture(flare);ft.colorSpace=T.SRGBColorSpace;const fm=new T.MeshBasicMaterial({map:ft,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,toneMapped:false});for(const rot of [0,Math.PI/2]){const o=new T.Mesh(new T.PlaneGeometry(.19,.14),fm);o.rotation.y=rot;o.position.z=-.05;flash.add(o);}const core=new T.Mesh(new T.PlaneGeometry(.11,.11),fm);core.position.z=-.095;flash.add(core);flash.visible=false;g.add(flash);return {g,flash,mag,bolt,supportHand,sightY:h};}

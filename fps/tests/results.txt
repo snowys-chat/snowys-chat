@@ -1,22 +1,88 @@
-Gait symmetry, stopping blend, recoil decay and frame-rate consistency passed
-Bot difficulty, reaction delay, burst timing, sight loss, memory expiry and distance tactics passed
-Environment: 208 deterministic decorative elements, valid dimensions, exterior structures outside arena.
-Four weapon recoil profiles, aim and movement accuracy, bloom recovery, circular spread, reload animation phases and ammunition conservation passed
-Dust Outpost: all 8 enemy spawns clear and connected to player spawn
-Metro Lockdown: all 8 enemy spawns clear and connected to player spawn
-Sprint release: 125 ms, 0.454 m drift
-Counter-strafe reversal: 42 ms
-Jump and no-input momentum preserved
-Air acceleration by angle: 0°:0.0000 45°:0.0000 82°:0.0426 90°:0.0044 110°:-0.0901 180°:-0.2750
-Optimally steered hops: peak 17.00 m/s
-Slide boost, energy-neutral steering, slide jump and rearm lock passed
-Slide expiry, crouch and ADS passed
-Manual hop requires new press
-Wall collision and reset passed
-Identical fixed-step simulation at 30/60/144/240 FPS
-Shift-free running slide passed
-Slide immediately after landing without Shift passed
-Weapon 1: optical axis and recoil pose aligned
-Weapon 2: optical axis and recoil pose aligned
-Weapon 3: optical axis and recoil pose aligned
-Weapon 4: optical axis and recoil pose aligned
+TAP version 13
+# Gait symmetry, stopping blend, recoil decay and frame-rate consistency passed
+# Subtest: tests/animation.test.mjs
+ok 1 - tests/animation.test.mjs
+  ---
+  duration_ms: 41.985328
+  type: 'test'
+  ...
+# 18 JPEG assets present, HTML IDs unique, all direct DOM and local import references resolved
+# Subtest: tests/assets.test.mjs
+ok 2 - tests/assets.test.mjs
+  ---
+  duration_ms: 43.749124
+  type: 'test'
+  ...
+# Bot difficulty, reaction delay, burst timing, sight loss, memory expiry and distance tactics passed
+# Subtest: tests/bot-ai.test.mjs
+ok 3 - tests/bot-ai.test.mjs
+  ---
+  duration_ms: 39.254425
+  type: 'test'
+  ...
+# Environment: 208 deterministic decorative elements, valid dimensions, exterior structures outside arena.
+# Subtest: tests/environment.test.mjs
+ok 4 - tests/environment.test.mjs
+  ---
+  duration_ms: 42.636059
+  type: 'test'
+  ...
+# Four weapon recoil profiles, aim and movement accuracy, bloom recovery, circular spread, reload animation phases and ammunition conservation passed
+# Subtest: tests/gunplay.test.mjs
+ok 5 - tests/gunplay.test.mjs
+  ---
+  duration_ms: 32.59693
+  type: 'test'
+  ...
+# Dust Outpost: all 8 enemy spawns clear and connected to player spawn
+# Metro Lockdown: all 8 enemy spawns clear and connected to player spawn
+# Subtest: tests/maps.test.mjs
+ok 6 - tests/maps.test.mjs
+  ---
+  duration_ms: 87.274131
+  type: 'test'
+  ...
+# Sprint release: 125 ms, 0.454 m drift
+# Counter-strafe reversal: 42 ms
+# Jump and no-input momentum preserved
+# Air acceleration by angle: 0°:0.0000 45°:0.0000 82°:0.0426 90°:0.0044 110°:-0.0901 180°:-0.2750
+# Optimally steered hops: peak 17.00 m/s
+# Slide boost, energy-neutral steering, slide jump and rearm lock passed
+# Slide expiry, crouch and ADS passed
+# Manual hop requires new press
+# Wall collision and reset passed
+# Identical fixed-step simulation at 30/60/144/240 FPS
+# Shift-free running slide passed
+# Slide immediately after landing without Shift passed
+# Subtest: tests/movement.test.mjs
+ok 7 - tests/movement.test.mjs
+  ---
+  duration_ms: 63.585573
+  type: 'test'
+  ...
+# Four profiles, GPU texture/anisotropy limits, effect pool limits and competitive settings passed
+# Subtest: tests/render-profile.test.mjs
+ok 8 - tests/render-profile.test.mjs
+  ---
+  duration_ms: 37.933872
+  type: 'test'
+  ...
+# Weapon 1: optical axis and recoil pose aligned
+# Weapon 2: optical axis and recoil pose aligned
+# Weapon 3: optical axis and recoil pose aligned
+# Weapon 4: optical axis and recoil pose aligned
+# Subtest: tests/sight.test.mjs
+ok 9 - tests/sight.test.mjs
+  ---
+  duration_ms: 38.055377
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 168.588667
