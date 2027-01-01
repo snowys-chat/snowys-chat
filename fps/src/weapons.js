@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {bevelBox,detailMaterial} from './visuals.js?v=011';
-import {sightHeights} from './sight.mjs?v=011';
+import {bevelBox,detailMaterial} from './visuals.js?v=012';
+import {sightHeights} from './sight.mjs?v=012';
 export const specs=[{name:'AR-04 / AUTO',capacity:30,reserve:120,interval:.10,damage:34,reload:1.55,recoil:.018,spread:.012,auto:true,zoom:.68},{name:'P-9 / SEMI',capacity:12,reserve:60,interval:.22,damage:42,reload:1.1,recoil:.028,spread:.008,auto:false,zoom:.76},{name:'VX-7 / SMG',capacity:32,reserve:128,interval:.072,damage:24,reload:1.35,recoil:.012,spread:.018,auto:true,zoom:.77},{name:'MR-12 / DMR',capacity:10,reserve:50,interval:.34,damage:58,reload:1.8,recoil:.04,spread:.004,auto:false,zoom:.49,sound:'heavy'}];
 export function weaponModel(index=0){
  const pistol=index===1,smg=index===2,dmr=index===3,g=new T.Group();

@@ -1,13 +1,13 @@
-import {gaitState,advanceGait} from './animation.mjs?v=011';
-import {bevelBox,detailMaterial} from './visuals.js?v=011';
-import {gunState,advanceGun,shotImpulse,shotCone,sampleCone,reloadPose,transferAmmo} from './gunplay.mjs?v=011';
-import {sound,setVolume} from './audio.js?v=011';
-import {adsPose} from './sight.mjs?v=011';
-import {movementState,stepMovement,integratePosition,clearMovementInput} from './movement.mjs?v=011';
+import {gaitState,advanceGait} from './animation.mjs?v=012';
+import {bevelBox,detailMaterial} from './visuals.js?v=012';
+import {gunState,advanceGun,shotImpulse,shotCone,sampleCone,reloadPose,transferAmmo} from './gunplay.mjs?v=012';
+import {sound,setVolume} from './audio.js?v=012';
+import {adsPose} from './sight.mjs?v=012';
+import {movementState,stepMovement,integratePosition,clearMovementInput} from './movement.mjs?v=012';
 import * as T from 'three';
-import {arena,blocked} from './arena.js?v=011';
-import {makeNavigation} from './navigation.js?v=011';
-import {specs,weaponModel} from './weapons.js?v=011';
+import {arena,blocked} from './arena.js?v=012';
+import {makeNavigation} from './navigation.js?v=012';
+import {specs,weaponModel} from './weapons.js?v=012';
 const $=id=>document.getElementById(id);const scene=new T.Scene(),camera=new T.PerspectiveCamera(78,innerWidth/innerHeight,.04,150);const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;$('game').append(renderer.domElement);camera.rotation.order="YXZ";scene.add(camera);const map=arena(scene);const nav=makeNavigation(map.obstacles);const models=specs.map((s,i)=>weaponModel(i));models.forEach(m=>{camera.add(m.g);m.g.traverse(o=>o.layers.set(1));});const weaponLight=new T.HemisphereLight(0xe7efff,0x59616b,2.1);weaponLight.layers.set(1);scene.add(weaponLight);const weaponKey=new T.DirectionalLight(0xffe5cb,2.5);weaponKey.position.set(2,4,1);weaponKey.layers.set(1);camera.add(weaponKey);function render(){camera.layers.set(0);renderer.autoClear=true;renderer.render(scene,camera);renderer.autoClear=false;renderer.clearDepth();camera.layers.set(1);const oldFov=camera.fov;camera.fov=72;camera.updateProjectionMatrix();const bg=scene.background;scene.background=null;renderer.render(scene,camera);scene.background=bg;camera.fov=oldFov;camera.updateProjectionMatrix();camera.layers.set(0);renderer.autoClear=true;}const keys=new Set();let movement=movementState(),slidePressed=false,jumpPressed=false,physicsDebt=0;let active=false,started=false,finished=false,yaw=0,pitch=0,health=100,kills=0,time=300,slot=0,ammo=[],reserve=[],cool=0,reload=0,fire=false,ads=false,vy=0,slide=0,recoil=0,hit=0,damage=0,feedTime=0;const pos=new T.Vector3(0,0,36),vel=new T.Vector3(),ray=new T.Raycaster(),clock=new T.Clock(),bots=[],tracers=[];let mode="combat", difficulty=1, deaths=0, best=0, roundLength=300, eye=1.68, elapsed=0, flashTime=0, streak=0, shots=0, hits=0, fps=0, fpsTime=0, frames=0, uiTime=0, healDelay=0, mouseScale=1, baseFov=78, swap=0, foot=0;  const impacts=[]; let gun=gunState(),reloadStage=0,emptyLatch=false; const clamp=T.MathUtils.clamp; 
 const botMat=new T.MeshStandardMaterial({color:0x676956,roughness:.9}),armor=new T.MeshStandardMaterial({color:0x343b35}),headMat=new T.MeshStandardMaterial({color:0x9b927c});
 // Shared low-poly geometry keeps the additional soldier detail inexpensive.

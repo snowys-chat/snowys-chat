@@ -52,3 +52,6 @@ Original beveled weapon and soldier geometry, shared surface roughness textures,
 
 ## Build 011 — Character articulation
 Original procedural character rig with hip, knee and ankle pivots, distance-driven gait, smooth idle blending, upper-body movement and firing recoil. No imported assets; visual browser verification remains pending.
+
+## Build 012 — Foundry yard
+Adds deterministic exterior architecture, facade vents and parapets, sector signage, wood grain and revised lighting. All additions are decorative; collision and navigation geometry is unchanged. Existing clarity mode hides decoration. Models remain procedural. Live WebGL visuals and performance have not been verified.
