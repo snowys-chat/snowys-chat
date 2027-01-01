@@ -29,3 +29,10 @@ JavaScript syntax, local imports, HTML ID references, A* routing and ZIP integri
 - Tap C/Ctrl at running speed to slide; jump out to retain speed. Slide boost cannot be repeatedly stacked at high speed. Speed cap 19 m/s.
 - Optional speed-based FOV (off by default), lower slide camera, less bob, hop count. Existing weapon and mouse handling retained.
 - Unit tests cover movement math, manual hopping, slide jumps, counter-strafing and wall/boundary response. Browser playtesting still required; not an exact CS2 recreation.
+
+## Build 007 — Precision movement
+Independent implementation inspired by the movement principles in Valve's public Source SDK 2013 (https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/gamemovement.cpp) and id Software's Quake III Arena (https://github.com/id-Software/Quake-III-Arena/blob/master/code/game/bg_pmove.c). These are not CS2 source code; values are tuned for BREACH, including sprinting and sliding.
+- Ground friction increased, low-speed braking strengthened, normal grounded speed constrained to the selected stance. Camera bob defaults off.
+- Air acceleration uses capped directional projection and a smaller acceleration budget; optimal strafing angle varies with speed. No input means no horizontal acceleration, even while turning.
+- Slides retain momentum, with bounded directional steering and no acceleration from steering itself. Slide jumps preserve speed, and rearming is restricted.
+- Automated test: `node tests/movement.test.mjs`. Sprint release measured 125 ms / 0.454 m versus Build 006's 225 ms / 0.719 m, using identical flat-ground conditions. Counter-strafe crosses zero after 42 ms. Identical fixed-step results when grouped into 30, 60, 144 and 240 FPS frames with the same physics-tick inputs. These are numerical results, not live browser measurements or direct comparisons against CS2.

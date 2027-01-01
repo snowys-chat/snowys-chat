@@ -1,0 +1,10 @@
+Sprint release: 125 ms, 0.454 m drift
+Counter-strafe reversal: 42 ms
+Jump and no-input momentum preserved
+Air acceleration by angle: 0°:0.0000 45°:0.0000 82°:0.0426 90°:0.0044 110°:-0.0901 180°:-0.2750
+Optimally steered hops: peak 17.00 m/s
+Slide boost, energy-neutral steering, slide jump and rearm lock passed
+Slide expiry, crouch and ADS passed
+Manual hop requires new press
+Wall collision and reset passed
+Identical fixed-step simulation at 30/60/144/240 FPS
