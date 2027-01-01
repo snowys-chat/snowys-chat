@@ -107,6 +107,7 @@
 <!-- SPIKEFIX_PATCHED -->
 <!-- BAGEMBER_PATCHED -->
 <!-- FIGHTSAVE_PATCHED -->
+<!-- DROPFIX_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -115,7 +116,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-31-k">
+  <meta name="build" content="2026-12-31-l">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -22662,6 +22663,8 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
     if (R.portal) cand.push({ k: 'portal', o: R.portal, x: R.portal.x, y: R.portal.y - 40 });
     if (G.lant && p.onGround) cand.push({ k: 'lantern', o: G.lant, x: G.lant.x - 34, y: G.lant.y - 30 });
     cand.forEach(c => { const dd = dist(p.x, p.y - 30, c.x, c.y); if (dd < best) { best = dd; G.near = c; } });
+    /* Tallow (and anything he sells) gives way to something lying on the floor in reach, so a dropped thing can always be picked back up */
+    if (G.near && (G.near.k === 'tallow' || G.near.k === 'shop')) { let bp = 70; cand.forEach(c => { if (c.k !== 'pk') return; const dd = dist(p.x, p.y - 30, c.x, c.y); if (dd < bp) { bp = dd; G.near = c; } }); }
     /* the lantern answers from much farther off, right up to where Tallow's own reach begins; anything else in reach comes first */
     if (!G.near && G.lant && p.onGround && p.x > G.lant.x - 220 && p.x < G.lant.x + 90) G.near = { k: 'lantern', o: G.lant };
     /* a gun on the floor waits to see whether this is a tap (swap) or a hold (backpack) */
@@ -43760,8 +43763,10 @@ return filmApi(SCN,.7);
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-31-k';
+  const BUILD = '2026-12-31-l';
   const CHANGELOG = [
+    { id: '2026-12-31-l', ts: '2026-12-31T23:45:00-05:00', title: 'Gravelight fix', items: [
+      'Gravelight: things you drop by Tallow can be picked up again.' ] },
     { id: '2026-12-31-k', ts: '2026-12-31T23:35:00-05:00', title: 'Gravelight fixes', items: [
       'Gravelight: going into a secret room no longer restarts the fight you left. You come back to the same wave.',
       'Gravelight: nails stick in monsters again when your shots go through them.' ] },
