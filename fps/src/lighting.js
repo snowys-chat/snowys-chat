@@ -1,6 +1,7 @@
+import {loadSky} from './skies.js?v=016';
 import * as T from 'three';
-import {renderProfile} from './render-profile.mjs?v=015';
-import {setMaterialQuality} from './materials.js?v=015';
+import {renderProfile} from './render-profile.mjs?v=016';
+import {setMaterialQuality} from './materials.js?v=016';
 const palettes={foundry:{top:[.19,.34,.54],horizon:[.65,.73,.79],ground:[.26,.25,.22],sun:[1,.83,.64]},outpost:{top:[.23,.40,.62],horizon:[.82,.76,.62],ground:[.47,.35,.22],sun:[1,.87,.65]},metro:{top:[.18,.27,.39],horizon:[.59,.66,.71],ground:[.20,.22,.24],sun:[.91,.96,1]}};
 function skyData(id,light){
  const p=palettes[id]||palettes.foundry,w=512,h=256,data=new Uint16Array(w*h*4),dir=light.position.clone().normalize();
@@ -17,18 +18,19 @@ function skyData(id,light){
 }
 export function createLighting(renderer,scene,map,id){
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
- const sun=map.sun;sun.intensity=id==='metro'?2.3:3.1;sun.color.setHex(id==='metro'?0xe1ebff:0xffe4c3);sun.shadow.bias=-.00012;sun.shadow.normalBias=.045;
+ const sun=map.sun;sun.position.set(-37,id==='foundry'?24:49,22);sun.intensity=id==='metro'?2.65:3.5;sun.color.setHex(id==='metro'?0xe1ebff:id==='foundry'?0xffc28c:0xffe4c3);sun.shadow.bias=-.00012;sun.shadow.normalBias=.045;
  // The former ambient light washed out materials. Environment reflections now provide much of the fill.
  for(const o of scene.children)if(o.isHemisphereLight)o.intensity=.65;
  let sky=null,environment=null;
  try{sky=skyData(id,sun);const pmrem=new T.PMREMGenerator(renderer);try{environment=pmrem.fromEquirectangular(sky);scene.environment=environment.texture;scene.background=sky;scene.backgroundBlurriness=0;scene.backgroundIntensity=.9;const horizon=(palettes[id]||palettes.foundry).horizon;scene.fog.color.setRGB(...horizon);}finally{pmrem.dispose();}}
  catch(e){console.warn('Image-based lighting unavailable; using direct light',e);if(sky)sky.dispose();sky=null;for(const o of scene.children)if(o.isHemisphereLight)o.intensity=1.25;}
+ loadSky(renderer,scene,id,()=>{sky?.dispose();environment?.dispose();}).catch(e=>console.warn('Sky fallback',e));
  const contact=makeContactShadows(scene,map.obstacles);
  let current=null;
  return {apply(name){const p=renderProfile(name,devicePixelRatio,renderer.capabilities.maxTextureSize,renderer.capabilities.getMaxAnisotropy());
   renderer.setPixelRatio(p.pixelRatio);renderer.shadowMap.enabled=!!p.shadow;renderer.shadowMap.autoUpdate=!!p.shadow;sun.castShadow=!!p.shadow;
   if(p.shadow&&sun.shadow.mapSize.x!==p.shadow){if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}sun.shadow.mapSize.set(p.shadow,p.shadow);}
-  renderer.shadowMap.needsUpdate=true;scene.environmentIntensity=p.environment;map.decor.visible=p.decor;contact.visible=p.contact;setMaterialQuality(p);
+  renderer.shadowMap.needsUpdate=true;scene.environmentIntensity=p.environment*(id==='foundry'?.55:.85);map.decor.visible=p.decor;contact.visible=p.contact;setMaterialQuality(p);
   // Preserve distance and gameplay visibility across settings. Cosmetic-only differences.
   scene.fog.near=52;scene.fog.far=115;if(current?.shadow!==p.shadow)scene.traverse(o=>{if(o.isMesh){for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)m.needsUpdate=true;}});current=p;return p;
  }};

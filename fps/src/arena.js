@@ -1,14 +1,14 @@
 import * as T from 'three';
-import {applyMaterial} from './materials.js?v=015';
+import {applyMaterial} from './materials.js?v=016';
 // Map texture repeats in world units, preserving the original collision meshes.
 function tileBox(g,w,h,d){const uv=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<uv.count;i++){const x=Math.abs(n.getX(i)),y=Math.abs(n.getY(i));uv.setXY(i,uv.getX(i)*(x>.5?d:w)/3,uv.getY(i)*(y>.5?d:h)/3);}uv.needsUpdate=true;return g;}
-import {yardDetails} from './environment.mjs?v=015';
-import {mapInfo} from './maps.mjs?v=015';
+import {yardDetails} from './environment.mjs?v=016';
+import {mapInfo} from './maps.mjs?v=016';
 export function arena(scene,id='foundry'){
  if(id!=='foundry')return alternateArena(scene,mapInfo(id));
  const obstacles=[], meshes=[],hitMeshes=[],decor=new T.Group();scene.add(decor);const mat=(c,r=.85,m=.05)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
  const concrete=applyMaterial(mat(0xa0a39e),'concrete',{normal:.8}),steel=applyMaterial(mat(0x64747a,.85,.5),'metal',{normal:.35,roughness:.85}),crate=applyMaterial(mat(0xa38b65),'wood',{normal:.65}),dark=mat(0x303b40),yellow=mat(0xb98b35);
- const floorMat=applyMaterial(mat(0x8c9089),'concrete',{repeat:[30,30],normal:.85});function box(x,y,z,w,h,d,material,solid=true){const o=new T.Mesh((solid?tileBox(new T.BoxGeometry(w,h,d),w,h,d):new T.BoxGeometry(w,h,d)),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;if(solid){scene.add(o);hitMeshes.push(o);}else{decor.add(o);o.castShadow=false;}meshes.push(o);if(solid)obstacles.push({x,z,w,d,h,b:y-h/2});return o;}
+ const floorMat=applyMaterial(mat(0xe2dfda),'slab',{repeat:[14,14],normal:.65});function box(x,y,z,w,h,d,material,solid=true){const o=new T.Mesh((solid?tileBox(new T.BoxGeometry(w,h,d),w,h,d):new T.BoxGeometry(w,h,d)),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;if(solid){scene.add(o);hitMeshes.push(o);}else{decor.add(o);o.castShadow=false;}meshes.push(o);if(solid)obstacles.push({x,z,w,d,h,b:y-h/2});return o;}
  const floor=new T.Mesh(new T.PlaneGeometry(100,100),floorMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);meshes.push(floor);hitMeshes.push(floor);
  // Concrete floor joints and painted lane markings.
  for(let i=-40;i<=40;i+=5){box(i,.008,0,.025,.012,84,dark,false);box(0,.009,i,84,.012,.025,dark,false);}
@@ -57,8 +57,8 @@ export function blocked(x,z,r,obstacles,y=0){return obstacles.some(o=>y<o.b+o.h&
 function alternateArena(scene,info){
  const obstacles=[],meshes=[],hitMeshes=[],decor=new T.Group();scene.add(decor);
  const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.88});
- const wall=mat(info.wall),metal=mat(info.metal),ground=mat(info.ground),trim=mat(0x393e40),glass=mat(0x354b59),mark=mat(0xc8b78f);
- const desert=info.name==='Dust Outpost';applyMaterial(wall,desert?'plaster':'concrete',{normal:.8});applyMaterial(metal,'metal',{normal:.4,roughness:.9});applyMaterial(ground,desert?'plaster':'asphalt',{repeat:[34,34],normal:.8});
+ const wall=mat(info.wall),metal=mat(info.metal),ground=mat(info.name==='Dust Outpost'?0xffedd2:0xd1d5dc),trim=mat(0x393e40),glass=mat(0x354b59),mark=mat(0xc8b78f);
+ const desert=info.name==='Dust Outpost';applyMaterial(wall,desert?'plaster':'concrete',{normal:.8});applyMaterial(metal,'metal',{normal:.4,roughness:.9});applyMaterial(ground,desert?'dust':'road',{repeat:[16,16],normal:.8});
  function box(x,y,z,w,h,d,m,solid=false){const o=new T.Mesh((solid?tileBox(new T.BoxGeometry(w,h,d),w,h,d):new T.BoxGeometry(w,h,d)),m);o.position.set(x,y,z);o.receiveShadow=true;o.castShadow=solid;(solid?scene:decor).add(o);if(solid){obstacles.push({x,z,w,h,d,b:y-h/2});hitMeshes.push(o);meshes.push(o);}return o;}
  const floor=new T.Mesh(new T.PlaneGeometry(100,100),ground);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);meshes.push(floor);hitMeshes.push(floor);
  for(const x of [-42,42])box(x,3,0,1,6,85,wall,true);for(const z of [-42,42])box(0,3,z,85,6,1,wall,true);

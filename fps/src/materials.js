@@ -1,6 +1,6 @@
 import * as T from 'three';
 // Original local texture library; shared by material and repeat scale.
-const kinds=new Set(['concrete','asphalt','metal','cloth','wood','plaster']);
+const kinds=new Set(['road','dust','slab','concrete','asphalt','metal','cloth','wood','plaster']);
 const cache=new Map(),loader=new T.TextureLoader(),materials=new Set();
 let anisotropy=4,detail=true;
 function load(kind,channel,sx,sy){
@@ -19,6 +19,6 @@ export function applyMaterial(m,kind,{repeat=[1,1],normal=.65,roughness=1}={}){
  m.needsUpdate=true;return m;
 }
 export function setMaterialQuality({normalMaps=true,anisotropy:level=4}={}){
- anisotropy=level;detail=normalMaps;for(const t of cache.values()){if(t.anisotropy!==level){t.anisotropy=level;t.needsUpdate=true;}}
+ anisotropy=level;detail=normalMaps;for(const t of cache.values()){if(t.anisotropy!==level){t.anisotropy=level;if(t.image)t.needsUpdate=true;}}
  for(const entry of materials){const n=detail?entry.normalMap:null,r=detail?entry.roughnessMap:null;if(entry.m.normalMap!==n||entry.m.roughnessMap!==r){entry.m.normalMap=n;entry.m.roughnessMap=r;entry.m.needsUpdate=true;}}
 }
