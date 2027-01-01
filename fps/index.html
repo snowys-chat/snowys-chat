@@ -793,13 +793,38 @@
 #trade{font:11px/1.5 monospace;color:#efbd72;padding-top:10px}
 #menu #armory{min-height:0}
 @media(max-height:690px){#menu #armory button{padding:6px 5px}#menu #armory .frames{margin:6px 0}#trade{padding-top:4px}}
+#menu header{gap:clamp(10px,4vw,62px)}
+#menu nav{gap:clamp(6px,2.2vw,34px)}
+#online h2{font:900 clamp(25px,3vw,50px)/1 system-ui;text-transform:uppercase;letter-spacing:-.045em;margin:14px 0}
+#menu #online input{width:48%;font:600 13px system-ui;background:#202d35;border:1px solid #ffffff26;color:white;padding:9px;border-radius:3px}
+#roomCode{text-transform:uppercase;letter-spacing:2px}
+#netNote,#leaders,#netProfile,#roster{white-space:pre-line;line-height:1.55;font-size:13px;color:#c2d1d9}
+#netProfile{font:700 12px/1.6 monospace;color:#ffc277;margin:10px 0}
+#menu #leave{padding:12px;background:#662b27;color:white}
+#netHud{position:absolute;left:50%;transform:translateX(-50%);top:58px;background:#0b171fda;color:#ffcc82;padding:8px 14px;font:700 12px monospace;text-align:center;border-bottom:2px solid #ffc277}
+#roster{font:600 13px/1.5 monospace;text-align:left;color:#ffcc82}
+#board{max-height:90vh;overflow:auto}
+@media(max-width:850px){#menu .build{display:none}#menu header{gap:2vw}#menu nav{gap:1vw}#menu nav button{font-size:10px;letter-spacing:.4px}}
+@media(max-width:490px){#menu h1{font-size:0}#menu h1 svg{height:24px}#menu nav button{font-size:9px}}
 </style></head><body><div id="game"></div><div id="hud" hidden><canvas id="radar" width="300" height="300"></canvas>
 <div id="objective" hidden><div id="bearing">▲</div><div><b id="pointName"></b><span id="pointState"></span></div><div class="track"><div id="progress"></div></div></div>
-<div class="top"><span>BREACH / <span id="modeLabel">TRAINING</span></span><strong id="score">0 ELIMINATIONS</strong><span id="clock">05:00</span></div><div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit">×</div><div id="feed"></div><div id="stats"></div><div id="movementLabel"></div><div id="streak"></div><div id="damage"></div><div id="board" hidden><h2>FIELD REPORT</h2><p id="boardMission"></p><p>Eliminations <b id="boardScore">0</b></p><p>Accuracy <b id="boardAccuracy">0%</b></p><p>Deaths <b id="boardDeaths">0</b></p><p>Best eliminations for these settings <b id="boardBest">0</b></p></div><div class="bottom"><div><small>HEALTH</small><b id="health">100</b><div class="bar"><div id="hpbar"></div></div></div><div class="ammo"><small id="weapon">AR-04 / AUTO</small><b id="ammo">30 <em>/ 120</em></b><small id="status"></small></div></div></div>
+<div class="top"><span>BREACH / <span id="modeLabel">TRAINING</span></span><strong id="score">0 ELIMINATIONS</strong><span id="clock">05:00</span></div><div id="netHud" hidden></div><div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit">×</div><div id="feed"></div><div id="stats"></div><div id="movementLabel"></div><div id="streak"></div><div id="damage"></div><div id="board" hidden><h2>FIELD REPORT</h2><div id="roster"></div><p id="boardMission"></p><p>Eliminations <b id="boardScore">0</b></p><p>Accuracy <b id="boardAccuracy">0%</b></p><p>Deaths <b id="boardDeaths">0</b></p><p>Best eliminations for these settings <b id="boardBest">0</b></p></div><div class="bottom"><div><small>HEALTH</small><b id="health">100</b><div class="bar"><div id="hpbar"></div></div></div><div class="ammo"><small id="weapon">AR-04 / AUTO</small><b id="ammo">30 <em>/ 120</em></b><small id="status"></small></div></div></div>
 <div id="menu">
  <aside class="panel">
-  <header><h1><svg viewBox="0 0 47 38" aria-hidden="true"><path fill="currentColor" d="M11 2h10L10 36H0zm14 0h21l-3 9H32l-1 4h10l-3 9H28l-1 4h11l-3 8H14z"/></svg>BREACH</h1><nav><button data-page="deploy" aria-pressed="true">Play</button><button data-page="armory" aria-pressed="false">Armory</button><button data-page="options" aria-pressed="false">Settings</button><button data-page="keys" aria-pressed="false">Controls</button></nav><div class="build">BUILD &nbsp;021</div></header><div class="eyebrow">FIELD OPERATIONS</div><div id="report" hidden></div>
+  <header><h1><svg viewBox="0 0 47 38" aria-hidden="true"><path fill="currentColor" d="M11 2h10L10 36H0zm14 0h21l-3 9H32l-1 4h10l-3 9H28l-1 4h11l-3 8H14z"/></svg>BREACH</h1><nav><button data-page="deploy" aria-pressed="true">Play</button><button data-page="online" aria-pressed="false">Online</button><button data-page="armory" aria-pressed="false">Armory</button><button data-page="options" aria-pressed="false">Settings</button><button data-page="keys" aria-pressed="false">Controls</button></nav><div class="build">BUILD &nbsp;022</div></header><div class="eyebrow">FIELD OPERATIONS</div><div id="report" hidden></div>
   
+  <section id="online" hidden>
+   <h2>Free for all</h2>
+   <p id="netNote">2–8 players · First to 20 or most eliminations in 5 minutes. Pick the same arena as your friends.</p>
+   <div id="setupNet">
+   <label>Match<select id="roomType"><option value="public">Quick match</option><option value="create">Host private</option><option value="join">Join private</option></select></label>
+   <label id="codeLine" hidden>Code<input id="roomCode" maxlength="8" placeholder="8 characters" autocomplete="off"></label>
+   <label id="signIn" hidden>Profile<select id="identity"><option value="site">Site account</option><option value="guest">Guest</option></select></label>
+   <label id="guestLine">Call sign<input id="callsign" maxlength="18" placeholder="Player" autocomplete="off"></label>
+   </div>
+   <div id="netProfile"></div><div id="leaders"></div>
+   <button id="leave" hidden>LEAVE MATCH</button>
+  </section>
   <section id="deploy">
    <label class="mission"><span>Choose mission</span><select id="mode"><option value="relay">Relay</option><option value="combat">Combat</option><option value="range">Shooting range</option><option value="survival">Survival</option><option value="ladder">Gun Run</option><option value="rush">Overtime</option></select></label>
    <p id="brief"></p>
@@ -826,4 +851,4 @@
   <div class="chooser"><button id="prev" aria-label="Previous arena">‹</button><select id="mapSelect" aria-label="Arena"><option value="harbor">Breakwater</option><option value="foundry">Foundry Yard</option><option value="outpost">Dust Outpost</option><option value="metro">Metro Lockdown</option></select><button id="next" aria-label="Next arena">›</button></div>
   <p id="mapDescription"></p>
  </section>
-</div><script type="module" src="src/breach021.js"></script><script>setTimeout(()=>{if(document.getElementById('play').disabled)document.getElementById('error').textContent='Engine did not load. Check WebGL2 support and serve this folder over HTTP.'},12000)</script></body></html>
+</div><script src="network.js?v=022"></script><script type="module" src="src/breach022.js"></script><script>setTimeout(()=>{if(document.getElementById('play').disabled)document.getElementById('error').textContent='Engine did not load. Check WebGL2 support and serve this folder over HTTP.'},12000)</script></body></html>
