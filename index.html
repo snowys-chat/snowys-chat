@@ -101,6 +101,7 @@
 <!-- VIDEODM_PATCHED -->
 <!-- VIDEO35_PATCHED -->
 <!-- FRAMETALK_PATCHED -->
+<!-- BOSSFRAMES_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -109,7 +110,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2026-12-31-e">
+  <meta name="build" content="2026-12-31-f">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -38397,7 +38398,7 @@ BM.flood=function(t){if(BM.dry)return;const L=BM.WL,X0=-1500,X1=2100,wave=x=>L+M
   c.beginPath();for(let x=X0;x<=X1;x+=18)x===X0?c.moveTo(x,wave(x)):c.lineTo(x,wave(x));c.strokeStyle='rgba(189,242,251,.75)';c.lineWidth=2;c.stroke();c.restore()};
 /* his rim-lit figure, drawn on a sheet just big enough for him instead of the whole screen */
 D3.lit=function(fn,o={}){
-  const main=c,m=main.getTransform(),k=AK,at=o.at||[300,GY],w=SH.w,h=SH.up+70,x0=at[0]-w/2,y0=GY-SH.up,W_=Math.ceil(w*k),H_=Math.ceil(h*k),key=W_+'x'+H_;
+  const main=c,m=main.getTransform(),k=AK,at=o.at||[300,GY],w=SH.w,h=SH.up+140,x0=at[0]-w/2,y0=GY-SH.up,W_=Math.ceil(w*k),H_=Math.ceil(h*k),key=W_+'x'+H_;
   const slot=key+'#'+SLOT++;let F=SHEETS[slot];if(!F)F=SHEETS[slot]={a:mk2(W_,H_),b:mk2(W_,H_)};
   if(HOLD&&F.stamp===STAMP){main.save();main.setTransform(VM);main.drawImage(F.a,F.x0+(at[0]-F.at0),F.y0+(at[1]-F.at1),W_/k,H_/k);main.restore();return F.a}
   F.stamp=STAMP;F.x0=x0;F.y0=y0;F.at0=at[0];F.at1=at[1];
@@ -38436,7 +38437,7 @@ function bmScene(cfg){
       /* the springs are only worked out again once his target has stopped moving */
       if(m.dirty&&u>=m.d.lock)build(m)},
     pose(id,u){return M[id].s.pose(u)},
-    draw(id,u){const m=M[id];let sim=simOf(m);SH=cfg.sheet;
+    draw(id,u){const m=M[id];let sim=simOf(m);SH=cfg.tall&&cfg.tall[id]?{w:cfg.sheet.w,up:cfg.tall[id]}:cfg.sheet;
       if(m.from&&u<.22){const base=sim,from=m.from;sim={falls:base.falls,at:v=>{const S=base.at(v);return v<.22?Object.assign({},S,{o:mixPose(from,S.o,E.io(Math.max(0,v/.22)))}):S}}}
       m.s.run(u,u+m.i*7.3,sim)},
     hz(id,u,o){const m=M[id];m.d.hz(held(u,m.d.HS),o,u,m.s,simOf(m));return o},
@@ -38768,7 +38769,7 @@ let acc=0;for(const s of LIST){s.t0=acc;acc+=s.d}
 const clampT=(v,a,b)=>Math.max(a,Math.min(b,v));
 const tollAt=(s,u)=>{const o=s.pose(u),F=D3.frame(o);return D3.toW(o,F.B(-52,-126))};
 SCN.b1=bmScene({
-  ids:['reel','toll','charge','depth','stomp','dive'],list:LIST,simulate:D3.simulate,sheet:{w:700,up:440},
+  ids:['reel','toll','charge','depth','stomp','dive'],list:LIST,simulate:D3.simulate,sheet:{w:700,up:440},tall:{stomp:464,dive:516},
   moves:{
     reel:{range:[200,1150],HS:[[1.74,.09],[3.36,.1]],hits:[[1.3,11],[1.74,13],[3.45,18]],lock:1.25,
       prep(px){A1.far=clampT(px+750,1250,2300)},live(u,px){if(u<1.25)A1.far=clampT(px+750,1250,2300)},
@@ -39744,7 +39745,7 @@ function drawParts(c){for(const p of PART){const q=p.life/p.max;c.save();c.globa
   const r=p.r*(p.grow?(2-q):p.shrink?q:1);if(p.shape==='r'){c.translate(p.x,p.y);c.rotate(p.rot||0);c.fillRect(-r,-r*.6,r*2,r*1.2)}else{c.beginPath();c.arc(p.x,p.y,Math.max(.3,r),0,TAU);c.fill()}c.restore()}}
 /* lighting pass for a boss drawn on its own canvas: top-left light, dark underside, rim light */
 function lightPass(off,rimRGB,rimA){const w=off.width,h=off.height,c=off.getContext('2d');
-  c.save();c.globalCompositeOperation='source-atop';let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.34)');c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.save();c.globalCompositeOperation='source-atop';let g=c.createLinearGradient(0,0,0,off.base||h);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.34)');c.fillStyle=g;c.fillRect(0,0,w,h);
   g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.22)');c.fillStyle=g;c.fillRect(0,0,w,h);c.restore()}
 function rimPass(off,tmp,rgb,a,dx,dy){const t=tmp.getContext('2d');t.clearRect(0,0,tmp.width,tmp.height);t.globalCompositeOperation='source-over';t.drawImage(off,dx,dy);t.globalCompositeOperation='destination-out';t.drawImage(off,0,0);
   t.globalCompositeOperation='source-atop';t.fillStyle=`rgba(${rgb},${a})`;t.fillRect(0,0,tmp.width,tmp.height);t.globalCompositeOperation='source-over';return tmp}
@@ -39799,7 +39800,7 @@ function finishBoss(off,tmp,rgb,rimA,dpr){bevel(off,dpr);const c=off.getContext(
   const bb=_bv.bb;if(!bb)return;const X=bb[0],Y=bb[1],W=bb[2]-bb[0],H=bb[3]-bb[1];
   const cp=(ctx,src,dx,dy)=>ctx.drawImage(src,X,Y,W,H,X+dx,Y+dy,W,H);
   c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';
-  let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(.55,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.30)');c.fillStyle=g;c.fillRect(X,Y,W,H);
+  let g=c.createLinearGradient(0,0,0,off.base||h);g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(.55,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.30)');c.fillStyle=g;c.fillRect(X,Y,W,H);
   c.globalAlpha=.55;c.fillStyle=c.createPattern(grainTex(),'repeat');c.fillRect(X,Y,W,H);c.restore();
   const t=tmp.getContext('2d');t.setTransform(1,0,0,1,0,0);t.clearRect(0,0,w,h);t.globalCompositeOperation='source-over';cp(t,off,-2*dpr,-2*dpr);t.globalCompositeOperation='destination-out';cp(t,off,0,0);
   t.globalCompositeOperation='source-atop';t.fillStyle=`rgba(${rgb},${rimA})`;t.fillRect(X,Y,W,H);t.globalCompositeOperation='source-over';
@@ -40591,9 +40592,9 @@ const HALO=[0,0,1,1];
 /* her soft halo: drawn on the screen itself, under her figure, at the same place it would have on her sheet */
 function halo(o,x,y,r,col,a){const m=o.getTransform();if(REC)REC.push({m,x,y,r,col,a});G_.save();G_.setTransform(VM.translate(HALO[0],HALO[1]).scale(1/HALO[2]).multiply(m));G_.globalAlpha*=HALO[3];glow(G_,x,y,r,col,a);G_.restore()}
 figure=function(cam,fn,o={}){
-  const k=AK,w=1000,h=780,x0=Math.round(CEN[0]-w/2),y0=Math.round(CEN[1]-450),W=Math.ceil(w*k),H=Math.ceil(h*k),key=W+'x'+H;
+  const k=AK,w=1000,h=820,x0=Math.round(CEN[0]-w/2),y0=Math.round(CEN[1]-450),W=Math.ceil(w*k),H=Math.ceil(h*k),key=W+'x'+H;
   HALO[0]=x0;HALO[1]=y0;HALO[2]=k;HALO[3]=o.alpha===undefined?1:o.alpha;
-  const slot=key+'#'+SLOT++;let F=SHEETS[slot];if(!F)F=SHEETS[slot]={a:mkc(W,H),b:mkc(W,H)};
+  const slot=key+'#'+SLOT++;let F=SHEETS[slot];if(!F)F=SHEETS[slot]={a:mkc(W,H),b:mkc(W,H)};F.a.base=Math.ceil(780*k);
   if(HOLD&&F.stamp===STAMP){
     for(const h of F.halos){G_.save();G_.setTransform(VM.translate(x0,y0).scale(1/k).multiply(h.m));G_.globalAlpha*=HALO[3];glow(G_,h.x,h.y,h.r,h.col,h.a);G_.restore()}
     G_.save();G_.setTransform(VM);G_.globalAlpha*=HALO[3];G_.drawImage(F.a,x0,y0,W/k,H/k);G_.restore();return}
@@ -43010,8 +43011,11 @@ return filmApi(SCN,.7);
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2026-12-31-e';
+  const BUILD = '2026-12-31-f';
   const CHANGELOG = [
+    { id: '2026-12-31-f', ts: '2026-12-31T18:49:00-05:00', title: 'Gravelight: bosses stay whole', items: [
+      'The Drowned Bellman no longer gets cut off in his attacks, including the tip of his harpoon and his big hand.',
+      'The Cinder Queen\'s shadow no longer gets sliced in half when she floats high.' ] },
     { id: '2026-12-31-e', ts: '2026-12-31T18:10:00-05:00', title: 'Gravelight: Gravekeeper and Tallow fixes', items: [
       'The Gravekeeper no longer gets cut off partway through some of his phase 2 and phase 3 attacks.',
       'When Tallow has something to ask you, he now says it from a speech bubble, and your answers show at the bottom of the screen.' ] },
