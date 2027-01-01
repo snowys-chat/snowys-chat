@@ -806,12 +806,84 @@
 #board{max-height:90vh;overflow:auto}
 @media(max-width:850px){#menu .build{display:none}#menu header{gap:2vw}#menu nav{gap:1vw}#menu nav button{font-size:10px;letter-spacing:.4px}}
 @media(max-width:490px){#menu h1{font-size:0}#menu h1 svg{height:24px}#menu nav button{font-size:9px}}
-</style></head><body><div id="game"></div><div id="hud" hidden><canvas id="radar" width="300" height="300"></canvas>
+/* Mission selection and combat readouts */
+#menu #deploy .mission{display:none}
+#menu{--gold:#ffc366;--margin:clamp(24px,4.25vw,96px)}
+#menu #missions{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:1.7vh 0}
+#menu #missions button{border:1px solid #9fb9c33b;background:linear-gradient(120deg,#24323ca8,#15232ccb);display:flex;align-items:center;gap:.65em;padding:0 10px;min-height:clamp(36px,6.6vh,68px);font:700 clamp(12px,1.04vw,17px) system-ui;text-align:left;letter-spacing:.01em;margin:0;color:#c6d1d8}
+#menu #missions button:hover{background:#38464b}
+#menu #missions button[aria-pressed=true]{color:var(--gold);border-color:#ffc369bd;box-shadow:inset 3px 0 var(--gold);background:linear-gradient(108deg,#744f22a8,#46331a77)}
+#missions svg{fill:none;stroke:currentColor;stroke-width:1.7;width:1.5em;height:1.5em;stroke-linecap:round;stroke-linejoin:round}
+#menu #brief{font-size:clamp(12px,1vw,16px);margin:0 0 1.8vh;line-height:1.42;min-height:3em}
+#menu #deploy label:not(.mission){min-height:clamp(36px,5.9vh,68px)}
+#menu .location{background:linear-gradient(160deg,#0e171cef,#0b161cf2);border:0;border-bottom:2px solid var(--gold)}
+#menu .locationTop{border-left:3px solid var(--gold);font-family:monospace}
+#menu .build{font-size:11px;color:#b4c6ce}
+#menu #play{background:linear-gradient(115deg,#ffcc78,#f4a33c);color:#161716}
+#menu #play:disabled{opacity:.6}
+#menu #play:hover{filter:brightness(1.1)}
+#hud .top{background:linear-gradient(90deg,#06131ade,#06131a96 29%,#081319b5 68%,#06131ade);border-top:1px solid #ffffff42;border-radius:0;font-variant-numeric:tabular-nums}
+#hud #score{color:#ffe4b0}
+#hud .bottom>div{background:linear-gradient(95deg,#071319e8,#071319a3);border-radius:0;border-left:3px solid #f7bd60}
+#hud .bottom .ammo{border-left:0;border-right:3px solid #f7bd60}
+#hud #ammo.low,#hud #ammo.low em{color:#ff936f}
+#hud #hpbar{background:repeating-linear-gradient(90deg,#98e1bd 0 15px,#42725e 15px 17px)}
+#hud #radar{border:1px solid #c5dde09c;border-radius:4px}
+#reloadMeter{position:absolute;left:calc(50% - 48px);top:calc(50% + 43px);width:96px;height:4px;background:#07151bd9;box-shadow:0 1px 4px #0008}
+#reloadMeter i{display:block;transform-origin:left;height:100%;background:#ffc164}
+@media(min-width:851px) and (max-width:1060px){#menu header{gap:2.4vw}#menu nav{gap:1.7vw}}
+@media(max-height:570px){#menu #missions button{min-height:29px}#menu #deploy label:not(.mission){min-height:29px}#menu #brief{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.steady) #menu aside section:not([hidden]){animation:panelIn .23s ease-out}
+body:not(.steady) #hud:not([hidden]){animation:panelIn .16s ease-out}
+body:not(.steady) #reloadMeter i{transition:transform .07s linear}
+@keyframes panelIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+
+#pauseBox{padding:0;background:#101b21f7;color:#edf1ef;border:1px solid #43535a;width:min(402px,94vw);max-height:94dvh;box-shadow:0 25px 80px #0009;font:14px system-ui;overscroll-behavior:contain}
+#pauseBox::backdrop{background:linear-gradient(105deg,#041116b5,#06101660)}
+#pauseBox .stripe{height:4px;background:linear-gradient(110deg,#ffb458 0 22%,transparent 22% 23%,#ffb458 23% 25%,transparent 25%)}
+.pauseInner{padding:clamp(14px,4vh,28px)}
+.pauseTag,#pauseBox label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pauseTag{font:700 12px monospace;letter-spacing:1.3px;color:#ffbb69}
+#pauseTitle{font:900 clamp(25px,6vh,39px)/1 system-ui;text-transform:uppercase;letter-spacing:-1px;margin:18px 0 8px}
+#pauseMap{color:#c2cfd1;font:600 12px system-ui;text-transform:uppercase}
+#pauseStatus{color:#b9cacd;margin:8px 0 18px}
+#pauseBox button{display:block;width:100%;padding:12px 15px;background:#203038;color:inherit;border:1px solid #35464d;border-radius:2px;font:700 14px system-ui;text-align:left;cursor:pointer;margin-top:7px}
+#pauseBox button span{float:right}
+#pauseBox button:is(#continueGame,#pauseConfirm){background:#ffb458;color:#111a20}
+#pauseBox button:is(:hover,:focus-visible){outline:2px solid white;outline-offset:1px}
+#pauseBox #pauseQuit,#pauseError{color:#ffb59c}
+#pauseBox label{min-height:32px;margin:3px 0}
+#pauseBox input{accent-color:#ffb458}
+#pauseBox select{background:#243840;color:white;padding:5px}
+#pauseBox small{display:block;color:#b8c8cd}
+#pauseBox [hidden]{display:none!important}
+@media(max-height:480px){#pauseBox button{padding:7px 12px}#pauseTitle{margin:8px 0}#pauseStatus{margin:4px 0}}
+</style></head><body><button id="menuWindow" hidden style="position:fixed;z-index:1000;right:12px;bottom:10px;padding:7px 12px;background:#142128;color:white;border:1px solid #596871;cursor:pointer">Exit fullscreen</button><dialog id="pauseBox" aria-labelledby="pauseTitle">
+  <div class="stripe"></div><div class="pauseInner">
+  <div class="pauseTag"><b>BREACH &nbsp; / &nbsp; 024</b><span id="pauseClock"></span></div>
+  <h2 id="pauseTitle">Paused</h2><div id="pauseMap"></div>
+  <div id="pauseStatus"></div>
+  <div id="pauseActions">
+    <button id="continueGame" autofocus>Resume <span>▶</span></button>
+    <button id="pauseSettings">Settings <span>›</span></button>
+    <button id="pauseRestart">Restart mission</button>
+    <button id="pauseWindow" hidden>Exit fullscreen</button>
+    <button id="pauseQuit">Quit to menu</button>
+  </div>
+  <div id="pauseDetail" hidden><div id="pauseControls"></div>
+    <button id="pauseConfirm" hidden>Confirm</button><button id="pauseBack">Back</button>
+  </div>
+  <div role="alert" id="pauseError"></div>
+  </div>
+</dialog>
+<div id="game"></div><div id="hud" hidden><canvas id="radar" width="300" height="300"></canvas>
 <div id="objective" hidden><div id="bearing">▲</div><div><b id="pointName"></b><span id="pointState"></span></div><div class="track"><div id="progress"></div></div></div>
-<div class="top"><span>BREACH / <span id="modeLabel">TRAINING</span></span><strong id="score">0 ELIMINATIONS</strong><span id="clock">05:00</span></div><div id="netHud" hidden></div><div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit">×</div><div id="feed"></div><div id="stats"></div><div id="movementLabel"></div><div id="streak"></div><div id="damage"></div><div id="board" hidden><h2>FIELD REPORT</h2><div id="roster"></div><p id="boardMission"></p><p>Eliminations <b id="boardScore">0</b></p><p>Accuracy <b id="boardAccuracy">0%</b></p><p>Deaths <b id="boardDeaths">0</b></p><p>Best eliminations for these settings <b id="boardBest">0</b></p></div><div class="bottom"><div><small>HEALTH</small><b id="health">100</b><div class="bar"><div id="hpbar"></div></div></div><div class="ammo"><small id="weapon">AR-04 / AUTO</small><b id="ammo">30 <em>/ 120</em></b><small id="status"></small></div></div></div>
+<div class="top"><span>BREACH / <span id="modeLabel">TRAINING</span></span><strong id="score">0 ELIMINATIONS</strong><span id="clock">05:00</span></div><div id="netHud" hidden></div><div id="reloadMeter" hidden><i></i></div><div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit">×</div><div id="feed"></div><div id="stats"></div><div id="movementLabel"></div><div id="streak"></div><div id="damage"></div><div id="board" hidden><h2>FIELD REPORT</h2><div id="roster"></div><p id="boardMission"></p><p>Eliminations <b id="boardScore">0</b></p><p>Accuracy <b id="boardAccuracy">0%</b></p><p>Deaths <b id="boardDeaths">0</b></p><p>Best eliminations for these settings <b id="boardBest">0</b></p></div><div class="bottom"><div><small>HEALTH</small><b id="health">100</b><div class="bar"><div id="hpbar"></div></div></div><div class="ammo"><small id="weapon">AR-04 / AUTO</small><b id="ammo">30 <em>/ 120</em></b><small id="status"></small></div></div></div>
 <div id="menu">
  <aside class="panel">
-  <header><h1><svg viewBox="0 0 47 38" aria-hidden="true"><path fill="currentColor" d="M11 2h10L10 36H0zm14 0h21l-3 9H32l-1 4h10l-3 9H28l-1 4h11l-3 8H14z"/></svg>BREACH</h1><nav><button data-page="deploy" aria-pressed="true">Play</button><button data-page="online" aria-pressed="false">Online</button><button data-page="armory" aria-pressed="false">Armory</button><button data-page="options" aria-pressed="false">Settings</button><button data-page="keys" aria-pressed="false">Controls</button></nav><div class="build">BUILD &nbsp;022</div></header><div class="eyebrow">FIELD OPERATIONS</div><div id="report" hidden></div>
+  <header><h1><svg viewBox="0 0 47 38" aria-hidden="true"><path fill="currentColor" d="M11 2h10L10 36H0zm14 0h21l-3 9H32l-1 4h10l-3 9H28l-1 4h11l-3 8H14z"/></svg>BREACH</h1><nav><button data-page="deploy" aria-pressed="true">Play</button><button data-page="online" aria-pressed="false">Online</button><button data-page="armory" aria-pressed="false">Armory</button><button data-page="options" aria-pressed="false">Settings</button><button data-page="keys" aria-pressed="false">Controls</button></nav><div class="build">FIELD TEST &nbsp; / &nbsp; 024</div></header><div class="eyebrow">FIELD OPERATIONS</div><div id="report" hidden></div>
   
   <section id="online" hidden>
    <h2>Free for all</h2>
@@ -827,11 +899,11 @@
   </section>
   <section id="deploy">
    <label class="mission"><span>Choose mission</span><select id="mode"><option value="relay">Relay</option><option value="combat">Combat</option><option value="range">Shooting range</option><option value="survival">Survival</option><option value="ladder">Gun Run</option><option value="rush">Overtime</option></select></label>
-   <p id="brief"></p>
+   <div id="missions" role="group" aria-label="Mission"></div><p id="brief" aria-live="polite"></p>
    <label>Weapon <select id="loadout"><option value="0">AR-04 Rifle</option><option value="1">P-9 Pistol</option><option value="2">VX-7 SMG</option><option value="3">MR-12 DMR</option><option value="4">LM-60 Support</option><option value="5">SR-5 Precision</option><option value="6">KX-18 PDW</option></select></label><label>Round time <select id="duration"><option value="120">2 minutes</option><option value="300" selected>5 minutes</option><option value="600">10 minutes</option></select></label><label>Difficulty <select id="difficulty"><option value="0.55">Easy</option><option value="1" selected>Normal</option><option value="1.55">Hard</option></select></label>
   </section>
   <section id="armory" hidden></section><section id="options" hidden><label>Graphics <select id="quality"><option value="high">High</option><option value="ultra">Ultra</option><option value="competitive">Competitive</option><option value="clarity">Clarity</option></select></label><small class="presetNote">Ultra: richer lighting and shadows · Competitive: lower GPU load · Clarity: fewer decorative effects.</small><label>Mouse sensitivity <span id="sensValue">1.00</span><input id="sensitivity" type="range" min="20" max="250" value="100"></label><label>Field of view <span id="fovValue">78</span><input id="fov" type="range" min="65" max="105" value="78"></label><label>Game volume<input id="volume" type="range" min="0" max="100" value="65"></label>
-   <label>Minimap<input type="checkbox" id="minimap" checked></label><label>Raw mouse input (optional)<input id="rawInput" type="checkbox"></label><label>Camera bob<input id="bob" type="checkbox"></label><label>Automatic bunny hop<input id="autoHop" type="checkbox" checked></label><label>Speed-based FOV<input id="speedFov" type="checkbox"></label>
+   <label>Reduce motion<input type="checkbox" id="steady"></label><label>Minimap<input type="checkbox" id="minimap" checked></label><label>Raw mouse input (optional)<input id="rawInput" type="checkbox"></label><label>Camera bob<input id="bob" type="checkbox"></label><label>Automatic bunny hop<input id="autoHop" type="checkbox" checked></label><label>Speed-based FOV<input id="speedFov" type="checkbox"></label>
   </section>
   <section id="keys" hidden>
    <label>Move / steer in air <kbd>W A S D</kbd></label>
@@ -851,4 +923,4 @@
   <div class="chooser"><button id="prev" aria-label="Previous arena">‹</button><select id="mapSelect" aria-label="Arena"><option value="harbor">Breakwater</option><option value="foundry">Foundry Yard</option><option value="outpost">Dust Outpost</option><option value="metro">Metro Lockdown</option></select><button id="next" aria-label="Next arena">›</button></div>
   <p id="mapDescription"></p>
  </section>
-</div><script src="network.js?v=022"></script><script type="module" src="src/breach022.js"></script><script>setTimeout(()=>{if(document.getElementById('play').disabled)document.getElementById('error').textContent='Engine did not load. Check WebGL2 support and serve this folder over HTTP.'},12000)</script></body></html>
+</div><script src="network.js?v=024"></script><script type="module" src="src/breach024.js"></script><script>setTimeout(()=>{if(!window.breachLoaded)document.getElementById('error').textContent='Engine did not load. Check WebGL2 support and serve this folder over HTTP.'},25000)</script></body></html>
