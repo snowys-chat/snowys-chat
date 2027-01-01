@@ -1,6 +1,8 @@
 import * as T from 'three';
-import {yardDetails} from './environment.mjs?v=012';
-export function arena(scene){
+import {yardDetails} from './environment.mjs?v=013';
+import {mapInfo} from './maps.mjs?v=013';
+export function arena(scene,id='foundry'){
+ if(id!=='foundry')return alternateArena(scene,mapInfo(id));
  const obstacles=[], meshes=[],hitMeshes=[],decor=new T.Group();scene.add(decor);const mat=(c,r=.85,m=.05)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
  function surface(base,kind){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');let seed=19;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};x.fillStyle=base;x.fillRect(0,0,256,256);for(let i=0;i<20000;i++){const v=rand();x.fillStyle=v>.5?`rgba(255,255,255,${rand()*.09})`:`rgba(0,0,0,${rand()*.17})`;x.fillRect(rand()*256,rand()*256,1+rand()*3,1+rand()*2);}if(kind==='concrete'){for(let j=0;j<65;j++){x.strokeStyle='rgba(39,43,39,.12)';x.lineWidth=rand()*1.2;const a=rand()*256,b=rand()*256;x.beginPath();x.moveTo(a,b);x.lineTo(a+rand()*20,b+rand()*12);x.stroke();}}if(kind==='wood'){for(let i=0;i<256;i+=32){x.fillStyle='#392f241c';x.fillRect(0,i,256,2);for(let j=0;j<20;j++){x.fillStyle='#382b1912';x.fillRect(rand()*256,i+rand()*30,10+rand()*60,1);}}}if(kind==='metal'){for(let i=0;i<256;i+=32){x.fillStyle='#0002';x.fillRect(i,0,2,256);x.fillStyle='#fff2';x.fillRect(i+2,0,1,256);}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t;}const concrete=mat(0x777c78),steel=mat(0x465359,.65,.4),crate=mat(0x76674c),dark=mat(0x303b40),yellow=mat(0xb98b35);
  concrete.map=surface('#b0b0aa','concrete');steel.map=surface('#a4a9ac','metal');crate.map=surface('#c6b9a1','wood');concrete.bumpMap=concrete.map;concrete.bumpScale=.045;steel.bumpMap=steel.map;steel.bumpScale=.025;const floorMat=mat(0x777d79);floorMat.map=surface('#b4b4b0','concrete');floorMat.map.repeat.set(22,22);floorMat.bumpMap=floorMat.map;floorMat.bumpScale=.018;function box(x,y,z,w,h,d,material,solid=true){const o=new T.Mesh(new T.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;if(solid){scene.add(o);hitMeshes.push(o);}else{decor.add(o);o.castShadow=false;}meshes.push(o);if(solid)obstacles.push({x,z,w,d,h,b:y-h/2});return o;}
@@ -48,3 +50,17 @@ export function arena(scene){
  return {obstacles,meshes,hitMeshes,sun,decor};
 }
 export function blocked(x,z,r,obstacles,y=0){return obstacles.some(o=>y<o.b+o.h&&y+1.7>o.b&&Math.abs(x-o.x)<o.w/2+r&&Math.abs(z-o.z)<o.d/2+r)}
+
+function alternateArena(scene,info){
+ const obstacles=[],meshes=[],hitMeshes=[],decor=new T.Group();scene.add(decor);
+ const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.88});
+ const wall=mat(info.wall),metal=mat(info.metal),ground=mat(info.ground),trim=mat(0x393e40),glass=mat(0x354b59),mark=mat(0xc8b78f);
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle='#b4b4b4';ctx.fillRect(0,0,128,128);let seed=42;for(let i=0;i<8000;i++){seed=(seed*1664525+1013904223)>>>0;const a=seed/4294967296;ctx.fillStyle=a>.5?'#ffffff16':'#00000019';ctx.fillRect(i%128,Math.floor(a*128),2,2);}const tex=new T.CanvasTexture(canvas);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.colorSpace=T.SRGBColorSpace;const floorTex=tex.clone();floorTex.repeat.set(32,32);floorTex.needsUpdate=true;ground.map=floorTex;ground.bumpMap=floorTex;ground.bumpScale=.025;wall.map=tex;wall.bumpMap=tex;wall.bumpScale=.035;
+ function box(x,y,z,w,h,d,m,solid=false){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.receiveShadow=true;o.castShadow=solid;(solid?scene:decor).add(o);if(solid){obstacles.push({x,z,w,h,d,b:y-h/2});hitMeshes.push(o);meshes.push(o);}return o;}
+ const floor=new T.Mesh(new T.PlaneGeometry(100,100),ground);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);meshes.push(floor);hitMeshes.push(floor);
+ for(const x of [-42,42])box(x,3,0,1,6,85,wall,true);for(const z of [-42,42])box(0,3,z,85,6,1,wall,true);
+ for(const o of info.cover){const {x,z,w,d,h}=o;box(x,h/2,z,w,h,d,o.kind==='crate'?metal:wall,true);box(x,h+.035,z,w+.08,.07,d+.08,trim);if(h>3){for(const side of [-1,1]){box(x,h*.28,z+side*(d/2+.015),1.4,h*.52,.03,metal);for(let j=-w/2+1;j<w/2-.7;j+=2){box(x+j,h*.72,z+side*(d/2+.02),.9,.8,.035,glass);if(h>6)box(x+j,h*.45,z+side*(d/2+.02),.9,.8,.035,glass);}}}else{for(const side of [-1,1])box(x+side*w*.36,h/2,z+d/2+.015,.08,h,.03,trim);}}
+ for(let i=-36;i<=36;i+=6){box(0,.012,i,.13,.01,2,mark);if(info.name==='Metro Lockdown'){box(i,.012,0,2,.01,.13,mark);box(-4,.012,i,.1,.01,4,mark);box(4,.012,i,.1,.01,4,mark);}}
+ for(const x of [-34,-12,12,34]){const h=info.name==='Metro Lockdown'?15:5;box(x,h/2,-49,13,h,8,wall);box(x,h+.1,-49,13.3,.2,8.3,trim);for(let i=-4;i<=4;i+=2)box(x+i,h*.7,-44.95,1,1,.05,glass);}
+ scene.background=new T.Color(info.sky);scene.fog=new T.Fog(info.sky,52,115);const hemi=new T.HemisphereLight(0xe5ebf5,info.ground,1.35);scene.add(hemi);const sun=new T.DirectionalLight(0xffe9d3,3);sun.position.set(-30,50,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:130});sun.shadow.bias=-.00025;sun.shadow.normalBias=.025;scene.add(sun);return {obstacles,meshes,hitMeshes,sun,decor};
+}

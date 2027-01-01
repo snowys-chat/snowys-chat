@@ -55,3 +55,8 @@ Original procedural character rig with hip, knee and ankle pivots, distance-driv
 
 ## Build 012 — Foundry yard
 Adds deterministic exterior architecture, facade vents and parapets, sector signage, wood grain and revised lighting. All additions are decorative; collision and navigation geometry is unchanged. Existing clarity mode hides decoration. Models remain procedural. Live WebGL visuals and performance have not been verified.
+
+## Build 013 — Map rotation foundation
+- Three selectable arenas: original Foundry Yard, Dust Outpost and Metro Lockdown. Changing maps reloads the FPS and starts a new session. All existing modes work through the same game loop.
+- Added deterministic map-specific cover and spawn locations. New layouts use the same obstacle and navigation interfaces.
+- Run `node tests/maps.test.mjs` to verify clear spawn locations and navigation connectivity for both new maps. Live browser validation remains required.
