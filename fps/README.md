@@ -1,11 +1,17 @@
-# BREACH — Build 003
-Standalone desktop FPS training prototype. Replace the complete `fps` folder on your static website. No changes to the parent website or its backend are required. Serve over HTTP/HTTPS; Three.js 0.170.0 is loaded from jsDelivr. Hard refresh after deployment.
+# BREACH — Build 004
+Standalone browser FPS prototype. Replace only the fps directory on GitHub Pages. The main website and Apps Script backend are not modified.
+
+## Run
+Serve this directory through HTTPS or localhost. Three.js 0.170.0 loads from jsDelivr; network access and WebGL2 are required. Deploy captures the pointer. Escape pauses. Restart Round applies mode, difficulty, and round duration settings to a fresh round. Combat allows redeployment; Survival ends on death; Shooting Range uses stationary opponents.
 
 ## Controls
-WASD movement, Shift sprint, Space jump, C crouch/slide, mouse aim, LMB fire, RMB ADS, R reload, 1–4/Q/mouse wheel switch weapons, F inspect, hold Tab for scoreboard, Escape pause.
+WASD move, Shift sprint, Space jump, C crouch/slide, mouse aim, left click fire, right click ADS, R reload, 1–4/Q/wheel select weapon, F inspect, Tab scoreboard, Escape pause. Raw mouse input is optional and off by default.
 
-## Build 003
-Standard pointer lock default, optional raw input, per-frame mouse accumulation with large-event rejection, independent first-person weapon rendering, explicit loadout selection, three bot difficulties, stationary target range, inspection and procedural reload animation, optional camera bob. Four weapon slots remain available. No online multiplayer.
+## Changes
+- A* bot navigation, staggered visibility/path checks and cover checks before firing.
+- Combat respawn, survival, round duration, restart, local personal best, expanded scoreboard and feed.
+- More arena cover and detailing, cosmetic-only clarity mode, pooled tracers, fewer raycast targets.
+- Subtle weapon sway, bolt and magazine animation refinements.
 
-## Testing
-Static syntax and HTML references checked. Browser playtesting is still required: CDN dependency was unavailable in the build environment. Mouse behavior is device-dependent. Report whether standard or raw input is selected, browser, and which weapon slot is missing if either issue persists.
+## Validation
+JavaScript syntax, local imports, HTML ID references, A* routing and ZIP integrity checked. Browser gameplay and performance have not been verified in this environment. Procedural models/audio and offline bots are still prototype assets; no online multiplayer.
