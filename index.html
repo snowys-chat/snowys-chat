@@ -110,6 +110,7 @@
 <!-- DROPFIX_PATCHED -->
 <!-- GALEFIX_PATCHED -->
 <!-- TUNES_PATCHED -->
+<!-- SLOTS_PATCHED -->
 <!-- CHESS1C_PATCHED -->
 <!-- NAMEHINT_PATCHED -->
 <html lang="en">
@@ -118,7 +119,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#1d1f23">
-  <meta name="build" content="2027-01-01-b">
+  <meta name="build" content="2027-01-01-c">
   <!-- PRECONNECT_PATCHED -->
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -4894,12 +4895,26 @@ html.mobile .chh2-grid { grid-template-columns: 1fr; } html.mobile .chh2 .chh-mo
 .dgbtn.big{font-size:18px;padding:12px 26px}.dgbtn.sm{font-size:13px;padding:6px 12px}
 .dgload{text-align:center}.dgload h2{font:400 44px Georgia,serif;color:#f3dfb0;margin:0 0 18px}.dgload p{color:#8f846c}
 .dgbar{width:min(320px,70vw);height:10px;border:1.5px solid #0a0706;box-shadow:0 0 0 1px rgba(201,162,39,.5);border-radius:6px;background:#1a1410;margin:0 auto 14px;overflow:hidden}.dgbar i{display:block;height:100%;width:0;background:linear-gradient(#ffd24a,#b8860b);transition:width .15s}
-.dgslotrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.dgslot{flex:1 1 220px;max-width:280px;min-height:210px;border:1.5px solid rgba(201,162,39,.4);border-radius:12px;background:linear-gradient(#241b14,#16100c);padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.dgslot.full{border-color:rgba(201,162,39,.8)}
-.dgslotn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9a227}
-.dgslotc{font:700 18px "Alegreya Sans",sans-serif;color:#f3dfb0}.dgslotc.dim{color:#7d735f;margin-top:34px}.dgslots{font-size:13px;color:#b9ad92}
-.dgslotb{margin-top:auto;display:flex;flex-direction:column;align-items:center}
+.dgui.s-slots{touch-action:pan-y}
+.dgpanel.dgsl{max-width:1100px}
+.dgsl-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.dgsl-card{width:var(--slw,336px);box-sizing:border-box;border:2px solid #0a0706;border-radius:14px;background:#120d0b;overflow:hidden;padding-bottom:8px;display:flex;flex-direction:column;align-items:center;box-shadow:0 0 0 1px rgba(201,162,39,.45) inset,0 6px 0 rgba(0,0,0,.5)}
+.dgsl-card.lit{box-shadow:0 0 0 2px rgba(255,190,90,.8) inset,0 0 34px rgba(255,160,60,.28)}
+.dgsl-scene{display:block;width:100%;height:auto}
+.dgsl-n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9a227;margin-top:8px}
+.dgsl-name{font:700 21px "Alegreya Sans",system-ui,sans-serif;color:#f3dfb0;margin-top:6px}
+.dgsl-where{font-size:14px;color:#d8c9a6}
+.dgsl-way{display:block;width:calc(100% - 36px);max-width:300px;height:auto;margin:6px auto 2px}
+.dgsl-kit{display:flex;gap:12px;justify-content:center;align-items:center;height:32px;max-width:100%}
+.dgsl-hp{display:block;height:16px;width:auto;min-width:0}
+.dgsl-guns{display:flex;gap:10px;align-items:center;height:30px}.dgsl-guns img{height:24px;width:auto;max-width:70px;object-fit:contain}
+.dgsl-info{font-size:13px;color:#9c9078;margin-bottom:4px}
+.dgsl-btns{margin-top:auto;display:flex;gap:6px;justify-content:center;align-items:center}
+.dgsl-foot{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:8px}.dgsl-foot .dgfine{margin:0;max-width:640px;text-align:left}
+.dgsl.short h2{font-size:22px;margin-bottom:4px}.dgsl.short .dgsl-row{gap:10px}.dgsl.short .dgsl-card{padding-bottom:4px}
+.dgsl.short .dgsl-n{font-size:10px;margin-top:3px}.dgsl.short .dgsl-name{font-size:15px;margin-top:2px}.dgsl.short .dgsl-where{font-size:11px}.dgsl.short .dgsl-info{font-size:11px;margin-bottom:2px}
+.dgsl.short .dgsl-way{max-width:206px;margin:2px auto 0}.dgsl.short .dgsl-kit{height:19px;gap:8px}.dgsl.short .dgsl-hp{height:12px}.dgsl.short .dgsl-guns{height:18px}.dgsl.short .dgsl-guns img{height:15px;max-width:42px}
+.dgsl.short .dgbtn{padding:5px 11px;font-size:13px;margin:2px}.dgsl.short .dgsl-foot{margin-top:3px;gap:10px}.dgsl.short .dgsl-foot .dgfine{font-size:9.5px;line-height:1.25;max-width:760px}
 .dgmini{width:72px;height:72px}
 .dgctop{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}.dgctop h2{margin:0}
 .dgcscroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 12px;justify-content:safe center;-webkit-overflow-scrolling:touch}
@@ -24060,8 +24075,8 @@ Object.values(window.__NEWART).forEach(a => { a.armF += '<g transform="translate
     const flight = Math.pow(Math.max(0, Math.cos(2 * TAU * (u - .46))), 1.4) * 4.5 * kk * (1 - clamp(p.cr || 0, 0, 1));
     const dy = -Math.max(footY(LEG_F, rF), footY(LEG_B, rB)) * p.gf - flight * p.gf;
     { const dy0 = -Math.max(footY(LEG_F, legRots(LEG_F, 14 * RAD, 0)), footY(LEG_B, legRots(LEG_B, -9 * RAD, 0))); if (!o || !o.ghost) p.cdy = (p.cr || 0) > .02 ? (dy - dy0) * PS * p.sy : 0; }
-    const bob = p.onGround && !dashing ? Math.sin(t * 2.2) * .9 * (1 - rk) : 0;
-    const sway = Math.sin(ph) * .9 * rk, breath = 1 + Math.sin(t * 2.2) * .012 * (1 - rk);
+    const bob = p.onGround && !dashing ? Math.sin(t * (p.bs || 2.2)) * (p.bs ? .6 : .9) * (1 - rk) : 0;
+    const sway = Math.sin(ph) * .9 * rk, breath = 1 + Math.sin(t * (p.bs || 2.2)) * (p.br || .012) * (1 - rk);
     const lean = p.bl + Math.sin(ph) * .03 * rk, recoil = p.kick;
     const A = armAng(), H = holdOf(), R = H ? gunPose(p, H) : null, aa = armAim(A, p, R, t);
     const sy = p.sy, sx = 1 / Math.sqrt(sy), tq = p.turn > 0 ? 1 - .16 * Math.sin((1 - p.turn / .13) * Math.PI) : 1;
@@ -27216,6 +27231,135 @@ return { L: SPOT.L, ui: ui };
       if (e.spreadT > G.t && e.burn > 0) { e.spT = (e.spT || 0) - dt; if (e.spT <= 0) { e.spT = .5; const c = eCenter(e); tNear(c.x, c.y, 70).forEach(q => { if (q !== e && !(q.burn > 0)) { igniteEnemy(q, e.burnCap || 0); q.hot = e.hot; q.spreadT = G.t + 2; puff(q.x, q.y - q.h / 2, 6, '#ff9a30', { s: 120, life: .3, add: 1, r: 3, g: -80 }); } }); } }
     }
   };
+  /* ===== the save slot screen: a lantern post for each slot, and how far down that run got ===== */
+  const SL_GOLD = '#d9a63a';
+  const slPlural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  /* which room hides the Hidden Cellar, dealt the same way genFloor deals it */
+  function slSecretHost(sv) {
+    const rng = mulberry(floorSeed({ seed: sv.seed, roll: sv.roll }) * 31 + (sv.floor || 1)), kinds = planKinds(rng), ids = [];
+    kinds.forEach((k, i) => { if (k === 'combat' && i > 0) ids.push(i); });
+    return ids[Math.floor(rng() * ids.length)];
+  }
+  /* a still hero for the card: his own little run and body, holding the gun he has in hand */
+  function slHero(sv) {
+    const ch = CHARS[sv.ch] ? sv.ch : 'shroud', held = (sv.guns || [])[sv.gi || 0], id = held && GUNS[held.id] ? held.id : CHARS[ch].gun;
+    const run = newRun(ch, 1); run.guns = [{ id: id, mag: GUNS[id].mag, res: 0 }]; run.gi = 0;
+    /* his one eye is on the side that shows when he faces left, so his card is the other way round */
+    const face = ch === 'emberwraith' ? -1 : 1, keep = G.run; let p;
+    G.run = run; p = makePlayer(); G.run = keep;
+    Object.assign(p, { x: 0, y: 0, onGround: true, face: face, ang: face > 0 ? 1.15 : Math.PI - 1.15, br: .016, bs: 1.3 });
+    return { run: run, p: p };
+  }
+  function slDrawHero(c, h, t) {
+    const run = G.run, p = G.p, ab = G.ab, brace = G.brace;
+    G.run = h.run; G.p = h.p; G.ab = []; G.brace = null;
+    try { h.p.t = t; h.p.cp = .12 + Math.sin(t * 1.3 - .7) * .018; drawHero(c, h.p); }
+    finally { G.run = run; G.p = p; G.ab = ab; G.brace = brace; }
+  }
+  function slScene(sv, idx, short) {
+    const cv = document.createElement('canvas'), W = short ? 640 : 520, H = 374, fy = H - 32, m = sv && sv.ch === 'emberwraith' ? -1 : 1;
+    cv.width = W; cv.height = H; cv.className = 'dgsl-scene';
+    const c = cv.getContext('2d'), lit = !!(sv && sv.cp && sv.cp.at === 'lantern');
+    const layer = () => { const l = document.createElement('canvas'); l.width = W; l.height = H; return l; };
+    const back = layer(), b = back.getContext('2d'), front = layer(), f = front.getContext('2d');
+    const bg = b.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0e0a10'); bg.addColorStop(1, '#2a1c14'); b.fillStyle = bg; b.fillRect(0, 0, W, H);
+    for (let r = 0; r < 9; r++) for (let k = -1; k < 8; k++) { b.fillStyle = (r * 7 + k * 3) % 5 ? 'rgba(120,90,70,.10)' : 'rgba(120,90,70,.16)'; b.beginPath(); b.roundRect(k * 92 + (r % 2) * 46 + 3, r * 42 + 3, 86, 36, 4); b.fill(); }
+    const fg = b.createLinearGradient(0, fy, 0, H); fg.addColorStop(0, '#4a3a2c'); fg.addColorStop(1, '#1a120d'); b.fillStyle = fg; b.fillRect(0, fy, W, H - fy); b.fillStyle = '#0a0706'; b.fillRect(0, fy - 2, W, 3);
+    /* an empty slot is left in the dark; a run with no lantern yet is a shade dimmer than one with */
+    if (!sv) { f.fillStyle = 'rgba(4,2,6,.45)'; f.fillRect(0, 0, W, H); } else if (!lit) { f.fillStyle = 'rgba(4,2,6,.16)'; f.fillRect(0, 0, W, H); }
+    const v = f.createRadialGradient(W / 2, H * .6, 60, W / 2, H * .6, W * .7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); f.fillStyle = v; f.fillRect(0, 0, W, H);
+    const lx = W / 2 + m * (sv ? 116 : 22), hx = W / 2 - m * 110, hero = sv ? slHero(sv) : null, off = [0, 1.9, 3.1][idx];
+    cv.slDraw = now => {
+      const t = now + off; c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.drawImage(back, 0, 0);
+      c.save(); c.translate(lx, fy + 6); c.scale(2.28 * m, 2.28); LANT.L.behind(c, t, lit ? 8 : -1, lit); if (lit) LANT.L.light(c, t, 8, { x: 0, y: 0, hand: null, again: true }, 0); c.restore();
+      if (hero) {
+        c.fillStyle = 'rgba(0,0,0,.5)'; c.beginPath(); c.ellipse(hx, fy + 4, 78, 11, 0, 0, TAU); c.fill();
+        c.save(); c.translate(hx, fy + 4); c.scale(2.64, 2.64); slDrawHero(c, hero, t); c.restore();
+      }
+      c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.drawImage(front, 0, 0);
+    };
+    return cv;
+  }
+  /* the way down: one floor to a line, a dot for each room and a diamond for the boss */
+  function slWay(sv) {
+    const cv = document.createElement('canvas'); cv.width = 620; cv.height = 126; cv.className = 'dgsl-way';
+    const c = cv.getContext('2d'), floor = sv ? clamp(sv.floor || 1, 1, 3) : 0;
+    const room = sv ? ((sv.room || 0) >= MAIN_N ? slSecretHost(sv) : sv.room || 0) : 0, at = sv ? (floor - 1) * MAIN_N + room : -1;
+    for (let f = 0; f < 3; f++) {
+      const y = 21 + f * 42, x0 = 128, x1 = 592;
+      c.font = '700 26px "Alegreya Sans", system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = floor === f + 1 ? '#ffd98a' : '#8f846c'; c.fillText('Floor ' + (f + 1), 16, y + 1);
+      c.strokeStyle = '#0a0706'; c.lineWidth = 13; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); c.strokeStyle = '#3a2e24'; c.lineWidth = 6; c.stroke();
+      for (let r = 0; r < MAIN_N; r++) {
+        const x = x0 + (x1 - x0) * r / (MAIN_N - 1), g = f * MAIN_N + r, done = g < at, boss = r === MAIN_N - 1; c.beginPath();
+        if (boss) { c.moveTo(x, y - 18); c.lineTo(x + 17, y); c.lineTo(x, y + 18); c.lineTo(x - 17, y); c.closePath(); } else c.arc(x, y, 10, 0, TAU);
+        c.fillStyle = done ? SL_GOLD : boss ? '#5a1e22' : '#2a211a'; c.fill(); c.lineWidth = 4; c.strokeStyle = '#0a0706'; c.stroke();
+        if (g === at) { c.beginPath(); c.arc(x, y, 20, 0, TAU); c.fillStyle = 'rgba(255,200,90,.3)'; c.fill(); c.beginPath(); c.arc(x, y, 13, 0, TAU); c.fillStyle = '#fff0c0'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#0a0706'; c.stroke(); }
+      }
+    }
+    return cv;
+  }
+  function slHearts(hp, max) {
+    const n = Math.max(1, Math.ceil(max / 2)), cv = document.createElement('canvas'); cv.width = n * 28 + 4; cv.height = 32; cv.className = 'dgsl-hp';
+    const c = cv.getContext('2d'); for (let i = 0; i < n; i++) { const v = hp - i * 2; heartAt(c, 2 + i * 28, 2, 28, v >= 2 ? 2 : v === 1 ? 1 : 0); }
+    return cv;
+  }
+  function slGuns(sv) {
+    const w = mk('div', 'dgsl-guns');
+    (sv.guns || []).slice(0, 3).forEach(g => {
+      if (!GUNS[g.id]) return;
+      const im = document.createElement('img'), q = ART.parts.gi && ART.parts.gi[g.id]; im.alt = GUNS[g.id].n; im.title = GUNS[g.id].n; im.dataset.gun = g.id;
+      const src = bagGunPic(g.id) || (q ? q.c.toDataURL() : ''); if (src) im.src = src;
+      w.append(im);
+    });
+    return w;
+  }
+  function uiSlots() {
+    const box = mk('div', 'dgpanel dgsl'), row = mk('div', 'dgsl-row'), scenes = [];
+    const fit = () => {
+      const h = ui.clientHeight || innerHeight, w = ui.clientWidth || innerWidth, short = h < 500;
+      let cw = short ? 236 : clamp((h - 330) / .72, 250, 336); if (w >= 760) cw = Math.min(cw, (w - 64) / 3); else cw = Math.min(336, w - 28);
+      box.classList.toggle('short', short); box.style.setProperty('--slw', Math.floor(cw) + 'px'); return short;
+    };
+    const short = fit();
+    box.append(mk('h2', '', 'Choose a slot'));
+    for (let i = 0; i < 3; i++) {
+      const sv = SLOTS[i], lit = !!(sv && sv.cp && sv.cp.at === 'lantern'), c = mk('div', 'dgsl-card' + (sv ? ' full' : '') + (lit ? ' lit' : ''));
+      const scene = slScene(sv, i, short); scenes.push(scene);
+      c.append(scene, mk('div', 'dgsl-n', 'Slot ' + (i + 1)));
+      const bs = mk('div', 'dgsl-btns'), kit = mk('div', 'dgsl-kit');
+      if (sv) {
+        const inf = sv.info || {}, C = CHARS[sv.ch] || CHARS.shroud, floor = inf.floor || sv.floor || 1, room = sv.room || 0;
+        const where = room >= MAIN_N ? 'Hidden Cellar' : 'Room ' + (room + 1) + ' of ' + MAIN_N;
+        kit.append(slHearts(inf.hp != null ? inf.hp : sv.hp, sv.maxhp), slGuns(sv));
+        c.append(mk('div', 'dgsl-name', C.n), mk('div', 'dgsl-where', 'Floor ' + floor + ' · ' + where + ' · ' + timeStr(inf.time || sv.time || 0)), slWay(sv), kit,
+          mk('div', 'dgsl-info', (lit ? 'Lantern lit' : 'No lantern lit yet') + ' · ' + slPlural(sv.coins || 0, 'coin') + ' · ' + slPlural(sv.kills || 0, 'kill')));
+        bs.append(btn('Continue', 'pri', () => { slotNo = i + 1; startGame(loadRun(sv), sv.room || 0); }));
+        const del = btn('Delete', 'sm', () => { if (del.dataset.arm) { SLOTS[i] = null; LS.set('dgslot' + (i + 1), null); ctx.api('dgDelete', { slot: i + 1 }).catch(() => {}); showUI('slots'); } else { del.dataset.arm = 1; del.textContent = 'Really delete?'; setTimeout(() => { del.dataset.arm = ''; del.textContent = 'Delete'; }, 2600); } });
+        bs.append(del);
+      } else {
+        c.append(mk('div', 'dgsl-name', 'Empty'), mk('div', 'dgsl-where', 'The lantern is waiting.'), slWay(null), kit, mk('div', 'dgsl-info', 'Start a fresh run'));
+        bs.append(btn('New run', 'pri', () => { slotNo = i + 1; showUI('chars'); }));
+      }
+      c.append(bs); row.append(c);
+    }
+    box.append(row);
+    const foot = mk('div', 'dgsl-foot'); backFn = () => showUI('title');
+    foot.append(btn('Back', '', backFn), mk('p', 'dgfine', 'On floor 1 a death empties the slot, unless you lit a lantern. On floors 2 and 3 you restart the floor with a new layout, or go back to your lantern. A boss restarts the fight.' + (offline ? ' (Offline: saved on this device only.)' : '')));
+    box.append(foot); ui.append(box);
+
+    const draw = now => scenes.forEach(s => { try { s.slDraw(now); } catch (e) { s.slDraw = () => {}; console.error(e); } });
+    draw(performance.now() / 1000);
+    const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let raf = 0, last = 0, alive = true;
+    const onSize = () => fit(); window.addEventListener('resize', onSize);
+    const off = () => { alive = false; cancelAnimationFrame(raf); window.removeEventListener('resize', onSize); };
+    const tick = now => {
+      if (!alive) return; if (!box.isConnected) { off(); return; }
+      raf = requestAnimationFrame(tick); if (now - last < 31) return; last = now; draw(now / 1000);
+    };
+    if (!still) raf = requestAnimationFrame(tick);
+    selOff = off;
+  }
   /* ===== settings and controller support ===== */
   const SET = { rumble: 1, shake: 1, aimAssist: 2 };
   try { const s0 = LS.get('dgset'); if (s0 && typeof s0 === 'object') { if (s0.rumble === 0) SET.rumble = 0; if (s0.shake === 0) SET.shake = 0; if (typeof s0.aimAssist === 'number' && s0.aimAssist >= 0 && s0.aimAssist <= 3) SET.aimAssist = s0.aimAssist | 0; } } catch (e) {}
@@ -43501,25 +43645,6 @@ return filmApi(SCN,.7);
   function uiLoad() { const b = mk('div', 'dgload'); b.innerHTML = '<h2>Gravelight</h2><div class="dgbar"><i></i></div><p>Waking the crypt...</p>'; ui.append(b); }
   function setLoad(q) { const i = ui.querySelector('.dgbar i'); if (i) i.style.width = Math.round(clamp(q, 0, 1) * 100) + '%'; }
 
-  function uiSlots() {
-    const box = mk('div', 'dgpanel dgslots'); box.append(mk('h2', '', 'Choose a slot'), mk('p', 'dgsub', 'Each slot holds one run.'));
-    const row = mk('div', 'dgslotrow');
-    for (let i = 0; i < 3; i++) {
-      const sv = SLOTS[i], c = mk('div', 'dgslot' + (sv ? ' full' : '')); c.append(mk('div', 'dgslotn', 'Slot ' + (i + 1)));
-      if (sv) {
-        const inf = sv.info || {}, C = CHARS[sv.ch] || CHARS.shroud, face = document.createElement('canvas'); face.width = face.height = 96; drawFace(face, sv.ch); face.className = 'dgmini';
-        c.append(face, mk('div', 'dgslotc', C.n), mk('div', 'dgslots', 'Floor ' + (inf.floor || sv.floor || 1) + ' · Room ' + (inf.room || (sv.room || 0) + 1) + ' of ' + MAIN_N + ' · ' + timeStr(inf.time || sv.time || 0)), mk('div', 'dgslots', ((inf.hp != null ? inf.hp : sv.hp) / 2) + ' of ' + (sv.maxhp / 2) + ' hearts · ' + (sv.kills || 0) + ' kills'));
-        const bs = mk('div', 'dgslotb'); bs.append(btn('Continue', 'pri', () => { slotNo = i + 1; startGame(loadRun(sv), sv.room || 0); }));
-        const del = btn('Delete', 'sm', () => { if (del.dataset.arm) { SLOTS[i] = null; LS.set('dgslot' + (i + 1), null); ctx.api('dgDelete', { slot: i + 1 }).catch(() => {}); showUI('slots'); } else { del.dataset.arm = 1; del.textContent = 'Really delete?'; setTimeout(() => { del.dataset.arm = ''; del.textContent = 'Delete'; }, 2600); } });
-        bs.append(del); c.append(bs);
-      } else { c.append(mk('div', 'dgslotc dim', 'Empty'), mk('div', 'dgslots', 'Start a fresh run.')); const bs = mk('div', 'dgslotb'); bs.append(btn('New run', 'pri', () => { slotNo = i + 1; showUI('chars'); })); c.append(bs); }
-      row.append(c);
-    }
-    box.append(row);
-    box.append(mk('p', 'dgfine', 'On floor 1 a death empties the slot, unless you lit a lantern. On floors 2 and 3 you restart the floor with a new layout, or go back to your lantern. A boss restarts the fight.' + (offline ? ' (Offline: saved on this device only.)' : '')));
-    backFn = () => showUI('title'); box.append(btn('Back', 'big', backFn));
-    ui.append(box);
-  }
   function fsBtn() {
     const el = root; if (!(el.requestFullscreen || el.webkitRequestFullscreen)) return null;
     return btn('Fullscreen', 'sm', () => { try { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (e) {} });
@@ -44160,8 +44285,12 @@ return filmApi(SCN,.7);
   /*CHANGELOG_BEGIN*/
   /* Newest first. `ts` is an ISO time with offset and is shown in each viewer's own time zone.
      Use `when` instead of `ts` for older entries whose exact time was never recorded. */
-  const BUILD = '2027-01-01-b';
+  const BUILD = '2027-01-01-c';
   const CHANGELOG = [
+    { id: '2027-01-01-c', ts: '2027-01-01T01:55:00-05:00', title: 'New save slot screen', items: [
+      'Gravelight: each save slot now has its own lantern post, with your gunslinger standing beside it. The lantern is lit if that run has a lantern save.',
+      'Gravelight: a track under each slot shows how far down you got, floor by floor, and where the bosses wait.',
+      'Gravelight: each slot also shows the guns in your hands and your coins.' ] },
     { id: '2027-01-01-b', ts: '2027-01-01T01:00:00-05:00', title: 'Every gun tunes differently', items: [
       'Gravelight: every gun now has its own three upgrades at Tallow. The third one changes how the gun fights.',
       'Gravelight: guns you already tuned in a saved run switch to their new upgrades.',
