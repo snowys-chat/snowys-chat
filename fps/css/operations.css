@@ -1,0 +1,330 @@
+[hidden] {
+  display: none !important;
+}
+#menu {
+  --gold: #ffb554;
+  --pad: clamp(20px, 4vw, 76px);
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #090f13 0%,
+      #0c1319fa 25%,
+      #0b1118c4 36%,
+      transparent 65%
+    ),
+    linear-gradient(0deg, #060c12de, transparent 42%);
+  backdrop-filter: none;
+}
+#menu .panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  width: clamp(355px, 39vw, 580px);
+  padding: 4vh 2.5vw 4vh var(--pad);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+#menu header {
+  flex: none;
+}
+#menu h1 {
+  font: 1000 clamp(52px, 6.4vw, 110px) / 1 system-ui;
+  letter-spacing: -0.066em;
+  margin: 6px 0 clamp(15px, 3.8vh, 42px);
+  color: white;
+}
+#menu h1 span,
+#menu .eyebrow {
+  color: var(--gold);
+}
+#menu .eyebrow {
+  font: 700 11px monospace;
+  letter-spacing: 2px;
+}
+#menu nav {
+  display: flex;
+  gap: 9%;
+  border-bottom: 1px solid #ffffff35;
+  flex: none;
+}
+#menu button {
+  margin: 0;
+  border-radius: 2px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+#menu nav button {
+  width: auto;
+  font-size: 11px;
+  letter-spacing: 1.7px;
+  background: none;
+  color: #afbcc5;
+  text-transform: uppercase;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+}
+#menu nav button[aria-pressed='true'] {
+  color: white;
+  border-color: var(--gold);
+}
+#menu nav button:hover {
+  color: var(--gold);
+}
+#menu aside section {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #61717c transparent;
+  padding: 10px 4px 10px 0;
+}
+#menu label {
+  min-height: clamp(39px, 6vh, 62px);
+  font-weight: 550;
+  border-bottom: 1px solid #ffffff16;
+  font-size: 14px;
+  gap: 7px;
+  color: #d5dee1;
+  margin: 0;
+}
+#menu aside select {
+  min-width: 48%;
+  background: #202d35;
+  color: #fff;
+  padding: 8px 10px;
+  border: 1px solid #ffffff26;
+  font-size: 13px;
+  border-radius: 3px;
+}
+#menu input[type='range'] {
+  width: 38%;
+}
+#menu aside small,
+#brief {
+  display: block;
+  font: 13px/1.55 system-ui;
+  color: #adbec7;
+  letter-spacing: 0;
+  margin: 6px 0 10px;
+}
+#menu footer {
+  flex: none;
+  margin-top: 1vh;
+}
+#menu #play {
+  background: var(--gold);
+  font-size: 14px;
+  padding: 16px;
+  letter-spacing: 3px;
+}
+#play:after {
+  content: '  ❯❯';
+  letter-spacing: -1px;
+  margin-left: 10px;
+}
+#menu #play:hover {
+  background: #ffcf89;
+}
+#menu #restart {
+  margin-top: 6px;
+  padding: 10px;
+  color: white;
+  border: 1px solid #ffffff50;
+  background: #101b24;
+}
+#menu #report {
+  background: #ffffff10;
+  margin-bottom: 10px;
+  border-left: 3px solid var(--gold);
+  padding: 10px;
+  line-height: 1.55;
+}
+#menu .location {
+  position: absolute;
+  right: var(--pad);
+  bottom: 7vh;
+  width: min(50vw, 590px);
+  text-align: right;
+  text-shadow: 0 2px 8px #000;
+}
+.locationTop {
+  font: 700 12px monospace;
+  letter-spacing: 2px;
+  color: white;
+}
+.locationTop i {
+  display: inline-block;
+  background: var(--gold);
+  width: 22px;
+  height: 3px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.locationTop b {
+  color: var(--gold);
+}
+.chooser {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 9px 0;
+}
+#menu .chooser button {
+  background: #0e1822a6;
+  border: 1px solid #ffffff85;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  padding: 0;
+  font: 26px/1 sans-serif;
+}
+#menu .chooser button:hover {
+  background: var(--gold);
+  color: #101921;
+}
+#mapSelect {
+  appearance: none;
+  field-sizing: content;
+  font: 850 clamp(23px, 3.6vw, 59px) / 1.1 system-ui;
+  letter-spacing: -0.045em;
+  border: 0;
+  background: none;
+  color: white;
+  text-shadow: 0 2px 14px #0007;
+  padding: 0;
+  text-align: center;
+  max-width: 80%;
+}
+#mapSelect option {
+  color: white;
+  background: #14202a;
+  font-size: 17px;
+}
+#menu #mapDescription {
+  margin: 0;
+  font-size: 14px;
+  color: #dae6ec;
+}
+#radar {
+  position: absolute;
+  left: 28px;
+  top: 94px;
+  width: clamp(95px, 12vw, 172px);
+  height: auto;
+  border: 1px solid #ffffff66;
+}
+#objective {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0b161ee8;
+  padding: 9px 12px 8px 34px;
+  width: 245px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--signal);
+}
+#pointState {
+  float: right;
+  font: 700 11px monospace;
+}
+#bearing {
+  position: absolute;
+  left: 11px;
+  top: 10px;
+}
+.track {
+  background: #ffffff30;
+  height: 3px;
+  margin-top: 7px;
+}
+#progress {
+  height: 3px;
+  background: var(--signal);
+}
+#streak {
+  top: 27%;
+}
+#board {
+  z-index: 4;
+}
+#stats {
+  color: #fff;
+  background: #10202bb0;
+  padding: 3px 6px;
+}
+@media (max-height: 650px) {
+  #menu h1 {
+    font-size: 47px;
+    margin: 2px 0 6px;
+  }
+  #menu .panel {
+    padding-block: 14px;
+  }
+  #menu label {
+    min-height: 38px;
+  }
+  #menu aside select {
+    padding: 6px;
+  }
+  #menu #play {
+    padding: 12px;
+  }
+  #brief {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #menu nav button {
+    padding: 8px 0;
+  }
+  #streak {
+    top: 32%;
+  }
+}
+@media (max-width: 740px) {
+  #menu {
+    background: #081218e8;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+  #menu .panel {
+    width: min(96vw, 450px);
+    padding: 10px 18px;
+    max-height: 79vh;
+  }
+  #menu .location {
+    position: static;
+    text-align: center;
+    width: 96vw;
+  }
+  #menu .chooser {
+    justify-content: center;
+  }
+  #menu .locationTop,
+  #menu #mapDescription {
+    display: none;
+  }
+  #radar {
+    left: 10px;
+    top: 90px;
+    width: 80px;
+  }
+  #objective {
+    width: 210px;
+    font-size: 10px;
+  }
+  #stats {
+    top: 56px;
+    font-size: 8px;
+  }
+}

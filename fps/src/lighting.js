@@ -1,7 +1,7 @@
-import {loadSky} from './skies.js?v=017';
+import {loadSky} from './skies.js?v=018';
 import * as T from 'three';
-import {renderProfile} from './render-profile.mjs?v=017';
-import {setMaterialQuality} from './materials.js?v=017';
+import {renderProfile} from './render-profile.mjs?v=018';
+import {setMaterialQuality} from './materials.js?v=018';
 const palettes={foundry:{top:[.19,.34,.54],horizon:[.65,.73,.79],ground:[.26,.25,.22],sun:[1,.83,.64]},outpost:{top:[.23,.40,.62],horizon:[.82,.76,.62],ground:[.47,.35,.22],sun:[1,.87,.65]},metro:{top:[.18,.27,.39],horizon:[.59,.66,.71],ground:[.20,.22,.24],sun:[.91,.96,1]}};
 function skyData(id,light){
  const p=palettes[id]||palettes.foundry,w=512,h=256,data=new Uint16Array(w*h*4),dir=light.position.clone().normalize();

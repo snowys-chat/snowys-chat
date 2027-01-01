@@ -7,7 +7,7 @@ export function bevelBox(w,h,d){
  const g=new T.ExtrudeGeometry(s,{depth:d-2*r,bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelSegments:2,steps:1,curveSegments:1});g.translate(0,0,-d/2+r);g.computeBoundingBox();g.computeBoundingSphere();bevels.set(k,g);return g;
 }
 // Use original local PBR maps rather than random single-channel canvas speckle.
-import {applyMaterial} from './materials.js?v=017';
+import {applyMaterial} from './materials.js?v=018';
 export function detailMaterial(m,kind){return applyMaterial(m,kind,{repeat:[4,4],normal:kind==='metal'?.35:.72,roughness:kind==='metal'?.9:1});}
 // Rounded, tapered volume generated from elliptical cross-sections. Used for gloves and cuffs.
 export function loft(sections,segments=16){

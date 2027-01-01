@@ -1,6 +1,24 @@
-# BREACH — Build 017
+# BREACH — Build 018
 
 Replace the complete fps directory on your site. Preserve vendor, assets and their subdirectories. Serve via GitHub Pages or run `python -m http.server 8000` inside fps and open http://localhost:8000 in a WebGL2 desktop browser. Deploy captures the mouse. Escape pauses. Choosing another arena starts a fresh session.
+
+## Build 018
+
+Breakwater and Relay are the new defaults. The arrows next to the arena name cycle through Breakwater, Foundry Yard, Dust Outpost and Metro Lockdown. Changing arena leaves the round. The browser keeps the mission, weapon, difficulty and timer selections when switching arenas.
+
+### Relay
+
+Follow the arrow to the amber circle. Hold each of the three points in order for five uncontested seconds. An enemy in the circle pauses capture. Leaving drains the current bar, and dying clears that bar. Secured points survive respawns. Beat the timer to win. Three bots prioritize the active point when they lose sight of you.
+
+The minimap shows cover, your facing direction and objective locations. It never shows enemy positions. Disable it in Settings. Tab opens the field report. Personal elimination records are separate for each arena, mission, difficulty and round length. Records from older builds remain in local storage.
+
+### Movement
+
+Hold Space with auto-hop enabled. Use WASD to steer relative to the camera. To turn sharply right, release W and hold D. Hold W+D for a diagonal. Release all movement keys to coast. Opposite input brakes and then accelerates back. All players have the same steering rate. The top speed remains 17 m/s. The movement tests use a 120 Hz simulation and compare different render frame rates.
+
+### Testing
+
+Run `node --test tests/*.test.mjs` with Node 24. The included tests cover steering, air speed, capture timing, contesting, decay, victory, map paths and previously supported systems. Performance depends on the device. Competitive disables shadows and Clarity reduces visual detail.
 
 ## Build 017 weapons
 
