@@ -1,17 +1,19 @@
 Gait symmetry, stopping blend, recoil decay and frame-rate consistency passed
-✔ tests/animation.test.mjs (197.759534ms)
+✔ tests/animation.test.mjs (252.85481ms)
 27 JPEG assets present, HTML IDs unique, all direct DOM and local import references resolved
-✔ tests/assets.test.mjs (216.769381ms)
+✔ tests/assets.test.mjs (410.601321ms)
 Bot difficulty, reaction delay, burst timing, sight loss, memory expiry and distance tactics passed
-✔ tests/bot-ai.test.mjs (153.370235ms)
-✔ tests/district.test.mjs (235.638876ms)
+✔ tests/bot-ai.test.mjs (320.940478ms)
+✔ tests/district.test.mjs (461.115385ms)
 Environment: 208 deterministic decorative elements, valid dimensions, exterior structures outside arena.
-✔ tests/environment.test.mjs (205.42782ms)
+✔ tests/environment.test.mjs (237.892137ms)
 Four weapon recoil profiles, aim and movement accuracy, bloom recovery, circular spread, reload animation phases and ammunition conservation passed
-✔ tests/gunplay.test.mjs (232.892328ms)
+✔ tests/gunplay.test.mjs (269.877226ms)
+Magazine contact, neutral poses, rigid geometry transforms and moving part exclusions verified.
+✔ tests/handling.test.mjs (404.662133ms)
 Dust Outpost: all 8 enemy spawns clear and connected to player spawn
 Metro Lockdown: all 8 enemy spawns clear and connected to player spawn
-✔ tests/maps.test.mjs (289.16846ms)
+✔ tests/maps.test.mjs (493.835922ms)
 Sprint release: 125 ms, 0.454 m drift
 Counter-strafe reversal: 42 ms
 Jump and no-input momentum preserved
@@ -24,19 +26,19 @@ Wall collision and reset passed
 Identical fixed-step simulation at 30/60/144/240 FPS
 Shift-free running slide passed
 Slide immediately after landing without Shift passed
-✔ tests/movement.test.mjs (206.602191ms)
+✔ tests/movement.test.mjs (144.141323ms)
 Four profiles, GPU texture/anisotropy limits, effect pool limits and competitive settings passed
-✔ tests/render-profile.test.mjs (148.633182ms)
+✔ tests/render-profile.test.mjs (246.123349ms)
 Weapon 1: optical axis and recoil pose aligned
 Weapon 2: optical axis and recoil pose aligned
 Weapon 3: optical axis and recoil pose aligned
 Weapon 4: optical axis and recoil pose aligned
-✔ tests/sight.test.mjs (122.110535ms)
-ℹ tests 10
+✔ tests/sight.test.mjs (218.996309ms)
+ℹ tests 11
 ℹ suites 0
-ℹ pass 10
+ℹ pass 11
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 337.756423
+ℹ duration_ms 590.122256

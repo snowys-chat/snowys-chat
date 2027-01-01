@@ -1,9 +1,9 @@
 import * as T from 'three';
-import {applyMaterial} from './materials.js?v=016';
+import {applyMaterial} from './materials.js?v=017';
 // Map texture repeats in world units, preserving the original collision meshes.
 function tileBox(g,w,h,d){const uv=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<uv.count;i++){const x=Math.abs(n.getX(i)),y=Math.abs(n.getY(i));uv.setXY(i,uv.getX(i)*(x>.5?d:w)/3,uv.getY(i)*(y>.5?d:h)/3);}uv.needsUpdate=true;return g;}
-import {yardDetails} from './environment.mjs?v=016';
-import {mapInfo} from './maps.mjs?v=016';
+import {yardDetails} from './environment.mjs?v=017';
+import {mapInfo} from './maps.mjs?v=017';
 export function arena(scene,id='foundry'){
  if(id!=='foundry')return alternateArena(scene,mapInfo(id));
  const obstacles=[], meshes=[],hitMeshes=[],decor=new T.Group();scene.add(decor);const mat=(c,r=.85,m=.05)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
