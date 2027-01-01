@@ -30,10 +30,13 @@ export function arena(scene){
  for(const x of [-13,13])for(const z of [-36,36]){for(let j=0;j<3;j++)box(x,.31+j*.31,z+1.015,2.53,.035,.035,dark,false);for(const sign of [-1,1])box(x+sign*1.15,.65,z+1.03,.10,1.22,.045,mark,false);}
  // Distant rooflines above the perimeter give the yard an industrial skyline.
  for(const x of [-34,-12,16,36]){box(x,5.0,-48,12,10,7,steel,false);box(x,10.1,-48,12.5,.2,7.5,dark,false);}
+ // Industrial facade detailing: non-solid and outside the playable lanes.
+ for(const x of [-34,-12,16,36]){for(let j=-4;j<=4;j+=2){box(x+j,7.1,-44.45,1.4,1.8,.06,glass,false);box(x+j,7.1,-44.40,.06,1.8,.04,dark,false);}box(x,8.3,-44.40,11.8,.13,.08,dark,false);}
+ for(const x of [-41.0,41.0])for(let z=-30;z<=30;z+=15){for(let j=0;j<5;j++)box(x,1.5+j*.12,z,.08,.05,.62,steel,false);}
  // Batch decorative boxes by material; all use the same unit-box topology.
  const batches=new Map();for(const o of [...decor.children]){if(!o.isMesh)continue;let b=batches.get(o.material);if(!b)batches.set(o.material,b=[]);b.push(o);}
  for(const [material,objects] of batches){if(objects.length<2)continue;const instance=new T.InstancedMesh(new T.BoxGeometry(1,1,1),material,objects.length);const dummy=new T.Object3D();objects.forEach((o,i)=>{dummy.position.copy(o.position);dummy.rotation.copy(o.rotation);const q=o.geometry.parameters;dummy.scale.set(q.width,q.height,q.depth);dummy.updateMatrix();instance.setMatrixAt(i,dummy.matrix);decor.remove(o);o.geometry.dispose();});instance.instanceMatrix.needsUpdate=true;instance.receiveShadow=true;instance.computeBoundingSphere();decor.add(instance);}
- scene.background=new T.Color(0xa4b2b9);scene.fog=new T.Fog(0xa4b2b9,52,115);scene.add(new T.HemisphereLight(0xdce9f5,0x60614d,1.6));const sun=new T.DirectionalLight(0xffe5c9,3.0);sun.position.set(-30,50,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:130});sun.shadow.bias=-.00025;sun.shadow.normalBias=.025;scene.add(sun);
+ scene.background=new T.Color(0x9daeb9);scene.fog=new T.Fog(0x9daeb9,52,115);scene.add(new T.HemisphereLight(0xdce9f5,0x60614d,1.25));const sun=new T.DirectionalLight(0xffe5c9,3.2);sun.position.set(-30,50,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:130});sun.shadow.bias=-.00025;sun.shadow.normalBias=.025;scene.add(sun);
  return {obstacles,meshes,hitMeshes,sun,decor};
 }
 export function blocked(x,z,r,obstacles,y=0){return obstacles.some(o=>y<o.b+o.h&&y+1.7>o.b&&Math.abs(x-o.x)<o.w/2+r&&Math.abs(z-o.z)<o.d/2+r)}

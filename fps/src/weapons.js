@@ -1,10 +1,12 @@
 import * as T from 'three';
-import {sightHeights} from './sight.mjs?v=009';
+import {bevelBox,detailMaterial} from './visuals.js?v=010';
+import {sightHeights} from './sight.mjs?v=010';
 export const specs=[{name:'AR-04 / AUTO',capacity:30,reserve:120,interval:.10,damage:34,reload:1.55,recoil:.018,spread:.012,auto:true,zoom:.68},{name:'P-9 / SEMI',capacity:12,reserve:60,interval:.22,damage:42,reload:1.1,recoil:.028,spread:.008,auto:false,zoom:.76},{name:'VX-7 / SMG',capacity:32,reserve:128,interval:.072,damage:24,reload:1.35,recoil:.012,spread:.018,auto:true,zoom:.77},{name:'MR-12 / DMR',capacity:10,reserve:50,interval:.34,damage:58,reload:1.8,recoil:.04,spread:.004,auto:false,zoom:.49,sound:'heavy'}];
 export function weaponModel(index=0){
  const pistol=index===1,smg=index===2,dmr=index===3,g=new T.Group();
  const metal=new T.MeshStandardMaterial({color:0x303638,metalness:.65,roughness:.45}),poly=new T.MeshStandardMaterial({color:0x292d2a,roughness:.88}),accent=new T.MeshStandardMaterial({color:0x555b58,metalness:.65,roughness:.48}),rubber=new T.MeshStandardMaterial({color:0x1b201d,roughness:.95}),glove=new T.MeshStandardMaterial({color:0x41443b,roughness:.96}),cloth=new T.MeshStandardMaterial({color:0x62644e,roughness:1});
- const box=(x,y,z,w,h,d,m=metal,parent=g)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;};
+ for(const m of [metal,accent])detailMaterial(m,"metal");for(const m of [poly,rubber,glove,cloth])detailMaterial(m,"cloth");
+ const box=(x,y,z,w,h,d,m=metal,parent=g)=>{const o=new T.Mesh(bevelBox(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;};
  const tube=(x,y,z,len,r,m=metal,r2=r)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r2,len,16),m);o.rotation.x=Math.PI/2;o.position.set(x,y,z);g.add(o);return o;};
  const ring=(y,z,r,thick)=>{const o=new T.Mesh(new T.TorusGeometry(r,thick,8,32),metal);o.position.set(0,y,z);g.add(o);return o;};
  const h=sightHeights[index];let mag,bolt;let muzzle;
@@ -12,6 +14,9 @@ export function weaponModel(index=0){
  else {const length=smg?.60:dmr?1.03:.81;box(0,-.006,-.25,.102,.115,.40);box(0,.047,-.25,.106,.033,.40,accent);box(0,-.065,-.24,.091,.036,.34,poly);box(0,-.128,-.052,.068,.17,.083,poly).rotation.x=-.24;box(0,-.01,.095,.066,.075,.29,poly);box(0,-.012,.25,.10,.13,.045,rubber);box(0,.001,-length+.24,.121,.107,smg?.20:.37,poly);for(let i=0;i<(smg?5:9);i++){const z=-length+.09+i*.029;box(0,.064,z,.095,.013,.013,accent);for(const sign of [-1,1])box(sign*.062,.012,z,.004,.026,.016,rubber);}tube(0,.005,-length,.25,.019);tube(0,.005,-length-.135,.08,.031,metal);for(let i=0;i<3;i++)tube(0,.005,-length-.109-i*.02,.006,.033,rubber);muzzle=-length-.18;mag=box(0,-.158,-.27,smg?.057:.076,dmr?.15:.22,.10,poly);mag.rotation.x=.11;bolt=box(.056,.018,-.19,.013,.032,.12,accent);box(.060,-.021,-.12,.018,.023,.035,accent);
  if(dmr){box(0,.093,-.20,.073,.075,.15);ring(h,-.08,.052,.009);ring(h,-.35,.043,.008);for(const sign of [-1,1])box(sign*.045,h,-.21,.012,.052,.27,metal);box(0,h+.045,-.21,.08,.012,.27);const dot=new T.Mesh(new T.SphereGeometry(.0025,8,6),new T.MeshBasicMaterial({color:0xff6348,depthTest:false}));dot.position.set(0,h,-.36);g.add(dot);}
  else {box(0,h-.047,-.06,.07,.050,.045);ring(h,-.06,.025,.007);const front=-length+.04;box(0,h-.025,front,.009,.050,.021,accent);for(const sign of [-1,1])box(sign*.027,h-.02,front,.012,.061,.028,metal);box(0,h-.056,front,.065,.018,.038);}}
+ // Distinct receiver markings, fasteners and grip detail; sight axis remains untouched.
+ const screw=new T.CylinderGeometry(.007,.007,.005,8);for(const side of [-1,1])for(const z of (pistol?[-.12,-.24]:[-.09,-.19,-.32])){const o=new T.Mesh(screw,accent);o.rotation.z=Math.PI/2;o.position.set(side*(pistol?.044:.053),-.018,z);g.add(o);}
+ for(let i=0;i<5;i++)box(0,-.12-i*.018,pistol?-.061:-.008,.055,.006,.006,rubber);
  mag.userData.homeY=mag.position.y;bolt.userData.homeZ=bolt.position.z;
  // Gloved hands, cuffs and fingers follow the viewmodel during ADS and animation.
  const hand=(x,y,z,rot)=>{const root=new T.Group();root.position.set(x,y,z);root.rotation.x=rot;g.add(root);box(0,0,0,.105,.083,.145,glove,root);for(let i=0;i<4;i++)box(-.037+i*.025,.027,-.056,.020,.05,.065,rubber,root);box(0,-.045,.125,.112,.10,.20,cloth,root);box(0,-.014,.04,.095,.012,.055,accent,root);};

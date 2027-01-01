@@ -46,3 +46,6 @@ Independent implementation inspired by the movement principles in Valve's public
 
 ## Build 009 — Gunplay
 Four distinct recoil patterns, recovering accuracy bloom, radial shot spread, ADS accuracy and recoil tuning, staged reloads with magazine/bolt animation and sound cues, synthesized individual weapon audio, hit/headshot cues, empty click and saved volume. Movement module unchanged from 008. Tests: `node tests/gunplay.test.mjs`, `node tests/movement.test.mjs`, `node tests/sight.test.mjs`. Browser playtest required; audio is synthesized, not recorded.
+
+## Build 010 — Materials and presentation
+Original beveled weapon and soldier geometry, shared surface roughness textures, revised lighting, additional industrial facade details, and updated menu/HUD styling. Movement and gunplay calculations remain unchanged. Existing automated movement, sight and gunplay tests pass. No imported third-party art or browser rendering verification; external professional assets are deferred. Upload only changed files (index.html, css/main.css, src/main.js, src/weapons.js, src/arena.js, src/visuals.js), or replace the full fps folder. Other src files only have cache-version changes where applicable; full folder replacement is safest.
